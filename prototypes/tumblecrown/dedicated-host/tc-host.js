@@ -11,6 +11,12 @@ const MODES = (process.env.TC_MODES || '').split(',').map(x => x.trim()).filter(
 const BJ = URL.replace(/index\.html.*$/, 'build.json');
 const getBuild = async () => { try { const r = await fetch(BJ + '?t=' + Date.now(), { cache: 'no-store' }); return (await r.json()).build | 0; } catch (e) { return 0; } };
 let browser = null, stopping = false;
+/* 브라우저 시작: 먼저 샌드박스를 켜고 시도하고, 서버가 허락하지 않아 실패할 때만 샌드박스 없이 다시 해요 (HOST_NO_SANDBOX=1 이면 처음부터 끄고 해요) */
+async function launchBrowser(args) {
+  const sb = process.env.HOST_NO_SANDBOX !== '1';
+  if (sb) { try { const b = await chromium.launch({ args, chromiumSandbox: true }); log('브라우저 샌드박스 켜짐'); return b; } catch (e) { log('샌드박스를 켤 수 없어서 끄고 다시 해요:', String(e && e.message || e).split('\n')[0].slice(0, 120)); } }
+  return chromium.launch({ args, chromiumSandbox: false });
+}
 
 async function runRoom(i) {
   const ctx = await browser.newContext({ viewport: { width: 480, height: 320 } });
@@ -45,7 +51,7 @@ async function slot(i) {
   while (!stopping) { const ok = await runRoom(i); fails = ok ? 0 : fails + 1; await sleep(ok ? 2000 + i * 3000 : Math.min(60000, 5000 * fails)); }
 }
 async function main() {
-  browser = await chromium.launch({ args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--disable-background-timer-throttling', '--disable-renderer-backgrounding'] });
+  browser = await launchBrowser(['--disable-dev-shm-usage', '--disable-gpu', '--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--disable-background-timer-throttling', '--disable-renderer-backgrounding']);
   browser.on('disconnected', () => { if (!stopping) { log('브라우저가 꺼졌어요, 다시 시작해요'); process.exit(1); } });
   log('Tumblecrown 전용 방장 시작', URL);
   const n = Math.max(1, Math.min(3, +process.env.TC_ROOMS || 1)); await Promise.all(Array.from({ length: n }, (_, i) => slot(i)));

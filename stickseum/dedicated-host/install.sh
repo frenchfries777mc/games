@@ -3,14 +3,20 @@
 #   curl -fsSLo install.sh https://frenchfries777.com/games/stickseum/dedicated-host/install.sh && bash install.sh
 # 다시 실행해도 괜찮아요 (프로그램만 새로 받고 설정은 다시 물어봐요).
 set -e
+# 관리자(root)로 설치하면 방장 프로그램도 root 권한으로 돌아서 막아 둬요 (꼭 필요하면 ALLOW_ROOT=1)
+if [ "$(id -u)" = "0" ] && [ "$ALLOW_ROOT" != "1" ]; then echo "root 로 실행하지 마세요 (ubuntu 같은 일반 계정에서 bash install.sh 로 실행해요)"; exit 1; fi
 BASE="https://frenchfries777.com/games/stickseum/dedicated-host"
 PW_VER="1.56.1"
 
 echo "== 1/6 기본 프로그램 설치 =="
 sudo apt-get update -y
-sudo apt-get install -y curl ca-certificates iptables-persistent < /dev/null
+sudo apt-get install -y curl ca-certificates gnupg iptables-persistent < /dev/null
 if ! command -v node >/dev/null || [ "$(node -v | cut -c2-3)" -lt 18 ]; then
-  curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+  # NodeSource 공식 수동 설치: 서명 키를 받아 두고 apt 가 서명을 확인해요 (받은 스크립트를 root 로 바로 실행하지 않아요)
+  sudo mkdir -p /etc/apt/keyrings
+  curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | sudo gpg --dearmor --yes -o /etc/apt/keyrings/nodesource.gpg
+  echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_20.x nodistro main" | sudo tee /etc/apt/sources.list.d/nodesource.list >/dev/null
+  sudo apt-get update -y
   sudo apt-get install -y nodejs
 fi
 
@@ -22,6 +28,9 @@ echo "== 3/6 프로그램 받기 =="
 sudo mkdir -p /opt/ff-host && sudo chown "$USER" /opt/ff-host
 cd /opt/ff-host
 curl -fsSL "$BASE/ff-host.js" -o ff-host.js
+# 받은 파일이 맞는지 확인: 아래 sha256 값을 PR이나 안내에 적힌 값과 비교해 보세요. EXPECT_SHA256=값 bash install.sh 로 실행하면 다르면 설치를 멈춰요
+H=$(sha256sum ff-host.js | cut -d' ' -f1); echo "ff-host.js sha256: $H"
+if [ -n "$EXPECT_SHA256" ] && [ "$H" != "$EXPECT_SHA256" ]; then echo "받은 파일이 기대한 것과 달라요. 설치를 멈춰요"; rm -f ff-host.js; exit 1; fi
 [ -f package.json ] || npm init -y >/dev/null
 npm i "playwright@$PW_VER" --no-audit --no-fund
 
@@ -49,6 +58,10 @@ EnvironmentFile=/etc/ff-host.env
 ExecStart=$(command -v node) /opt/ff-host/ff-host.js
 Restart=always
 RestartSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+CPUQuota=300%
 [Install]
 WantedBy=multi-user.target
 UNIT
