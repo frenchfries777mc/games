@@ -153,7 +153,7 @@ function renderNotes() {
 const N = { mode: '', peer: null, conns: [], players: [], map: 'office', code: '', mg: 0, host: null, G: null, me: UID, gen: 0 };
 function peerOpts() {
   const o = { debug: 0, config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:global.stun.twilio.com:3478' }] } };
-  const ps = qs.get('ps'); if (ps) { const m = ps.match(/^([^:\/]+)(?::(\d+))?(\/.*)?$/); if (m) { o.host = m[1]; o.port = +(m[2] || 443); o.path = m[3] || '/'; o.secure = location.protocol === 'https:'; } }
+  const ps = qs.get('ps'); if (ps) { const m = ps.match(/^([^:\/]+)(?::(\d+))?(\/.*)?$/); if (m && /^(localhost|127\.0\.0\.1|0\.peerjs\.com|([a-z0-9-]+\.)*frenchfries777\.com)$/i.test(m[1])) { o.host = m[1]; o.port = +(m[2] || 443); o.path = m[3] || '/'; o.secure = location.protocol === 'https:'; } }
   return o;
 }
 function leaveNet() {
@@ -251,7 +251,7 @@ function guestMsg(d, fail, ok) {
   else if (d.t === 'welcome') { ok(); if (N.joined) return; N.joined = true; homeMsg(''); N.players = cleanPl(d.players); N.code = 'guest'; openRoom(); }
   else if (d.t === 'room') { N.players = cleanPl(d.players); if (scr === 'sRoom') openRoom(); }
   else if (d.t === 'start') { if (!MAPS[d.map] || (d.g && N.gid === d.g)) return; N.gid = d.g; playGame(d.map, cleanPl(d.pl)); }      // 시작 신호는 여러 번 와요 (한 번만 받아요)
-  else if (d.t === 's' && N.G) applySnap(d);
+  else if (d.t === 's' && N.G) { try { applySnap(d); } catch (e) { } }      // 깨진 화면 정보가 와도 게임이 멈추지 않아요
 }
 /* 온라인 대전: 열려 있는 빠른 방을 찾아 들어가고, 없으면 내가 방을 열어요 */
 function startMatch() {
