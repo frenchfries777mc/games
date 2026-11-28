@@ -1231,7 +1231,7 @@ const cv=$('#view'), vctx=cv.getContext('2d');
 const STORE='stranded.lobby.v1';
 let eq=null,eqd={};
 function loadSettings(){try{return JSON.parse(localStorage.getItem(STORE))||{};}catch(e){return {};}}
-function saveSettings(){if(window.bfCloudLoading)return;try{bfSetSave(STORE,JSON.stringify(settings));}catch(e){}if(window.bfCloudDirty)bfCloudDirty();}
+function saveSettings(){if(window.bfCloudLoading)return;try{settings.sv=Date.now();bfSetSave(STORE,JSON.stringify(settings));}catch(e){}if(window.bfCloudDirty)bfCloudDirty();}
 const settings=Object.assign({drift:!matchMedia('(prefers-reduced-motion: reduce)').matches,clouds:true,scale:'auto',worlds:null,current:null},loadSettings());
 if(!Array.isArray(settings.worlds)||!settings.worlds.length||settings.worlds.some(w=>!w||!/^\d{1,10}$/.test(String(w.seed)))){
   settings.worlds=[{id:'w1',name:'불시착 섬',seed:1,created:Date.now()}];settings.current='w1';
@@ -1566,6 +1566,7 @@ function setWorldSize(w,h){   // 월드 크기에 따라 달라지는 값을 한
   seaC=seaG=seaP=seaS=null;seaRoutes.clear();
 }
 async function loadWorld(seed,name,id,sz){
+  try{await bfStoreReady;}catch(e){}   // IndexedDB의 월드 저장을 다 읽은 뒤에 열어요
   {const q=settings.worlds.find(x=>x.id===id),z=sz||(q&&q.sz)||0;const d=z===2?WS_TEST:z?WS_NEW:WS_OLD;if(d[0]!==W||d[1]!==H)setWorldSize(d[0],d[1]);}
   if(world)saveWorld(true);
   const L=$('#loading');L.classList.remove('done');L.style.display='flex';
@@ -4654,7 +4655,69 @@ const SAVE_KEY=id=>'stranded.save.v5.'+id;   // 섬 구성이 바뀌어 예전 �
 let lastSaveT=0;
 /* 저장 공간(브라우저 localStorage)이 가득 차면 월드 저장이 조용히 실패해서 진행이 사라졌어요. 그럴 땐 자동 백업부터 지워서(다른 월드 것·오래된 것 먼저) 월드 저장을 우선해요 */
 window.bfWarn=m=>{const n=Date.now();if(n-(bfWarn.t||0)<120000)return;bfWarn.t=n;try{toast(m);}catch(e){}};
+/* ===== 저장 보관소: 월드 저장·백업·로비는 IndexedDB(수백 MB)를 주 저장소로 쓰고, localStorage(약 5MB, 다른 게임과 같이 씀)는 보조 사본이에요 ===== */
+const bfMem=new Map();   // 키 → 문자열 (IndexedDB 내용의 메모리 사본)
+const bfJs=v=>{try{return JSON.parse(v);}catch(e){return null;}};
+let bfDb=null,bfDbOk=false,bfStoreDone=false;const bfDbQ=new Map();let bfDbBusy=false;
+function bfDbOpen(){return new Promise(res=>{try{const q=indexedDB.open('bf-store',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null);q.onblocked=()=>res(null);}catch(e){res(null);}});}
+async function bfDbFlush(){
+  if(bfDbBusy||!bfDb)return;bfDbBusy=true;
+  try{
+    while(bfDbQ.size){
+      const batch=[...bfDbQ.entries()];bfDbQ.clear();
+      const ok=await new Promise(r=>{try{const tx=bfDb.transaction('s','readwrite'),st=tx.objectStore('s');for(const [k,v] of batch){if(v===null)st.delete(k);else st.put(v,k);}tx.oncomplete=()=>r(true);tx.onerror=tx.onabort=()=>r(false);}catch(e){r(false);}});
+      if(!ok){for(const [k,v] of batch)if(!bfDbQ.has(k))bfDbQ.set(k,v);window.bfDbFail=Date.now();break;}   // 실패하면 다음에 다시 써요
+    }
+  }catch(e){}
+  bfDbBusy=false;
+}
+function bfDbPut(k,v){if(!bfDb)return;bfDbQ.set(k,v);if(!bfDbBusy)Promise.resolve().then(bfDbFlush);}
+setInterval(()=>{if(bfDbQ.size)bfDbFlush();},5000);
+async function bfReload(){try{const t0=Date.now();if(bfDbQ.size)bfDbFlush();while((bfDbBusy||bfDbQ.size)&&Date.now()-t0<2500)await new Promise(r=>setTimeout(r,25));}catch(e){}location.reload();}   // IndexedDB에 다 쓴 뒤에 다시 열어요
+addEventListener('pagehide',()=>{if(bfDbQ.size)bfDbFlush();});
+const bfNative=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
+function bfGet(k){   // 이 키의 최신 값: IndexedDB 사본과 localStorage 중 월드는 더 오래 한 쪽
+  const n=bfNative(k),m=bfMem.get(k);
+  if(m===undefined)return n;
+  if(n===null||n===m)return m;
+  if(k.indexOf('stranded.save.v5.')===0){const a=bfJs(n),b=bfJs(m);return (a&&(!b||(+a.clock||0)>(+b.clock||0)))?n:m;}
+  if(k===STORE){const a=bfJs(n),b=bfJs(m);return (a&&(!b||(+a.sv||0)>(+b.sv||0)))?n:m;}   // 로비는 더 나중에 저장한 쪽
+  return m;
+}
+function bfPut(k,v,nat){   // nat===false: localStorage에는 쓰지 않아요 (백업처럼 큰 것)
+  bfMem.set(k,v);bfDbPut(k,v);
+  let ok=false;if(nat!==false){try{localStorage.setItem(k,v);ok=true;}catch(e){}}
+  return ok||bfDbOk;
+}
+function bfDel(k){bfMem.delete(k);bfDbPut(k,null);try{localStorage.removeItem(k);}catch(e){}}
+function bfKeys(pre){const s=new Set();try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&(!pre||k.indexOf(pre)===0))s.add(k);}}catch(e){}for(const k of bfMem.keys())if(!pre||k.indexOf(pre)===0)s.add(k);return [...s];}
+const bfBig=k=>k.indexOf('stranded.save.v5.')===0||k.indexOf('stranded.bak.v1.')===0||k===STORE;
+const bfStoreReady=(async()=>{
+  try{
+    const db=await Promise.race([bfDbOpen(),new Promise(r=>setTimeout(()=>r(null),4000))]);
+    if(!db)return;
+    const rows=await new Promise(r=>{try{const o=[],q=db.transaction('s').objectStore('s').openCursor();q.onsuccess=()=>{const c=q.result;if(c){o.push([c.key,c.value]);c.continue();}else r(o);};q.onerror=()=>r(null);}catch(e){r(null);}});
+    if(!rows)return;
+    bfDb=db;bfDbOk=true;
+    for(const [k,v] of rows)if(typeof v==='string'&&!bfMem.has(k))bfMem.set(k,v);
+    // 이 기기 localStorage에만 있는 월드·백업은 IndexedDB로 옮겨요 (백업은 localStorage에서 지워 공간을 비워요)
+    for(const k of bfKeys()){
+      if(!bfBig(k))continue;
+      const n=bfNative(k);if(n===null)continue;
+      const g=bfGet(k);
+      if(bfMem.get(k)!==g){bfMem.set(k,g);bfDbPut(k,g);}
+      if(k.indexOf('stranded.bak.v1.')===0)setTimeout(()=>{try{localStorage.removeItem(k);}catch(e){}},3000);
+    }
+    // 로비(월드 목록·가방)는 IndexedDB 쪽이 최신이에요: localStorage가 가득 차서 못 써졌던 경우
+    const lm=bfGet(STORE),ln=bfNative(STORE);
+    if(lm&&lm!==ln){const o=bfJs(lm);if(o&&Array.isArray(o.worlds)&&o.worlds.length){Object.assign(settings,o);try{if(typeof showSingle==='function'&&document.querySelector('.wlist'))showSingle();}catch(e){}}}
+    try{for(const k in (window.bfPend||{})){bfPut(k,window.bfPend[k],false);delete window.bfPend[k];}}catch(e){}   // IndexedDB가 열리기 전에 못 써진 것을 옮겨요
+    try{bakAuto();}catch(e){}
+  }catch(e){}
+  bfStoreDone=true;
+})();
 function bfSetSave(k,v){
+  if(bfDbOk){bfPut(k,v,k.indexOf('stranded.bak.v1.')===0?false:undefined);if(window.bfPend)delete window.bfPend[k];return true;}   // IndexedDB에 저장돼요 (localStorage는 보조)
   try{localStorage.setItem(k,v);if(window.bfPend)delete window.bfPend[k];return true;}catch(e){}
   try{
     const mine='.'+(world&&world.id)+'.',ks=[];
@@ -4662,7 +4725,8 @@ function bfSetSave(k,v){
     ks.sort((a,b)=>((a.indexOf(mine)>=0)-(b.indexOf(mine)>=0))||(a<b?1:-1));
     for(const n of ks){localStorage.removeItem(n);try{localStorage.setItem(k,v);if(window.bfPend)delete window.bfPend[k];return true;}catch(e){}}
   }catch(e){}
-  window.bfSaveFail=Date.now();(window.bfPend=window.bfPend||{})[k]=v;try{bfWarn('이 기기에 저장할 공간이 부족해요. 계정 저장에는 올라가지만, 오래된 월드나 백업을 지워 주세요.');}catch(e){}   /* 이 기기에 못 써도 계정(서버) 저장에는 올려요 */
+  (window.bfPend=window.bfPend||{})[k]=v;if(!bfStoreDone)return false;   // 보관소가 열리는 중이면 곧 옮겨요
+  window.bfSaveFail=Date.now();try{bfWarn('이 기기에 저장할 공간이 부족해요. 계정 저장에는 올라가지만, 오래된 월드나 백업을 지워 주세요.');}catch(e){}   /* 이 기기에 못 써도 계정(서버) 저장에는 올려요 */
   return false;
 }
 function saveWorld(force){
@@ -4688,7 +4752,7 @@ function saveWorld(force){
 }
 function applySave(){
   if(!world.id)return;
-  let d=null;try{d=JSON.parse(localStorage.getItem(SAVE_KEY(world.id)));}catch(e){}
+  let d=null;try{d=JSON.parse(bfGet(SAVE_KEY(world.id)));}catch(e){}
   if(!d||d.v!==1)return;
   {const t=cleanTF(d.tf);if(t)applyTF(t,false);}
   world.vars={};if(d.vr&&typeof d.vr==='object'&&!Array.isArray(d.vr)){const sm=MODX.mid;MODX.mid='';for(const k of Object.keys(d.vr).slice(0,120)){const v=d.vr[k];
@@ -4732,17 +4796,17 @@ function applySave(){
 const BAK_N=3,BAK_GAP=15*60*1000;
 const BAK_KEY=(id,i)=>'stranded.bak.v1.'+id+'.'+i;
 const bakT={};   // 월드별 가장 최근 백업 시각 (메모리 캐시)
-function bakRead(id,i){try{const o=JSON.parse(localStorage.getItem(BAK_KEY(id,i)));return (o&&typeof o.save==='string'&&Number.isFinite(o.t))?o:null;}catch(e){return null;}}
+function bakRead(id,i){try{const o=JSON.parse(bfGet(BAK_KEY(id,i)));return (o&&typeof o.save==='string'&&Number.isFinite(o.t))?o:null;}catch(e){return null;}}
 function bakList(id){const a=[];for(let i=0;i<BAK_N;i++){const o=bakRead(id,i);if(o)a.push(o);}return a;}   // 새것부터
 function bakPush(id){
-  let raw=null;try{raw=localStorage.getItem(SAVE_KEY(id));}catch(e){}
+  let raw=null;try{raw=bfGet(SAVE_KEY(id));}catch(e){}
   if(!raw)return false;
   const inv0=(settings.winv||{})[id];
   const rec=JSON.stringify({t:Date.now(),save:raw,inv:inv0||null});
-  const olds=[];for(let i=0;i<BAK_N;i++)olds.push(localStorage.getItem(BAK_KEY(id,i)));
+  const olds=[];for(let i=0;i<BAK_N;i++)olds.push(bfGet(BAK_KEY(id,i)));
   const put=()=>{
     const arr=[rec].concat(olds.filter(Boolean)).slice(0,BAK_N);
-    for(let i=0;i<BAK_N;i++){if(arr[i])localStorage.setItem(BAK_KEY(id,i),arr[i]);else localStorage.removeItem(BAK_KEY(id,i));}
+    for(let i=0;i<BAK_N;i++){if(arr[i])bfSetSave(BAK_KEY(id,i),arr[i]);else bfDel(BAK_KEY(id,i));}
   };
   try{put();}catch(e){   // 저장 공간이 모자라면 가장 오래된 것부터 버려요
     try{while(olds.length&&olds.length>=1){olds.pop();put();break;}}catch(x){return false;}
@@ -4781,12 +4845,12 @@ function bakAuto(){
   try{
     for(const w of (settings.worlds||[])){
       const id=w&&w.id;if(!id||localStorage.getItem('bf.bak.manual.'+id))continue;
-      let cur=-1;try{const d=JSON.parse(localStorage.getItem(SAVE_KEY(id)));if(d&&Number.isFinite(d.clock))cur=d.clock;}catch(e){}
+      let cur=-1;try{const d=JSON.parse(bfGet(SAVE_KEY(id)));if(d&&Number.isFinite(d.clock))cur=d.clock;}catch(e){}
       let bi=-1,bc=-1;
       for(let i=0;i<BAK_N;i++){const b=bakRead(id,i);if(!b)continue;let c=-1;try{c=JSON.parse(b.save).clock;}catch(e){}if(Number.isFinite(c)&&c>bc){bc=c;bi=i;}}
       if(bi<0||!(bc>cur+120))continue;
       const b=bakRead(id,bi);bakPush(id);
-      try{localStorage.setItem(SAVE_KEY(id),b.save);}catch(e){continue;}
+      if(!bfSetSave(SAVE_KEY(id),b.save))continue;
       settings.winv=settings.winv||{};if(b.inv)settings.winv[id]=b.inv;
     }
     saveSettings();
@@ -4796,7 +4860,7 @@ function bakRestore(id,i){
   const b=bakRead(id,i);if(!b)return false;
   try{localStorage.setItem('bf.bak.manual.'+id,'1');}catch(e){}
   bakPush(id);   // 되돌리기 전 상태도 백업으로 남겨요 (순서가 밀려 i번 백업이 바뀌지 않도록 이미 읽어 둠)
-  try{localStorage.setItem(SAVE_KEY(id),b.save);}catch(e){return false;}
+  if(!bfSetSave(SAVE_KEY(id),b.save))return false;
   settings.winv=settings.winv||{};
   if(b.inv)settings.winv[id]=b.inv;else delete settings.winv[id];
   if(world&&world.id===id)world.bakHold=true;   // 메모리에 남은 옛 상태가 되돌린 저장을 덮어쓰지 않게
@@ -4807,6 +4871,7 @@ function bakRestore(id,i){
 bakAuto();
 addEventListener('beforeunload',e=>{if(mode==='play'||net.role){e.preventDefault();e.returnValue='';}});
 addEventListener('visibilitychange',()=>{if(document.hidden)saveWorld(true);});
+setInterval(()=>{if(!document.hidden||mode!=='play'||!world||!world.id)return;try{saveWorld(true);}catch(e){}try{if(csDirty)csPush();}catch(e){}},60000);   // 다른 탭·앱에 가 있는 동안에도 1분마다 저장해요
 
 /* 도구 */
 const MAT_SPEED={log:0.85,stone:0.6,rwood:0.52,iron:0.45,copper:0.4,riron:0.3,gold:0.12,rcopper:0.15,rgold:0.08};   // 맨손 대비 작업 시간
@@ -15341,8 +15406,8 @@ document.addEventListener('click',async e=>{
   if(d.del){
     if(delArm!==d.del){delArm=d.del;t.textContent='한 번 더 누르면 삭제';return;}
     const wasCur=settings.current===d.del;
-    try{localStorage.removeItem(SAVE_KEY(d.del));}catch(x){}
-    try{for(let i=0;i<BAK_N;i++)localStorage.removeItem(BAK_KEY(d.del,i));}catch(x){}
+    try{bfDel(SAVE_KEY(d.del));}catch(x){}
+    try{for(let i=0;i<BAK_N;i++)bfDel(BAK_KEY(d.del,i));}catch(x){}
     settings.worlds=settings.worlds.filter(x=>x.id!==d.del);
     settings.delw=(settings.delw||[]).filter(x=>x!==d.del).concat(d.del).slice(-200);   // 지운 월드 표시: 다른 기기·서버 저장에서 다시 살아나지 않게
     if(settings.winv)delete settings.winv[d.del];
@@ -15558,19 +15623,58 @@ window.bfSb=sb;
 const CS_T='stranded.cloud.t',CS_U='stranded.cloud.uid',CS_TB='beaconfall_saves';
 const csOk=k=>k==='stranded.lobby.v1'||k==='bf.mods.on'||k.indexOf('stranded.save.v5.')===0;
 const csX=k=>k==='stranded.bgmvol'||k==='stranded.bgm';   // 음악 설정도 계정에 저장돼요 (계정을 바꿔 로그인해도 지우지 않고, 예전 계정 저장에 없으면 이 기기 값을 그대로 둬요)   // 월드·설정·설치한 모드가 계정에 저장돼요
-function csKeys(){const o={};csKeys.bad=false;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&(csOk(k)||csX(k))){const v=localStorage.getItem(k);if(v===null)csKeys.bad=true;else o[k]=v;}}}catch(e){csKeys.bad=true;}try{for(const k in (window.bfPend||{}))if(csOk(k))o[k]=window.bfPend[k];}catch(e){}return o;}
+function csKeys(){const o={};csKeys.bad=false;try{for(const k of bfKeys()){if(csOk(k)||csX(k)){const v=bfGet(k);if(v===null)csKeys.bad=true;else o[k]=v;}}}catch(e){csKeys.bad=true;}try{for(const k in (window.bfPend||{}))if(csOk(k))o[k]=window.bfPend[k];}catch(e){}return o;}
 let csUid=null,csOn=false,csDirty=false,csBusy=false,csFail=0,csLast=0,csState='';
 let csT=0;window.bfCloudDirty=()=>{csDirty=true;try{mirSoon();}catch(e){}if(!csT)csT=setTimeout(()=>{csT=0;if(csDirty)csPush();},20000);};   // 저장하고 20초 안에 계정(서버)에도 올려요 (예전엔 최대 45초)
 window.bfCloudStatus=()=>!csUid?'로그인하면 켜져요':csState==='ask'?'선택을 기다리는 중':!csOn?(csState==='off'?'꺼짐 (서버 준비 안 됨)':'꺼짐'):csLast?('켜짐 · 마지막 저장 '+new Date(csLast).toLocaleTimeString()):'켜짐';
+let csSrvData=null;   // 이 기기가 마지막으로 본 서버 저장 내용
 let csSeen=null;   // 이 기기가 마지막으로 본 서버 저장의 시각: 그 사이 다른 기기가 올렸으면 덮어쓰지 않고 합쳐서 올려요
-function csJoin(srv,loc){   // 서버 저장(srv)과 이 기기 저장(loc)을 합쳐요: 월드는 더 오래 한 쪽, 한쪽에만 있는 월드·모드는 모두 남겨요. 합친 결과는 어느 쪽보다 작아지지 않아요
-  const js=v=>{try{return JSON.parse(v);}catch(e){return null;}},SV='stranded.save.v5.';
+/* ===== 같은 월드를 여러 기기에서 따로 했을 때: 서로 덮어쓰지 않고 둘 다 남겨요 =====
+   서버 저장에는 월드마다 '서버 버전 번호'가 있고(CS_REV), 이 기기는 마지막으로 맞춘 번호와 내용(CS_BASE)을 기억해요.
+   서버 번호가 달라졌고(다른 기기가 올림) 이 기기도 그 뒤로 바뀌었으면 둘 다 따로 진행한 거예요 → 한쪽을 새 월드("(다른 기기)")로 남겨요. */
+const CS_REV='stranded.cloud.rev',CS_BASE='stranded.cloud.b',SV5='stranded.save.v5.',CS_LB='stranded.lobby.v1';
+const csH=(()=>{const m=new Map();return s=>{let h=m.get(s);if(h===undefined){let x=2166136261;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619);}h=(x>>>0).toString(36)+'z'+s.length.toString(36);if(m.size>40)m.clear();m.set(s,h);}return h;};})();
+const csBaseGet=()=>{const o=bfJs(bfGet(CS_BASE));return (o&&typeof o==='object')?o:{};};
+const csBaseSet=o=>{try{bfPut(CS_BASE,JSON.stringify(o),false);}catch(e){}};
+const csRevOf=d=>{const r=d&&typeof d[CS_REV]==='string'?bfJs(d[CS_REV]):null;return (r&&typeof r==='object')?r:{};};
+const csFid=(id,lose)=>id+'f'+csH(lose).replace(/[^a-z0-9]/g,'');
+const CS_FK_GAP=10*60*1000;   // 같은 월드를 10분 안에 또 갈라 내지는 않아요: 그동안은 서버 것을 그대로 두고 이 기기 진행은 이 기기에만 둬요 (두 기기가 동시에 같은 월드를 하고 있을 때 월드가 끝없이 늘어나지 않게, 어느 쪽도 지우지 않고)
+function csDecide(id,v,sv,a,b,opt){   // v: 이 기기 것, sv: 서버 것 → 어느 쪽이 이 이름을 쓰고, 갈라야 하는지
+  const bs=opt&&opt.base&&opt.base[id],older=((+b.clock||0)>(+a.clock||0))?'srv':'loc';
+  if(!bs)return {keep:older};   // 예전 방식(이 기기가 서버 번호를 아직 모를 때): 더 오래 한 쪽
+  const srvAdv=((opt.srev&&opt.srev[id])|0)!==(bs.n|0),locChg=csH(v)!==bs.h;
+  if(!srvAdv)return {keep:'loc'};
+  if(!locChg)return {keep:'srv'};
+  const open=typeof world!=='undefined'&&world&&world.id===id&&mode==='play';
+  const keep=(open||(+a.clock||0)>=(+b.clock||0))?'loc':'srv';
+  if(Date.now()-(bs.ft||0)<CS_FK_GAP)return {keep:'srv',hold:true};
+  return {keep,fork:true};
+}
+function csForkLobby(N,forks,Ll,Sl){   // 갈라진 월드를 월드 목록에 넣어요
+  N.worlds=Array.isArray(N.worlds)?N.worlds:[];N.winv=N.winv||{};
+  for(const f of forks){
+    if(N.worlds.some(w=>w&&w.id===f.fid))continue;
+    const w0=N.worlds.find(w=>w&&w.id===f.id)||{seed:1};
+    N.worlds.push(Object.assign({},w0,{id:f.fid,name:String(w0.name||'월드').slice(0,20)+' (다른 기기)',created:Date.now()}));
+    const wi=(f.loserLoc?Ll:Sl).winv;if(wi&&wi[f.id])N.winv[f.fid]=wi[f.id];
+  }
+}
+function csJoin(srv,loc,opt){   // 서버 저장(srv)과 이 기기 저장(loc)을 합쳐요: 월드는 더 오래 한 쪽, 한쪽에만 있는 월드·모드는 모두 남겨요. 합친 결과는 어느 쪽보다 작아지지 않아요
+  const js=v=>{try{return JSON.parse(v);}catch(e){return null;}},SV='stranded.save.v5.',forks=[],holds=[];
   const out={};for(const k in srv)if(typeof srv[k]==='string'&&(csOk(k)||csX(k)))out[k]=srv[k];
   for(const k in loc){
     const v=loc[k];if(typeof v!=='string')continue;
     const sv=out[k];
     if(sv===undefined||sv===v){out[k]=v;continue;}
-    if(k.indexOf(SV)===0){const a=js(v),b=js(sv);out[k]=(a&&b&&(+b.clock||0)>(+a.clock||0))?sv:v;}
+    if(k.indexOf(SV)===0){
+      const a=js(v),b=js(sv),id=k.slice(SV.length);
+      if(opt&&opt.rev&&a&&b){
+        const d=csDecide(id,v,sv,a,b,opt);
+        if(d.hold){out[k]=sv;holds.push(id);}
+        else{out[k]=d.keep==='srv'?sv:v;
+          if(d.fork){const lose=d.keep==='srv'?v:sv,fid=csFid(id,lose);out[SV+fid]=lose;forks.push({id,fid,loserLoc:d.keep==='srv'});}}
+      }else out[k]=(a&&b&&(+b.clock||0)>(+a.clock||0))?sv:v;
+    }
     else if(k==='bf.mods.on'){out[k]=JSON.stringify(Object.assign({},js(sv)||{},js(v)||{}));}
     else if(k==='stranded.lobby.v1'){
       const L=js(v)||{},S=js(sv)||{};
@@ -15583,8 +15687,48 @@ function csJoin(srv,loc){   // 서버 저장(srv)과 이 기기 저장(loc)을 �
       out[k]=JSON.stringify(N);
     }else out[k]=v;
   }
+  if(forks.length)try{const N=js(out[CS_LB])||{};csForkLobby(N,forks,js(loc[CS_LB])||{},js(srv[CS_LB])||{});out[CS_LB]=JSON.stringify(N);}catch(e){}
   try{const N=js(out['stranded.lobby.v1'])||{},dead=new Set(N.delw||[]);for(const k of Object.keys(out))if(k.indexOf(SV)===0&&dead.has(k.slice(SV.length)))delete out[k];}catch(e){}
+  csJoin.forks=forks;csJoin.holds=holds;
   return out;
+}
+function csStamp(data,srv){   // 서버 것과 달라진 월드는 서버 버전 번호를 하나 올려요
+  const rev=Object.assign({},csRevOf(srv)),out=Object.assign({},data);
+  for(const k in data)if(k.indexOf(SV5)===0){const id=k.slice(SV5.length);if(!srv||srv[k]!==data[k])rev[id]=(rev[id]|0)+1;}
+  for(const id of Object.keys(rev))if(out[SV5+id]===undefined)delete rev[id];
+  out[CS_REV]=JSON.stringify(rev);return out;
+}
+function csBaseAfter(data,forks,holds){   // 서버와 맞춘 번호·내용을 기억해요 (서버 것을 그대로 둔 월드는 그대로 둬요: 다음에도 따로 진행한 걸로 알아요)
+  const rev=csRevOf(data),b=csBaseGet(),now=Date.now();
+  for(const k in data)if(k.indexOf(SV5)===0&&typeof data[k]==='string'){const id=k.slice(SV5.length);if(holds&&holds.includes(id))continue;b[id]={n:rev[id]|0,h:csH(data[k]),ft:(b[id]&&b[id].ft)||0};}
+  for(const id of Object.keys(b))if(data[SV5+id]===undefined)delete b[id];
+  for(const f of (forks||[]))if(b[f.id])b[f.id].ft=now;
+  csBaseSet(b);
+}
+function csBaseFromSrv(sd,forks,holds){   // 서버 내용을 이 기기와 맞췄다고 기억해요 (로그인할 때)
+  const b=csBaseGet(),rev=csRevOf(sd),now=Date.now();
+  for(const k in sd)if(k.indexOf(SV5)===0&&typeof sd[k]==='string'){const id=k.slice(SV5.length);if(holds&&holds.includes(id))continue;b[id]={n:rev[id]|0,h:csH(sd[k]),ft:(b[id]&&b[id].ft)||0};}
+  for(const f of (forks||[]))if(b[f.id])b[f.id].ft=now;
+  csBaseSet(b);
+}
+function csApplyLocal(data,dd,holds){   // 서버 쪽 내용으로 정해진 월드와 새로 갈라진 월드를 이 기기에도 반영해요 (열려 있는 월드는 건드리지 않아요)
+  let any=false;
+  for(const k in data){
+    if(k.indexOf(SV5)!==0||dd[k]===data[k]||typeof data[k]!=='string')continue;
+    const id=k.slice(SV5.length);
+    if(holds&&holds.includes(id))continue;   // 이 기기 진행은 이 기기에 그대로 둬요
+    if(typeof world!=='undefined'&&world&&world.id===id&&mode==='play')continue;
+    bfPut(k,data[k]);any=true;
+  }
+  try{
+    const N=bfJs(data[CS_LB]);
+    if(N&&Array.isArray(N.worlds)){
+      for(const w of N.worlds)if(w&&w.id&&!settings.worlds.some(x=>x.id===w.id)&&data[SV5+w.id]!==undefined){settings.worlds.push(w);any=true;}
+      for(const id in (N.winv||{}))if(!(settings.winv&&settings.winv[id])&&settings.worlds.some(x=>x.id===id)){(settings.winv=settings.winv||{})[id]=N.winv[id];}
+      if(any)saveSettings();
+    }
+  }catch(e){}
+  return any;
 }
 async function csSend(dd){
   const upd=async(data,seen)=>{
@@ -15595,14 +15739,19 @@ async function csSend(dd){
     if(w.error)return (w.error.code==='23505')?{conf:1}:{err:w.error};
     return {ok:1,at:(w.data&&w.data[0]&&w.data[0].updated_at)||now};
   };
-  let data=dd,seen=csSeen;
+  let data=csStamp(dd,csSrvData),seen=csSeen,forks=[],holds=[];
   for(let t=0;t<4;t++){
     const r=await upd(data,seen);
-    if(r.ok){csSeen=r.at;return {ok:1};}
+    if(r.ok){
+      csSeen=r.at;csSrvData=data;csBaseAfter(data,forks,holds);
+      try{if(csApplyLocal(data,dd,holds)&&forks.length)toast('다른 기기에서 따로 진행한 월드가 있어서 둘 다 남겼어요. 월드 목록의 "(다른 기기)"를 확인해 보세요.');if(holds.length)bfWarn('다른 기기에서도 같은 월드를 하고 있어요. 이 기기 진행은 이 기기에 저장해 두고, 잠시 뒤 따로 남겨요.');}catch(e){}
+      return {ok:1};
+    }
     if(r.err)return {err:r.err};
     const g=await sb.from(CS_TB).select('data,updated_at').eq('user_id',csUid).maybeSingle();   // 그 사이 서버 저장이 바뀌었어요: 받아서 합친 뒤 다시 올려요
     if(g.error)return {err:g.error};
-    if(g.data&&g.data.data){data=csJoin(g.data.data,dd);seen=g.data.updated_at;}else{data=dd;seen=null;}
+    if(g.data&&g.data.data){const sv=g.data.data,j=csJoin(sv,dd,{rev:1,base:csBaseGet(),srev:csRevOf(sv)});forks=csJoin.forks||[];holds=csJoin.holds||[];data=csStamp(j,sv);seen=g.data.updated_at;csSrvData=sv;}
+    else{data=csStamp(dd,null);seen=null;csSrvData=null;forks=[];holds=[];}
   }
   return {err:{message:'conflict'}};
 }
@@ -15652,11 +15801,11 @@ async function mirRestore(){
     let ch=0;
     for(const k in j){
       const cur=loc[k];
-      if(k.indexOf('stranded.save.v5.')===0){if(cur!==j[k]){localStorage.setItem(k,j[k]);ch++;}}
-      else if(k==='bf.mods.on'){if(cur===undefined||Object.keys(js(j[k])||{}).length>Object.keys(js(cur)||{}).length){localStorage.setItem(k,j[k]);ch++;}}
-      else if(k==='stranded.lobby.v1'){const a=js(j[k])||{},b=js(cur||'{}')||{};if((a.worlds||[]).length>(b.worlds||[]).length){localStorage.setItem(k,j[k]);ch++;}}
+      if(k.indexOf('stranded.save.v5.')===0){if(cur!==j[k]){bfPut(k,j[k]);ch++;}}
+      else if(k==='bf.mods.on'){if(cur===undefined||Object.keys(js(j[k])||{}).length>Object.keys(js(cur)||{}).length){bfPut(k,j[k]);ch++;}}
+      else if(k==='stranded.lobby.v1'){const a=js(j[k])||{},b=js(cur||'{}')||{};if((a.worlds||[]).length>(b.worlds||[]).length){bfPut(k,j[k]);ch++;}}
     }
-    if(ch){sessionStorage.setItem('bf.mirr','1');window.bfCloudLoading=true;location.reload();}
+    if(ch){sessionStorage.setItem('bf.mirr','1');window.bfCloudLoading=true;bfReload();}
   }catch(e){}
 }
 window.addEventListener('load',()=>setTimeout(mirRestore,2500));
@@ -15664,37 +15813,43 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)mirPut();})
 function csLoad(row,uid){
   window.bfCloudLoading=true;
   try{
-    const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&csOk(k))ks.push(k);}
-    for(const k of ks)if(!(k==='bf.mods.on'&&!(row.data&&typeof row.data['bf.mods.on']==='string')))localStorage.removeItem(k);   // 예전 계정 저장엔 모드가 없어서, 그럴 땐 이 기기의 모드를 지우지 않아요
-    for(const k in row.data)if((csOk(k)||csX(k))&&typeof row.data[k]==='string')localStorage.setItem(k,row.data[k]);
+    const ks=bfKeys().filter(csOk);
+    for(const k of ks)if(!(k==='bf.mods.on'&&!(row.data&&typeof row.data['bf.mods.on']==='string')))bfDel(k);   // 예전 계정 저장엔 모드가 없어서, 그럴 땐 이 기기의 모드를 지우지 않아요
+    for(const k in row.data)if((csOk(k)||csX(k))&&typeof row.data[k]==='string')bfPut(k,row.data[k]);
+    csBaseFromSrv(row.data,[]);
     localStorage.setItem(CS_T,new Date(Date.parse(row.updated_at)||Date.now()).toISOString());localStorage.setItem(CS_U,uid);
   }catch(e){}
-  location.reload();
+  bfReload();
 }
 /* 로그인했는데 서버 저장이 이 기기보다 새것이면 묻지 않고 합쳐요: 월드는 더 오래 한 쪽을 남기고, 한쪽에만 있는 월드·모드는 모두 살려요 (설정과 현재 월드는 이 기기 것 유지) */
 function csMerge(row,uid){
-  window.bfCloudLoading=true;let ch=0;
+  window.bfCloudLoading=true;let ch=0;const opt={rev:1,base:csBaseGet(),srev:csRevOf(row.data)},forks=[],holds=[];
   const js=v=>{try{return JSON.parse(v);}catch(e){return null;}};
   for(const k in row.data){
     try{
       if(!csOk(k)||typeof row.data[k]!=='string')continue;
-      const v=row.data[k],cur=localStorage.getItem(k);
-      if(cur===null){localStorage.setItem(k,v);ch++;continue;}
+      const v=row.data[k],cur=bfGet(k);
+      if(cur===null){bfPut(k,v);ch++;continue;}
       if(cur===v)continue;
-      if(k.indexOf('stranded.save.v5.')===0){const a=js(cur),b=js(v);if(a&&b&&(+b.clock||0)>(+a.clock||0)){localStorage.setItem(k,v);ch++;}}
-      else if(k==='bf.mods.on'){const x=js(cur)||{},y=js(v)||{},o=Object.assign({},y,x);if(Object.keys(o).length>Object.keys(x).length){localStorage.setItem(k,JSON.stringify(o));ch++;}}
+      if(k.indexOf('stranded.save.v5.')===0){
+        const a=js(cur),b=js(v);
+        if(a&&b){const id=k.slice(SV5.length),d=csDecide(id,cur,v,a,b,opt);if(d.hold){holds.push(id);continue;}if(d.keep==='srv'){bfPut(k,v);ch++;}if(d.fork){const lose=d.keep==='srv'?cur:v,fid=csFid(id,lose);bfPut(SV5+fid,lose);forks.push({id,fid,loserLoc:d.keep==='srv'});ch++;}}
+      }
+      else if(k==='bf.mods.on'){const x=js(cur)||{},y=js(v)||{},o=Object.assign({},y,x);if(Object.keys(o).length>Object.keys(x).length){bfPut(k,JSON.stringify(o));ch++;}}
       else if(k==='stranded.lobby.v1'){
         const L=js(cur)||{},OL=js(v)||{},lw=Array.isArray(L.worlds)?L.worlds:[],ow=Array.isArray(OL.worlds)?OL.worlds:[];
         const dl=[...new Set([].concat(OL.delw||[],L.delw||[]))].slice(-200);
         const m=lw.concat(ow.filter(w=>w&&!lw.some(x=>x&&x.id===w.id))).filter(w=>w&&!dl.includes(w.id));
         const N=Object.assign({},OL,L);N.worlds=m;if(dl.length)N.delw=dl;if(!N.current||!m.some(w=>w&&w.id===N.current))N.current=OL.current||(m[0]&&m[0].id);
-        if(m.length>lw.length||N.current!==L.current){localStorage.setItem(k,JSON.stringify(N));ch++;}else if(Object.keys(N).length>Object.keys(L).length)localStorage.setItem(k,JSON.stringify(N));   // 바뀐 게 없으면 다시 열지 않아요 (열 때마다 합쳐도 끝없이 다시 열리지 않게)
+        if(m.length>lw.length||N.current!==L.current){bfPut(k,JSON.stringify(N));ch++;}else if(Object.keys(N).length>Object.keys(L).length)bfPut(k,JSON.stringify(N));   // 바뀐 게 없으면 다시 열지 않아요 (열 때마다 합쳐도 끝없이 다시 열리지 않게)
       }
     }catch(e){}
   }
+  if(forks.length){try{const N=js(bfGet(CS_LB))||{};csForkLobby(N,forks,js(bfGet(CS_LB))||{},js(row.data[CS_LB])||{});bfSetSave(CS_LB,JSON.stringify(N));}catch(e){}}   // 따로 진행한 월드는 둘 다 남겨요
+  csBaseFromSrv(row.data,forks,holds);
   try{localStorage.setItem(CS_T,new Date(Date.parse(row.updated_at)||Date.now()).toISOString());localStorage.setItem(CS_U,uid);}catch(e){}
   csOn=true;csDirty=true;
-  if(ch){location.reload();return;}   // 합친 결과로 다시 열어요 (다시 열리면 합친 저장이 서버에 올라가요)
+  if(ch){bfReload();return;}   // 합친 결과로 다시 열어요 (다시 열리면 합친 저장이 서버에 올라가요)
   window.bfCloudLoading=false;csPush();
 }
 function csAsk(row,uid){
@@ -15709,16 +15864,16 @@ function csSetOwner(uid){try{if(uid)localStorage.setItem(CS_U,uid);}catch(e){}}
 function csSwapAccount(old,uid){
   window.bfCloudLoading=true;
   try{
-    localStorage.setItem(CS_ACCT+old,JSON.stringify({d:csKeys(),t:localStorage.getItem(CS_T)||''}));
-    const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&csOk(k))ks.push(k);}
-    let keepM=true;try{const s0=localStorage.getItem(CS_ACCT+uid);keepM=!(s0&&JSON.parse(s0).d['bf.mods.on']);}catch(e){}   // 새 계정 보관분에 모드가 없으면 이 기기의 모드는 그대로 둬요
-    for(const k of ks)if(!(keepM&&k==='bf.mods.on'))localStorage.removeItem(k);
+    bfPut(CS_ACCT+old,JSON.stringify({d:csKeys(),t:localStorage.getItem(CS_T)||''}),false);
+    const ks=bfKeys().filter(csOk);
+    let keepM=true;try{const s0=bfGet(CS_ACCT+uid);keepM=!(s0&&JSON.parse(s0).d['bf.mods.on']);}catch(e){}   // 새 계정 보관분에 모드가 없으면 이 기기의 모드는 그대로 둬요
+    for(const k of ks)if(!(keepM&&k==='bf.mods.on'))bfDel(k);
     localStorage.removeItem(CS_T);
-    const st=localStorage.getItem(CS_ACCT+uid);
-    if(st){const o=JSON.parse(st);for(const k in o.d)if(csOk(k)&&typeof o.d[k]==='string')localStorage.setItem(k,o.d[k]);if(o.t)localStorage.setItem(CS_T,o.t);localStorage.removeItem(CS_ACCT+uid);}
+    const st=bfGet(CS_ACCT+uid);
+    if(st){const o=JSON.parse(st);for(const k in o.d)if(csOk(k)&&typeof o.d[k]==='string')bfPut(k,o.d[k]);if(o.t)localStorage.setItem(CS_T,o.t);bfDel(CS_ACCT+uid);}
     localStorage.setItem(CS_U,uid);
   }catch(e){window.bfCloudLoading=false;return false;}
-  location.reload();return true;
+  bfReload();return true;
 }
 async function csLogin(uid){
   csUid=uid||null;csOn=false;csState='';csFail=0;
@@ -15728,7 +15883,7 @@ async function csLogin(uid){
   let row=null;
   try{const r=await sb.from(CS_TB).select('data,updated_at').eq('user_id',uid).maybeSingle();if(r.error){csState='off';return;}row=r.data;}catch(e){csState='off';return;}
   if(csUid!==uid)return;
-  csSeen=(row&&row.updated_at)||null;
+  csSeen=(row&&row.updated_at)||null;csSrvData=(row&&row.data&&typeof row.data==='object')?row.data:null;
   let lt=0,lu='';try{lt=Date.parse(localStorage.getItem(CS_T)||'')||0;lu=localStorage.getItem(CS_U)||'';}catch(e){}
   const has=row&&row.data&&typeof row.data==='object'&&Object.keys(row.data).length>0;
   if(has){   // 로그인할 때마다 서버 저장과 합쳐요: 이 기기가 서버보다 오래된 상태여도 서버 저장을 덮어쓰지 않게
