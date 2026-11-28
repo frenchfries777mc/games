@@ -18,6 +18,12 @@ const log=(...a)=>console.log(new Date().toISOString().slice(11,19), ...a);
 if(!USER || !PASS){ console.error('FF_USER / FF_PASS 가 없어요 (/etc/ff-host.env 를 확인하세요)'); process.exit(2); }
 
 let browser=null, stopping=false, mapList=[], loginOk=false;
+/* 브라우저 시작: 먼저 샌드박스를 켜고 시도하고, 서버가 허락하지 않아 실패할 때만 샌드박스 없이 다시 해요 (HOST_NO_SANDBOX=1 이면 처음부터 끄고 해요) */
+async function launchBrowser(args) {
+  const sb = process.env.HOST_NO_SANDBOX !== '1';
+  if (sb) { try { const b = await chromium.launch({ args, chromiumSandbox: true }); log('브라우저 샌드박스 켜짐'); return b; } catch (e) { log('샌드박스를 켤 수 없어서 끄고 다시 해요:', String(e && e.message || e).split('\n')[0].slice(0, 120)); } }
+  return chromium.launch({ args, chromiumSandbox: false });
+}
 const rooms=new Set();          // 열려 있는 방 (맵:자리)
 const blocked=new Map();        // 열려다 실패한 방 (남이 쓰고 있는 이름): 1분 동안 건너뛰어요
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -52,13 +58,13 @@ async function openRoom(spec){
       const l=await page.evaluate(([u,p])=>window.__ffd.login(u,p), [USER,PASS]); if(l!=='ok'){ await close('다시 로그인 실패'); return null; }
     }
     if(!key){ await close('열 수 있는 방이 없음'); return null; }
-    return {page, close, ranked:!spec || !!spec.ranked, get key(){ return key; }};
+    return {page, close, ranked:!spec || !!spec.ranked, dispatched:!!spec, get key(){ return key; }};
   }catch(e){ log('방 열기 오류', String(e&&e.message||e).slice(0,200)); await close('오류'); return null; }
 }
 
 const live=[];        // {page, close, key, started, endedAt}
 async function watch(h){
-  let startedAt=0, lastHumans=0;
+  let startedAt=0, lastHumans=0, emptySince=0;
   try{
     h.page.on('crash', ()=>h.close('탭 충돌'));
     while(!stopping){
@@ -68,6 +74,8 @@ async function watch(h){
       if(st.started && !startedAt){ startedAt=Date.now(); h.started=true; log('경기 시작', h.key); }
       if(st.ended){ if(!h.endedAt){ h.endedAt=Date.now(); log('경기 끝', h.key); } if(Date.now()-h.endedAt>15000){ await h.close('경기 끝남'); break; } }
       if(startedAt && Date.now()-startedAt>25*60*1000){ await h.close('너무 오래 진행됨'); break; }
+      // 부탁받아 연 방인데 5분이 지나도 시작도 안 하고 사람도 없으면 닫아요 (빈 방으로 자리를 채우는 걸 막아요)
+      if(h.dispatched && !st.started && !st.humans){ if(!emptySince) emptySince=Date.now(); else if(Date.now()-emptySince>5*60*1000){ await h.close('부탁한 사람이 안 와서 닫음'); break; } } else emptySince=0;
       lastHumans=st.humans;
     }
   }finally{ const i=live.indexOf(h); if(i>=0) live.splice(i,1); }
@@ -75,6 +83,7 @@ async function watch(h){
 
 /* 모든 온라인 경기를 서버가 여는 길: 'ff-dispatch' 라는 이름으로 기다리다가 {t:'want'} 가 오면 그 방을 열어 방 이름을 돌려줘요.
    (이미 열려 있으면 그 방을 그대로 알려 줘요. 자리가 없거나 서버가 바쁘면 null → 부탁한 사람이 직접 방장이 돼요.) */
+const wantLog=[], WANT_PER_MIN=+process.env.FF_WANT_PER_MIN||8;
 const pending=new Map();       // 방 이름 → 열고 있는 중인 약속
 function busyNow(ranked){ return live.length+pending.size>=(ranked?MAXR:Math.max(1,MAXR-1)) || os.loadavg()[0]>BUSY_LOAD*(ranked?1.3:1) || os.freemem()<(ranked?90:130)*1048576; }      // (랭크전 우선: 한 자리는 랭크전 몫으로 비워 두고, 랭크전은 더 바빠도 받아요)
 async function makeRoomForRanked(){             // 꽉 찼으면 아직 시작 안 한 일반 방 하나를 닫고 랭크전에 자리를 줘요 (사람이 가장 적은 방부터)
@@ -90,6 +99,7 @@ async function want(d, dpage){
   if(pending.has(roomId)) return pending.get(roomId);
   const ex=live.find(h=>h.key===roomId);
   if(ex) return ex.started ? null : roomId;
+  { const t=Date.now(); while(wantLog.length && wantLog[0]<t-60000) wantLog.shift(); if(wantLog.length>=WANT_PER_MIN){ log('방 부탁이 너무 많아서 거절', roomId); return null; } wantLog.push(t); }      // (1분에 새 방 부탁은 8번까지만)
   if(busyNow(ranked) && !(ranked && live.length+pending.size>=MAXR && await makeRoomForRanked() && !busyNow(true))){ log('서버가 바빠서 거절', roomId, 'rooms', live.length, 'load', os.loadavg()[0].toFixed(2)); return null; }
   const pr=(async()=>{
     const h=await openRoom({mapId, slot, mode, evt, ranked, roomId});
@@ -113,7 +123,7 @@ async function startDispatcher(){
 }
 let dispBad=0;
 async function main(){
-  browser=await chromium.launch({args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows','--disable-features=WebRtcHideLocalIpsWithMdns']});
+  browser=await launchBrowser(['--disable-dev-shm-usage','--disable-gpu','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows','--disable-features=WebRtcHideLocalIpsWithMdns']);
   log('전용 방장 시작', URL);
   browser.on('disconnected', ()=>{ if(!stopping){ log('브라우저가 꺼졌어요, 다시 시작해요'); process.exit(1); } });
   await startDispatcher();
