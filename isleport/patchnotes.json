@@ -1,6 +1,101 @@
 {
  "notes": [
   {
+   "date": "2026-11-28",
+   "build": "v0.2 build 105",
+   "title": "멈춤·멀티 값 오류 방지",
+   "items": [
+    "게임 그림이 한 번 오류가 나도 멈추지 않고 계속 돌아가요",
+    "멀티플레이에서 이상한 값(숫자가 아닌 값, 없는 항구·상품)이 들어와도 가격이 망가지지 않게 막았어요"
+   ],
+   "tr": {
+    "en": {
+     "title": "Freeze and multiplayer value fixes",
+     "items": [
+      "The game no longer stops drawing, simulating and autosaving when a single error happens",
+      "Multiplayer now ignores bad values (non-numbers, unknown ports or goods) so prices can no longer break"
+     ]
+    },
+    "ja": {
+     "title": "Freeze and multiplayer value fixes",
+     "items": [
+      "The game no longer stops drawing, simulating and autosaving when a single error happens",
+      "Multiplayer now ignores bad values (non-numbers, unknown ports or goods) so prices can no longer break"
+     ]
+    },
+    "es": {
+     "title": "Freeze and multiplayer value fixes",
+     "items": [
+      "The game no longer stops drawing, simulating and autosaving when a single error happens",
+      "Multiplayer now ignores bad values (non-numbers, unknown ports or goods) so prices can no longer break"
+     ]
+    },
+    "fr": {
+     "title": "Freeze and multiplayer value fixes",
+     "items": [
+      "The game no longer stops drawing, simulating and autosaving when a single error happens",
+      "Multiplayer now ignores bad values (non-numbers, unknown ports or goods) so prices can no longer break"
+     ]
+    },
+    "de": {
+     "title": "Freeze and multiplayer value fixes",
+     "items": [
+      "The game no longer stops drawing, simulating and autosaving when a single error happens",
+      "Multiplayer now ignores bad values (non-numbers, unknown ports or goods) so prices can no longer break"
+     ]
+    },
+    "zh": {
+     "title": "Freeze and multiplayer value fixes",
+     "items": [
+      "The game no longer stops drawing, simulating and autosaving when a single error happens",
+      "Multiplayer now ignores bad values (non-numbers, unknown ports or goods) so prices can no longer break"
+     ]
+    },
+    "pt": {
+     "title": "Freeze and multiplayer value fixes",
+     "items": [
+      "The game no longer stops drawing, simulating and autosaving when a single error happens",
+      "Multiplayer now ignores bad values (non-numbers, unknown ports or goods) so prices can no longer break"
+     ]
+    },
+    "ru": {
+     "title": "Freeze and multiplayer value fixes",
+     "items": [
+      "The game no longer stops drawing, simulating and autosaving when a single error happens",
+      "Multiplayer now ignores bad values (non-numbers, unknown ports or goods) so prices can no longer break"
+     ]
+    },
+    "tr": {
+     "title": "Freeze and multiplayer value fixes",
+     "items": [
+      "The game no longer stops drawing, simulating and autosaving when a single error happens",
+      "Multiplayer now ignores bad values (non-numbers, unknown ports or goods) so prices can no longer break"
+     ]
+    },
+    "it": {
+     "title": "Freeze and multiplayer value fixes",
+     "items": [
+      "The game no longer stops drawing, simulating and autosaving when a single error happens",
+      "Multiplayer now ignores bad values (non-numbers, unknown ports or goods) so prices can no longer break"
+     ]
+    },
+    "pl": {
+     "title": "Freeze and multiplayer value fixes",
+     "items": [
+      "The game no longer stops drawing, simulating and autosaving when a single error happens",
+      "Multiplayer now ignores bad values (non-numbers, unknown ports or goods) so prices can no longer break"
+     ]
+    },
+    "ar": {
+     "title": "Freeze and multiplayer value fixes",
+     "items": [
+      "The game no longer stops drawing, simulating and autosaving when a single error happens",
+      "Multiplayer now ignores bad values (non-numbers, unknown ports or goods) so prices can no longer break"
+     ]
+    }
+   }
+  },
+  {
    "date": "2026-11-26",
    "build": "v0.2 build 104",
    "title": "처음 땅·바다 그림을 인트로 동안 나눠서",
