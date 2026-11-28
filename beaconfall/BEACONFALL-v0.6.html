@@ -12622,14 +12622,15 @@ function monsterDamage(m,dmg,fx,fy,rune,kind){
     }
   }
 }
-function applyFx(fx){
-  if(fx==='poison'&&P.buff.anti<=0)P.status.poison=Math.max(P.status.poison,4);
-  else if(fx==='burn'&&P.buff.fire<=0)P.status.burn=Math.max(P.status.burn,3);
+function applyFx(fx,boss){   // 보스가 거는 화상·독은 지속시간 0.75배
+  const bm=boss?0.75:1;
+  if(fx==='poison'&&P.buff.anti<=0)P.status.poison=Math.max(P.status.poison,4*bm);
+  else if(fx==='burn'&&P.buff.fire<=0)P.status.burn=Math.max(P.status.burn,3*bm);
 }
 function strikePlayer(pl,m,mult){
   const T=MT(m),n=T.dmg*(mult||1)*WOPT.dmg,dx=pl.x-m.x,dy=pl.y-m.y,d=Math.hypot(dx,dy)||1,kx=dx/d*110,ky=dy/d*110;
-  if(pl.id==='host'){LASTHIT={n:String(T.name||m.ty||''),y:m.ty||'slime',t:time};damagePlayer(n,kx,ky);applyFx(T.fx);}
-  else{const c=net.conns.find(q=>q.peer===pl.id);if(c&&c.open){try{c.send({t:'dmg',n,kx,ky,fx:T.fx||'',an:String(T.name||'').slice(0,20)});}catch(e){}}}
+  if(pl.id==='host'){LASTHIT={n:String(T.name||m.ty||''),y:m.ty||'slime',t:time};damagePlayer(n,kx,ky);applyFx(T.fx,T.boss||m.boss);}
+  else{const c=net.conns.find(q=>q.peer===pl.id);if(c&&c.open){try{c.send({t:'dmg',n,kx,ky,fx:T.fx||'',bs:(T.boss||m.boss)?1:0,an:String(T.name||'').slice(0,20)});}catch(e){}}}
 }
 /* ===== 보스 패턴 ===== */
 const BPRM={
@@ -15155,7 +15156,7 @@ async function guestHandle(d){
   else if(d.t==='mined'){applyMined(d.key,d.drops,false);}
   else if(d.t==='tfu'&&d.tf){try{const t=cleanTF(d.tf);if(t)modTfLive(t);}catch(e){}}
   else if(d.t==='ore'){const k=boulderIdAtKey(d.key);if(k!==undefined&&!world.brem[k]&&(d.tt>=2&&d.tt<=4)){world.boulders.t[k]=d.tt;world.conv.push([d.key,d.tt]);}}
-  else if(d.t==='dmg'){LASTHIT={n:String(d.an||'').slice(0,20),t:time};damagePlayer(+d.n||0,+d.kx||0,+d.ky||0);applyFx(d.fx);}else if(d.t==='placefail'){toast('여기에는 설치할 수 없어요.');}
+  else if(d.t==='dmg'){LASTHIT={n:String(d.an||'').slice(0,20),t:time};damagePlayer(+d.n||0,+d.kx||0,+d.ky||0);applyFx(d.fx,d.bs);}else if(d.t==='placefail'){toast('여기에는 설치할 수 없어요.');}
   else if(d.t==='dropgone'){const i=drops.findIndex(o=>o.id===d.id);if(i>=0)drops.splice(i,1);}
   else if(d.t==='trader'){
     const prev=world.trader;world.trader=d.tr?Object.assign({},d.tr):null;
