@@ -447,14 +447,29 @@ async function pullChat(){
 function paintChat(){
   var box=$('.cm-p[data-p=chat] .cm-chat'); if(!box) return; var stick=box.scrollHeight-box.scrollTop-box.clientHeight<60;
   var vis=chatRows.filter(function(x){ return !blocked(x.user_id); });
-  box.innerHTML=vis.length?'':'<div class="cm-e">아직 메시지가 없어요. 먼저 인사해 보세요!</div>';
-  vis.forEach(function(x){ var d=document.createElement('div'); d.className='cm-msg'+(me&&x.user_id===me.id?' mine':'');
-    d.innerHTML='<div class="cm-meta">'+who(x.user_id)+' · <span>'+esc(ago(x.created_at))+'</span></div><div class="cm-bub" data-notr></div>'; var bub=d.querySelector('.cm-bub'); setMn(bub,x.body);
-    var ih=imgsHtml(x.images,'cm-cimg'); if(ih){ bub.insertAdjacentHTML('beforeend',ih); if(!x.body) bub.classList.add('only'); [].forEach.call(bub.querySelectorAll('img'),function(im){ im.onload=function(){ if(box.dataset.stick==='1') box.scrollTop=box.scrollHeight; }; }); }
-    if(me&&(me.id===x.user_id||admin)){ var b=document.createElement('button'); b.className='cm-x'; b.title='삭제'; b.textContent='×'; b.onclick=async function(){ await sb.from('ff_chat').delete().eq('id',x.id); chatRows=chatRows.filter(function(y){ return y.id!==x.id; }); paintChat(); }; d.appendChild(b); }
-    else if(me) d.appendChild(reportBtn({kind:'chat', id:x.id, user:x.user_id, text:x.body}, 'cm-x cm-rp'));
-    var rb=rxBar('chat',x.id); if(rb) d.appendChild(rb);
-    box.appendChild(d); });
+  /* 메시지마다 만든 말풍선을 기억해 두고, 바뀐 것만 새로 만들어요 (예전에는 매번 전부 지우고 다시 그렸어요) */
+  var cache=box._c||(box._c={}), keep={};
+  if(!vis.length){ box.innerHTML='<div class="cm-e">아직 메시지가 없어요. 먼저 인사해 보세요!</div>'; box._c={}; }
+  else {
+    var ph=box.querySelector('.cm-e'); if(ph) ph.remove();
+    var ref=box.firstChild;
+    vis.forEach(function(x){
+      var rb=rxBar('chat',x.id), sig=(rb?rb.outerHTML:'')+'|'+(me?me.id:'')+'|'+(admin?1:0)+'|'+ago(x.created_at)+'|'+(x.body||'').length+'|'+(x.images?x.images.length:0), d=cache[x.id];
+      if(!d||d._sig!==sig){
+        d=document.createElement('div'); d.className='cm-msg'+(me&&x.user_id===me.id?' mine':'');
+        d.innerHTML='<div class="cm-meta">'+who(x.user_id)+' · <span>'+esc(ago(x.created_at))+'</span></div><div class="cm-bub" data-notr></div>'; var bub=d.querySelector('.cm-bub'); setMn(bub,x.body);
+        var ih=imgsHtml(x.images,'cm-cimg'); if(ih){ bub.insertAdjacentHTML('beforeend',ih); if(!x.body) bub.classList.add('only'); [].forEach.call(bub.querySelectorAll('img'),function(im){ im.onload=function(){ if(box.dataset.stick==='1') box.scrollTop=box.scrollHeight; }; }); }
+        if(me&&(me.id===x.user_id||admin)){ var b=document.createElement('button'); b.className='cm-x'; b.title='삭제'; b.textContent='×'; b.onclick=async function(){ await sb.from('ff_chat').delete().eq('id',x.id); chatRows=chatRows.filter(function(y){ return y.id!==x.id; }); paintChat(); }; d.appendChild(b); }
+        else if(me) d.appendChild(reportBtn({kind:'chat', id:x.id, user:x.user_id, text:x.body}, 'cm-x cm-rp'));
+        if(rb) d.appendChild(rb);
+        d._sig=sig; cache[x.id]=d;
+      }
+      keep[x.id]=1;
+      if(d===ref) ref=ref.nextSibling; else box.insertBefore(d,ref);
+    });
+    while(ref){ var nx=ref.nextSibling; ref.remove(); ref=nx; }
+    Object.keys(cache).forEach(function(id){ if(!keep[id]) delete cache[id]; });
+  }
   if(stick||!box.dataset.once){ box.dataset.once=1; box.scrollTop=box.scrollHeight; }
   box.dataset.stick=(stick||box.scrollHeight-box.scrollTop-box.clientHeight<60)?'1':'0';
   if(!box.dataset.sl){ box.dataset.sl=1; box.addEventListener('scroll',function(){ box.dataset.stick=box.scrollHeight-box.scrollTop-box.clientHeight<60?'1':'0'; }); }
@@ -902,7 +917,7 @@ function onlTap(e){ if(e.type==='keydown'&&e.key==='Escape'&&onlWho){ onlClose()
 document.addEventListener('click',onlTap); document.addEventListener('keydown',onlTap);
 var hubPT=null;
 function hubPing(){ if(me&&sb){ try{ sb.rpc('ff_hub_ping').then(function(){},function(){}); }catch(e){} } }      // 다른 탭에 가 있어도 접속으로 쳐요 (옛 코드는 화면이 보일 때만 보냈어요)
-function onlineLoop(){ clearInterval(onlT); clearInterval(hubPT); hubPing(); online(); onlT=setInterval(function(){ if(document.visibilityState==='visible'){ hubPing(); online(); } },20000); hubPT=setInterval(function(){ if(document.visibilityState!=='visible') hubPing(); },50000); }
+function onlineLoop(){ clearInterval(onlT); clearInterval(hubPT); hubPing(); online(); onlT=setInterval(function(){ if(document.visibilityState==='visible'){ hubPing(); online(); } },30000); hubPT=setInterval(function(){ if(document.visibilityState!=='visible') hubPing(); },90000);   /* 서버는 150초 안에 신호가 있으면 접속 중으로 봐요 */ }
 document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'){ hubPing(); online(); } });
 window.addEventListener('ffpresence',function(){ setTimeout(online,600); });
 /* 허브를 닫으면 바로 접속 표시에서 빠져요 (ff_leave) */
