@@ -29,10 +29,10 @@ const M = (c, o = {}) => {
     // 쇠붙이는 반짝임 대신 조금 밝게
     const col = new THREE.Color(c); if (o.m) col.multiplyScalar(1.12);
     const m = new THREE.MeshToonMaterial({ color: col, gradientMap: toonGrad(), emissive: o.e ?? 0, emissiveIntensity: o.ei ?? 1, side: o.ds ? THREE.DoubleSide : THREE.FrontSide });
-    if (!o.uniq) MC.set(key, m); return m;
+    if (!o.uniq) MC.set(key, m); else m.userData.uniq = true; return m;
   }
   const m = new THREE.MeshStandardMaterial({ color: c, roughness: o.r ?? 0.85, metalness: o.m ?? 0, emissive: o.e ?? 0, emissiveIntensity: o.ei ?? 1, flatShading: true, transparent: !!o.op, opacity: o.op ?? 1, depthWrite: o.op ? false : true, side: o.ds ? THREE.DoubleSide : THREE.FrontSide });
-  if (!o.uniq) MC.set(key, m); return m;
+  if (!o.uniq) MC.set(key, m); else m.userData.uniq = true; return m;
 };
 const GC = new Map();
 const geo = (k, f) => { if (!GC.has(k)) GC.set(k, f()); return GC.get(k); };
@@ -1528,7 +1528,7 @@ export class View {
     else if (this.lobbyHeroes) this.lobbyHeroes.forEach((h, i) => { h.userData.body.position.y = Math.sin(t * 1.5 + i) * 0.03; h.userData.head.rotation.y = Math.sin(t * 0.6 + i * 2) * 0.3; });
     if (this.fxL && this.fxLI > 0) { this.fxLI = Math.max(0, this.fxLI - dt * this.fxLI * 5 - dt * 10); this.fxL.intensity = this.fxLI; }
     for (const f of this.fx) { f.t += dt; f.up(f, dt); }
-    this.fx = this.fx.filter(f => { if (f.t >= f.T) { this.scene.remove(f.m); return false; } return true; });
+    this.fx = this.fx.filter(f => { if (f.t >= f.T) { this.scene.remove(f.m); f.m.traverse(o => { const mt = o.material; if (mt && mt.userData && mt.userData.uniq) mt.dispose(); }); return false; } return true; });   // 이펙트마다 만든 재질은 끝나면 비워요
   }
   render() {
     if (this.comp) { const sm = this.r.shadowMap; sm.autoUpdate = false; this._sf = (this._sf | 0) + 1; sm.needsUpdate = this._sf % 3 === 0 || this._sf < 4;   // 그림자는 세 프레임에 한 번만 다시 계산해요 (눈에는 차이가 없어요)

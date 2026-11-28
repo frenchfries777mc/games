@@ -586,7 +586,7 @@ $('startBtn').onclick = () => { SFX.unlock(); SFX.play('click'); if (S.priv && S
 /* ---------- 멀티: 친구 초대 (허브 초대 링크 ?join=) ---------- */
 function peerOpts() {
   const o = { debug: 0, config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:global.stun.twilio.com:3478' }] } };
-  const ps = qs.get('ps'); if (ps) { const m = ps.match(/^([^:\/]+)(?::(\d+))?(\/.*)?$/); if (m) { o.host = m[1]; o.port = +(m[2] || 443); o.path = m[3] || '/'; o.secure = location.protocol === 'https:'; } }
+  const ps = qs.get('ps'); if (ps) { const m = ps.match(/^([^:\/]+)(?::(\d+))?(\/.*)?$/); if (m && /^(localhost|127\.0\.0\.1|([a-z0-9-]+\.)*frenchfries777\.com)$/i.test(m[1])) { o.host = m[1]; o.port = +(m[2] || 443); o.path = m[3] || '/'; o.secure = location.protocol === 'https:'; } }
   return o;
 }
 function newCode() { let s = ''; for (let i = 0; i < 6; i++) s += CODE_CH[Math.floor(Math.random() * CODE_CH.length)]; return s; }
@@ -696,7 +696,8 @@ function hostMsg(c, d) {
   if (d.t === 'hello') {
     if (d.ver && d.ver !== VERSION) { c.send({ t: 'deny', ver: VERSION, why: '버전이 달라요.' }); setTimeout(() => c.close(), 300); return; }
     const uid = String(d.uid || '').slice(0, 20), name = String(d.name || T('기사')).slice(0, 15);
-    c._uid = uid; c._name = name; c._aid = /^[0-9a-f-]{36}$/i.test(String(d.aid || '')) ? String(d.aid) : ''; c._xp = d.xp || {}; c._cos = d.cos || null; c._mp = Math.max(0, Math.min(99999, d.mp | 0)); c._rl = Math.max(0, Math.min(10, d.rl | 0)); c._ti = /^\d{4}-\d{2}$/.test(String(d.ti || '')) && CHAR_RANKS[d.tk | 0] ? seasonTitle(String(d.ti), d.tk | 0) : '';
+    { const old = S.conns[uid]; if (old && old !== c && old.open) { c.send({ t: 'deny', why: '이미 접속 중인 사용자예요.' }); setTimeout(() => c.close(), 300); return; } }   // 같은 uid로 이미 열린 연결이 있으면 가로채지 못하게 막아요 (연결이 끊긴 뒤에는 다시 들어올 수 있어요)
+    c._uid = uid; c._name = name; c._aid = /^[0-9a-f-]{36}$/i.test(String(d.aid || '')) ? String(d.aid) : ''; c._xp = d.xp || {}; c._cos = cleanCos(d.cos); c._mp = Math.max(0, Math.min(99999, d.mp | 0)); c._rl = Math.max(0, Math.min(10, d.rl | 0)); c._ti = /^\d{4}-\d{2}$/.test(String(d.ti || '')) && CHAR_RANKS[d.tk | 0] ? seasonTitle(String(d.ti), d.tk | 0) : '';
     if (S.G) { // 진행 중: 내 자리로 돌아오거나, 봇 자리를 맡아요
       const p = S.G.players.find(q => q.uid === uid && !q.bot && !q.dead);
       if (!p) { c.send({ t: 'deny', why: '이미 시작한 방이에요.' }); setTimeout(() => c.close(), 300); return; }
@@ -729,6 +730,12 @@ function hostMsg(c, d) {
   else if (d.t === 'sur' && S.G) { const p = S.G.players.find(q => q.uid === uid && !q.bot); if (p) sur(S.G, p); }
 }
 // 손님이 보낸 입력은 정해진 칸만, 올바른 값만 받아요 (숫자가 아닌 값이 규칙에 들어가면 판 전체가 망가져요)
+// 손님이 보낸 치장은 알려진 칸의 짧은 글자만 받아요 (큰 값이 들어가면 모두의 상태 전송이 무거워져요)
+function cleanCos(c) {
+  if (!c || typeof c !== 'object') return null;
+  const o = {}; for (const k of ['cape', 'helm', 'emblem', 'skin', 'back']) { const v = c[k]; if (typeof v === 'string' && v.length <= 24) o[k] = v; }
+  return o;
+}
 function cleanInp(d) {
   const o = {}, num = k => typeof d[k] === 'number' && isFinite(d[k]) && Math.abs(d[k]) < 1e5;
   if (num('px') && num('pz')) { o.px = d.px; o.pz = d.pz; }
@@ -802,10 +809,10 @@ setInterval(() => { if (!chatAvail()) { $('chatBtn').style.display = 'none'; if 
 function guestMsg(d) {
   if (!d || typeof d !== 'object') return;
   if (d.t === 'welcome' && d.ver && d.ver !== VERSION) { homeMsg(T('버전이 달라요. 이 방은 {0} 버전이에요.', d.ver)); leaveNet(); return; }
-  if (d.t === 'welcome') { homeMsg(''); if (d.start) { S.me = d.pid; useDeep(d.dp); { const fw = useWk(d.wk); useChapter(d.ch | 0, !!d.dp || fw); if (d.md) S.mode = d.md; useMode(d.md || 'normal'); if (d.th) CH.theme = d.th; } startClient(); } else { openRoom(); } }
+  if (d.t === 'welcome') { homeMsg(''); if (d.start) { S.me = d.pid; { const dp = okDp(d.dp), wk = okWk(d.wk); useDeep(dp); const fw = useWk(wk); useChapter(safeCh(d.ch, dp), !!dp || fw); if (d.md) S.mode = d.md; useMode(d.md || 'normal'); if (d.th) CH.theme = d.th; } startClient(); } else { openRoom(); } }
   else if (d.t === 'lobby') { S.slots = d.slots; S.ph = d.ph; S.cap = d.cap || PUB_CAP; S.pub = !!d.pub; S.priv = !!d.priv; S.pickT = d.pt; S.bans = d.bn || null; S.ft = d.ft; if (S.scr === 'sRoom') paintRoom(); }
   else if (d.t === 'deny') { homeMsg(d.ver ? T('버전이 달라요. 이 방은 {0} 버전이에요.', d.ver) : T(d.why || '들어갈 수 없어요.')); leaveNet(); }
-  else if (d.t === 'start') { S.back = 0; S.bans = null; if (S.snap && S.snap.won) clearChapter(); S.me = d.pid; useDeep(d.dp); { const fw = useWk(d.wk); useChapter(d.ch | 0, !!d.dp || fw); if (d.md) S.mode = d.md; useMode(d.md || 'normal'); if (d.th) CH.theme = d.th; } startClient(); }
+  else if (d.t === 'start') { S.back = 0; S.bans = null; if (S.snap && S.snap.won) clearChapter(); S.me = d.pid; { const dp = okDp(d.dp), wk = okWk(d.wk); useDeep(dp); const fw = useWk(wk); useChapter(safeCh(d.ch, dp), !!dp || fw); if (d.md) S.mode = d.md; useMode(d.md || 'normal'); if (d.th) CH.theme = d.th; } startClient(); }
   else if (d.t === 's') {
     if (S.back) return;
     if (d.S && d.S.c != null && (d.S.c !== chapterIndex() || (d.S.dp && d.S.dp.floor !== DEEP.floor) || !!d.S.wk !== WEEKLY.on)) { useDeep(d.S.dp); useWk(d.S.wk); useChapter(d.S.c, true); S.built = false; }
@@ -814,6 +821,10 @@ function guestMsg(d) {
 }
 
 // 끝없는 심연: 방장이 보낸 층·씨앗·저주로 같은 층을 만들어요
+// 방장이 보낸 장·원정 값이 이상하면 쓰지 않아요 (없는 장 번호가 오면 손님 화면이 멈춰요)
+const okDp = dp => dp && Array.isArray(dp.curses) && isFinite(dp.floor) && isFinite(dp.seed) ? dp : null;
+const okWk = wk => wk && typeof wk.id === 'string' && Array.isArray(wk.curses) ? wk : null;
+const safeCh = (c, dp) => { c |= 0; return (c >= 0 && c < CHAPTERS.length) || (c === DEEP_I && dp) ? c : 0; };
 function useWk(wk) { const was = WEEKLY.on; WEEKLY.on = !!wk; if (wk) { WEEKLY.id = wk.id; WEEKLY.curses = wk.curses.slice(); } return was || !!wk; }
 function useDeep(dp) { if (dp) { DEEP.floor = dp.floor; DEEP.seed = dp.seed; DEEP.curses = dp.curses.slice(); } }
 /* ---------- 게임 시작 ---------- */
@@ -1786,7 +1797,7 @@ function drawOverlay(dt) {
     runeMark(s.x + (w / 2 + 14), s.y + 2, e.rn);
     if (e.sl && !e.sn && !e.mk) { oc.fillStyle = '#7ac8ff'; oc.font = 'bold 12px Galmuri, system-ui'; oc.strokeStyle = '#140f18'; oc.lineWidth = 3; const ly = s.y - (e.k === 'elite' ? 28 : 11); oc.strokeText(T('둔화'), s.x, ly); oc.fillText(T('둔화'), s.x, ly); }
     if (e.sn) { oc.fillStyle = '#ffe08a'; oc.font = 'bold 14px Galmuri, system-ui'; oc.fillText('★ ★', s.x, s.y - 12); }
-    if (e.k === 'elite') { oc.fillStyle = '#efe3c8'; oc.font = 'bold 13px Galmuri, system-ui'; oc.strokeStyle = '#140f18'; oc.lineWidth = 4; const nm = e.mb ? '★ ' + MIDB[chapterIndex()][e.mb - 1] : (FOES[chapterIndex()] ? FOES[chapterIndex()].elite.name : T('괴물')); oc.strokeText(nm, s.x, s.y - 12); oc.fillText(nm, s.x, s.y - 12); }
+    if (e.k === 'elite') { oc.fillStyle = '#efe3c8'; oc.font = 'bold 13px Galmuri, system-ui'; oc.strokeStyle = '#140f18'; oc.lineWidth = 4; const nm = FOES[chapterIndex()] ? FOES[chapterIndex()].elite.name : T('괴물'); oc.strokeText(nm, s.x, s.y - 12); oc.fillText(nm, s.x, s.y - 12); }
   }
   // 동료 이름, 쓰러짐
   const tags = [];
