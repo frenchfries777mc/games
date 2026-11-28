@@ -5,7 +5,7 @@
 set -e
 PUB="140.238.55.153"
 USERN="ffturn"
-PASS="a2daa08340367f7b1d03ff30"
+PASS="${TURN_PASS:-$(openssl rand -hex 12)}"      # (비밀번호는 파일에 적지 않아요: 직접 정하려면 TURN_PASS=값 bash install-turn.sh. 게임 파일의 비밀번호와 같아야 해요)
 PRIV=$(hostname -I | awk '{print $1}')
 
 echo "== 1/4 coturn 설치 =="
@@ -29,6 +29,8 @@ no-cli
 no-multicast-peers
 user-quota=30
 total-quota=300
+max-bps=400000
+bps-capacity=20000000
 denied-peer-ip=10.0.0.0-10.255.255.255
 denied-peer-ip=172.16.0.0-172.31.255.255
 denied-peer-ip=192.168.0.0-192.168.255.255
@@ -50,6 +52,7 @@ sudo systemctl enable coturn
 sudo systemctl restart coturn
 sleep 3
 systemctl is-active coturn && echo "중계 서버 켜짐!"
+echo "중계 서버 비밀번호: $PASS   (게임 파일의 PEERJS_ICE_CONFIG 와 같아야 해요)"
 echo
 echo "마지막으로 오라클 콘솔에서 이 서버의 보안 목록(Security List) 수신 규칙에 아래 3개를 추가하세요 (소스 0.0.0.0/0):"
 echo "  UDP 3478 / TCP 3478 / UDP 49152-49999"
