@@ -11,3 +11,9 @@ Stickseum-v1.0.1.html | 1111킬 챌린지 배너 | 킬) · 내  | build 759 | 20
 Stickseum-v1.0.1.html | 1111킬 챌린지 배너 | 🔥 1111킬 챌린지 · 모두 합쳐  | build 759 | 2026-11-09
 Stickseum-v1.0.1.html | 1111킬 챌린지 배너 | 일 남음 | build 759 | 2026-11-09
 Stickseum-v1.0.1.html | 1111킬 챌린지 배너 | 🔥 1111킬 챌린지 · 11/15까지 · 불러오는 중 | build 762 | 2026-11-10
+patchnotes.json | v884 title | 보안·안정 점검 반영 | build 884 | 2026-11-28
+patchnotes.json | v884 items[0] | 점수판에 이름을 넣는 방식을 안전하게 고쳤어요 (악성 방장 대비) | build 884 | 2026-11-28
+patchnotes.json | v884 items[1] | 방장이 보낸 이상한 플레이어 ID가 게임 전체를 망가뜨리지 못하게 막았어요 | build 884 | 2026-11-28
+patchnotes.json | v884 items[2] | 외부 부품(supabase-js, PeerJS)을 버전과 지문을 고정해서 받아요 | build 884 | 2026-11-28
+patchnotes.json | v884 items[3] | 사용하지 않는 인트로 코드를 정리했어요 | build 884 | 2026-11-28
+patchnotes.json | v884 items[4] | 메인 페이지의 패치노트 미리보기 데이터를 줄여 로딩이 가벼워졌어요 | build 884 | 2026-11-28
