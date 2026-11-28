@@ -4721,7 +4721,7 @@ function applySave(){
     if(!d.beltv&&(b.id==='conveyor'||b.id==='sorter')){for(let ey=0;ey<2;ey++)for(let ex=0;ex<2;ex++)addStructCell(b.id,gx*2+ex,gy*2+ey,b);}   // 예전 세이브: 한 칸 → 2×2
     else addStructCell(b.id,gx,gy,b);
   }
-  for(const o of (d.drops||[]))if(o.item!=='egg'&&Number.isFinite(o.x)&&Number.isFinite(o.y))drops.push({id:nextDropId++,item:ITEMS[migr(o.item)]?migr(o.item):'stick',sx:o.x,sy:o.y,tx:o.x,ty:o.y,age:1,n:Math.max(1,o.n|0),v:(o.v|0)%3,dur:Number.isFinite(o.dur)?o.dur:undefined});
+  for(const o of (d.drops||[]))if(Number.isFinite(o.x)&&Number.isFinite(o.y))drops.push({id:nextDropId++,item:ITEMS[migr(o.item)]?migr(o.item):'stick',sx:o.x,sy:o.y,tx:o.x,ty:o.y,age:1,n:Math.max(1,o.n|0),v:(o.v|0)%3,dur:Number.isFinite(o.dur)?o.dur:undefined});
   world.cargo=(d.cargo||[]).filter(e=>e&&ITEMS[e.item]&&Number.isFinite(e.dx)&&Number.isFinite(e.dy)).map(e=>({fq:String(e.fq||''),item:e.item,n:Math.max(1,e.n|0),dur:Number.isFinite(e.dur)?e.dur:undefined,sx:+e.sx||0,sy:+e.sy||0,dx:+e.dx,dy:+e.dy,gx:e.gx|0,gy:e.gy|0,rem:Math.max(0.1,+e.rem||1),tot:Math.max(1,+e.tot||1),ox:e.ox|0,oy:e.oy|0,pir:e.pir?1:0,hit:e.hit?1:0}));
   world.grave=(d.grave&&Number.isFinite(d.grave.x)&&Number.isFinite(d.grave.y))?{x:d.grave.x,y:d.grave.y,t:-99}:null;
   world.graves=Array.isArray(d.graves)?d.graves.filter(okGrave).slice(0,60):[];
