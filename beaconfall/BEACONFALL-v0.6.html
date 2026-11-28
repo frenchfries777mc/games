@@ -4717,7 +4717,12 @@ const bfStoreReady=(async()=>{
   bfStoreDone=true;
 })();
 function bfSetSave(k,v){
-  if(bfDbOk){bfPut(k,v,k.indexOf('stranded.bak.v1.')===0?false:undefined);if(window.bfPend)delete window.bfPend[k];return true;}   // IndexedDB에 저장돼요 (localStorage는 보조)
+  if(bfDbOk){
+    if(bfMem.get(k)===v){if(window.bfPend)delete window.bfPend[k];return true;}   // 바뀐 게 없으면 다시 쓰지 않아요
+    const now=Date.now(),big=k.indexOf('stranded.save.v5.')===0;   // 큰 월드 저장은 localStorage 사본을 30초에 한 번(탭이 가려질 때는 바로)만 써요: IndexedDB가 원본이에요
+    const nat=k.indexOf('stranded.bak.v1.')===0?false:(big&&!document.hidden&&now-(bfSetSave.nt[k]||0)<30000)?false:undefined;
+    if(nat!==false&&big)bfSetSave.nt[k]=now;
+    bfPut(k,v,nat);if(window.bfPend)delete window.bfPend[k];return true;}   // IndexedDB에 저장돼요 (localStorage는 보조)
   try{localStorage.setItem(k,v);if(window.bfPend)delete window.bfPend[k];return true;}catch(e){}
   try{
     const mine='.'+(world&&world.id)+'.',ks=[];
@@ -4729,6 +4734,7 @@ function bfSetSave(k,v){
   window.bfSaveFail=Date.now();try{bfWarn('이 기기에 저장할 공간이 부족해요. 계정 저장에는 올라가지만, 오래된 월드나 백업을 지워 주세요.');}catch(e){}   /* 이 기기에 못 써도 계정(서버) 저장에는 올려요 */
   return false;
 }
+bfSetSave.nt={};
 function saveWorld(force){
   if(window.BST)return;
   if(!world||!world.id||!force||window.bfCloudLoading||world.bakHold||window.__bpBulk)return;
@@ -10967,7 +10973,7 @@ function modApply(list){
   for(const k in MOD.iorig){if(ITEMS[k])ITEMS[k].icon=MOD.iorig[k];}
   MOD.iorig={};MOD.tex={};let texN=0;MODPKQ=[];
   const bx=document.getElementById('modbtns');if(bx)bx.innerHTML='';
-  const setName=(k,v)=>{if(ITEMS[k]&&typeof v==='string'&&v.length>0&&v.length<=40){if(!(k in MOD.orig))MOD.orig[k]=ITEMS[k].name;ITEMS[k].name=v;}};
+  const setName=(k,v)=>{if(ITEMS[k]&&typeof v==='string'&&v.length>0&&v.length<=40){if(!(k in MOD.orig))MOD.orig[k]=ITEMS[k].name;ITEMS[k].name=v.replace(/[<>&"'`]/g,'');}};
   for(const m of (Array.isArray(list)?list:[]).slice(0,50)){
     const d=m&&m.data;if(!d||typeof d!=='object')continue;
     if(d.names&&typeof d.names==='object'&&!Array.isArray(d.names))for(const k of Object.keys(d.names).slice(0,500))setName(k,d.names[k]);
@@ -11071,7 +11077,7 @@ function modSet(t,setName){
   const o=MOD.st[t.item]||(MOD.st[t.item]={});
   if(t.field==='damage'&&typeof t.value==='number')o.dmg=Math.max(0,Math.min(100,t.value));
   else if(t.field==='speed'&&typeof t.value==='number')o.cd=Math.max(0.05,Math.min(5,t.value));
-  else if(t.field==='name'&&typeof t.value==='string'){(setName||((k,v)=>{if(!(k in MOD.orig))MOD.orig[k]=ITEMS[k].name;ITEMS[k].name=v.slice(0,40);}))(t.item,t.value);}
+  else if(t.field==='name'&&typeof t.value==='string'){(setName||((k,v)=>{if(!(k in MOD.orig))MOD.orig[k]=ITEMS[k].name;ITEMS[k].name=v.slice(0,40).replace(/[<>&"'`]/g,'');}))(t.item,t.value);}
 }
 function modAnchor(of,gen){if(gen||of==='spawn'||mode!=='play'){const c=world.camp;return {x:c.x+10,y:c.y+7};}return {x:P.x,y:P.y};}
 function modFreeSpot(a,min,max){for(let t=0;t<14;t++){const ang=Math.random()*6.2832,r=min+Math.random()*(max-min),x=a.x+Math.cos(ang)*r,y=a.y+Math.sin(ang)*r;if(inW(x,y)&&walkable(x,y))return {x,y};}return null;}
@@ -15234,13 +15240,13 @@ async function guestHandle(d){
   else if(d.t==='hutfx'){hutFx(+d.x,+d.y,+d.tx,+d.ty);}
   else if(d.t==='hutmsg'){achQ.push({h:'🏠 정착지',name:'새 주민이 이사 왔어요'});}
   else if(d.t==='trset'){const b=world.sgrid.get((d.gy|0)*GW+(d.gx|0));if(b&&(b.id==='trap'||b.id==='fishtrap')&&d.ps&&typeof d.ps==='object'){const o={};for(const k of Object.keys(d.ps))if(ITEMS[k]&&(d.ps[k]|0)>0)o[k]=d.ps[k]|0;b.ps=o;b.pc=d.pc|0;b.pl=d.pl;}}
+  else if(d.t==='stset'&&!(d.ps&&typeof d.ps==='object')){const b=world.sgrid.get((d.gy|0)*GW+(d.gx|0));if(b&&b.id==='station')stationSet(b,d.nm);}
   else if(d.t==='stset'){const b=world.sgrid.get((d.gy|0)*GW+(d.gx|0));if(b&&b.id==='stall'&&d.ps&&typeof d.ps==='object'){const o={},pp={};for(const k of Object.keys(d.ps))if(ITEMS[k]&&(d.ps[k]|0)>0){o[k]=d.ps[k]|0;pp[k]=clampN((d.pp||{})[k],1,9999);}b.ps=o;b.pp=pp;b.pc=d.pc|0;if(stallRd&&uiAlive('stalluid'))stallRd();}}
   else if(d.t==='mlset'){const b=world.sgrid.get((d.gy|0)*GW+(d.gx|0));if(b&&b.id==='mailbox'&&Array.isArray(d.ml)){b.ml=d.ml.filter(m=>m&&Array.isArray(m.it)).slice(0,ML_MAX);if(mailRd&&uiAlive('mailuid'))mailRd();}}
   else if(d.t==='revived'){reviveMe();}
   else if(d.t==='disc'){discApply(d.k==='s'?'s':'i',d.i,d.n,true);}
   else if(d.t==='pfly'){if(d.by!==net.id&&POT[d.id]&&Number.isFinite(d.tx)&&Number.isFinite(d.ty))potFlyAdd(d.id,+d.sx||0,+d.sy||0,d.tx,d.ty);}
   else if(d.t==='pbuff'){if(POT[d.id])potBuffApply(d.id);}
-  else if(d.t==='stset'){const b=world.sgrid.get((d.gy|0)*GW+(d.gx|0));if(b&&b.id==='station')stationSet(b,d.nm);}
   else if(d.t==='flagset'){const b=world.sgrid.get((d.gy|0)*GW+(d.gx|0));if(b&&b.id==='flag'){flagSet(b,d.nm,+d.ft||Date.now());if(mapOn)drawMap();}}
   else if(d.t==='gbset'){const b=world.sgrid.get((d.gy|0)*GW+(d.gx|0));if(b&&b.id==='monument'&&Array.isArray(d.gb)){b.gb=d.gb.filter(q=>q&&typeof q.t==='string').slice(0,GB_MAX).map(q=>({n:String(q.n||'').slice(0,15),t:q.t.slice(0,40),d:q.d|0}));if(gbRd&&uiAlive('gbuid'))gbRd();}}
   else if(d.t==='aqset'){const b=world.sgrid.get((d.gy|0)*GW+(d.gx|0));if(b&&b.id==='aquarium'&&Array.isArray(d.aq))b.aq=d.aq.filter(id=>FISH.some(f=>f.id===id)).slice(0,6);}
