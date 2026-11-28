@@ -98,7 +98,8 @@
       var sb=document.createElement('button'); sb.type='button'; sb.className='srx-btn'; sb.id='srxBtn'; sb.setAttribute('aria-label','검색'); sb.title='검색'; sb.textContent='🔍';
       sb.style.cssText='flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:rgba(14,14,14,.6);border:1px solid #262626;color:#fff;font-size:16px;cursor:pointer;padding:0';
       top.appendChild(sb);
-      sb.addEventListener('click',function f(e){ if(sb.onclick) return; sb.removeEventListener('click',f); e.stopImmediatePropagation(); e.preventDefault(); var sc=document.createElement('script'); sc.src='https://frenchfries777.com/games/hub.js?v=20261126a'; sc.onload=function(){ setTimeout(function(){ if(sb.onclick) sb.click(); },500); }; document.head.appendChild(sc); },true);
+      sb.addEventListener('click',function f(e){ if(sb.onclick) return; sb.removeEventListener('click',f); e.stopImmediatePropagation(); e.preventDefault(); if(window.__ffHubJs||document.querySelector('script[src*="/hub.js"]')){ setTimeout(function(){ if(sb.onclick) sb.click(); },500); return; }   /* hub.js 를 이미 불렀으면 또 부르지 않아요 (리스너·타이머가 두 번 걸리지 않게) */
+      window.__ffHubJs=1; var sc=document.createElement('script'); sc.src='https://frenchfries777.com/games/hub.js?v=20261128a'; sc.onload=function(){ setTimeout(function(){ if(sb.onclick) sb.click(); },500); }; document.head.appendChild(sc); },true);
       var ac=document.querySelector('[data-ff-account]'); if(ac){ var tb=document.createElement('div'); tb.className='tb'; tb.appendChild(ac); top.appendChild(tb); }
     }
     rt.appendChild(top);
