@@ -12641,7 +12641,7 @@ const BPRM={
   slamB:{t:'slam',tele:1.0,r:54,mult:1.5},
   leap:{t:'leap',tele:0.75,r:32,mult:1.3},
   leapB:{t:'leap',tele:0.85,r:48,mult:1.5},
-  ring:{t:'ring',tele:0.7,spd:80,maxr:125,th:10,mult:1.1},
+  ring:{t:'ring',tele:1.0,spd:40,maxr:125,th:10,mult:1.1}   /* 고리는 걸음(50)보다 느려서 바깥으로 걸어 피할 수 있어요 */,
   rain:{t:'rain',tele:1.1,n:5,r:20,sp:90,mult:1.2},
   rainM:{t:'rain',tele:1.25,n:7,r:24,sp:110,mult:1.1},
   rainS:{t:'rain',tele:0.9,n:3,r:16,sp:50,mult:1.0},
@@ -12650,31 +12650,30 @@ const BPRM={
   summonW:{t:'summon',tele:0.9,ty:'wolf',n:3},
   summonS:{t:'summon',tele:0.9,ty:'spider',n:3},
   summonC:{t:'summon',tele:0.9,ty:'croc',n:2},
-  burrow:{t:'burrow',tele:1.9,r:30,mult:1.4},
+  burrow:{t:'burrow',tele:2.3,lock:1.0,r:30,mult:1.4}   /* 표적이 굳은 뒤 1초 동안 벗어날 수 있어요 */,
   cone:{t:'cone',tele:0.7,r:50,ang:0.75,mult:1.3},
   beam:{t:'beam',tele:0.9,len:210,w:8,mult:1.2},
   zones:{t:'zones',tele:0.7,n:3,r:22,life:7,mult:0.45},
   aura:{t:'aura',tele:0.6,dur:4,r:64,mult:0.5},
-  ringB:{t:'ring',tele:0.8,spd:95,maxr:175,th:12,mult:1.4},
+  ringB:{t:'ring',tele:1.1,spd:44,maxr:175,th:12,mult:1.4},
   rainX:{t:'rain',tele:1.0,n:11,r:22,sp:150,mult:1.3},
   laneB:{t:'lane',tele:0.7,n:10,gap:18,st:0.09,r:15,mult:1.3},
   summonF:{t:'summon',tele:0.9,ty:'spirit',n:3}
 };
 const PK=Object.keys(BPRM);
-/* 걸어서는 피할 수 없는 패턴(고리·땅속 습격)은 뺐어요 */
 const BPCD=1.18;   // 패턴 사이 간격 배수
 const BPATS={   // [패턴, 가중치, 분노(체력 절반 이하)에서만?]
   bwolf:[['dash',3],['summonW',2],['cone',2],['dashL',2,1]],
-  bscorp:[['cone',3],['rainS',2],['zones',2,1]],
-  bmagma:[['rainM',3],['slamB',2],['zones',3,1]],
+  bscorp:[['burrow',3],['cone',2],['rainS',2],['zones',2,1]],
+  bmagma:[['ring',2],['rainM',3],['slamB',2],['zones',3,1]],
   bspider:[['beam',2],['summonS',2],['leap',3],['zones',2,1]],
-  bsnake:[['dashL',3],['slam',2],['beam',2]],
-  bgolem:[['leapB',3],['rock',3],['slamB',2,1]],
-  byeti:[['aura',2],['lane',3],['leap',2]],
+  bsnake:[['dashL',3],['slam',2],['beam',2],['burrow',2,1]],
+  bgolem:[['leapB',3],['rock',3],['ring',1],['slamB',2,1]],
+  byeti:[['aura',2],['lane',3],['leap',2],['ring',2,1]],
   bcroc:[['dashS',3],['slam',3],['zones',2],['summonC',1],['leap',2,1]],
-  gship:[['rainM',3],['rain',2],['rock',2,1]],
-  bsky:[['lane',3],['leapB',2],['rainM',2],['beam',2],['zones',3,1],['rock',2,1]],
-  bvoid:[['rainX',3],['laneB',2],['beam',2],['leapB',3],['slamB',2],['dashL',2],['summonF',1,1],['zones',2,1],['rock',2,1],['aura',1,1]]
+  gship:[['ring',3],['rainM',3],['rain',2],['rock',2,1]],
+  bsky:[['lane',3],['ring',2],['leapB',2],['rainM',2],['beam',2],['zones',3,1],['rock',2,1]],
+  bvoid:[['ringB',3],['rainX',3],['laneB',2],['beam',2],['leapB',3],['slamB',2],['dashL',2],['summonF',1,1],['zones',2,1],['rock',2,1],['aura',1,1]]
 };
 const inEll=(p,x,y,r)=>{const dx=(p.x-x)/r,dy=(p.y-y)/(r*0.7);return dx*dx+dy*dy<=1;};
 function segDist(px,py,x0,y0,x1,y1){const dx=x1-x0,dy=y1-y0,l2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((px-x0)*dx+(py-y0)*dy)/l2));return Math.hypot(px-(x0+dx*t),py-(y0+dy*t));}
@@ -12749,7 +12748,7 @@ function bossRun(m,dt,pl,best){
       if(act&&!m.fx){m.fx=1;bossAdds(m,q.ty,q.n+(m.rage?1:0));bossBurst(m,m.x,m.y,24);}break;
     case 'burrow':
       if(m.pt>0.5&&!act)m.hid=true;
-      if(m.pt<m.pd-0.3)m.tg=[Math.round(best.x),Math.round(best.y)];
+      if(m.pt<m.pd-(q.lock||0.3))m.tg=[Math.round(best.x),Math.round(best.y)];
       if(act&&!m.fx){
         m.fx=1;m.hid=false;
         if(walkable(m.tg[0],m.tg[1])){m.x=m.tg[0];m.y=m.tg[1];}
@@ -12988,7 +12987,7 @@ function drawBossFx(g,m){
       }break;
     case 'summon':bfRing(g,x,y,Math.round(10+u*18),'190,120,255',0.8,2);break;
     case 'burrow':
-      if(pt>pd-0.9&&!act){const r=Math.round(q.r*(0.4+0.6*Math.min(1,(pt-(pd-0.9))/0.9)));bfEll(g,m.tg[0],m.tg[1],q.r,RED,0.15+0.2*u);bfRing(g,m.tg[0],m.tg[1],r,RED,0.8,2);}
+      if(pt>pd-1.0&&!act){const r=Math.round(q.r*(0.4+0.6*Math.min(1,(pt-(pd-1.0))/1.0)));bfEll(g,m.tg[0],m.tg[1],q.r,RED,0.15+0.2*u);bfRing(g,m.tg[0],m.tg[1],r,RED,0.8,2);}
       else if(act&&pt-pd<0.3)bfEll(g,x,y,q.r,'255,255,255',0.5*(1-(pt-pd)/0.3));break;
     case 'cone':
       if(!act||pt-pd<0.2){
