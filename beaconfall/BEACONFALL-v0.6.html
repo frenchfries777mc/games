@@ -12661,18 +12661,20 @@ const BPRM={
   summonF:{t:'summon',tele:0.9,ty:'spirit',n:3}
 };
 const PK=Object.keys(BPRM);
+/* 걸어서는 피할 수 없는 패턴(고리·땅속 습격)은 뺐어요 */
+const BPCD=1.18;   // 패턴 사이 간격 배수
 const BPATS={   // [패턴, 가중치, 분노(체력 절반 이하)에서만?]
   bwolf:[['dash',3],['summonW',2],['cone',2],['dashL',2,1]],
-  bscorp:[['burrow',3],['cone',2],['rainS',2],['zones',2,1]],
-  bmagma:[['ring',2],['rainM',3],['slamB',2],['zones',3,1]],
+  bscorp:[['cone',3],['rainS',2],['zones',2,1]],
+  bmagma:[['rainM',3],['slamB',2],['zones',3,1]],
   bspider:[['beam',2],['summonS',2],['leap',3],['zones',2,1]],
-  bsnake:[['dashL',3],['slam',2],['beam',2],['burrow',2,1]],
-  bgolem:[['leapB',3],['rock',3],['ring',1],['slamB',2,1]],
-  byeti:[['aura',2],['lane',3],['leap',2],['ring',2,1]],
+  bsnake:[['dashL',3],['slam',2],['beam',2]],
+  bgolem:[['leapB',3],['rock',3],['slamB',2,1]],
+  byeti:[['aura',2],['lane',3],['leap',2]],
   bcroc:[['dashS',3],['slam',3],['zones',2],['summonC',1],['leap',2,1]],
-  gship:[['ring',3],['rainM',3],['rain',2],['rock',2,1]],
-  bsky:[['lane',3],['ring',2],['leapB',2],['rainM',2],['beam',2],['zones',3,1],['rock',2,1]],
-  bvoid:[['ringB',3],['rainX',3],['laneB',2],['beam',2],['leapB',3],['slamB',2],['dashL',2],['summonF',1,1],['zones',2,1],['rock',2,1],['aura',1,1]]
+  gship:[['rainM',3],['rain',2],['rock',2,1]],
+  bsky:[['lane',3],['leapB',2],['rainM',2],['beam',2],['zones',3,1],['rock',2,1]],
+  bvoid:[['rainX',3],['laneB',2],['beam',2],['leapB',3],['slamB',2],['dashL',2],['summonF',1,1],['zones',2,1],['rock',2,1],['aura',1,1]]
 };
 const inEll=(p,x,y,r)=>{const dx=(p.x-x)/r,dy=(p.y-y)/(r*0.7);return dx*dx+dy*dy<=1;};
 function segDist(px,py,x0,y0,x1,y1){const dx=x1-x0,dy=y1-y0,l2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((px-x0)*dx+(py-y0)*dy)/l2));return Math.hypot(px-(x0+dx*t),py-(y0+dy*t));}
@@ -12781,7 +12783,7 @@ function bossRun(m,dt,pl,best){
         if(Math.random()<dt*25){const a=Math.random()*6.2832;parts.push({x:m.x+Math.cos(a)*q.r*0.8,y:m.y+Math.sin(a)*q.r*0.55,vx:-Math.sin(a)*40,vy:-8,life:0.5,c:'#ffffff'});}
       }break;
   }
-  if(m.pt>=m.pd+m.pa){m.pat=null;m.hid=false;m.hit=null;const fs=MT(m).fast;m.pcd=(m.rage2?0.5:m.rage?(fs?0.8:1.2):(fs?1.3:1.9))+Math.random()*(fs?0.6:1.1);}
+  if(m.pt>=m.pd+m.pa){m.pat=null;m.hid=false;m.hit=null;const fs=MT(m).fast;m.pcd=((m.rage2?0.5:m.rage?(fs?0.8:1.2):(fs?1.3:1.9))+Math.random()*(fs?0.6:1.1))*BPCD;}
 }
 
 /* ===== 공허의 군주 (유물 8개 → 열쇠 2개 → 공허의 핵) ===== */
@@ -12928,13 +12930,13 @@ function bossTick(m,dt,pl,best,bd){
       if(tick)for(const p of pl)if(inEll(p,z[0],z[1],z[2]))strikePlayer(p,m,BPRM.zones.mult);
     }
   }
-  if(!m.rage&&m.hp<=T.hp*0.5&&m.hp>0){m.rage=true;m.pcd=0.6;bossBurst(m,m.x,m.y,50);toast(`${T.name}이(가) 분노했어요!`);}
+  if(!m.rage&&m.hp<=T.hp*0.5&&m.hp>0){m.rage=true;m.pcd=0.6*BPCD;bossBurst(m,m.x,m.y,50);toast(`${T.name}이(가) 분노했어요!`);}
   if(m.void&&(m.ph|0)<3&&m.hp<=T.hp*[0.75,0.5,0.25][m.ph|0]&&m.hp>0){
     m.ph=(m.ph|0)+1;bossAdds(m,'spirit',4);
     for(const q of monsters)if(q.of===m.id&&!q.mk){q.mk=1;q.hp=q.mhp=30;}
     voidBanner('shield');if(isHost())bcastAll({t:'voidmsg',k:'shield'});
   }
-  if(T.fast&&!m.rage2&&m.hp<=T.hp*0.25&&m.hp>0){m.rage2=true;m.pcd=0.4;bossBurst(m,m.x,m.y,70);achQ.push({h:'🌑 공허의 군주',name:'마지막 힘을 끌어올렸어요!'});}
+  if(T.fast&&!m.rage2&&m.hp<=T.hp*0.25&&m.hp>0){m.rage2=true;m.pcd=0.4*BPCD;bossBurst(m,m.x,m.y,70);achQ.push({h:'🌑 공허의 군주',name:'마지막 힘을 끌어올렸어요!'});}
   if(m.pat){bossRun(m,dt,pl,best);return true;}
   if(m.st!==0)return false;
   m.pcd=(m.pcd===undefined?2:m.pcd)-dt;
