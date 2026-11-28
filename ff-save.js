@@ -86,15 +86,36 @@ function init(opt){
     var r=await S.sb.from(TB).select('v,t').eq('user_id',S.uid).eq('game',game).eq('k',k).maybeSingle();
     if(r.error) throw r.error; return r.data;
   }
-  async function putRows(rows){
+  /* 낙관적 잠금: 내가 마지막으로 본 서버 t 와 같을 때만 덮어써요. 다른 기기가 먼저 바꿨으면 덮어쓰지 않고 충돌로 알려요 (force 는 백업 줄만) */
+  async function putRows(rows,force){
+    var conflicts=[], fresh=[], upd=[];
+    var note=function(row,x){ S.meta[row.k]={t:x.t,h:row.h}; };
+    rows.forEach(function(r){ var M=S.meta[r.k]; if(force) fresh.push(r); else (M&&M.t?upd:fresh).push(r); });
     var i=0;
-    while(i<rows.length){
+    while(i<fresh.length){
       var chunk=[], size=0;
-      while(i<rows.length&&(chunk.length===0||size+rows[i].v.length<3000000)&&chunk.length<20){ chunk.push(rows[i]); size+=rows[i].v.length; i++; }
-      var r=await S.sb.from(TB).upsert(chunk.map(function(x){ return {user_id:S.uid,game:game,k:x.k,v:x.v}; }),{onConflict:'user_id,game,k'}).select('k,t');
+      while(i<fresh.length&&(chunk.length===0||size+fresh[i].v.length<3000000)&&chunk.length<20){ chunk.push(fresh[i]); size+=fresh[i].v.length; i++; }
+      var recs=chunk.map(function(x){ return {user_id:S.uid,game:game,k:x.k,v:x.v}; });
+      var r=force?await S.sb.from(TB).upsert(recs,{onConflict:'user_id,game,k'}).select('k,t'):await S.sb.from(TB).insert(recs).select('k,t');
+      if(r.error&&!force&&String(r.error.code)==='23505'){
+        /* 이미 있는 키가 섞여 있으면 한 줄씩 넣어 봐요: 이미 있는 건 다른 기기가 먼저 만든 것이라 충돌 */
+        for(var j=0;j<chunk.length;j++){
+          var q=await S.sb.from(TB).insert([recs[j]]).select('k,t');
+          if(q.error){ if(String(q.error.code)==='23505') conflicts.push(chunk[j].k); else throw q.error; }
+          else (q.data||[]).forEach(function(x){ note(chunk[j],x); });
+        }
+        continue;
+      }
       if(r.error) throw r.error;
-      (r.data||[]).forEach(function(x){ var row=null; chunk.forEach(function(c){ if(c.k===x.k) row=c; }); if(row){ S.meta[x.k]={t:x.t,h:row.h}; } });
+      (r.data||[]).forEach(function(x){ var row=null; chunk.forEach(function(c){ if(c.k===x.k) row=c; }); if(row) note(row,x); });
     }
+    for(var u=0;u<upd.length;u++){
+      var row=upd[u], M=S.meta[row.k];
+      var w=await S.sb.from(TB).update({v:row.v}).eq('user_id',S.uid).eq('game',game).eq('k',row.k).eq('t',M.t).select('k,t');
+      if(w.error) throw w.error;
+      if(!w.data||!w.data.length) conflicts.push(row.k); else note(row,w.data[0]);
+    }
+    if(conflicts.length){ var e=new Error('ffsave conflict'); e.conflict=conflicts; throw e; }
   }
   async function delRows(keys){
     for(var i=0;i<keys.length;i+=50){
@@ -120,6 +141,7 @@ function init(opt){
       if(St===undefined){ if(L.length<=MAXV) pushes.push({k:k,v:L,h:lh}); continue; }
       var sv=await fetchVal(k); if(!sv) continue;
       if(sv.v===L){ S.meta[k]={t:sv.t,h:lh}; continue; }
+      S.meta[k]={t:sv.t,h:M?M.h:null};   /* 방금 본 서버 t 를 잠금 기준으로 삼아요 */
       var mg=mergeVals(k,L,sv.v), pickServer;
       if(mg!==null){ lset(k,applyView(k,Lraw,mg)); S.changed=(S.changed||0)+1; pushes.push({k:k,v:view(k,lget(k)),h:fnv(view(k,lget(k)))}); continue; }
       var lt=S.lt[k];
@@ -140,7 +162,7 @@ function init(opt){
       S.meta[p.k]={t:t,h:fnv(view(p.k,nv))};
     }
     if(restored||S.changed){ S.restored=(S.restored||0)+restored; }
-    if(baks.length) try{ await putRows(baks); }catch(e){}
+    if(baks.length) try{ await putRows(baks,true); }catch(e){}
     if(pushes.length) await putRows(pushes);
     if(dels.length) await delRows(dels);
     saveMeta();
@@ -157,7 +179,11 @@ function init(opt){
       rows.push({k:k,v:L,h:fnv(L)});
     });
     try{ if(rows.length) await putRows(rows); if(dels.length) await delRows(dels); saveMeta(); S.last=Date.now(); S.fails=0; S.state='on'; }
-    catch(e){ ks.forEach(function(k){ S.dirty[k]=1; }); S.fails++; S.state='err'; }
+    catch(e){
+      ks.forEach(function(k){ S.dirty[k]=1; }); S.fails++;
+      if(e&&e.conflict){ try{ var n=await reconcile(); S.state='on'; if(n>0) reloaded(n); }catch(e2){ S.state='err'; } }   /* 다른 기기가 먼저 바꿨어요: 덮어쓰지 않고 서버와 합쳐서 맞춰요 */
+      else S.state='err';
+    }
   }
   function schedule(ms){ if(S.timer||!S.ready) return; S.timer=setTimeout(async function(){ S.timer=0; if(S.busy||S.frozen) return; S.busy=true; try{ await pushDirty(); }finally{ S.busy=false; } if(Object.keys(S.dirty).length&&S.fails<6) schedule(Math.min(60000,8000*(S.fails+1))); },ms==null?6000:ms); }
   function flush(){ if(!S.ready||S.frozen||S.busy) return; if(S.timer){ clearTimeout(S.timer); S.timer=0; } if(!Object.keys(S.dirty).length) return; S.busy=true; pushDirty().then(function(){ S.busy=false; },function(){ S.busy=false; }); }
@@ -198,7 +224,14 @@ function init(opt){
     if(st&&typeof st==='object'){ for(var k in st){ if(typeof st[k]==='string') lset(k,st[k]); } try{ RAWR.call(localStorage,'ffsave.stash.'+game+'.'+newU); }catch(e){} }
     S.changed=(S.changed||0)+1;
   }
+  function reloaded(n){
+    if(opt.reload===false) return false;
+    var fk='ffsave.rl.'+game, t0=0; try{ t0=+sessionStorage.getItem(fk)||0; }catch(e){}
+    if(Date.now()-t0>20000){ try{ sessionStorage.setItem(fk,String(Date.now())); }catch(e){} S.frozen=true; (typeof opt.onRestore==='function')?opt.onRestore(n):location.reload(); return true; }
+    return false;
+  }
   async function start(uid,sb){
+    if(S.uid&&S.uid!==uid){ S.dirty={}; S.lt={}; if(S.timer){ clearTimeout(S.timer); S.timer=0; } }   /* 계정이 바뀌면 이전 계정의 저장 대기열은 버려요 */
     S.uid=uid; S.sb=sb; S.ready=false; S.state='sync'; S.changed=0; S.restored=0; loadMeta();
     try{
       if(!opt.scoped){ var OKY='ffsave.owner.'+game, ow=raw(OKY); if(ow&&ow!==uid) switchOwner(ow,uid); if(ow!==uid){ try{ RAWS.call(localStorage,OKY,uid); }catch(e){} } }
@@ -206,10 +239,7 @@ function init(opt){
       var n=await reconcile();
       if(S.uid!==uid) return;
       S.ready=true; S.state='on'; S.last=Date.now(); S.fails=0;
-      if(n>0&&opt.reload!==false){
-        var fk='ffsave.rl.'+game, t0=0; try{ t0=+sessionStorage.getItem(fk)||0; }catch(e){}
-        if(Date.now()-t0>20000){ try{ sessionStorage.setItem(fk,String(Date.now())); }catch(e){} S.frozen=true; (typeof opt.onRestore==='function')?opt.onRestore(n):location.reload(); return; }
-      }
+      if(n>0&&reloaded(n)) return;
       if(Object.keys(S.dirty).length) schedule(1500);
     }catch(e){ S.state='err'; S.fails++; setTimeout(function(){ if(S.uid===uid&&!S.ready) start(uid,sb); },Math.min(120000,10000*S.fails)); }
   }
