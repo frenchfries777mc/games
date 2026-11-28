@@ -1140,6 +1140,39 @@ function autoLowTick(raw) {
   save(); try { localStorage.setItem('vk_autoNote', '1'); } catch (e) { }
   if (S.scr === 'sSettings') paintSettings();
 }
+// 방장·혼자 규칙 계산과 방송 (화면이 보일 때는 frame에서, 방장 탭이 숨겨졌을 때는 워커 타이머에서 불러요)
+function hostAdvance(dt, inp) {
+  // 방장·혼자: 규칙을 직접 돌려요
+  // 한 번 누르는 입력은 규칙이 실제로 돌 때까지 모아 둬요 (화면이 규칙보다 자주 그려져도 눌림이 사라지지 않게)
+  const pr = S.rin[S.me]; if (pr) for (const k of ['q', 'e', 'r', 'roll', 'skip']) inp[k] = inp[k] || pr[k];
+  S.rin[S.me] = inp;
+  if (S.slowT > 0) S.slowT -= dt;
+  S.acc += dt * (S.slowT > 0 ? 0.35 : 1); const h = 1 / 30;
+  while (S.acc >= h) {
+    S.acc -= h; S.prevPos = posMap(S.G); step(S.G, h, S.rin); S.stepped = true;
+    for (const pid in S.rin) { const r = S.rin[pid]; r.q = r.e = r.r = r.roll = r.skip = 0; }
+    for (const e of S.G.ev) { S.evq.push(e); if (S.net === 'host') (S.netEv || (S.netEv = [])).push(e); }
+    S.G.ev.length = 0;
+  }
+  // 규칙이 새로 돌았을 때만 상태를 새로 만들고, 아니면 이어 그리기만 해요
+  if (S.stepped || !S.snap) { S.snap = snapshot(S.G); S.stepped = false; } smoothSnap(S.snap, S.G, S.prevPos, S.acc / h);
+  if (S.net === 'host') { S.sendAcc += dt; if (S.sendAcc >= 1 / (S.lite ? 12 : SNAP_HZ)) { S.sendAcc = 0; bcast({ t: 's', S: S.snap, ev: S.netEv || [] }); S.netEv = []; } }
+}
+// 방장 탭이 숨겨지면 브라우저가 화면 갱신을 멈춰서 모두의 게임이 멈춰요. 숨겨져 있는 동안은 늦춰지지 않는 워커 타이머로 규칙 계산과 방송만 이어 가요
+let hbW = null, hbLast = 0;
+function hostBgTick() {
+  if (!document.hidden || !S.G || S.net !== 'host' || !S.snap || S.scr === 'sLobby' || S.scr === 'sRoom' || S.snap.ph === 'intro') { hbLast = 0; return; }
+  const now = performance.now(), dt = hbLast ? Math.min(0.25, (now - hbLast) / 1000) : 0; hbLast = now; if (!dt) return;
+  hostAdvance(dt, {});
+  if (S.evq.length > 300) S.evq.splice(0, S.evq.length - 300);
+}
+function hostBgSync() {
+  if (document.hidden && S.G && S.net === 'host') {
+    if (hbW) return; hbLast = 0;
+    try { hbW = new Worker(URL.createObjectURL(new Blob(['setInterval(function(){postMessage(0)},33)'], { type: 'text/javascript' }))); hbW.onmessage = hostBgTick; hbW.onerror = () => { try { hbW.terminate(); } catch (_) { } hbW = null; }; } catch (_) { hbW = null; }
+  } else if (hbW) { try { hbW.terminate(); } catch (_) { } hbW = null; hbLast = 0; }
+}
+document.addEventListener('visibilitychange', hostBgSync);
 function frame(now) {
   requestAnimationFrame(frame);
   // 최적화를 켜면 1초에 30번만 그려요 (휴대폰 발열·배터리)
@@ -1156,21 +1189,7 @@ function frame(now) {
     const me = myP();
     const inp = me ? gatherInput(me) : {};
     if (S.G) {
-      // 방장·혼자: 규칙을 직접 돌려요
-      // 한 번 누르는 입력은 규칙이 실제로 돌 때까지 모아 둬요 (화면이 규칙보다 자주 그려져도 눌림이 사라지지 않게)
-      const pr = S.rin[S.me]; if (pr) for (const k of ['q', 'e', 'r', 'roll', 'skip']) inp[k] = inp[k] || pr[k];
-      S.rin[S.me] = inp;
-      if (S.slowT > 0) S.slowT -= dt;
-      S.acc += dt * (S.slowT > 0 ? 0.35 : 1); const h = 1 / 30;
-      while (S.acc >= h) {
-        S.acc -= h; S.prevPos = posMap(S.G); step(S.G, h, S.rin); S.stepped = true;
-        for (const pid in S.rin) { const r = S.rin[pid]; r.q = r.e = r.r = r.roll = r.skip = 0; }
-        for (const e of S.G.ev) { S.evq.push(e); if (S.net === 'host') (S.netEv || (S.netEv = [])).push(e); }
-        S.G.ev.length = 0;
-      }
-      // 규칙이 새로 돌았을 때만 상태를 새로 만들고, 아니면 이어 그리기만 해요
-      if (S.stepped || !S.snap) { S.snap = snapshot(S.G); S.stepped = false; } smoothSnap(S.snap, S.G, S.prevPos, S.acc / h);
-      if (S.net === 'host') { S.sendAcc += dt; if (S.sendAcc >= 1 / (S.lite ? 12 : SNAP_HZ)) { S.sendAcc = 0; bcast({ t: 's', S: S.snap, ev: S.netEv || [] }); S.netEv = []; } }
+      hostAdvance(dt, inp);
     } else if (me) {
       // 게스트: 내 이동은 바로, 나머지는 방장에게 보내요
       if (!S.local || S.local.ri !== S.snap.ri) S.local = { x: me.x, z: me.z, ri: S.snap.ri, roll: 0, rollCd: 0 };
@@ -1198,6 +1217,7 @@ requestAnimationFrame(frame);
 // 시험용: ?test=1 로 바로 혼자 원정을 시작해요 (화면 확인용). &skip=1 이야기 건너뛰기, &room=구역 번호
 // 내 컴퓨터에서 열었을 때만 돼요 (배포된 주소에서는 잠긴 장이 열리지 않게)
 const DEV = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+if (DEV) window.__vk = { S }; // 내 컴퓨터 시험용
 if (DEV && qs.get('test')) {
   const r = qs.get('role') || 'knight'; SAVE.role = r;
   S.net = 'solo'; S.slots = ROLE_IDS.map(x => ({ role: x, uid: x === r ? UID : null, name: x === r ? myName() : '' }));
