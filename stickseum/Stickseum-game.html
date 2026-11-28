@@ -1473,8 +1473,8 @@ sting();})();</script>
 
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.2/peerjs.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.2/peerjs.min.js" integrity="sha384-PMNj1TmCgXfW24/rfIyxYSAWwj2mffkMfguUWv08iNFcy0kTC0JN7E/tE+pJ7+fa" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous"></script>
 <script>
 (function(){
 "use strict";
@@ -6634,7 +6634,7 @@ function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.
 /* ===== the version of this file =====
    Different BUILDS of one version meet and play together (room names online-v<ver>-<mode>-<map>-<slot>); different VERSIONS (the 0.x part) never do - the host refuses them (verNo) and the dispatcher answers busy.
    The build is only sent along with the join message and the lobby (for information); the corner of the screen shows it. */
-const GAME_BUILD='build 2026-11-28-v883';
+const GAME_BUILD='build 2026-11-28-v884';
 const GAME_VERSION='1.1', GAME_VERSION_NAME='Shadows of London';   // 게임 버전 이름: versions.json의 title과 같게 (빌드마다 바꾸지 않음)
 /* version (the 0.x part) vs build: different BUILDS of one version meet and play together, different VERSIONS never do (rooms, quick match, ranked, friend invites, dispatcher).
    Builds before 470 do not send a version, so it is read from the build number (0.9 started at build 458). */
@@ -11683,6 +11683,7 @@ function migEncode(root){             // JSON that keeps shared objects shared, 
   };
   return enc(root);
 }
+const BAD_KEY_RE=/^(__proto__|constructor|prototype)$/;      // (a player id from the network must never be one of these: players[id] / Object.assign(...) would reach Object.prototype)
 function migDecode(root){
   const byId=[];
   const dec=v=>{
@@ -11694,7 +11695,7 @@ function migDecode(root){
     if('$a' in v){ const a=[]; byId[v.$a]=a; for(const x of v.v) a.push(dec(x)); return a; }
     if('$s' in v){ const s=new Set(); byId[v.$s]=s; for(const x of v.v) s.add(dec(x)); return s; }
     if('$m' in v){ const m=new Map(); byId[v.$m]=m; for(const [k,x] of v.v) m.set(dec(k), dec(x)); return m; }
-    if('$o' in v){ const o={}; byId[v.$o]=o; for(const k in v.v) o[k]=dec(v.v[k]); return o; }
+    if('$o' in v){ const o={}; byId[v.$o]=o; for(const k in v.v){ if(BAD_KEY_RE.test(k)) continue; o[k]=dec(v.v[k]); } return o; }
     return v;
   };
   return dec(root);
@@ -11896,6 +11897,7 @@ function hostInputOk(p, inp){
 }
 function onHostData(conn, data){
   const peerId=conn.peer;
+  if(BAD_KEY_RE.test(String(peerId))){ try{ conn.close(); }catch(e){} return; }      // (ids like __proto__ would overwrite the base object of every player table)
   if(data.t==='rejoin'){                                     // (host migration: a player of this match comes back to me, the new host)
     const p=players[peerId];
     if(p && !p.isBot && started && !matchEnded){ conns[peerId]=conn; p.lastSeen=Date.now(); safeSend(conn, {t:'rejoinOk', host:myId}); }
@@ -12038,136 +12040,6 @@ function hideMvpBox(){ const o=document.getElementById('mvpBox'); if(o) o.style.
 /* ===== 1.0 intro picture (still): dawn over the sea, seen from below drawn on a canvas; the heroes and the dragon use the SAME drawing code as the match (drawStickman / drawFireDragon) ===== */
 function introCanvasStart(){
   return;      // 1.1: the intro is the Victorian picture (no canvas scene)
-  const el=document.getElementById('introScr'), art=document.getElementById('introArt'); if(!el || !art) return;
-  const cv=document.createElement('canvas'); cv.id='introCv'; cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:#2b2a5e'; art.parentNode.insertBefore(cv, art.nextSibling);
-  const mk=(id,w,color,ang)=>({id:id, name:'', clan:'', color:color, cos:null, weapon:w, angle:ang, alive:true, hp:100, maxHp:100, x:0, y:0, vx:0, vy:0, grounded:true, team:null, input:{angle:ang}, isCard:true, lastShot:-9999});
-  const HA=mk('intro-h','harald','#ff5a4d',0), DS=mk('intro-d','dragonslayer','#4db8ff',Math.PI);
-  let broken=false, lw=0, lh=0;
-  function column(g,x,w,top,bot,dark){ const gr=g.createLinearGradient(x,0,x+w,0); if(dark){ gr.addColorStop(0,'#2a1830'); gr.addColorStop(.35,'#5a3a58'); gr.addColorStop(1,'#1a0e22'); } else { gr.addColorStop(0,'#c9a99a'); gr.addColorStop(.4,'#fbe9d6'); gr.addColorStop(1,'#a78576'); }
-    g.fillStyle=gr; g.fillRect(x,top,w,bot-top); g.fillStyle='rgba(0,0,0,.18)'; for(let i=1;i<6;i++) g.fillRect(x+i*w/6-1,top,2,bot-top);
-    g.fillStyle=dark?'#4a2e4c':'#e8cdb9'; g.fillRect(x-14,top-26,w+28,26); g.fillRect(x-22,top-44,w+44,18); g.fillRect(x-14,bot-22,w+28,22); }
-  function draw(W,H){
-    const g=cv.getContext('2d'), saved=ctx, dpr=Math.min(2, window.devicePixelRatio||1);
-    g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
-    const s=Math.max(W/1600, H/900), ox=(W-1600*s)/2, oy=(H-900*s)/2;
-    ctx=g;
-    try{
-      g.save(); g.translate(ox,oy); g.scale(s,s);
-      // ---- dawn over the sea ----
-      let sd=7; const rnd=()=>{ sd=(sd*16807)%2147483647; return sd/2147483647; };
-      const SX=1050, SY=575;
-      const sk=g.createLinearGradient(0,-100,0,600); sk.addColorStop(0,'#1d1b4a'); sk.addColorStop(.25,'#4a2a74'); sk.addColorStop(.5,'#a44a82'); sk.addColorStop(.75,'#f08a6a'); sk.addColorStop(.92,'#ffc48a'); sk.addColorStop(1,'#ffe6b0'); g.fillStyle=sk; g.fillRect(-200,-200,2000,820);
-      for(let i=0;i<110;i++){ g.fillStyle='rgba(255,255,255,'+(rnd()*0.55)+')'; const r=rnd()*1.5+.3; g.fillRect(rnd()*1600,rnd()*200,r,r); }
-      // sun: wide bloom, rays and the disc
-      g.save(); g.globalCompositeOperation='lighter';
-      const bl=g.createRadialGradient(SX,SY,10,SX,SY,760); bl.addColorStop(0,'rgba(255,235,170,.95)'); bl.addColorStop(.18,'rgba(255,190,110,.6)'); bl.addColorStop(.5,'rgba(255,110,90,.22)'); bl.addColorStop(1,'rgba(255,90,70,0)'); g.fillStyle=bl; g.fillRect(-300,-300,2200,1300);
-      for(let i=0;i<16;i++){ const a=-Math.PI*(0.05+0.9*i/15)+(rnd()-.5)*0.05, w=0.02+rnd()*0.03, L=1300; g.fillStyle='rgba(255,215,150,'+(0.015+rnd()*0.03)+')'; g.beginPath(); g.moveTo(SX,SY); g.lineTo(SX+Math.cos(a-w)*L,SY+Math.sin(a-w)*L); g.lineTo(SX+Math.cos(a+w)*L,SY+Math.sin(a+w)*L); g.closePath(); g.fill(); }
-      g.restore();
-      // volumetric clouds: cool dark tops, warm lit undersides, drawn as stacks of soft puffs
-      function cloud(cx,cy,w,h,warm){ for(let i=0;i<34;i++){ const x=cx+(rnd()-.5)*w, y=cy+(rnd()-.5)*h*.5, r=h*(0.5+rnd()*0.7);
-          const lit=Math.max(0,1-Math.hypot(x-SX,(y-SY)*1.4)/1000);
-          const R=Math.round(205+50*lit), G=Math.round(110+80*lit*warm), B=Math.round(150+10*lit);
-          const cg=g.createRadialGradient(x,y,0,x,y,r*2.2); cg.addColorStop(0,'rgba('+R+','+G+','+B+','+(0.16+lit*0.2)*warm+')'); cg.addColorStop(1,'rgba('+R+','+G+','+B+',0)'); g.fillStyle=cg; g.beginPath(); g.ellipse(x,y,r*2.4,r*.5,0,0,7); g.fill(); }
-        for(let i=0;i<10;i++){ const x=cx+(rnd()-.5)*w*.9, y=cy+h*.18+(rnd()-.5)*h*.2; g.fillStyle='rgba(60,30,100,'+(0.05+rnd()*0.06)+')'; g.beginPath(); g.ellipse(x,y,60+rnd()*140,5+rnd()*8,0,0,7); g.fill(); } }
-      for(const [x,y,w,h,wm] of [[300,100,700,110,.4],[1250,80,760,120,.4],[760,210,900,100,.7],[220,340,600,90,.9],[1380,320,560,90,1],[640,420,520,60,1],[1220,440,560,50,1]]) cloud(x,y,w,h,wm);
-      // seabirds
-      g.strokeStyle='rgba(40,16,50,.8)'; g.lineWidth=2.2; g.lineCap='round'; for(const [x,y,s] of [[780,300,1],[830,326,.8],[740,340,.7],[1380,200,.9],[1430,226,.7]]){ g.beginPath(); g.moveTo(x-12*s,y-5*s); g.quadraticCurveTo(x-5*s,y-9*s,x,y); g.quadraticCurveTo(x+5*s,y-9*s,x+12*s,y-5*s); g.stroke(); }
-      // layered mountains in haze
-      function ridge(y0,amp,col,seed,alpha,x0,x1){ sd=seed; const pts=[]; for(let x=x0;x<=x1;x+=22){ const yy=y0-Math.abs(Math.sin(x*0.004+seed))*amp-rnd()*amp*0.35, tp=Math.min(1,(x-x0)/260); pts.push([x,610-(610-yy)*tp*tp*(3-2*tp)]); } g.fillStyle=col; g.globalAlpha=alpha; g.beginPath(); g.moveTo(x0,610); for(const p of pts) g.lineTo(p[0],p[1]); g.lineTo(x1,610); g.closePath(); g.fill(); g.globalAlpha=1; }
-      ridge(600,70,'#9a5a86',3,1,480,1700); ridge(604,48,'#774a7c',9,1,640,1700); ridge(608,28,'#5a3a6e',17,1,540,1700);
-      const mist=g.createLinearGradient(0,560,0,612); mist.addColorStop(0,'rgba(255,200,160,0)'); mist.addColorStop(1,'rgba(255,205,170,.75)'); g.fillStyle=mist; g.fillRect(500,560,1200,52);
-      // the sea: depth gradient, wave rows that grow toward the camera, sun glitter, dark crests
-      const wg=g.createLinearGradient(0,606,0,900); wg.addColorStop(0,'#f6b080'); wg.addColorStop(.12,'#d0708a'); wg.addColorStop(.5,'#6a3a78'); wg.addColorStop(1,'#241846'); g.fillStyle=wg; g.fillRect(-100,606,1800,300);
-      for(let row=0;row<46;row++){ const t=row/45, y=612+Math.pow(t,1.7)*288, amp=1+t*7, len=26+t*120, th=1+t*3.2; sd=100+row;
-        g.strokeStyle='rgba(30,14,60,'+(0.18+t*0.28)+')'; g.lineWidth=th; for(let x=-60;x<1700;x+=len*(1.1+rnd())){ g.beginPath(); g.moveTo(x,y); g.quadraticCurveTo(x+len*.5,y-amp*(0.5+rnd()),x+len,y); g.stroke(); }
-        g.strokeStyle='rgba(255,215,170,'+(0.1+(1-t)*0.22)+')'; g.lineWidth=Math.max(1,th*.6); sd=300+row; for(let x=-60;x<1700;x+=len*(1.3+rnd())){ g.beginPath(); g.moveTo(x,y-th*.8); g.quadraticCurveTo(x+len*.5,y-amp*(0.5+rnd())-th*.8,x+len,y-th*.8); g.stroke(); } }
-      g.save(); g.globalCompositeOperation='lighter'; sd=13; for(let i=0;i<170;i++){ const t=Math.pow(rnd(),1.4), y=610+t*270, spread=40+t*320, x=SX+(rnd()-.5)*spread*(1.2-t*.3), w=10+t*70*rnd()+rnd()*14; g.fillStyle='rgba(255,230,170,'+(0.7-t*0.45)+')'; g.fillRect(x-w/2,y,w,1.5+t*4); } g.restore();
-      // the dragon: only a dark silhouette against the rising sun (drawn with the game's own dragon, then filled with dusk colour)
-      { const oc=document.createElement('canvas'); oc.width=1600; oc.height=900; const o=oc.getContext('2d'); o.save(); o.translate(1110,335); o.scale(1.25,1.25); drawFireDragon(o,95,-1,0.6,0,false); o.restore();
-        o.globalCompositeOperation='source-in'; o.fillStyle='#2a1030'; o.fillRect(0,0,1600,900); g.save(); g.shadowColor='rgba(255,170,90,.9)'; g.shadowBlur=14; g.drawImage(oc,0,0); g.restore(); }
-      g.save(); g.globalCompositeOperation='lighter'; const eg=g.createRadialGradient(968,305,1,968,305,26); eg.addColorStop(0,'rgba(255,230,130,.9)'); eg.addColorStop(1,'rgba(255,120,30,0)'); g.fillStyle=eg; g.fillRect(928,265,80,80); g.restore();      // a spark of fire in its mouth
-      // the cliff: faceted rock, light from the sun on its right edges, moss on top, surf at its foot
-      sd=41; const cp=[[-100,900],[-100,575],[40,566],[120,556],[250,560],[390,568],[450,606],[490,640],[516,700],[540,760],[520,830],[500,900]];
-      const cg=g.createLinearGradient(0,556,560,900); cg.addColorStop(0,'#6a4468'); cg.addColorStop(.5,'#3c2650'); cg.addColorStop(1,'#1a1030'); g.fillStyle=cg; g.beginPath(); cp.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); g.fill();
-      g.save(); g.clip(); for(let k=0;k<12;k++){ const y=585+k*30+(k%2)*6; g.fillStyle=k%2?'rgba(12,6,26,.22)':'rgba(255,170,130,.07)'; g.beginPath(); g.moveTo(-100,y); g.lineTo(560,y+24+k*2); g.lineTo(560,y+24+k*2+16+(k%3)*6); g.lineTo(-100,y+14+(k%3)*4); g.closePath(); g.fill(); g.strokeStyle='rgba(8,4,18,.35)'; g.lineWidth=1.6; g.beginPath(); g.moveTo(-100,y+14); g.lineTo(560,y+38+k*2); g.stroke(); }
-      const rg=g.createLinearGradient(300,0,560,0); rg.addColorStop(0,'rgba(255,170,120,0)'); rg.addColorStop(1,'rgba(255,170,120,.35)'); g.fillStyle=rg; g.fillRect(300,556,260,360);
-      g.strokeStyle='rgba(8,4,18,.4)'; g.lineWidth=2; for(let i=0;i<9;i++){ let x=rnd()*560-60, y=600+rnd()*80; g.beginPath(); g.moveTo(x,y); for(let k=0;k<4;k++){ x+=rnd()*30-12; y+=30+rnd()*36; g.lineTo(x,y); } g.stroke(); }
-      g.restore();
-      g.strokeStyle='rgba(255,205,160,.7)'; g.lineWidth=3; g.beginPath(); for(let i=2;i<10;i++){ if(i==2) g.moveTo(cp[i][0],cp[i][1]); else g.lineTo(cp[i][0],cp[i][1]); } g.stroke();
-      g.fillStyle='#3a5a3a'; g.beginPath(); g.moveTo(-100,574); for(let x=-100;x<=400;x+=14) g.lineTo(x,566-rnd()*8+(x>120?(x-120)*0.0:0)); g.lineTo(400,574); g.closePath(); g.fill();       // grass on the top
-      g.strokeStyle='#6a8a4a'; g.lineWidth=2; for(let i=0;i<60;i++){ const x=-90+rnd()*470, y=568+(x>250?(x-250)*0.1:0); g.beginPath(); g.moveTo(x,y); g.lineTo(x+rnd()*6-3,y-6-rnd()*8); g.stroke(); }
-      // a Viking longship (heading right): clinker-planked hull, carved dragon prow, curled stern, shields, oars, striped sail and rigging
-      const GU=x=>-30-Math.pow(Math.abs(x)/215,3)*72, BT=x=>16-42*Math.pow(Math.abs(x)/222,2);
-      g.save(); g.translate(930,822); g.scale(1.3,1.3);
-      g.fillStyle='rgba(20,10,40,.4)'; g.beginPath(); g.ellipse(0,20,240,13,0,0,7); g.fill();
-      g.save(); g.globalAlpha=.25; g.scale(1,-0.35); g.fillStyle='#3a1a10'; g.fillRect(-190,-4,380,30); g.restore();                    // its dark reflection
-      // mast, yard and sail (behind the hero)
-      g.strokeStyle='#3a2210'; g.lineWidth=9; g.lineCap='round'; g.beginPath(); g.moveTo(0,-26); g.lineTo(0,-270); g.stroke();
-      g.fillStyle='#b3243b'; g.beginPath(); g.moveTo(-118,-246); g.quadraticCurveTo(0,-232,118,-246); g.lineTo(104,-112); g.quadraticCurveTo(0,-98,-104,-112); g.closePath(); g.fill();
-      g.fillStyle='#f1e2bf'; for(const x of [-84,-44,-4,36,76]){ g.beginPath(); g.moveTo(x,-243); g.lineTo(x+20,-243); g.lineTo(x+17,-108); g.lineTo(x-3,-108); g.closePath(); g.fill(); }
-      g.fillStyle='rgba(60,10,20,.18)'; g.fillRect(-118,-200,236,6); g.fillRect(-110,-150,220,5);                                       // reef bands
-      g.strokeStyle='#e8c25a'; g.lineWidth=2.5; g.beginPath(); g.moveTo(-60,-196); g.lineTo(0,-170); g.lineTo(60,-196); g.moveTo(-60,-176); g.lineTo(0,-150); g.lineTo(60,-176); g.stroke();   // stitched pattern
-      g.strokeStyle='#1a0c08'; g.lineWidth=3; g.beginPath(); g.moveTo(-118,-246); g.quadraticCurveTo(0,-232,118,-246); g.lineTo(104,-112); g.quadraticCurveTo(0,-98,-104,-112); g.closePath(); g.stroke();
-      g.strokeStyle='#4a2a14'; g.lineWidth=8; g.beginPath(); g.moveTo(-132,-250); g.quadraticCurveTo(0,-234,132,-250); g.stroke();       // the yard
-      g.strokeStyle='rgba(30,16,8,.85)'; g.lineWidth=2; g.beginPath(); g.moveTo(0,-268); g.lineTo(-200,-92); g.moveTo(0,-268); g.lineTo(208,-96); g.moveTo(0,-268); g.lineTo(-104,-112); g.moveTo(0,-268); g.lineTo(104,-112); g.stroke();   // stays
-      g.restore();
-      g.save(); g.translate(930,822); g.scale(1.3,1.3);
-      // the near side of the hull
-      g.beginPath(); for(let x=-218;x<=218;x+=6) g.lineTo(x,GU(x)); for(let x=218;x>=-218;x-=6) g.lineTo(x,BT(x)); g.closePath();
-      const hg=g.createLinearGradient(0,-40,0,18); hg.addColorStop(0,'#7a4a24'); hg.addColorStop(.5,'#4a2a16'); hg.addColorStop(1,'#26140a'); g.fillStyle=hg; g.fill(); g.strokeStyle='#150a05'; g.lineWidth=3.5; g.stroke();
-      g.save(); g.clip(); for(let k=1;k<=3;k++){ g.strokeStyle=k%2?'rgba(255,200,140,.28)':'rgba(10,4,2,.55)'; g.lineWidth=2; g.beginPath(); for(let x=-218;x<=218;x+=6){ const y=GU(x)+(BT(x)-GU(x))*k/4; if(x==-218) g.moveTo(x,y); else g.lineTo(x,y); } g.stroke(); }
-      g.strokeStyle='rgba(10,4,2,.4)'; g.lineWidth=1.5; for(let x=-200;x<=200;x+=34){ g.beginPath(); g.moveTo(x,GU(x)); g.lineTo(x+4,BT(x)); g.stroke(); } g.restore();       // planks and rivet lines
-      g.strokeStyle='#c8964a'; g.lineWidth=5; g.beginPath(); for(let x=-218;x<=218;x+=6){ if(x==-218) g.moveTo(x,GU(x)); else g.lineTo(x,GU(x)); } g.stroke();       // the gunwale rail
-      // the carved dragon head on the prow and the curled tail on the stern
-      g.fillStyle='#5a331a'; g.strokeStyle='#150a05'; g.lineWidth=3;
-      g.beginPath(); g.moveTo(200,GU(200)); g.quadraticCurveTo(236,-100,232,-150); g.lineTo(246,-176); g.quadraticCurveTo(262,-182,276,-168); g.lineTo(262,-158); g.lineTo(278,-150); g.lineTo(240,-140); g.quadraticCurveTo(250,-100,222,GU(220)+8); g.closePath(); g.fill(); g.stroke();
-      g.fillStyle='#e8c25a'; g.beginPath(); g.arc(250,-170,3.4,0,7); g.fill(); g.fillStyle='#fff'; g.beginPath(); g.moveTo(268,-158); g.lineTo(272,-150); g.lineTo(262,-155); g.fill();
-      g.strokeStyle='#5a331a'; g.lineWidth=9; g.beginPath(); g.moveTo(-205,GU(-205)); g.quadraticCurveTo(-246,-92,-232,-140); g.quadraticCurveTo(-222,-166,-240,-170); g.stroke(); g.strokeStyle='#150a05'; g.lineWidth=2; g.beginPath(); g.moveTo(-210,GU(-205)); g.quadraticCurveTo(-250,-92,-236,-140); g.stroke();
-      // round shields along the rail
-      for(let i=0;i<9;i++){ const x=-140+i*35, y=GU(x)+13; g.fillStyle=['#b3243b','#e8c25a','#f1e2bf','#2a5a9a'][i%4]; g.strokeStyle='#150a05'; g.lineWidth=2.4; g.beginPath(); g.arc(x,y,12.5,0,7); g.fill(); g.stroke();
-        g.strokeStyle='rgba(20,8,4,.55)'; g.lineWidth=1.6; g.beginPath(); g.moveTo(x-10,y); g.lineTo(x+10,y); g.moveTo(x,y-10); g.lineTo(x,y+10); g.stroke(); g.fillStyle='#bfc4cc'; g.beginPath(); g.arc(x,y,3.4,0,7); g.fill(); }
-      // oars dipping into the water
-      for(let i=0;i<5;i++){ const x=-100+i*52, y=GU(x)+36; g.strokeStyle='#8a5a30'; g.lineWidth=4; g.beginPath(); g.moveTo(x,y); g.lineTo(x-34,y+40); g.stroke(); g.fillStyle='#a8743c'; g.beginPath(); g.ellipse(x-38,y+46,4,10,0.7,0,7); g.fill(); }
-      // foam where the hull meets the water
-      g.strokeStyle='rgba(255,245,230,.8)'; g.lineWidth=3; g.beginPath(); for(let x=-190;x<=190;x+=10){ const y=BT(x)+3+Math.sin(x*0.09)*2; if(x==-190) g.moveTo(x,y); else g.lineTo(x,y); } g.stroke();
-      g.strokeStyle='rgba(255,245,230,.45)'; g.lineWidth=2; g.beginPath(); g.moveTo(-250,24); g.lineTo(-150,24); g.moveTo(160,26); g.lineTo(280,24); g.stroke();
-      g.restore();
-      { const p=HA; p.x=0; p.angle=-0.55; p.input.angle=-0.55; p.lastShot=performance.now()/1000-0.30; g.save(); g.translate(1040,782); g.scale(2.9,2.9); drawStickman(p); g.restore(); }       // Harald on his ship, axe raised at the dragon
-      // the fire-light of the dragon on the water and a little spray
-      g.save(); g.globalCompositeOperation='lighter'; sd=5; for(let i=0;i<40;i++){ const x=600+rnd()*700, y=420+rnd()*260, r=1+rnd()*2; g.fillStyle='rgba(255,'+(140+Math.floor(rnd()*100))+',70,'+(0.3+rnd()*0.4)+')'; g.beginPath(); g.arc(x,y,r,0,7); g.fill(); } g.restore();
-      // the heroes, small: 용살자 on the cliff, 하랄드 on the deck of his own ship, both looking at the dragon
-      // a boulder at the cliff edge; 용살자 steps up on it with one knee raised and the front foot on the rock
-      g.fillStyle='#2a1a3e'; g.strokeStyle='#120a20'; g.lineWidth=3; g.beginPath(); g.moveTo(352,574); g.lineTo(358,548); g.lineTo(384,528); g.lineTo(424,526); g.lineTo(452,546); g.lineTo(470,590); g.lineTo(476,626); g.lineTo(440,606); g.lineTo(396,574); g.closePath(); g.fill(); g.stroke();
-      g.fillStyle='rgba(255,170,130,.28)'; g.beginPath(); g.moveTo(384,528); g.lineTo(424,526); g.lineTo(452,546); g.lineTo(440,548); g.lineTo(410,534); g.closePath(); g.fill();
-      g.fillStyle='rgba(8,4,20,.4)'; g.beginPath(); g.moveTo(358,548); g.lineTo(384,528); g.lineTo(392,574); g.lineTo(352,574); g.closePath(); g.fill();
-      { const k=2.9, p=DS, FB=[338,566], FF=[392,527], L=23*k, S=14*k, hip=[FB[0]+8, FB[1]-L*0.88], O=[hip[0], hip[1]+22*k], toL=P=>[(P[0]-O[0])/k,(P[1]-O[1])/k];
-        const hx=FF[0]-hip[0], hy=FF[1]-hip[1], d=Math.hypot(hx,hy), hh=Math.sqrt(Math.max(4,S*S-d*d/4));
-        let kx=-hy/d, ky=hx/d; if(kx<0){ kx=-kx; ky=-ky; }                          // the knee points forward and up
-        const knee=[hip[0]+hx/2+kx*hh, hip[1]+hy/2+ky*hh];
-        const lf=toL(FF), lk=toL(knee), rf=toL(FB), HEADCY=-52, HEADR=9, SH=-42, col=p.color||'#4db8ff';
-        g.save(); g.translate(O[0],O[1]); g.scale(k,k); g.lineCap='round'; g.lineJoin='round'; g.strokeStyle=col; g.fillStyle=col; g.lineWidth=5; g.shadowColor=col; g.shadowBlur=6;
-        g.beginPath(); g.moveTo(0,-22); g.lineTo(lk[0],lk[1]); g.lineTo(lf[0],lf[1]); g.stroke(); g.beginPath(); g.moveTo(0,-22); g.lineTo(rf[0],rf[1]); g.stroke();
-        g.fillStyle='#e8c25a'; for(const f of [lf,rf]){ g.beginPath(); g.ellipse(f[0],f[1],6,3.5,0,0,7); g.fill(); } g.fillStyle=col;
-        g.beginPath(); g.moveTo(0,-22); g.lineTo(0,SH); g.stroke(); g.beginPath(); g.arc(0,HEADCY,HEADR,0,7); g.fill();
-        try{ drawWeaponPersona(g,'dragonslayer',0,HEADCY,HEADR,SH,null,null); }catch(e){}
-        const ar=Math.PI/4, hxL=24*Math.cos(-ar), hyL=SH+6+24*Math.sin(-ar);
-        g.beginPath(); g.moveTo(0,SH+6); g.lineTo(hxL,hyL); g.stroke();                                   // sword arm: 45 degrees up, forward
-        g.beginPath(); g.moveTo(0,SH+6); g.lineTo(-24*Math.cos(ar),SH+6+24*Math.sin(ar)); g.stroke();   // the other arm: 45 degrees down, back
-        const sw=-Math.PI/2+0.26;
-        try{ drawHeldWeapon(g,'dragonslayer',Math.cos(sw),Math.sin(sw),hxL,hyL,0,null); }catch(e){}
-        g.restore(); }
-      g.restore();
-      const vg=g.createRadialGradient(W/2,H*0.55,Math.min(W,H)*0.4,W/2,H*0.55,Math.max(W,H)*0.8); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,0.5)'); g.fillStyle=vg; g.fillRect(0,0,W,H);
-    }catch(e){ broken=true; console.error('[intro]', e); }
-    finally{ ctx=saved; }
-  }
-  function frame(){
-    if(broken || !document.body.contains(el) || el.classList.contains('out')){ try{ cv.remove(); }catch(e){} return; }
-    const W=el.clientWidth, H=el.clientHeight, dpr=Math.min(2, window.devicePixelRatio||1);
-    if(W!==lw || H!==lh){ lw=W; lh=H; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); draw(W,H); }
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
 }
 setTimeout(()=>{ try{ introCanvasStart(); }catch(e){ console.error('[intro]', e); } }, 0);
 
@@ -12513,6 +12385,8 @@ function onClientData(data, mode, code){
   else if(data.t==='weaponReveal'){ showWeaponReveal(data.list, data.endsAt); }
   else if(data.t==='begin'){ started=true; noteMapPlayed(); finalizeGameplayStart(data.matchTimerEndsAt); } // THE root cause of the long-standing survival black-screen reports: a client only ever set started=true upon receiving 'weaponPhase', but noWeapon modes (hotpotato/survival/parkour) never send that message at all - so on any CLIENT (never the host, which is why host-side testing never caught it), started stayed false forever and render()'s "if(!started||!MAP) return" permanently blacked out the canvas, with the HUD's static "1" placeholder never getting overwritten. No exception was ever thrown, which is also why no error banner or diagnostic line ever caught it.
   else if(data.t==='state'){ netStateAt=performance.now();
+    if(!Array.isArray(data.players)) return;
+    data.players=data.players.filter(sp=>sp && typeof sp.id==='string' && !BAD_KEY_RE.test(sp.id));
     { const lf=(netLastFull=netLastFull||{}); data.players=data.players.map(sp=>{ const m=Object.assign(lf[sp.id]||{}, sp); lf[sp.id]=m; return Object.assign({}, m); }); for(const id in lf) if(!data.players.some(sp=>sp.id===id)) delete lf[id]; }      // (the host sends only what changed: put the full player back together)
     if(!isHost) rpRecAdd(data);
     lastStateReceivedAt=performance.now(); // feeds the staleness watchdog below - a client that stops receiving these needs to know, instead of silently sitting on stale/default data forever
@@ -25519,7 +25393,7 @@ function renderScoreboard(){
       const hpFrac=clamp((p.hp||0)/maxHpFor(p),0,1);
       const r=abilityRemains(p);
       const dot=(remain,cls)=>'<span class="enemyDot'+(remain<=0.05?' '+cls:'')+'"></span>';
-      return '<tr><td style="color:'+p.color+'">'+p.name+(p.alive?'':' 💀')+'</td><td>'+(p.kills||0)+'</td><td>'+(p.deaths||0)+'</td>'+
+      return '<tr><td style="color:'+(/^#[0-9a-fA-F]{3,8}$/.test(String(p.color))?p.color:'#ffffff')+'">'+escapeHtmlText(p.name)+(p.alive?'':' 💀')+'</td><td>'+(p.kills||0)+'</td><td>'+(p.deaths||0)+'</td>'+
         '<td class="sbHp"><span class="sbHpBar"><span class="sbHpFill" style="width:'+(hpFrac*100)+'%;"></span></span></td>'+
         '<td><span class="sbDots">'+dot(r.dash,'ready-dash')+dot(r.tp,'ready-tp')+dot(r.ult,'ready-ult')+'</span></td></tr>';
     }).join('');
