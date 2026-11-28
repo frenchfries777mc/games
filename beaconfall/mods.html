@@ -147,13 +147,32 @@ async function load(){
     if(window.FFAuth&&FFAuth.ready)await FFAuth.ready;
     var c=sb();if(!c){SERVER='off';draw();return;}
     try{var u=FFAuth.user();ME=u&&u.id||null;}catch(e){}
-    var r=await c.from('beaconfall_mods').select('*').order('created_at',{ascending:false}).limit(500);
+    var r=await c.from('beaconfall_mods').select('id,kind,name,descr,cat,author_id,author_name,created_at,ver,updated_at,logo:data->logo,api:data->>api').order('created_at',{ascending:false}).limit(500);
     if(r.error){SERVER='off';draw();return;}
-    LIST=r.data||[];SERVER='ok';
+    LIST=(r.data||[]).map(function(m){var l=m.logo,a=m.api;delete m.logo;delete m.api;m.data={logo:l,api:a};m.lite=true;return m;});SERVER='ok';
+    setTimeout(hydrate,50);
   }catch(e){SERVER='off';}
   await loadCounts();
   draw();
 }
+/* 목록은 data 없이 먼저 보여주고, 미리보기용 data는 20개씩 뒤에서 받아와요 (한 번에 500개 data를 받느라 멈추지 않게) */
+async function fetchData(ids){
+  var c=sb();if(!c||!ids.length)return false;
+  var r=await c.from('beaconfall_mods').select('id,data').in('id',ids);
+  if(r.error||!r.data)return false;
+  r.data.forEach(function(row){var m=LIST.filter(function(x){return x.id===row.id;})[0];if(m){m.data=row.data;m.lite=false;}});
+  return true;
+}
+async function hydrate(){
+  try{
+    var ids=LIST.filter(function(m){return m.lite;}).map(function(m){return m.id;});
+    for(var i=0;i<ids.length;i+=20){
+      if(!(await fetchData(ids.slice(i,i+20))))break;
+      if((i/20)%5===4||i+20>=ids.length)draw();
+    }
+  }catch(e){}
+}
+async function needData(m){if(!m||!m.lite)return true;var ok=await fetchData([m.id]);return ok&&!m.lite;}
 async function loadCounts(){
   try{var c=sb();if(!c)return;var r=await c.from('beaconfall_mod_counts').select('mod_id,applies').limit(2000);if(r.error||!r.data)return;var o={};r.data.forEach(function(x){o[x.mod_id]=x.applies|0;});COUNTS=o;}catch(e){}
 }
@@ -184,7 +203,7 @@ var EDIT=null;
 function mopen(t,h){$('mt2').textContent=t;$('mb').innerHTML=h;mmsg('');$('mdl').classList.add('on');}
 function mmsg(s,err){var m=$('mm');m.textContent=s||'';m.className='msg'+(err?' err':'');}
 $('mx').addEventListener('click',function(){$('mdl').classList.remove('on');});
-function replaceMod(r){
+function replaceMod(r){r.lite=false;
   LIST=LIST.map(function(x){return x.id===r.id?r:x;});
   var o=getOn();if(o[r.id]){o[r.id]={kind:r.kind,name:r.name,descr:r.descr||'',cat:r.cat||'',author_name:r.author_name||'',data:r.data};setOn(o);}
 }
@@ -279,7 +298,7 @@ document.addEventListener('click',function(e){
   if(t.dataset.ds){SORT=t.dataset.ds;closeDD();draw();return;}
   if(t.id==='ddkb'||t.id==='ddsb'){var dd=t.parentNode,was=dd.classList.contains('open');closeDD();if(!was)dd.classList.add('open');return;}
   if(t.dataset.c!==undefined&&t.parentNode.id==='cats'){CAT=t.dataset.c;draw();return;}
-  if(t.dataset.on){var m=find(t.dataset.on);if(!m)return;var o=getOn();o[m.id]={kind:m.kind,name:m.name,descr:m.descr||'',cat:m.cat||'',author_name:m.author_name||'',data:m.data};setOn(o);countApply(m.id);draw();return;}
+  if(t.dataset.on){var m=find(t.dataset.on);if(!m)return;var doOn=function(){var o=getOn();o[m.id]={kind:m.kind,name:m.name,descr:m.descr||'',cat:m.cat||'',author_name:m.author_name||'',data:m.data};setOn(o);countApply(m.id);draw();};if(m.lite){needData(m).then(function(ok){if(ok)doOn();});return;}doOn();return;}
   if(t.dataset.off){var o2=getOn();delete o2[t.dataset.off];setOn(o2);draw();return;}
   if(t.dataset.mn){var dd=t.parentNode,was=dd.classList.contains('open');closeDD();if(!was)dd.classList.add('open');return;}
   if(t.dataset.ma){closeDD();menuAct(t.dataset.ma,t.dataset.id);return;}
@@ -863,6 +882,7 @@ function check(kind,d){
 }
 $('us').addEventListener('click',async function(){
   var name=$('un').value.trim(),descr=$('ud').value.trim(),cat=$('uc').value;
+  if(!FD&&EDIT&&EDIT.lite){if(!(await needData(EDIT))){umsg('모드 내용을 받지 못했어요. 잠시 뒤 다시 눌러 주세요.',1);return;}}
   if(!FD&&EDIT){if(!ULOGO){umsg('폴더나 로고를 골라 주세요.',1);return;}FD={kind:EDIT.kind,data:JSON.parse(JSON.stringify(EDIT.data||{}))};}
   if(!FD){umsg('먼저 폴더를 골라 주세요.',1);return;}
   var kind=FD.kind,d=FD.data;
