@@ -1,3 +1,6 @@
+## Dummy Party b110 (2026-11-28)
+- 번역 사전 추가: "프로필 보기" (5개 언어 완료) | 사이트 문구(한국어만): 패치노트 b110
+
 ## 게임 저장 계정 보관 (2026-11-26)
 - Dummy Party b109 · Vowkeep b82 · Gatecrash b43 · Tumble Crown b320 · Beaconfall b222 · Crown Envoy 새 빌드: 번역할 새 게임 문구 없음 | 사이트 문구(한국어만): 패치노트 "게임 저장이 계정에 보관돼요"
 

@@ -651,6 +651,7 @@
     /* 빌드 84 추가분 */
     "내 캐릭터": ["My character", "Mi personaje", "Mon personnage", "Meine Figur", "マイキャラクター"],
     /* 빌드 79 추가분 */
+    "프로필 보기": ["View profile", "Ver perfil", "Voir le profil", "Profil ansehen", "プロフィールを見る"],
     "내 프로필 카드": ["My profile card", "Mi tarjeta de perfil", "Ma carte de profil", "Meine Profilkarte", "マイプロフィールカード"],
     /* 빌드 77 추가분 */
     '방귀쟁이': ['Farty', 'Pedorrete', 'Pétomane', 'Pupser', 'おならマン'],
@@ -1492,7 +1493,7 @@
   function el(e) {
     if (e.nodeType === 3) { txtNode(e); return; }
     if (e.nodeType !== 1 || e.tagName === 'SCRIPT' || e.tagName === 'STYLE') return;
-    for (var i = 0; i < ATTR.length; i++) { var v = e.getAttribute(ATTR[i]); if (v && HAN.test(v)) e.setAttribute(ATTR[i], T(v)); }
+    for (var i = 0; i < ATTR.length; i++) { var v = e.getAttribute(ATTR[i]); if (v && HAN.test(v)) { var tv = T(v); if (tv !== v) e.setAttribute(ATTR[i], tv); } }
     for (var c = e.firstChild; c; c = c.nextSibling) el(c);
   }
   new MutationObserver(function (ms) {
@@ -1800,7 +1801,9 @@ body.playing #emoBar{display:flex}
    <div class="row"><input id="codeIn" maxlength="5" placeholder="방 코드" autocomplete="off"><button class="pb dark" id="joinBtn" style="flex:0 0 auto">들어가기</button></div>
    <div class="msg" id="homeMsg"></div>
   </aside>
-  <template id="patchnotes"><details class="notes" open><summary>패치노트 · v0.1 (b108)</summary>
+  <template id="patchnotes"><details class="notes" open><summary>패치노트 · v0.1 (b110)</summary>
+   <b>2026-11-28 · v0.1 · b110 · 안정성 정리</b>
+   <ul><li>한국어가 아닌 언어로 접속자 목록·친구 초대를 열면 화면이 멈추던 것을 고쳤어요</li><li>판에서 빠져 있던 병맛 미로·체스 대난투·병맛 우노의 코드를 완전히 정리해서 게임이 더 가볍게 열려요</li><li>?ps= 주소로 아무 서버나 연결되던 것을 허용된 서버만 되게 막았어요</li></ul>
    <b>2026-11-22 · v0.1 · b108 · 화면 크기 맞춤</b>
    <ul><li>폰·태블릿·노트북·큰 모니터 크기에서 글자가 두 줄로 꺾이거나 서로 겹치던 곳을 고쳤어요: 대기실 점프·던지기 버튼, 미니게임 고르기·연습장 목록의 긴 이름</li><li>가로로 낮은 화면(노트북 창을 줄였을 때 등)에서 메인 화면 오른쪽 메뉴가 위아래로 잘려 못 누르던 것을 스크롤로 내려서 누를 수 있게 했어요</li><li>화면 폭이 1000px 안팎일 때 제목이 오른쪽 메뉴에 가려지던 것을 고쳤어요</li></ul>
    <b>2026-11-22 · v0.1 · b107 · 봇 균형</b>
@@ -2070,7 +2073,7 @@ body.playing #emoBar{display:flex}
    좌표: 모든 미니게임은 960x540 논리 화면(W,H)에 그린다. 화면 크기에 맞춰 자동으로 늘리고 줄인다.
    미니게임 등록: regMG({...}) — 형식은 아래 MG 설명 참고. */
 var W = 960, H = 540;
-var DP = { MG: {}, LIST: [], RETIRED: ['maze', 'chess', 'uno'] };   // RETIRED: 판에서 뺀 미니게임 (코드는 남겨 둬요)
+var DP = { MG: {}, LIST: [], RETIRED: [] };
 var COLORS = ['#ff5a5a', '#4aa3ff', '#ffd23f', '#5ad17a', '#c77dff', '#ff9f43', '#3ee0c4', '#ff7ac8'];
 var CNAMES = ['빨강', '파랑', '노랑', '초록', '보라', '주황', '민트', '분홍'];
 
@@ -3024,326 +3027,7 @@ regMG({
   }
 });
 
-/* ===== 미니게임 B: 미로 찾기, 체스, 폭탄 돌리기 ===== */
-
-/* ---------- 4. 미로 찾기 (병맛 아이템) ---------- */
-(function () {
-  var C = 17, R = 9, CS = 54, OX = 21, OY = 48, N = 1, E = 2, S = 4, Wd = 8;
-  var DX = { 1: 0, 2: 1, 4: 0, 8: -1 }, DY = { 1: -1, 2: 0, 4: 1, 8: 0 }, OPP = { 1: 4, 2: 8, 4: 1, 8: 2 };
-  var GC = 8, GR = 4;
-  var ITEMS = [
-    { k: 'tp', n: '순간이동 양말', c: '#8fd3ff' }, { k: 'inv', n: '거꾸로 장화', c: '#ff9ad5' }, { k: 'ban', n: '미끄러운 바나나', c: '#ffd23f' },
-    { k: 'rocket', n: '로켓 슬리퍼', c: '#ff7a59' }, { k: 'whistle', n: '경찰 호루라기', c: '#9ad8ff' }, { k: 'tax', n: '세금 고지서', c: '#b8c0a8' },
-    { k: 'spoon', n: '벽 뚫는 숟가락', c: '#d7d7e0' }, { k: 'sock', n: '구멍 난 양말 한 짝', c: '#c9a0dc' }, { k: 'swap', n: '수상한 열쇠', c: '#c8a24a' }
-  ];
-  function build(rng) {
-    var m = []; for (var i = 0; i < C * R; i++) m.push(0);
-    var seen = {}, st = [[rng.int(C), rng.int(R)]]; seen[st[0][0] + ',' + st[0][1]] = 1;
-    while (st.length) {
-      var cur = st[st.length - 1], opts = [];
-      [N, E, S, Wd].forEach(function (d) { var nx = cur[0] + DX[d], ny = cur[1] + DY[d]; if (nx >= 0 && ny >= 0 && nx < C && ny < R && !seen[nx + ',' + ny]) opts.push(d); });
-      if (!opts.length) { st.pop(); continue; }
-      var d = rng.pick(opts), nx = cur[0] + DX[d], ny = cur[1] + DY[d];
-      m[cur[1] * C + cur[0]] |= d; m[ny * C + nx] |= OPP[d]; seen[nx + ',' + ny] = 1; st.push([nx, ny]);
-    }
-    for (var k = 0; k < 16; k++) { var x = rng.int(C - 1), y = rng.int(R - 1), d2 = rng() < 0.5 ? E : S; m[y * C + x] |= d2; m[(y + DY[d2]) * C + x + DX[d2]] |= OPP[d2]; }
-    return m;
-  }
-  function rects(m) {
-    var out = [], t = 3;
-    for (var y = 0; y <= R; y++) for (var x = 0; x < C; x++) { var open = y > 0 && y < R && (m[y * C + x] & N); if (!open) out.push([OX + x * CS - t, OY + y * CS - t, CS + 2 * t, 2 * t]); }
-    for (var x2 = 0; x2 <= C; x2++) for (var y2 = 0; y2 < R; y2++) { var open2 = x2 > 0 && x2 < C && (m[y2 * C + x2] & Wd); if (!open2) out.push([OX + x2 * CS - t, OY + y2 * CS - t, 2 * t, CS + 2 * t]); }
-    return out;
-  }
-  function hitRect(x, y, r, rs) {
-    for (var i = 0; i < rs.length; i++) { var q = rs[i], cx = clamp(x, q[0], q[0] + q[2]), cy = clamp(y, q[1], q[1] + q[3]); if ((x - cx) * (x - cx) + (y - cy) * (y - cy) < r * r) return true; }
-    return false;
-  }
-  function bfs(m) {
-    var dm = []; for (var i = 0; i < C * R; i++) dm.push(9999);
-    var q = [[GC, GR]]; dm[GR * C + GC] = 0;
-    for (var h = 0; h < q.length; h++) { var c = q[h]; [N, E, S, Wd].forEach(function (d) { if (m[c[1] * C + c[0]] & d) { var nx = c[0] + DX[d], ny = c[1] + DY[d]; if (dm[ny * C + nx] > dm[c[1] * C + c[0]] + 1) { dm[ny * C + nx] = dm[c[1] * C + c[0]] + 1; q.push([nx, ny]); } } }); }
-    return dm;
-  }
-  function pickStarts(edge, dm, n, rng) {
-    var cand = edge.slice(0, Math.max(14, n * 4)), best = null, bs = 1e9;
-    for (var j = 0; j < cand.length; j++) {
-      var pick = [];
-      for (var k = j; k < cand.length && pick.length < n; k++) if (pick.every(function (q) { return Math.abs(q[0] - cand[k][0]) + Math.abs(q[1] - cand[k][1]) >= 3; })) pick.push(cand[k]);
-      if (pick.length < n) continue;
-      var lo = 1e9, hi = 0; pick.forEach(function (q) { var d = dm[q[1] * C + q[0]]; lo = Math.min(lo, d); hi = Math.max(hi, d); });
-      if (hi - lo < bs) { bs = hi - lo; best = pick; }
-    }
-    if (!best) best = cand.slice(0, n);
-    return rng.shuffle(best.slice());
-  }
-  function cellC(cx, cy) { return { x: OX + cx * CS + CS / 2, y: OY + cy * CS + CS / 2 }; }
-  DP.K = DP.K || {}; DP.K.maze = { C: C, R: R, CS: CS, OX: OX, OY: OY, GC: GC, GR: GR, ITEMS: ITEMS, N: N, Wd: Wd, cellC: cellC };
-  regMG({
-    id: 'maze', name: '병맛 미로', time: 80,
-    desc: '미로 한가운데에 먼저 도착해요. 곳곳에 이상한 물건이 떨어져 있어요.',
-    how: '물건은 밟으면 바로 써져요. 좋은 것도 나쁜 것도, 쓸데없는 것도 있어요.',
-    keys: { a: null, b: null }, touch: true,
-    init: function (ps, rng) {
-      var m = build(rng), pl = {}, used = {};
-      var dmap = bfs(m), edge = []; for (var x = 0; x < C; x++) { edge.push([x, 0]); edge.push([x, R - 1]); } for (var y = 1; y < R - 1; y++) { edge.push([0, y]); edge.push([C - 1, y]); }
-      rng.shuffle(edge); edge.sort(function (a, b) { return dmap[b[1] * C + b[0]] - dmap[a[1] * C + a[0]]; }); edge = edge.slice(0, 14);
-      // 출발 칸은 가운데까지 거리가 비슷한 것끼리 고르고(서로 3칸 이상 떨어지게), 누가 어디서 시작할지는 무작위로 정해요 (첫 사람만 가장 먼 곳에서 시작하던 문제)
-      var starts = pickStarts(edge, dmap, ps.length, rng);
-      ps.forEach(function (p, i) { var e = starts[i]; var c = cellC(e[0], e[1]); pl[p.id] = { x: c.x, y: c.y, face: 1, walk: 0, mvv: 0, inv: 0, fast: 0, ghost: 0, stun: 0, fin: false, msg: '' }; });
-      var items = [];
-      for (var k = 0; k < 15; k++) { var cx = rng.int(C), cy = rng.int(R); if (Math.abs(cx - GC) + Math.abs(cy - GR) < 2) continue; var c2 = cellC(cx, cy); items.push({ x: c2.x, y: c2.y, k: rng.int(ITEMS.length) }); }
-      return { t: 0, m: m, rs: rects(m), dm: bfs(m), pl: pl, ids: ps.map(function (p) { return p.id; }), items: items, fin: [], tl: [] };
-    },
-    step: function (s, inp, dt, rng) {
-      s.t += dt; s.tl = s.tl.filter(function (a) { a.t += dt; return a.t < 2.6; });
-      s.ids.forEach(function (id) {
-        var p = s.pl[id], i = inp[id]; if (p.fin) return;
-        ['inv', 'fast', 'ghost', 'stun'].forEach(function (k) { p[k] = Math.max(0, p[k] - dt); });
-        var mx = i.mx, my = i.my; if (p.inv > 0) { mx = -mx; my = -my; }
-        var sp = (p.fast > 0 ? 210 : 125) * (p.stun > 0 ? 0 : 1);
-        var nx = p.x + mx * sp * dt, ny = p.y + my * sp * dt;
-        if (p.ghost > 0 || !hitRect(nx, p.y, 8, s.rs)) p.x = nx;
-        if (p.ghost > 0 || !hitRect(p.x, ny, 8, s.rs)) p.y = ny;
-        // 모서리에서 막히면 열린 쪽으로 살짝 밀어 줘요
-        if (p.ghost <= 0 && sp > 0 && (nx !== p.x || ny !== p.y)) {
-          var nudge = 70 * dt;
-          if (Math.abs(mx) > 0.3 && Math.abs(my) < 0.3 && p.y === ny) { var cyy = cellC(0, clamp(Math.floor((p.y - OY) / CS), 0, R - 1)).y; if (!hitRect(p.x + Math.sign(mx) * 3, p.y + Math.sign(cyy - p.y) * nudge, 8, s.rs)) p.y += Math.sign(cyy - p.y) * Math.min(nudge, Math.abs(cyy - p.y)); }
-          else if (Math.abs(my) > 0.3 && Math.abs(mx) < 0.3 && p.x === nx) { var cxx = cellC(clamp(Math.floor((p.x - OX) / CS), 0, C - 1), 0).x; if (!hitRect(p.x + Math.sign(cxx - p.x) * nudge, p.y + Math.sign(my) * 3, 8, s.rs)) p.x += Math.sign(cxx - p.x) * Math.min(nudge, Math.abs(cxx - p.x)); }
-        }
-        p.x = clamp(p.x, OX + 8, OX + C * CS - 8); p.y = clamp(p.y, OY + 8, OY + R * CS - 8);
-        // 유령 효과가 끝났을 때 벽 속이면 가장 가까운 빈 칸 가운데로 빼 줘요 (벽에 끼는 문제 방지)
-        if (p.ghost <= 0 && hitRect(p.x, p.y, 8, s.rs)) {
-          var gx = clamp(Math.floor((p.x - OX) / CS), 0, C - 1), gy = clamp(Math.floor((p.y - OY) / CS), 0, R - 1), cc2 = cellC(gx, gy);
-          p.x += (cc2.x - p.x) * Math.min(1, dt * 14); p.y += (cc2.y - p.y) * Math.min(1, dt * 14);
-        }
-        if (Math.abs(mx) > 0.1) p.face = mx > 0 ? 1 : -1;
-        animP(p, dt, sp > 0 && len(mx, my) > 0.1);
-        for (var k = s.items.length - 1; k >= 0; k--) {
-          var it = s.items[k]; if (dist(p.x, p.y, it.x, it.y) > 18) continue;
-          s.items.splice(k, 1); var d = ITEMS[it.k], say = d.n;
-          if (d.k === 'tp') { var c = cellC(rng.int(C), rng.int(R)); p.x = c.x; p.y = c.y; fx(s, 'boing', p.x, p.y); }
-          else if (d.k === 'inv') { p.inv = 5; fx(s, 'fart', p.x, p.y - 20, id); }
-          else if (d.k === 'ban') { p.stun = 1.5; fx(s, 'squeak', p.x, p.y - 20); }
-          else if (d.k === 'rocket') { p.fast = 4; fx(s, 'boom', p.x, p.y); }
-          else if (d.k === 'whistle') { s.ids.forEach(function (o) { if (o !== id) s.pl[o].stun = Math.max(s.pl[o].stun, 1.6); }); fx(s, 'beep', p.x, p.y - 20); }
-          else if (d.k === 'tax') { p.stun = 2.5; fx(s, 'hit', p.x, p.y - 20); }
-          else if (d.k === 'spoon') { p.ghost = 4; fx(s, 'coin', p.x, p.y - 20); }
-          else if (d.k === 'swap') { var oth = s.ids.filter(function (o) { return o !== id && !s.pl[o].fin; }); if (oth.length) { var q = s.pl[rng.pick(oth)], tx = p.x, ty = p.y; p.x = q.x; p.y = q.y; q.x = tx; q.y = ty; fx(s, 'boing', q.x, q.y); } fx(s, 'boing', p.x, p.y); }
-          else { fx(s, 'pop', p.x, p.y - 20); }
-          s.tl.push({ id: id, t: 0, k: d.k });
-        }
-        var g = cellC(GC, GR); if (dist(p.x, p.y, g.x, g.y) < 22) { p.fin = true; s.fin.push(id); fx(s, 'coin', p.x, p.y - 30); }
-      });
-    },
-    bot: function (s, id, rng) {
-      var p = s.pl[id], r = { mx: 0, my: 0, a: false, ap: false, b: false, bp: false, acts: [] };
-      var cx = clamp(Math.floor((p.x - OX) / CS), 0, C - 1), cy = clamp(Math.floor((p.y - OY) / CS), 0, R - 1), cur = s.dm[cy * C + cx], best = null, bd = cur;
-      [N, E, S, Wd].forEach(function (d) { if (s.m[cy * C + cx] & d) { var nx = cx + DX[d], ny = cy + DY[d], v = s.dm[ny * C + nx]; if (v < bd) { bd = v; best = [nx, ny]; } } });
-      if (!best) best = [GC, GR];
-      var c = cellC(best[0], best[1]), m = botToward(p.x, p.y, c.x, c.y); r.mx = m.mx; r.my = m.my;
-      if (p.inv > 0) { r.mx = -r.mx; r.my = -r.my; }
-      return r;
-    },
-    snap: function (s) { return { t: s.t, m: s.m, pl: cl(s.pl), ids: s.ids, items: s.items, tl: s.tl, _fx: [] }; },
-    draw: function (ctx, s, v) {
-      bgFloor(ctx, '#2c3a2e', '#1f2a22');
-      ctx.fillStyle = '#d9e8c4'; ctx.fillRect(OX, OY, C * CS, R * CS);
-      for (var y = 0; y < R; y++) for (var x = 0; x < C; x++) if ((x + y) % 2) { ctx.fillStyle = 'rgba(0,0,0,.04)'; ctx.fillRect(OX + x * CS, OY + y * CS, CS, CS); }
-      // 도착점
-      var g = cellC(GC, GR); ctx.fillStyle = 'rgba(255,210,63,.5)'; ctx.fillRect(OX + GC * CS, OY + GR * CS, CS, CS);
-      ctx.save(); ctx.translate(g.x, g.y); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.moveTo(-14, 10); ctx.lineTo(-16, -8); ctx.lineTo(-7, 0); ctx.lineTo(0, -14); ctx.lineTo(7, 0); ctx.lineTo(16, -8); ctx.lineTo(14, 10); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#a07a00'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
-      // 벽
-      ctx.strokeStyle = '#4a3a2a'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath();
-      for (var yy = 0; yy <= R; yy++) for (var xx = 0; xx < C; xx++) { var open = yy > 0 && yy < R && (s.m[yy * C + xx] & N); if (!open) { ctx.moveTo(OX + xx * CS, OY + yy * CS); ctx.lineTo(OX + (xx + 1) * CS, OY + yy * CS); } }
-      for (var x2 = 0; x2 <= C; x2++) for (var y2 = 0; y2 < R; y2++) { var open2 = x2 > 0 && x2 < C && (s.m[y2 * C + x2] & Wd); if (!open2) { ctx.moveTo(OX + x2 * CS, OY + y2 * CS); ctx.lineTo(OX + x2 * CS, OY + (y2 + 1) * CS); } }
-      ctx.stroke();
-      s.items.forEach(function (it) { var d = ITEMS[it.k], bob = Math.sin(v.t * 4 + it.x) * 2; ctx.fillStyle = d.c; ctx.beginPath(); ctx.arc(it.x, it.y + bob, 9, 0, 6.283); ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.4)'; ctx.lineWidth = 2; ctx.stroke(); txt(ctx, '?', it.x, it.y + bob, { size: 12, c: '#2b2117', stroke: false }); });
-      s.ids.slice().sort(function (a, b) { return s.pl[a].y - s.pl[b].y; }).forEach(function (id) {
-        var p = s.pl[id]; if (p.fin) return;
-        dummyOf(ctx, p, v, id, { s: 0.62, alpha: p.ghost > 0 ? 0.55 : 1, dizzy: p.stun > 0.3 || p.inv > 0, pose: p.stun > 0 ? 'fall' : 'stand' });
-        if (p.fast > 0) emoDraw(ctx, 'fire', p.x - 14 * p.face, p.y - 8, 16);
-      });
-      var yy2 = 30; s.tl.slice(-4).forEach(function (a) { var nm = v.players[a.id].name; txt(ctx, nm + ' — ' + a.s, 20, yy2, { size: 14, al: 'left', c: v.players[a.id].color }); yy2 += 18; });
-    },
-    result: function (s, forced) {
-      if (s.fin.length >= Math.min(s.ids.length, 3) || forced) {
-        var g = cellC(GC, GR), rest = s.ids.filter(function (id) { return s.fin.indexOf(id) < 0; }).sort(function (a, b) {
-          var ca = s.dm[clamp(Math.floor((s.pl[a].y - OY) / CS), 0, R - 1) * C + clamp(Math.floor((s.pl[a].x - OX) / CS), 0, C - 1)], cb = s.dm[clamp(Math.floor((s.pl[b].y - OY) / CS), 0, R - 1) * C + clamp(Math.floor((s.pl[b].x - OX) / CS), 0, C - 1)]; return ca - cb;
-        });
-        return s.fin.concat(rest);
-      }
-      return null;
-    }
-  });
-})();
-
-/* ---------- 5. 체스 (기물마다 무기) ---------- */
-(function () {
-  var BX = 36, BY = 76, SQ = 55, GLY = { K: '♚', Q: '♛', R: '♜', B: '♝', N: '♞', P: '♟' };
-  var PN = { K: '왕', Q: '여왕', R: '성', B: '주교', N: '기사', P: '병사' };
-  var WP = {
-    K: { n: '왕의 홀', t: 'm', r: 46, dmg: 12, cd: 0.5 }, Q: { n: '마법봉', t: 's', dmg: 7, cd: 0.4, spd: 400 }, R: { n: '철퇴', t: 'm', r: 44, dmg: 22, cd: 1.0 },
-    B: { n: '지팡이 빔', t: 's', dmg: 11, cd: 0.75, spd: 320 }, N: { n: '창', t: 'm', r: 66, dmg: 14, cd: 0.65 }, P: { n: '프라이팬', t: 'm', r: 36, dmg: 8, cd: 0.35 }
-  };
-  var DHP = 70, DA = { x0: 130, y0: 110, x1: 830, y1: 480 };
-  function at(s, x, y, except) { for (var i = 0; i < s.ids.length; i++) { var p = s.pl[s.ids[i]]; if (p.alive && p.gx === x && p.gy === y && s.ids[i] !== except) return s.ids[i]; } return null; }
-  function moves(s, id) {
-    var p = s.pl[id], out = [], t = p.t;
-    function ok(x, y) { return x >= 0 && y >= 0 && x < 8 && y < 8; }
-    function add(x, y, capOnly, moveOnly) { if (!ok(x, y)) return false; var o = at(s, x, y, id); if (o) { if (!moveOnly) out.push({ x: x, y: y, cap: o }); return false; } if (!capOnly) out.push({ x: x, y: y }); return true; }
-    function slide(dx, dy) { var x = p.gx + dx, y = p.gy + dy; while (ok(x, y)) { if (!add(x, y)) break; x += dx; y += dy; } }
-    if (t === 'K') { for (var a = -1; a <= 1; a++) for (var b = -1; b <= 1; b++) if (a || b) add(p.gx + a, p.gy + b); }
-    else if (t === 'N') { [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]].forEach(function (d) { add(p.gx + d[0], p.gy + d[1]); }); }
-    else if (t === 'P') { [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { add(p.gx + d[0], p.gy + d[1], false, true); }); [[1, 1], [-1, 1], [1, -1], [-1, -1]].forEach(function (d) { add(p.gx + d[0], p.gy + d[1], true); }); }
-    else { if (t === 'R' || t === 'Q') { slide(1, 0); slide(-1, 0); slide(0, 1); slide(0, -1); } if (t === 'B' || t === 'Q') { slide(1, 1); slide(-1, 1); slide(1, -1); slide(-1, -1); } }
-    return out;
-  }
-  function nextTurn(s) {
-    var n = s.ids.length;
-    for (var k = 1; k <= n; k++) { var id = s.ids[(s.ci + k) % n]; if (s.pl[id].alive) { s.ci = (s.ci + k) % n; break; } }
-    s.cur = s.ids[s.ci]; s.tt = 9; s.th = 0;
-  }
-  function startDuel(s, a, d, to) {
-    var A = { x: DA.x0 + 120, y: (DA.y0 + DA.y1) / 2, vx: 0, vy: 0, hp: DHP, cd: 0, sw: 0, face: 1, walk: 0, mvv: 0, fx: 1, fy: 0, hurt: 0 };
-    var D = { x: DA.x1 - 120, y: (DA.y0 + DA.y1) / 2, vx: 0, vy: 0, hp: DHP, cd: 0, sw: 0, face: -1, walk: 0, mvv: 0, fx: -1, fy: 0, hurt: 0 };
-    s.mode = 'duel'; s.du = { a: a, d: d, to: to, t: 14, f: {}, proj: [], fl: [], pre: 1.2 };
-    s.du.f[a] = A; s.du.f[d] = D; fx(s, 'boom');
-  }
-  function endDuel(s, win, lose) {
-    s.quiet = 0;
-    var du = s.du, L = s.pl[lose], Wn = s.pl[win];
-    L.alive = false; s.outs.push(lose); Wn.kills++; Wn.gx = du.to[0]; Wn.gy = du.to[1];
-    s.mode = 'board'; s.du = null; s.last = Wn && (s.pl[win].t) ? win : null; fx(s, 'win');
-    if (s.ids.filter(function (id) { return s.pl[id].alive; }).length > 1) nextTurn(s);
-  }
-  DP.K = DP.K || {}; DP.K.chess = { BX: BX, BY: BY, SQ: SQ, GLY: GLY, PN: PN, WP: WP, DHP: DHP, DA: DA };
-  regMG({
-    id: 'chess', name: '체스 대난투', time: 120,
-    desc: '각자 체스 말 하나가 돼요. 상대 칸으로 들어가면 그 말의 무기로 싸워요.',
-    how: '내 차례에 갈 수 있는 칸(노란 점)을 눌러요. 싸움에서 지면 판에서 빠져요.',
-    keys: { a: '공격', b: null }, touch: 'duel',
-    init: function (ps, rng) {
-      var types = rng.shuffle(['Q', 'R', 'B', 'N', 'K', 'P', 'N', 'P']), cells = [], pl = {};
-      for (var x = 0; x < 8; x++) for (var y = 0; y < 8; y++) cells.push([x, y]); rng.shuffle(cells);
-      ps.forEach(function (p, i) { pl[p.id] = { t: types[i], gx: cells[i][0], gy: cells[i][1], alive: true, kills: 0 }; });
-      var s = { t: 0, pl: pl, ids: ps.map(function (p) { return p.id; }), ci: 0, cur: ps[0].id, tt: 9, th: 0, mode: 'board', du: null, outs: [], vm: [], hist: [] };
-      return s;
-    },
-    step: function (s, inp, dt, rng) {
-      s.t += dt;
-      if (s.mode === 'board') {
-        s.tt -= dt; s.th += dt;
-        // 기사끼리처럼 서로 잡을 수 없는 배치로 판이 늘어지면 16초 뒤에 가까운 둘이 억지로 결투해요
-        s.quiet = (s.quiet || 0) + dt;
-        if (s.quiet > 16) {
-          var cp = s.pl[s.cur], nf = null, nd = 99;
-          s.ids.forEach(function (o) { var q = s.pl[o]; if (o !== s.cur && q.alive) { var dd = Math.abs(q.gx - cp.gx) + Math.abs(q.gy - cp.gy); if (dd < nd) { nd = dd; nf = o; } } });
-          s.quiet = 0;
-          if (nf) { startDuel(s, s.cur, nf, [s.pl[nf].gx, s.pl[nf].gy]); return; }
-        }
-        var mv = moves(s, s.cur), pick = null, i = inp[s.cur];
-        (i.acts || []).forEach(function (a) { if (a && a.mv && !pick) { for (var k = 0; k < mv.length; k++) if (mv[k].x === a.mv[0] && mv[k].y === a.mv[1]) pick = mv[k]; } });
-        if (!pick && s.tt <= 0 && mv.length) { var q = mv.filter(function (m) { return !m.cap; }); pick = rng.pick(q.length ? q : mv); }
-        if (!pick && !mv.length && s.tt <= 0) { nextTurn(s); return; }
-        if (pick) {
-          if (pick.cap) startDuel(s, s.cur, pick.cap, [pick.x, pick.y]);
-          else { var P = s.pl[s.cur]; P.gx = pick.x; P.gy = pick.y; fx(s, 'pop'); nextTurn(s); }
-        }
-      } else {
-        var du = s.du; du.t -= dt; du.pre -= dt;
-        du.fl = du.fl.filter(function (f) { f.t += dt; return f.t < 0.25; });
-        [du.a, du.d].forEach(function (id) {
-          var f = du.f[id], i = inp[id] || emptyInput(), W0 = WP[s.pl[id].t], other = du.f[id === du.a ? du.d : du.a], oid = id === du.a ? du.d : du.a;
-          f.cd = Math.max(0, f.cd - dt); f.sw = Math.max(0, f.sw - dt); f.hurt = Math.max(0, f.hurt - dt);
-          if (du.pre > 0) return;
-          f.vx += i.mx * 1400 * dt; f.vy += i.my * 1400 * dt; var damp = Math.pow(0.001, dt); f.vx *= damp; f.vy *= damp;
-          var sp = len(f.vx, f.vy), mx = 175; if (sp > mx) { f.vx *= mx / sp; f.vy *= mx / sp; }
-          if (len(i.mx, i.my) > 0.2) { f.fx = i.mx; f.fy = i.my; if (Math.abs(i.mx) > 0.1) f.face = i.mx > 0 ? 1 : -1; }
-          f.x = clamp(f.x + f.vx * dt, DA.x0 + 20, DA.x1 - 20); f.y = clamp(f.y + f.vy * dt, DA.y0 + 20, DA.y1 - 10);
-          animP(f, dt, sp > 30);
-          if ((i.a || i.ap) && f.cd <= 0) {
-            var ax = f.fx, ay = f.fy, al = len(ax, ay) || 1; ax /= al; ay /= al; f.cd = W0.cd; f.sw = 0.2;
-            if (W0.t === 'm') {
-              du.fl.push({ x: f.x + ax * W0.r * 0.6, y: f.y - 20 + ay * W0.r * 0.6, r: W0.r * 0.5, t: 0 }); fx(s, 'hit');
-              var d = dist(f.x, f.y, other.x, other.y); if (d < W0.r + 12) { other.hp -= W0.dmg; other.hurt = 0.3; other.vx += (other.x - f.x) / (d || 1) * 300; other.vy += (other.y - f.y) / (d || 1) * 300; }
-            } else { du.proj.push({ x: f.x + ax * 14, y: f.y - 22, vx: ax * W0.spd, vy: ay * W0.spd, by: id, dmg: W0.dmg, life: 1.4 }); fx(s, 'pop'); }
-          }
-        });
-        du.proj.forEach(function (b) {
-          b.life -= dt; b.x += b.vx * dt; b.y += b.vy * dt; var oid = b.by === du.a ? du.d : du.a, o = du.f[oid];
-          if (b.life > 0 && dist(b.x, b.y, o.x, o.y - 22) < 18) { o.hp -= b.dmg; o.hurt = 0.3; o.vx += b.vx * 0.3; o.vy += b.vy * 0.3; b.life = 0; fx(s, 'hit'); }
-        });
-        du.proj = du.proj.filter(function (b) { return b.life > 0; });
-        var fa = du.f[du.a], fd = du.f[du.d];
-        if (fa.hp <= 0 || fd.hp <= 0 || du.t <= 0) { var aw = fa.hp > fd.hp; endDuel(s, aw ? du.a : du.d, aw ? du.d : du.a); }
-      }
-    },
-    bot: function (s, id, rng) {
-      var r = { mx: 0, my: 0, a: false, ap: false, b: false, bp: false, acts: [] };
-      if (s.mode === 'board') {
-        if (s.cur !== id || s.th < 0.9 + (id.length % 3) * 0.3) return r;
-        var mv = moves(s, id), caps = mv.filter(function (m) { return m.cap; });
-        if (!mv.length) return r;
-        var pick;
-        if (caps.length && rng() < 0.8) pick = rng.pick(caps);
-        else {
-          var me = s.pl[id], foe = null, bd = 99; s.ids.forEach(function (o) { var q = s.pl[o]; if (o !== id && q.alive) { var d = Math.abs(q.gx - me.gx) + Math.abs(q.gy - me.gy); if (d < bd) { bd = d; foe = q; } } });
-          var nc = mv.filter(function (m) { return !m.cap; }); if (!nc.length) nc = mv; var bestD = 999;
-          nc.forEach(function (m) { var d = foe ? Math.abs(foe.gx - m.x) + Math.abs(foe.gy - m.y) : 0; d += rng() * 3; if (d < bestD) { bestD = d; pick = m; } });
-        }
-        r.acts = [{ mv: [pick.x, pick.y] }];
-      } else if (s.du && (s.du.a === id || s.du.d === id)) {
-        var f = s.du.f[id], o = s.du.f[id === s.du.a ? s.du.d : s.du.a], W0 = WP[s.pl[id].t], d = dist(f.x, f.y, o.x, o.y), range = W0.t === 'm' ? W0.r - 8 : 260;
-        var m = botToward(f.x, f.y, o.x, o.y); if (d < range * 0.8) { m.mx = -m.mx * 0.5 + (rng() - 0.5); m.my = -m.my * 0.5 + (rng() - 0.5); } if (W0.t === 's' && d > range) { m.mx *= 0.6; m.my *= 0.6; }
-        r.mx = m.mx; r.my = m.my;
-        if (d < range + 14) { f.fx = (o.x - f.x) / (d || 1); f.fy = (o.y - f.y) / (d || 1); r.a = true; r.ap = true; }
-      }
-      return r;
-    },
-    snap: function (s) {
-      var vm = s.mode === 'board' ? moves(s, s.cur).map(function (m) { return [m.x, m.y, m.cap ? 1 : 0]; }) : [];
-      return { t: s.t, pl: cl(s.pl), ids: s.ids, cur: s.cur, tt: s.tt, mode: s.mode, du: s.du ? cl(s.du) : null, vm: vm, _fx: [] };
-    },
-    draw: function (ctx, s, v) {
-      bgFloor(ctx, '#2d2a3a', '#1f1c2b');
-      for (var y = 0; y < 8; y++) for (var x = 0; x < 8; x++) { ctx.fillStyle = (x + y) % 2 ? '#8e6f4e' : '#e8d3ae'; ctx.fillRect(BX + x * SQ, BY + y * SQ, SQ, SQ); }
-      ctx.strokeStyle = '#4a3a2a'; ctx.lineWidth = 6; ctx.strokeRect(BX - 3, BY - 3, SQ * 8 + 6, SQ * 8 + 6);
-      var myTurn = s.cur === v.me && s.mode === 'board';
-      s.vm.forEach(function (m) {
-        var cx = BX + m[0] * SQ + SQ / 2, cy = BY + m[1] * SQ + SQ / 2;
-        ctx.fillStyle = m[2] ? 'rgba(255,70,70,.55)' : 'rgba(255,210,63,.7)'; ctx.beginPath(); ctx.arc(cx, cy, m[2] ? 22 : 8 + Math.sin(v.t * 6) * 1.5, 0, 6.283); ctx.fill();
-        if (myTurn) v.btn(BX + m[0] * SQ, BY + m[1] * SQ, SQ, SQ, { mv: [m[0], m[1]] });
-      });
-      s.ids.forEach(function (id) {
-        var p = s.pl[id]; if (!p.alive) return; var cx = BX + p.gx * SQ + SQ / 2, cy = BY + p.gy * SQ + SQ / 2, col = v.players[id].color;
-        ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(cx, cy + 18, 18, 6, 0, 0, 6.283); ctx.fill();
-        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(cx, cy, 21, 0, 6.283); ctx.fill(); ctx.strokeStyle = id === s.cur ? '#fff' : 'rgba(0,0,0,.4)'; ctx.lineWidth = id === s.cur ? 4 : 2; ctx.stroke();
-        txt(ctx, GLY[p.t], cx, cy + 1, { size: 28, c: '#fff', lw: 3, sc: 'rgba(0,0,0,.5)' });
-        if (id === v.me) txt(ctx, '나', cx, cy - 27, { size: 12 });
-      });
-      // 오른쪽 목록
-      txt(ctx, s.mode === 'duel' ? '결투 중!' : (myTurn ? '내 차례! 칸을 눌러요' : v.players[s.cur].name + '님 차례'), 700, 96, { size: 20, c: myTurn ? '#ffd23f' : '#fff' });
-      if (s.mode === 'board') { ctx.fillStyle = 'rgba(0,0,0,.4)'; rrect(ctx, 590, 112, 220, 8, 4); ctx.fill(); ctx.fillStyle = '#ffd23f'; rrect(ctx, 590, 112, 220 * clamp(s.tt / 9, 0, 1), 8, 4); ctx.fill(); }
-      var yy = 150;
-      s.ids.forEach(function (id) { var p = s.pl[id], col = v.players[id].color; ctx.globalAlpha = p.alive ? 1 : 0.35; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(612, yy, 13, 0, 6.283); ctx.fill(); txt(ctx, GLY[p.t], 612, yy + 1, { size: 17, stroke: false, c: '#fff' }); txt(ctx, v.players[id].name + (id === v.me ? ' (나)' : ''), 636, yy - 6, { size: 14, al: 'left', c: col }); txt(ctx, PN[p.t] + ' · ' + WP[p.t].n + (p.kills ? ' · ' + p.kills + '승' : ''), 636, yy + 10, { size: 11, al: 'left', b: false, c: '#ddd', stroke: false }); ctx.globalAlpha = 1; yy += 38; });
-      if (s.mode === 'duel' && s.du) {
-        var du = s.du; ctx.fillStyle = 'rgba(15,10,25,.82)'; ctx.fillRect(0, 62, W, H - 62);
-        ctx.fillStyle = '#5a4a6a'; ctx.fillRect(DA.x0 - 20, DA.y0 - 10, DA.x1 - DA.x0 + 40, DA.y1 - DA.y0 + 30); ctx.fillStyle = '#6d5d7e'; ctx.fillRect(DA.x0, DA.y0, DA.x1 - DA.x0, DA.y1 - DA.y0);
-        [du.a, du.d].forEach(function (id) { var f = du.f[id], p = s.pl[id], W0 = WP[p.t]; dummyOf(ctx, f, v, id, { pose: f.sw > 0 ? 'hit' : (f.hurt > 0 ? 'fall' : 'stand'), dizzy: f.hurt > 0.15, hold: function (c, hx, hy) { c.fillStyle = '#d7c27a'; c.fillRect(hx, hy - 8, 4, 18); } }); });
-        du.fl.forEach(function (f) { ctx.fillStyle = 'rgba(255,255,255,' + (0.8 - f.t * 3) + ')'; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill(); });
-        du.proj.forEach(function (b) { ctx.fillStyle = '#9ad8ff'; ctx.beginPath(); ctx.arc(b.x, b.y, 6, 0, 6.283); ctx.fill(); });
-        [du.a, du.d].forEach(function (id, k) { var f = du.f[id], bx = k ? 560 : 100; ctx.fillStyle = 'rgba(0,0,0,.5)'; rrect(ctx, bx, 78, 300, 14, 7); ctx.fill(); ctx.fillStyle = v.players[id].color; rrect(ctx, bx, 78, 300 * clamp(f.hp / DHP, 0, 1), 14, 7); ctx.fill(); txt(ctx, v.players[id].name + ' · ' + WP[s.pl[id].t].n, k ? bx + 300 : bx, 66, { size: 13, al: k ? 'right' : 'left' }); });
-        if (du.pre > 0) txt(ctx, Math.ceil(du.pre) + '', W / 2, 290, { size: 70 });
-      }
-    },
-    result: function (s, forced) {
-      var alive = s.ids.filter(function (id) { return s.pl[id].alive; });
-      if ((alive.length <= 1 && s.mode === 'board') || forced) { alive.sort(function (a, b) { return s.pl[b].kills - s.pl[a].kills; }); return alive.concat(s.outs.slice().reverse()); }
-      return null;
-    }
-  });
-})();
+/* ===== 미니게임 B: 폭탄 돌리기 ===== */
 
 /* ---------- 6. 폭탄 돌리기 ---------- */
 (function () {
@@ -3426,143 +3110,6 @@ regMG({
 })();
 
 /* ===== 미니게임 C: 우노, 쇼윈도 얼음땡, 무너지는 발판, 컨베이어 레이스 ===== */
-
-/* ---------- 7. 우노 (병맛 카드) ---------- */
-(function () {
-  var UC = ['#e8463a', '#3a8ee8', '#f2c230', '#3fae5a'], CNM = ['빨강', '파랑', '노랑', '초록'];
-  var KN = { 10: '건너뛰기', 11: '방향 바꿈', 12: '+2', 13: '무지개', 14: '무지개 +4', 15: '손패 바꾸기', 16: '모두 뽑기', 17: '뒤죽박죽', 18: '머리 빼기', 19: '시간 정지', 20: '카드 훔치기' };
-  var KD = { 15: '내 손패와 아무나의 손패를 맞바꿔요', 16: '나만 빼고 모두 한 장씩 뽑아요', 17: '방향이 바뀌고 다음 사람이 한 장 뽑아요', 18: '내 손에서 두 장이 사라져요', 19: '한 번 더 내요', 20: '다음 사람의 카드를 한 장 뺏어요' };
-  function mkDeck(rng) {
-    var d = [];
-    for (var c = 0; c < 4; c++) { d.push([c, 0]); for (var k = 1; k <= 12; k++) { d.push([c, k]); d.push([c, k]); } }
-    for (var w = 0; w < 4; w++) { d.push([4, 13]); d.push([4, 14]); }
-    for (var q = 15; q <= 20; q++) { d.push([4, q]); d.push([4, q]); }
-    return rng.shuffle(d);
-  }
-  function playable(c, s) { return c[1] >= 13 || c[0] === s.col || c[1] === s.top[1]; }
-  function draw1(s, id, rng) {
-    if (!s.deck.length) { var keep = s.disc.pop(); s.deck = rng.shuffle(s.disc); s.disc = [keep]; }
-    if (s.deck.length) s.hands[id].push(s.deck.pop());
-  }
-  function nextIdx(s, from, steps) { var n = s.ids.length; return ((from + s.dir * steps) % n + n * 10) % n; }
-  function advance(s, skip) { s.ci = nextIdx(s, s.ci, 1 + (skip ? 1 : 0)); s.cur = s.ids[s.ci]; s.tt = 14; s.th = 0; }
-  function playCard(s, id, idx, col, rng) {
-    var h = s.hands[id], c = h.splice(idx, 1)[0], nm = s.nm[id], nxt = s.ids[nextIdx(s, s.ci, 1)], skip = false, extra = false;
-    s.disc.push(c); s.top = c; fx(s, 'card');
-    if (c[1] >= 13 && c[1] <= 14) s.col = col; else if (c[1] < 15) s.col = c[0];
-    var msg = nm + ': ' + (c[1] < 10 ? (CNM[c[0]] + ' ' + c[1]) : KN[c[1]]);
-    if (c[1] === 10) skip = true;
-    else if (c[1] === 11) { s.dir *= -1; if (s.ids.length === 2) skip = true; }
-    else if (c[1] === 12) { draw1(s, nxt, rng); draw1(s, nxt, rng); skip = true; }
-    else if (c[1] === 14) { for (var i = 0; i < 4; i++) draw1(s, nxt, rng); skip = true; }
-    else if (c[1] === 15) { var oth = s.ids.filter(function (o) { return o !== id; }); if (oth.length) { var o = rng.pick(oth), t = s.hands[o]; s.hands[o] = s.hands[id]; s.hands[id] = t; msg += ' → ' + s.nm[o] + '님과 교환'; } fx(s, 'boing'); }
-    else if (c[1] === 16) { s.ids.forEach(function (o) { if (o !== id) draw1(s, o, rng); }); fx(s, 'fart'); }
-    else if (c[1] === 17) { s.dir *= -1; var nx2 = s.ids[nextIdx(s, s.ci, 1)]; draw1(s, nx2, rng); fx(s, 'squeak'); }
-    else if (c[1] === 18) { for (var k = 0; k < 2 && s.hands[id].length > 1; k++) s.hands[id].splice(rng.int(s.hands[id].length), 1); fx(s, 'pop'); }
-    else if (c[1] === 19) extra = true;
-    else if (c[1] === 20) { var hv = s.hands[nxt]; if (hv.length) { s.hands[id].push(hv.splice(rng.int(hv.length), 1)[0]); } fx(s, 'coin'); }
-    s.log = msg; s.logT = 3; s.ev = { id: id, k: c[1], c: c[0], t: 0, n: (s.evn = (s.evn || 0) + 1) };
-    if (!s.hands[id].length) { s.win = id; return; }
-    if (extra) { s.tt = 14; s.th = 0; } else advance(s, skip);
-  }
-  function needColor(c) { return c[1] === 13 || c[1] === 14; }
-  DP.K = DP.K || {}; DP.K.uno = { UC: UC, CNM: CNM, KN: KN, KD: KD, playable: playable };
-  regMG({
-    id: 'uno', name: '병맛 우노', time: 150,
-    desc: '카드 7장으로 시작해요. 손패를 가장 먼저 비우면 이겨요. 이상한 카드가 섞여 있어요.',
-    how: '같은 색이나 같은 숫자를 내요. 낼 게 없으면 더미를 눌러 한 장 뽑아요.',
-    keys: { a: null, b: null }, touch: false,
-    init: function (ps, rng) {
-      var deck = mkDeck(rng), hands = {}, nm = {}, ids = ps.map(function (p) { return p.id; });
-      ids.forEach(function (id, i) { hands[id] = []; nm[id] = ps[i].name; for (var k = 0; k < 7; k++) hands[id].push(deck.pop()); });
-      var top; do { top = deck.pop(); if (top[1] > 9) { deck.unshift(top); top = null; } } while (!top);
-      return { t: 0, deck: deck, disc: [top], top: top, col: top[0], hands: hands, nm: nm, ids: ids, ci: 0, cur: ids[0], dir: 1, tt: 14, th: 0, pick: null, win: null, log: '시작!', logT: 3 };
-    },
-    step: function (s, inp, dt, rng) {
-      s.t += dt; s.th += dt; s.logT -= dt; if (s.ev) s.ev.t += dt; if (s.win) return;
-      if (s.pick) {
-        var pi = inp[s.pick.id]; var col = null;
-        (pi.acts || []).forEach(function (a) { if (a && a.col != null) col = a.col; });
-        s.tt -= dt; if (col == null && s.tt <= 0) col = rng.int(4);
-        if (col != null) { var pk = s.pick; s.pick = null; playCard(s, pk.id, pk.idx, col, rng); }
-        return;
-      }
-      s.tt -= dt;
-      var i = inp[s.cur], did = false;
-      (i.acts || []).forEach(function (a) {
-        if (did || !a) return;
-        if (a.d) { draw1(s, s.cur, rng); s.log = s.nm[s.cur] + ': 카드를 뽑았어요'; s.logT = 2; s.ev = { id: s.cur, k: 'draw', c: 0, t: 0, n: (s.evn = (s.evn || 0) + 1) }; advance(s, false); did = true; fx(s, 'card'); }
-        else if (a.c != null) { var c = s.hands[s.cur][a.c]; if (c && playable(c, s)) { did = true; if (needColor(c)) { s.pick = { id: s.cur, idx: a.c }; s.tt = 10; } else playCard(s, s.cur, a.c, 0, rng); } }
-      });
-      if (!did && s.tt <= 0) { draw1(s, s.cur, rng); s.log = s.nm[s.cur] + ': 시간이 지나 한 장 뽑았어요'; s.logT = 2; advance(s, false); }
-    },
-    bot: function (s, id, rng) {
-      var r = { mx: 0, my: 0, a: false, ap: false, b: false, bp: false, acts: [] };
-      if (s.win) return r;
-      if (s.pick && s.pick.id === id) { var cnt = [0, 0, 0, 0]; s.hands[id].forEach(function (c) { if (c[0] < 4) cnt[c[0]]++; }); var b = 0; for (var k = 1; k < 4; k++) if (cnt[k] > cnt[b]) b = k; r.acts = [{ col: b }]; return r; }
-      if (s.cur !== id || s.th < 1.1 + (id.charCodeAt(1) % 5) * 0.2) return r;
-      var h = s.hands[id], opts = []; h.forEach(function (c, i) { if (playable(c, s)) opts.push(i); });
-      if (!opts.length) { r.acts = [{ d: 1 }]; return r; }
-      var best = opts[0], bs = -1;
-      opts.forEach(function (i) { var c = h[i], sc = Math.random() * 3 + (c[1] >= 10 ? 2 : 0) + (c[1] === 14 ? -1.5 : 0) + (c[1] === 13 ? -1 : 0) + (c[1] === 15 && h.length > 4 ? -3 : 0) + (c[1] === 18 && h.length < 4 ? -3 : 0); if (c[1] === 15 && h.length <= 3) sc += 4; if (sc > bs) { bs = sc; best = i; } });
-      r.acts = [{ c: best }]; return r;
-    },
-    snap: function (s, forId) {
-      var hands = {}; s.ids.forEach(function (id) { hands[id] = id === forId ? s.hands[id].slice() : s.hands[id].length; });
-      return { t: s.t, hands: hands, ids: s.ids, cur: s.cur, dir: s.dir, top: s.top, col: s.col, tt: s.tt, deckN: s.deck.length, pick: s.pick ? { id: s.pick.id } : null, win: s.win, log: s.log, logT: s.logT, ev: s.ev || null, _fx: [] };
-    },
-    draw: function (ctx, s, v) {
-      bgFloor(ctx, '#1f5a3c', '#14402a');
-      ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.beginPath(); ctx.ellipse(W / 2, 270, 420, 190, 0, 0, 6.283); ctx.fill();
-      var me = v.me, myTurn = s.cur === me && !s.win, hand = s.hands[me];
-      function card(x, y, c, w, h, dim) {
-        var col = c[0] < 4 ? UC[c[0]] : (c[1] <= 14 ? '#2b2b33' : '#7a3fb0');
-        ctx.save(); ctx.translate(x, y); ctx.globalAlpha = dim ? 0.45 : 1;
-        ctx.fillStyle = '#fff'; rrect(ctx, 0, 0, w, h, 8); ctx.fill(); ctx.fillStyle = col; rrect(ctx, 4, 4, w - 8, h - 8, 6); ctx.fill();
-        if (c[1] === 13 || c[1] === 14) { for (var q = 0; q < 4; q++) { ctx.fillStyle = UC[q]; ctx.fillRect(4 + (q % 2) * (w - 8) / 2, 4 + (q >> 1) * (h - 8) / 2, (w - 8) / 2, (h - 8) / 2); } }
-        var label = c[1] < 10 ? String(c[1]) : (c[1] === 12 ? '+2' : c[1] === 14 ? '+4' : c[1] === 13 ? '★' : c[1] === 10 ? '⊘' : c[1] === 11 ? '⇄' : '?');
-        ctx.fillStyle = '#fff'; ctx.font = '900 ' + Math.round(h * 0.34) + 'px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.strokeText(label, w / 2, h * 0.42); ctx.fillText(label, w / 2, h * 0.42);
-        if (c[1] >= 10) { ctx.font = '700 ' + Math.max(8, Math.round(w * 0.16)) + 'px ' + FONT; ctx.fillText(KN[c[1]], w / 2, h * 0.8); }
-        ctx.restore();
-      }
-      // 중앙: 더미와 버린 카드
-      ctx.fillStyle = '#2b4a8a'; rrect(ctx, W / 2 - 110, 200, 70, 100, 8); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.stroke(); txt(ctx, '더미', W / 2 - 75, 250, { size: 14 }); txt(ctx, s.deckN + '장', W / 2 - 75, 270, { size: 11 });
-      if (myTurn && !s.pick) v.btn(W / 2 - 110, 200, 70, 100, { d: 1 });
-      card(W / 2 - 20, 196, s.top, 80, 108);
-      ctx.fillStyle = s.col < 4 ? UC[s.col] : '#888'; ctx.beginPath(); ctx.arc(W / 2 + 120, 250, 16, 0, 6.283); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.stroke(); txt(ctx, s.col < 4 ? CNM[s.col] : '', W / 2 + 120, 280, { size: 12 });
-      txt(ctx, s.dir > 0 ? '→ 방향' : '← 방향', W / 2 + 120, 220, { size: 12, c: '#ccc' });
-      // 상대
-      var others = s.ids.filter(function (o) { return o !== me; }), n = others.length;
-      others.forEach(function (id, k) {
-        var x = n === 1 ? W / 2 : 90 + k * ((W - 180) / Math.max(1, n - 1)), y = 70, cnt = s.hands[id], isCur = id === s.cur;
-        ctx.fillStyle = isCur ? 'rgba(255,210,63,.3)' : 'rgba(0,0,0,.25)'; rrect(ctx, x - 62, y - 36, 124, 80, 12); ctx.fill();
-        drawDummy(ctx, x - 30, y + 36, { s: 0.55, color: v.players[id].color, pose: isCur ? 'up' : 'stand' });
-        txt(ctx, v.players[id].name, x + 12, y - 18, { size: 12, c: v.players[id].color });
-        for (var q = 0; q < Math.min(cnt, 9); q++) { ctx.fillStyle = '#2b4a8a'; rrect(ctx, x + 2 + q * 5, y - 6, 20, 30, 3); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.stroke(); }
-        txt(ctx, cnt + '장', x + 36, y + 36, { size: 14, c: cnt <= 2 ? '#ff8a8a' : '#fff' });
-      });
-      // 로그
-      if (s.logT > 0) txt(ctx, s.log, W / 2, 340, { size: 16, c: '#ffe9a8' });
-      // 내 손패
-      if (Array.isArray(hand)) {
-        var cw = 62, chh = 90, sp = Math.min(cw + 4, (W - 120 - cw) / Math.max(1, hand.length - 1)), x0 = W / 2 - (sp * (hand.length - 1) + cw) / 2, y0 = H - chh - 14;
-        hand.forEach(function (c, i) { var ok = myTurn && !s.pick && playable(c, s); card(x0 + i * sp, y0 - (ok ? 12 : 0), c, cw, chh, myTurn && !s.pick && !ok); if (ok) v.btn(x0 + i * sp, y0 - 12, i === hand.length - 1 ? cw : sp, chh, { c: i }); });
-        txt(ctx, '내 카드 ' + hand.length + '장', 70, H - 120, { size: 13 });
-      }
-      txt(ctx, s.win ? v.players[s.win].name + ' 승리!' : (myTurn ? (s.pick ? '' : '내 차례! 카드를 내거나 더미를 눌러요 (' + Math.ceil(s.tt) + ')') : v.players[s.cur].name + '님 차례 (' + Math.ceil(s.tt) + ')'), W / 2, H - 124, { size: 16, c: myTurn ? '#ffd23f' : '#fff' });
-      if (s.pick && s.pick.id === me) {
-        ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(0, 150, W, 150); txt(ctx, '바꿀 색을 골라요', W / 2, 180, { size: 20 });
-        for (var q2 = 0; q2 < 4; q2++) { var bx = W / 2 - 220 + q2 * 115; ctx.fillStyle = UC[q2]; rrect(ctx, bx, 205, 100, 70, 12); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.stroke(); txt(ctx, CNM[q2], bx + 50, 240, { size: 17 }); v.btn(bx, 205, 100, 70, { col: q2 }); }
-      }
-      // 특수 카드 설명(내 차례에 마우스 없이 보여주기): 가장 최근 특수 카드 설명
-      if (s.top[1] >= 15) txt(ctx, KD[s.top[1]], W / 2, 322, { size: 12, c: '#cfe', b: false });
-    },
-    result: function (s, forced) {
-      if (s.win || forced) { var ids = s.ids.slice().sort(function (a, b) { if (a === s.win) return -1; if (b === s.win) return 1; return s.hands[a].length - s.hands[b].length; }); return ids; }
-      return null;
-    }
-  });
-})();
 
 /* ---------- 8. 쇼윈도 얼음땡 ---------- */
 (function () {
@@ -7348,101 +6895,6 @@ DP.MG.brawl.draw = function (ctx, s, v) {
   var me = s.pl[v.me]; if (me && !me.out) { ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.beginPath(); ctx.arc(52, H - 52, 28, 0, 6.283); ctx.fill(); if (me.w != null) { icon(ctx, WIC[WEAPONS[me.w].k], 52, H - 52, 38); ringTimer(ctx, 52, H - 52, 28, me.use / WEAPONS[me.w].use, '#ffd23f'); } else icon(ctx, 'hand', 52, H - 52, 30); }
 };
 
-/* ---------- 4. 병맛 미로: 정원 ---------- */
-DP.MG.maze.draw = function (ctx, s, v) {
-  var K = DP.K.maze, C = K.C, R = K.R, CS = K.CS, OX = K.OX, OY = K.OY, GC = K.GC, GR = K.GR, ITEMS = K.ITEMS, N = K.N, Wd = K.Wd;
-  var bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#6bbf6b'); bg.addColorStop(1, '#4a9a52'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  // 바깥 장식: 꽃, 나무
-  for (var q = 0; q < 26; q++) { var fx0 = hash(q) * W, fy0 = hash(q + 9) < 0.5 ? 6 + hash(q + 3) * 36 : 502 + hash(q + 5) * 34; ctx.fillStyle = ['#fff', '#ffd23f', '#ff9ad5', '#9ad8ff'][q % 4]; ctx.beginPath(); ctx.arc(fx0, fy0, 3, 0, 6.283); ctx.fill(); }
-  // 바닥 잔디 체크
-  for (var y = 0; y < R; y++) for (var x = 0; x < C; x++) { ctx.fillStyle = (x + y) % 2 ? '#bfe3a4' : '#cdeab4'; ctx.fillRect(OX + x * CS, OY + y * CS, CS, CS); }
-  // 길(흙)
-  for (var y2 = 0; y2 < R; y2++) for (var x2 = 0; x2 < C; x2++) { if (hash(x2 * 13 + y2 * 7) < 0.25) { ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.beginPath(); ctx.arc(OX + x2 * CS + 12 + hash(x2 + y2) * 30, OY + y2 * CS + 12 + hash(x2 * 3 + y2) * 30, 3, 0, 6.283); ctx.fill(); } }
-  // 도착점: 금빛 받침대와 왕관
-  var g = K.cellC(GC, GR); spot(ctx, g.x, g.y, 80, 'rgba(255,230,120,' + (0.55 + Math.sin(v.t * 3) * 0.15) + ')'); ctx.fillStyle = '#e8c25a'; ctx.beginPath(); ctx.arc(g.x, g.y + 6, 22, 0, 6.283); ctx.fill(); ctx.fillStyle = '#f6dc88'; ctx.beginPath(); ctx.arc(g.x, g.y + 2, 20, 0, 6.283); ctx.fill();
-  icon(ctx, 'crown', g.x, g.y - 2 + Math.sin(v.t * 4) * 2, 34); for (var sp = 0; sp < 5; sp++) { var sa = v.t * 2 + sp * 1.26; ctx.fillStyle = 'rgba(255,255,255,.8)'; star(ctx, g.x + Math.cos(sa) * 26, g.y + Math.sin(sa) * 18, 3); }
-  // 울타리(덤불) 벽: 그림자 + 짙은 초록 + 밝은 초록
-  function walls(col, wdt, ox, oy) {
-    ctx.strokeStyle = col; ctx.lineWidth = wdt; ctx.lineCap = 'round'; ctx.beginPath();
-    for (var yy = 0; yy <= R; yy++) for (var xx = 0; xx < C; xx++) { var open = yy > 0 && yy < R && (s.m[yy * C + xx] & N); if (!open) { ctx.moveTo(OX + xx * CS + ox, OY + yy * CS + oy); ctx.lineTo(OX + (xx + 1) * CS + ox, OY + yy * CS + oy); } }
-    for (var x3 = 0; x3 <= C; x3++) for (var y3 = 0; y3 < R; y3++) { var open2 = x3 > 0 && x3 < C && (s.m[y3 * C + x3] & Wd); if (!open2) { ctx.moveTo(OX + x3 * CS + ox, OY + y3 * CS + oy); ctx.lineTo(OX + x3 * CS + ox, OY + (y3 + 1) * CS + oy); } }
-    ctx.stroke();
-  }
-  walls('rgba(0,0,0,.25)', 14, 3, 5); walls('#2c7a3a', 13, 0, 0); walls('#3fa04d', 9, 0, -1);
-  // 덤불 잎 점
-  for (var yy2 = 0; yy2 <= R; yy2++) for (var xx2 = 0; xx2 < C; xx2++) { if (yy2 > 0 && yy2 < R && (s.m[yy2 * C + xx2] & N)) continue; for (var t = 0; t < 4; t++) { ctx.fillStyle = t % 2 ? '#5cc46a' : '#2f8c40'; ctx.beginPath(); ctx.arc(OX + xx2 * CS + 8 + t * 13, OY + yy2 * CS + (t % 2 ? -3 : 3), 3.2, 0, 6.283); ctx.fill(); } }
-  // 선물 상자(안에 뭐가 있을지 몰라요)
-  s.items.forEach(function (it) { var bob = Math.sin(v.t * 4 + it.x) * 2, col = ['#e8463a', '#3a8ee8', '#f2c230', '#c77dff', '#3fae5a'][(it.x + it.y) % 5 | 0];
-    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(it.x, it.y + 11, 12, 4, 0, 0, 6.283); ctx.fill(); ctx.fillStyle = col; rrect(ctx, it.x - 11, it.y - 9 + bob, 22, 19, 3); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillRect(it.x - 2, it.y - 9 + bob, 4, 19); ctx.fillRect(it.x - 11, it.y - 1 + bob, 22, 4);
-    ctx.beginPath(); ctx.arc(it.x - 4, it.y - 12 + bob, 4, 0, 6.283); ctx.arc(it.x + 4, it.y - 12 + bob, 4, 0, 6.283); ctx.fill(); });
-  s.ids.slice().sort(function (a, b) { return s.pl[a].y - s.pl[b].y; }).forEach(function (id) {
-    var p = s.pl[id]; if (p.fin) return;
-    dummyOf(ctx, p, v, id, { s: 0.62, alpha: p.ghost > 0 ? 0.55 : 1, dizzy: p.stun > 0.3, pose: p.stun > 0 ? 'fall' : 'stand' });
-    if (p.inv > 0) icon(ctx, 'dizzy', p.x, p.y - 56, 22);
-    if (p.fast > 0) { icon(ctx, 'flame', p.x - 16 * p.face, p.y - 8, 18); }
-    if (p.ghost > 0) { ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.setLineDash([4, 4]); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p.x, p.y - 20, 22, 0, 6.283); ctx.stroke(); ctx.setLineDash([]); }
-  });
-  var IC = { tp: 'sockfly', inv: 'boots', ban: 'banana', rocket: 'rocket', whistle: 'whistle', tax: 'bill', spoon: 'spoon', sock: 'sockhole', swap: 'key' };
-  s.tl.forEach(function (a) { var p = s.pl[a.id]; if (!p) return; bubble(ctx, p.x, p.y - 72, a.t, function (c) { icon(c, IC[a.k] || 'bang', 0, 0, 30); }); });
-};
-
-/* ---------- 5. 체스 대난투: 나무 탁자 ---------- */
-DP.MG.chess.draw = function (ctx, s, v) {
-  var K = DP.K.chess, BX = K.BX, BY = K.BY, SQ = K.SQ, GLY = K.GLY, WP = K.WP, DHP = K.DHP, DA = K.DA;
-  var wg = ctx.createLinearGradient(0, 0, 0, H); wg.addColorStop(0, '#4a3322'); wg.addColorStop(1, '#2f1f14'); ctx.fillStyle = wg; ctx.fillRect(0, 0, W, H);
-  for (var y = 0; y < H; y += 34) { ctx.fillStyle = (y / 34) % 2 ? 'rgba(0,0,0,.08)' : 'rgba(255,255,255,.03)'; ctx.fillRect(0, y, W, 34); }
-  spot(ctx, BX + SQ * 4, BY + SQ * 4, 360, 'rgba(255,230,170,.22)');
-  // 액자
-  ctx.fillStyle = '#6a4a2a'; rrect(ctx, BX - 16, BY - 16, SQ * 8 + 32, SQ * 8 + 32, 10); ctx.fill(); ctx.fillStyle = '#8a6a3c'; rrect(ctx, BX - 10, BY - 10, SQ * 8 + 20, SQ * 8 + 20, 7); ctx.fill();
-  for (var yy = 0; yy < 8; yy++) for (var xx = 0; xx < 8; xx++) { ctx.fillStyle = (xx + yy) % 2 ? '#8e6f4e' : '#ecd9b4'; ctx.fillRect(BX + xx * SQ, BY + yy * SQ, SQ, SQ); }
-  var myTurn = s.cur === v.me && s.mode === 'board';
-  s.vm.forEach(function (m) {
-    var cx = BX + m[0] * SQ + SQ / 2, cy = BY + m[1] * SQ + SQ / 2;
-    if (m[2]) { ctx.fillStyle = 'rgba(255,60,60,.35)'; ctx.fillRect(BX + m[0] * SQ, BY + m[1] * SQ, SQ, SQ); icon(ctx, 'attack', cx + 14, cy - 14, 20); }
-    else { ctx.fillStyle = 'rgba(255,210,63,.8)'; ctx.beginPath(); ctx.arc(cx, cy, 8 + Math.sin(v.t * 6) * 1.5, 0, 6.283); ctx.fill(); }
-    if (myTurn) v.btn(BX + m[0] * SQ, BY + m[1] * SQ, SQ, SQ, { mv: [m[0], m[1]] });
-  });
-  s.ids.forEach(function (id) {
-    var p = s.pl[id]; if (!p.alive) return; var cx = BX + p.gx * SQ + SQ / 2, cy = BY + p.gy * SQ + SQ / 2, col = v.players[id].color, cur = id === s.cur, bob = cur ? Math.abs(Math.sin(v.t * 5)) * 4 : 0;
-    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(cx, cy + 19, 19, 6, 0, 0, 6.283); ctx.fill();
-    var pg = ctx.createRadialGradient(cx - 6, cy - 10 - bob, 3, cx, cy - bob, 24); pg.addColorStop(0, '#fff'); pg.addColorStop(0.3, col); pg.addColorStop(1, 'rgba(0,0,0,.5)');
-    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(cx, cy - bob, 21, 0, 6.283); ctx.fill(); ctx.fillStyle = pg; ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.arc(cx, cy - bob, 21, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1;
-    ctx.strokeStyle = cur ? '#fff' : 'rgba(0,0,0,.4)'; ctx.lineWidth = cur ? 4 : 2; ctx.beginPath(); ctx.arc(cx, cy - bob, 21, 0, 6.283); ctx.stroke();
-    txt(ctx, GLY[p.t], cx, cy + 1 - bob, { size: 28, c: '#fff', lw: 3, sc: 'rgba(0,0,0,.5)' });
-    if (cur && s.mode === 'board') ringTimer(ctx, cx, cy - bob, 27, s.tt / 9, '#ffd23f');
-    if (id === v.me) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(cx - 6, cy - 34 - bob); ctx.lineTo(cx + 6, cy - 34 - bob); ctx.lineTo(cx, cy - 26 - bob); ctx.fill(); }
-  });
-  // 오른쪽: 선수 카드(그림)
-  var yy2 = 100, WI = { K: 'crown', Q: 'wand', R: 'mace', B: 'staff', N: 'spear', P: 'pan' };
-  s.ids.forEach(function (id) {
-    var p = s.pl[id], col = v.players[id].color, cur = id === s.cur;
-    ctx.globalAlpha = p.alive ? 1 : 0.35; ctx.fillStyle = cur ? 'rgba(255,210,63,.22)' : 'rgba(0,0,0,.28)'; rrect(ctx, 560, yy2, 360, 44, 12); ctx.fill();
-    if (cur) { ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 3; rrect(ctx, 560, yy2, 360, 44, 12); ctx.stroke(); }
-    drawDummy(ctx, 588, yy2 + 40, { s: 0.55, color: col, pose: cur ? 'up' : 'stand', shadow: false });
-    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(650, yy2 + 22, 15, 0, 6.283); ctx.fill(); txt(ctx, GLY[p.t], 650, yy2 + 23, { size: 19, c: '#fff', stroke: false });
-    icon(ctx, WI[p.t], 700, yy2 + 22, 28);
-    txt(ctx, v.players[id].name + (id === v.me ? ' ★' : ''), 730, yy2 + 22, { size: 14, al: 'left', c: col, stroke: false });
-    for (var k = 0; k < p.kills; k++) icon(ctx, 'skull', 892 - k * 20, yy2 + 22, 16);
-    ctx.globalAlpha = 1; yy2 += 50;
-  });
-  if (myTurn) { icon(ctx, 'tap', 700, 66, 34); ctx.strokeStyle = 'rgba(255,210,63,.8)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(700, 66, 22 + Math.sin(v.t * 6) * 3, 0, 6.283); ctx.stroke(); }
-  else if (s.mode === 'board') { ringTimer(ctx, 700, 66, 20, s.tt / 9, '#ffd23f'); }
-  if (s.mode === 'duel' && s.du) {
-    var du = s.du; ctx.fillStyle = 'rgba(12,8,20,.86)'; ctx.fillRect(0, 56, W, H - 56);
-    // 투기장
-    for (var tt = 0; tt < 2; tt++) { var tx = tt ? DA.x1 + 30 : DA.x0 - 30; ctx.fillStyle = '#4a3a30'; ctx.fillRect(tx - 6, DA.y0 - 20, 12, 60); var fl = 8 + Math.sin(v.t * 14 + tt) * 2; ctx.fillStyle = '#ff9f2a'; ctx.beginPath(); ctx.ellipse(tx, DA.y0 - 26, 8, fl, 0, 0, 6.283); ctx.fill(); ctx.fillStyle = '#ffe28a'; ctx.beginPath(); ctx.ellipse(tx, DA.y0 - 22, 4, fl * 0.6, 0, 0, 6.283); ctx.fill(); spot(ctx, tx, DA.y0 - 24, 70, 'rgba(255,160,60,.25)'); }
-    var ag = ctx.createLinearGradient(0, DA.y0, 0, DA.y1); ag.addColorStop(0, '#d8c090'); ag.addColorStop(1, '#b89a62'); ctx.fillStyle = '#6a4a30'; ctx.fillRect(DA.x0 - 14, DA.y0 - 14, DA.x1 - DA.x0 + 28, DA.y1 - DA.y0 + 34); ctx.fillStyle = ag; ctx.fillRect(DA.x0, DA.y0, DA.x1 - DA.x0, DA.y1 - DA.y0);
-    for (var dd = 0; dd < 30; dd++) { ctx.fillStyle = 'rgba(120,90,50,.18)'; ctx.fillRect(DA.x0 + hash(dd) * (DA.x1 - DA.x0), DA.y0 + hash(dd + 5) * (DA.y1 - DA.y0), 6, 2); }
-    ctx.strokeStyle = 'rgba(120,80,40,.4)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc((DA.x0 + DA.x1) / 2, (DA.y0 + DA.y1) / 2, 70, 0, 6.283); ctx.stroke();
-    [du.a, du.d].forEach(function (id) { var f = du.f[id]; dummyOf(ctx, f, v, id, { pose: f.sw > 0 ? 'hit' : (f.hurt > 0 ? 'fall' : 'stand'), dizzy: f.hurt > 0.15, hold: function (c, hx, hy) { c.translate(hx + 6, hy - 4); c.rotate(f.sw > 0 ? 0.9 : 0); icon(c, WI[s.pl[id].t], 0, 0, 34); } }); });
-    du.fl.forEach(function (f) { ctx.fillStyle = 'rgba(255,255,255,' + (0.8 - f.t * 3) + ')'; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill(); });
-    du.proj.forEach(function (b) { spot(ctx, b.x, b.y, 18, 'rgba(150,220,255,.6)'); ctx.fillStyle = '#e6f6ff'; ctx.beginPath(); ctx.arc(b.x, b.y, 6, 0, 6.283); ctx.fill(); });
-    [du.a, du.d].forEach(function (id, k) { var f = du.f[id], bx = k ? 600 : 100, col = v.players[id].color; ctx.fillStyle = 'rgba(0,0,0,.55)'; rrect(ctx, bx, 70, 260, 18, 9); ctx.fill(); ctx.fillStyle = col; rrect(ctx, bx, 70, 260 * clamp(f.hp / DHP, 0, 1), 18, 9); ctx.fill(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(k ? bx + 270 + 14 : bx - 14, 79, 14, 0, 6.283); ctx.fill(); txt(ctx, GLY[s.pl[id].t], k ? bx + 284 : bx - 14, 80, { size: 16, c: '#fff', stroke: false }); });
-    icon(ctx, 'attack', W / 2, 79, 28);
-    if (du.pre > 0) txt(ctx, String(Math.ceil(du.pre)), W / 2, 290, { size: 90, c: '#ffd23f' });
-  }
-};
-
 /* ---------- 6. 폭탄 돌리기: 서커스 ---------- */
 DP.MG.bomb.draw = function (ctx, s, v) {
   var K = DP.K.bomb, AX0 = K.AX0, AY0 = K.AY0, AX1 = K.AX1, AY1 = K.AY1;
@@ -7475,91 +6927,6 @@ DP.MG.bomb.draw = function (ctx, s, v) {
   // 위험 표시: 모든 화면 가장자리가 붉게
   if (urgent) { var vg = ctx.createRadialGradient(480, 300, 250, 480, 300, 600); vg.addColorStop(0, 'rgba(255,0,0,0)'); vg.addColorStop(1, 'rgba(255,40,30,' + (0.25 + Math.sin(v.t * 14) * 0.1) + ')'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H); }
   var me = s.pl[v.me]; if (me && !me.out) { var fcd = 1 - clamp(me.cd / 2.6, 0, 1); ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.beginPath(); ctx.arc(52, H - 52, 28, 0, 6.283); ctx.fill(); icon(ctx, 'dash', 52, H - 52, 32); ringTimer(ctx, 52, H - 52, 28, fcd, fcd >= 1 ? '#5ad17a' : '#ffd23f'); }
-};
-
-/* ---------- 7. 병맛 우노: 초록 탁자 ---------- */
-DP.MG.uno.draw = function (ctx, s, v) {
-  var K = DP.K.uno, UC = K.UC, KN = K.KN, playable = K.playable;
-  var me = v.me, myTurn = s.cur === me && !s.win, hand = s.hands[me];
-  ctx.fillStyle = '#5a3a22'; ctx.fillRect(0, 0, W, H);
-  var fg = ctx.createRadialGradient(480, 270, 60, 480, 290, 520); fg.addColorStop(0, '#2d8a5a'); fg.addColorStop(1, '#0f4430'); ctx.fillStyle = fg; rrect(ctx, 14, 14, W - 28, H - 28, 60); ctx.fill();
-  ctx.strokeStyle = '#8a6a3c'; ctx.lineWidth = 8; rrect(ctx, 14, 14, W - 28, H - 28, 60); ctx.stroke();
-  ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(480, 270, 330, 160, 0, 0, 6.283); ctx.stroke(); ctx.beginPath(); ctx.ellipse(480, 270, 300, 135, 0, 0, 6.283); ctx.stroke();
-  spot(ctx, 480, 260, 300, 'rgba(255,240,190,.16)');
-  function card(x, y, c, w, h, dim) {
-    var col = c[0] < 4 ? UC[c[0]] : '#7a3fb0';
-    ctx.save(); ctx.translate(x, y); ctx.globalAlpha = dim ? 0.45 : 1; ctx.fillStyle = 'rgba(0,0,0,.25)'; rrect(ctx, 3, 4, w, h, 8); ctx.fill();
-    ctx.fillStyle = '#fff'; rrect(ctx, 0, 0, w, h, 8); ctx.fill(); ctx.fillStyle = col; rrect(ctx, 4, 4, w - 8, h - 8, 6); ctx.fill();
-    if (c[1] === 13 || c[1] === 14) { for (var q = 0; q < 4; q++) { ctx.fillStyle = UC[q]; ctx.fillRect(4 + (q % 2) * (w - 8) / 2, 4 + (q >> 1) * (h - 8) / 2, (w - 8) / 2, (h - 8) / 2); } }
-    else if (c[1] >= 15) { ctx.fillStyle = 'rgba(255,255,255,.12)'; for (var k = 0; k < 5; k++) { star(ctx, 10 + hash(c[1] * 3 + k) * (w - 20), 10 + hash(c[1] * 5 + k) * (h - 20), 6); } }
-    else { ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.beginPath(); ctx.ellipse(w / 2, h / 2, w * 0.34, h * 0.42, 0.6, 0, 6.283); ctx.fill(); }
-    var cx = w / 2, cy = h / 2, k2 = c[1], sz = h * 0.5;
-    if (k2 < 10) { ctx.fillStyle = '#fff'; ctx.font = '900 ' + Math.round(h * 0.4) + 'px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.strokeText(String(k2), cx, cy); ctx.fillText(String(k2), cx, cy); }
-    else if (k2 === 12 || k2 === 14) { ctx.fillStyle = '#fff'; ctx.font = '900 ' + Math.round(h * 0.38) + 'px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.5)'; var tx = k2 === 12 ? '+2' : '+4'; ctx.strokeText(tx, cx, cy); ctx.fillText(tx, cx, cy); }
-    else { var nm = { 10: 'skip', 11: 'reverse', 13: 'crown', 15: 'swap', 16: 'wind', 17: 'spiral', 18: 'scissors', 19: 'clock', 20: 'hand' }[k2]; ctx.save(); ctx.translate(cx, cy); ctx.lineWidth = 3; if (k2 === 13) { ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(0,0,0,.4)'; star(ctx, 0, 0, h * 0.28); } else ICONS[nm](ctx, sz); ctx.restore(); }
-    ctx.restore();
-  }
-  // 더미(뒷면)와 버린 카드
-  for (var d = 0; d < 4; d++) { ctx.fillStyle = '#2b4a8a'; rrect(ctx, W / 2 - 112 - d * 1.5, 202 - d * 1.5, 70, 100, 8); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.stroke(); }
-  ctx.fillStyle = '#e8463a'; ctx.beginPath(); ctx.ellipse(W / 2 - 77, 252, 20, 28, 0.5, 0, 6.283); ctx.fill();
-  if (myTurn && !s.pick) { ctx.strokeStyle = 'rgba(255,210,63,' + (0.6 + Math.sin(v.t * 8) * 0.3) + ')'; ctx.lineWidth = 4; rrect(ctx, W / 2 - 116, 198, 78, 108, 10); ctx.stroke(); v.btn(W / 2 - 112, 202, 70, 100, { d: 1 }); }
-  // 색 고리와 방향 화살표
-  ctx.strokeStyle = s.col < 4 ? UC[s.col] : '#888'; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(W / 2 + 20, 252, 74, 0, 6.283); ctx.stroke(); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.arc(W / 2 + 20, 252, 80, 0, 6.283); ctx.stroke();
-  card(W / 2 - 20, 198, s.top, 80, 108);
-  var ar = v.t * 0.8 * s.dir; ctx.save(); ctx.translate(W / 2 + 20, 252); ctx.rotate(ar); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(0, 0, 100, 0, 1.2 * s.dir, s.dir < 0); ctx.stroke(); ctx.beginPath(); var ex = Math.cos(1.2 * s.dir) * 100, ey = Math.sin(1.2 * s.dir) * 100; ctx.arc(ex, ey, 7, 0, 6.283); ctx.fill(); ctx.restore();
-  // 상대
-  var others = s.ids.filter(function (o) { return o !== me; }), n = others.length;
-  others.forEach(function (id, k) {
-    var x = n === 1 ? W / 2 : 100 + k * ((W - 200) / Math.max(1, n - 1)), y = 74, cnt = s.hands[id], isCur = id === s.cur;
-    ctx.fillStyle = isCur ? 'rgba(255,210,63,.3)' : 'rgba(0,0,0,.28)'; rrect(ctx, x - 66, y - 38, 132, 84, 14); ctx.fill();
-    if (isCur) { ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 3; rrect(ctx, x - 66, y - 38, 132, 84, 14); ctx.stroke(); ringTimer(ctx, x - 40, y - 10, 12, s.tt / 14, '#ffd23f'); }
-    drawDummy(ctx, x - 32, y + 38, { s: 0.55, color: v.players[id].color, pose: isCur ? 'up' : 'stand' });
-    txt(ctx, v.players[id].name, x + 14, y - 22, { size: 12, c: v.players[id].color });
-    for (var q = 0; q < Math.min(cnt, 9); q++) { ctx.fillStyle = '#2b4a8a'; rrect(ctx, x + 2 + q * 5, y - 8, 20, 30, 3); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.stroke(); }
-    txt(ctx, String(cnt), x + 38, y + 36, { size: 16, c: cnt <= 2 ? '#ff8a8a' : '#fff' });
-  });
-  // 방금 일어난 일: 큰 그림 한 번 터지기
-  if (s.ev && s.ev.t < 1.4) { var e = s.ev, ek = clamp(e.t / 0.2, 0, 1), eo = e.t > 1 ? 1 - (e.t - 1) / 0.4 : 1, pc = v.players[e.id] ? v.players[e.id].color : '#fff'; ctx.save(); ctx.globalAlpha = eo; ctx.translate(W / 2 - 200, 252); ctx.scale(ek * 1.1, ek * 1.1); ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.beginPath(); ctx.arc(0, 0, 46, 0, 6.283); ctx.fill(); ctx.strokeStyle = pc; ctx.lineWidth = 5; ctx.stroke(); if (e.k === 'draw') ICONS.hand(ctx, 54); else if (e.k < 10) { ctx.fillStyle = UC[e.c]; rrect(ctx, -16, -23, 32, 46, 5); ctx.fill(); } else if (e.k === 12 || e.k === 14) { txt(ctx, e.k === 12 ? '+2' : '+4', 0, 0, { size: 34 }); } else { var nm2 = { 10: 'skip', 11: 'reverse', 13: 'crown', 15: 'swap', 16: 'wind', 17: 'spiral', 18: 'scissors', 19: 'clock', 20: 'hand' }[e.k]; ICONS[nm2](ctx, 50); } ctx.restore(); }
-  // 내 손패
-  if (Array.isArray(hand)) {
-    var cw = 62, chh = 90, sp = Math.min(cw + 4, (W - 120 - cw) / Math.max(1, hand.length - 1)), x0 = W / 2 - (sp * (hand.length - 1) + cw) / 2, y0 = H - chh - 16;
-    if (myTurn && !s.pick) { ctx.fillStyle = 'rgba(255,210,63,.14)'; rrect(ctx, x0 - 16, y0 - 26, sp * (hand.length - 1) + cw + 32, chh + 38, 18); ctx.fill(); ringTimer(ctx, W / 2, y0 - 34, 14, s.tt / 14, '#ffd23f'); icon(ctx, 'tap', W / 2 - 32, y0 - 34, 26); }
-    hand.forEach(function (c, i) { var ok = myTurn && !s.pick && playable(c, s); card(x0 + i * sp, y0 - (ok ? 16 : 0), c, cw, chh, myTurn && !s.pick && !ok); if (ok) v.btn(x0 + i * sp, y0 - 16, i === hand.length - 1 ? cw : sp, chh, { c: i }); });
-    ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.beginPath(); ctx.arc(52, H - 60, 24, 0, 6.283); ctx.fill(); txt(ctx, String(hand.length), 52, H - 60, { size: 22 });
-  }
-  // 마우스를 올린 카드 설명
-  (function () {
-    if (!MOUSE.on || s.win || (s.pick && s.pick.id === me)) return;
-    var info = null, ax = 0, ay = 0;
-    if (Array.isArray(hand)) {
-      var cw2 = 62, ch2 = 90, sp2 = Math.min(cw2 + 4, (W - 120 - cw2) / Math.max(1, hand.length - 1)), xs = W / 2 - (sp2 * (hand.length - 1) + cw2) / 2, ys = H - ch2 - 16;
-      for (var hi = hand.length - 1; hi >= 0; hi--) {
-        var ok2 = myTurn && !s.pick && playable(hand[hi], s), rx = xs + hi * sp2, ry = ys - (ok2 ? 16 : 0), rw = hi === hand.length - 1 ? cw2 : sp2;
-        if (MOUSE.x >= rx && MOUSE.x <= rx + rw && MOUSE.y >= ry && MOUSE.y <= ry + ch2) { info = { c: hand[hi], own: true, ok: ok2 }; ax = rx + cw2 / 2; ay = ry - 8; break; }
-      }
-    }
-    if (!info && MOUSE.x >= W / 2 - 20 && MOUSE.x <= W / 2 + 60 && MOUSE.y >= 198 && MOUSE.y <= 306) { info = { c: s.top, own: false }; ax = W / 2 + 20; ay = 190; }
-    if (!info) return;
-    var c = info.c, k = c[1], K2 = DP.K.uno, title, desc;
-    if (k < 10) { title = K2.CNM[c[0]] + ' ' + k; desc = '같은 색이나 같은 숫자 위에 낼 수 있어요'; }
-    else if (k === 10) { title = K2.CNM[c[0]] + ' 건너뛰기'; desc = '다음 사람이 한 번 쉬어요'; }
-    else if (k === 11) { title = K2.CNM[c[0]] + ' 방향 바꿈'; desc = '돌아가는 방향이 바뀌어요 (둘이면 한 번 더 내요)'; }
-    else if (k === 12) { title = K2.CNM[c[0]] + ' +2'; desc = '다음 사람이 두 장 뽑고 쉬어요'; }
-    else if (k === 13) { title = '무지개'; desc = '아무 때나 낼 수 있고 색을 정해요'; }
-    else if (k === 14) { title = '무지개 +4'; desc = '아무 때나 내고 색을 정해요. 다음 사람이 네 장 뽑고 쉬어요'; }
-    else { title = K2.KN[k]; desc = K2.KD[k] + ' (아무 때나 낼 수 있어요)'; }
-    var note = info.own ? (info.ok ? '지금 낼 수 있어요. 눌러서 내요' : (myTurn ? '지금은 낼 수 없어요' : '내 차례에 낼 수 있어요')) : '지금 맨 위 카드예요';
-    ctx.save(); ctx.font = '700 13px ' + FONT; var tw = Math.max(ctx.measureText(desc).width, ctx.measureText(note).width, 120) + 24, th = 66, tx = clamp(ax - tw / 2, 20, W - tw - 20), ty = Math.max(70, ay - th);
-    ctx.fillStyle = 'rgba(20,14,30,.92)'; rrect(ctx, tx, ty, tw, th, 10); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 2; ctx.stroke();
-    ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#ffd23f'; ctx.font = '900 15px ' + FONT; ctx.fillText(title, tx + 12, ty + 15);
-    ctx.fillStyle = '#fff'; ctx.font = '700 13px ' + FONT; ctx.fillText(desc, tx + 12, ty + 34); ctx.fillStyle = info.own && info.ok ? '#9be8a8' : 'rgba(255,255,255,.6)'; ctx.fillText(note, tx + 12, ty + 53);
-    ctx.restore();
-  })();
-  if (s.win) { var wp = v.players[s.win]; icon(ctx, 'crown', W / 2, 190, 60); drawDummy(ctx, W / 2, 190 + 70, { s: 1.3, color: wp.color, pose: 'up' }); }
-  if (s.pick && s.pick.id === me) {
-    ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(0, 150, W, 150);
-    for (var q2 = 0; q2 < 4; q2++) { var bx = W / 2 - 220 + q2 * 115; ctx.fillStyle = UC[q2]; rrect(ctx, bx, 175, 100, 100, 18); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.stroke(); v.btn(bx, 175, 100, 100, { col: q2 }); }
-  }
 };
 
 /* ---------- 8. 쇼윈도 얼음땡: 백화점 복도 ---------- */
@@ -7701,8 +7068,6 @@ var CMT = {
   g_hurdle: ['허들은 점프로! 바나나는 인생의 쓴맛입니다.', '달리기 경기입니다. 마네킹이 달린다는 게 이미 병맛입니다.'],
   g_island: ['섬 밀치기! 우정은 바다에 던져두고 오세요.', '밀면 떨어지고, 떨어지면 젖습니다. 간단하죠.'],
   g_brawl: ['무기가 떨어집니다! 이건 마네킹 전쟁입니다.', '링 위입니다! 팔 하나쯤은 괜찮습니다.'],
-  g_maze: ['미로 한가운데 왕관이 있습니다! 길을 잃으면 선물 상자가 반겨줍니다.'],
-  g_chess: ['체스는 머리로 하는 게임입니다. 마네킹은 머리가 비었습니다.'],
   g_bomb: ['폭탄 돌리기! 폭탄은 뜨겁게 사랑해 주세요.'],
   g_freeze: ['쇼윈도 얼음땡! 마네킹이 가장 잘하는 건 가만히 있기입니다.'],
   g_tiles: ['무너지는 발판! 밟는 순간 후회가 시작됩니다.'],
@@ -7768,8 +7133,6 @@ var CMT = {
     g_hurdle: ['허들 경기! 바나나 껍질을 밟은 {n} 선수는 연예인입니다.', '달리기에서 중요한 건 속도입니다. 그리고 속도입니다.', '넘어지는 것도 기술입니다. 아닙니다.'],
     g_island: ['밀치기 대결! 사랑은 밀고 당기기라고들 하죠.', '섬이 점점 작아집니다. 부동산 시세는 폭락입니다.', '바다에 떨어지면 해초가 반겨줍니다.'],
     g_brawl: ['싸움이 시작됐습니다! 말려 주세요. 아닙니다, 계속 하세요.', '무기를 든 마네킹들. 쇼윈도에서 보던 모습이 아닙니다.', '팔 하나쯤은 다음 날 붙이면 됩니다.'],
-    g_maze: ['미로입니다! 길을 못 찾으시면 제가 알려 드리겠습니다. 저도 모릅니다.', '가운데 왕관을 먼저 쓰는 사람이 왕입니다. 왕 되면 해설료 좀 올려 주세요.'],
-    g_chess: ['체스판 위의 대결! 폰이 이기는 날도 있습니다.', '기사는 이상하게 움직입니다. 저는 이해를 포기했습니다.', '체스는 지능 게임인데 마네킹은 지능을 내려놓고 왔습니다.'],
     g_bomb: ['폭탄이 넘어갑니다! 감자 돌리기와 비슷하지만 더 위험합니다.', '째깍째깍! 제 심장 소리입니다. 심장 없지만요.', '폭탄이 터지면 소리가 큽니다. 귀를 막으세요. 귀가 없네요.'],
     g_freeze: ['얼음땡! 마네킹이 제일 잘하는 건 멈추기입니다. 대회 우승 후보 전원입니다.', '불이 켜지면 멈추세요. 사실 이미 멈춰 있는 분도 계십니다.'],
     g_tiles: ['발판이 무너집니다! 이건 건축 허가를 받은 건가요?', '이 발판은 유통기한이 짧습니다.', '발판 위에서 떨지 마세요. 더 빨리 무너집니다.'],
@@ -7936,11 +7299,6 @@ function drawFun(c, now) {
     c.restore();
   });
 }
-function flyCards(ev, now) {
-  var src = (G.meta && G.meta.players.filter(function (p) { return p.id === ev.id; })[0]), col = src && COLORS[src.color], from = (col && DPOSP[col]) || { x: W / 2, y: 470 };
-  var cc = ev.k === 'draw' ? '#4a5470' : (DP.K && DP.K.uno && DP.K.uno.UC ? DP.K.uno.UC[ev.c] || '#c77dff' : '#c77dff'), cnt = ev.k === 12 ? 2 : ev.k === 14 ? 4 : 1;
-  for (var i = 0; i < cnt; i++) FUNS.fly.push({ k: 'card', c: cc, x0: from.x, y0: from.y - 20, x1: W / 2 - 200 + i * 14, y1: 252, t: -i * 0.08, dur: 0.55, rot: Math.random() * 1.5, spin: 5, arc: 80 });
-}
 function throwFlowers(win) {
   var tgt = win && DPOSP[COLORS[win.color]] ? DPOSP[COLORS[win.color]] : { x: W / 2, y: 300 };
   var cs = ['#ff7ab8', '#ffd23f', '#ff5a5a', '#c77dff', '#7ee0ff'];
@@ -7969,7 +7327,7 @@ function drawCrowd(c, now) {
 }
 
 /* ---------- 돌발 사건 (호스트가 정하고 모두가 같이 봐요) ---------- */
-var EV_OK = { piano: ['island', 'brawl', 'tiles', 'chair', 'photo', 'pool'], tilt: ['island', 'brawl', 'tiles', 'chair', 'photo', 'pool'], dark: ['hurdle', 'island', 'brawl', 'maze', 'bomb', 'freeze', 'tiles', 'belt', 'chair', 'photo', 'box', 'tug', 'hide', 'pool'] };
+var EV_OK = { piano: ['island', 'brawl', 'tiles', 'chair', 'photo', 'pool'], tilt: ['island', 'brawl', 'tiles', 'chair', 'photo', 'pool'], dark: ['hurdle', 'island', 'brawl', 'bomb', 'freeze', 'tiles', 'belt', 'chair', 'photo', 'box', 'tug', 'hide', 'pool'] };
 function evReset() { G.evT = 0; G.evNext = 10 + Math.random() * 7; G.evN = 0; if (G.st) G.st._ev = []; }
 function evTick(def, dt) {
   var st = G.st; if (!st) return; if (!st._ev) st._ev = [];
@@ -8511,7 +7869,7 @@ var PREFIX = 'ff-dummyparty-', CODE_CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', MAX
 var PTS = [5, 3, 2, 1];
 var T_INTRO = 6, T_COUNT = 3, T_END = 4.0, T_RESULT = 6;
 // 게임 버전(0.x)과 빌드. 버전이 다르면 같은 방에 못 들어와요 (빌드가 달라도 괜찮아요). dp_config 의 min_build 보다 낮은 빌드는 dC를 못 받아요
-var DP_VER = '0.1', DP_BUILD = 109;
+var DP_VER = '0.1', DP_BUILD = 110;
 function dpNotice(msg) { dpAsk(msg, '확인', function () { }); }
 var BOT_NAMES = ['방귀쟁이', '홀쭉이', '바보1', '멍청이', '10급 공무원', '교무실 단골', '벌점부자', '말썽이', '김개똥'];
 var qs = new URLSearchParams(location.search);
@@ -8529,7 +7887,7 @@ var G = {
 function peerOpts() {
   var o = { debug: 0, config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:global.stun.twilio.com:3478' }] } };
   var ps = qs.get('ps');
-  if (ps) { var m = ps.match(/^([^:\/]+)(?::(\d+))?(\/.*)?$/); if (m) { o.host = m[1]; o.port = +(m[2] || 443); o.path = m[3] || '/'; o.secure = location.protocol === 'https:'; } }
+  if (ps) { var m = ps.match(/^([^:\/]+)(?::(\d+))?(\/.*)?$/); if (m && /(^|\.)(frenchfries777\.com|peerjs\.com)$/i.test(m[1])) { o.host = m[1]; o.port = +(m[2] || 443); o.path = m[3] || '/'; o.secure = location.protocol === 'https:'; } }
   return o;
 }
 function newCode() { var s = ''; for (var i = 0; i < 5; i++) s += CODE_CH[Math.floor(Math.random() * CODE_CH.length)]; return s; }
@@ -9069,10 +8427,7 @@ var INTRO = {
   hurdle: { tip: '결승선까지 먼저! 바나나로 방해', hero: 'flame', a: 'jump', b: 'banana' },
   island: { tip: '밀쳐서 바다로 보내요', hero: 'shove', a: 'shove' },
   brawl: { tip: '무기를 주워 마지막까지', hero: 'bat', a: 'attack', b: 'skip' },
-  maze: { tip: '한가운데 왕관으로!', hero: 'crown' },
-  chess: { tip: '칸을 눌러 움직이고, 부딪히면 결투', hero: 'crown', a: 'attack', tapOnly: true },
   bomb: { tip: '폭탄을 몸으로 넘겨요', hero: 'bomb', a: 'dash' },
-  uno: { tip: '카드를 먼저 다 내요', hero: 'tap', tapOnly: true },
   freeze: { tip: '불이 켜지면 멈춰요', hero: 'eye' },
   tiles: { tip: '밟은 발판이 부서져요, 점프로 빈 칸을 건너요', hero: 'flame', a: 'shove', b: 'jump' },
   belt: { tip: '상자는 점프로, 벨트에 버텨요', hero: 'flame', a: 'jump' },
@@ -9228,7 +8583,6 @@ function frame() {
     if (m.phase === 'play') recordSnap(now, s);
     var rep = m.phase === 'end' ? replayFrame(now) : null;
     if ((m.phase === 'end' && !rep) || m.phase === 'result') POSEO = G.poseSaved || {};
-    if (m.mg === 'uno' && s.ev && s.ev.n && s.ev.n !== G.unoN) { G.unoN = s.ev.n; flyCards(s.ev, now); }
     CX.save(); CX.beginPath(); CX.rect(0, 0, W, H); CX.clip(); CAMX = CAMY = 0; updParts(dt);
     if (SHAKE > 0.2 && !MOBX) CX.translate((Math.random() - 0.5) * SHAKE, (Math.random() - 0.5) * SHAKE);
     screenXform(CX, now, m, evl);
