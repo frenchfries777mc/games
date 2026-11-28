@@ -168,6 +168,10 @@ begin
   update public.ce_wallet x set balance = x.balance + tot, updated_at = now() where x.user_id = uid returning x.balance into b;
   return query select b, tot;
 end $$;
+revoke all on function public.ce_coin_play() from public, anon;
+revoke all on function public.ce_coin_ach(jsonb) from public, anon;
+grant execute on function public.ce_coin_play() to authenticated;
+grant execute on function public.ce_coin_ach(jsonb) to authenticated;
 
 -- 확인 쿼리 (결과가 모두 나오면 돼요)
 --   select key, val from public.ce_config;                       -- min_build 119

@@ -3,7 +3,7 @@
 -- 먼저 실행돼 있어야 하는 파일 (이 순서):
 --   1) supabase-ff-hub.sql  2) supabase-ff-coin.sql (ff_coin_rates, ff_coin_claim 이 있어야 해요)
 --   3) supabase-ce-scenarios.sql (공유 시나리오 표)
--- 다 이미 실행하셨다면 이 파일만 실행하면 돼요.
+-- 다 이미 실행하셨다면 이 파일만 실행하면 돼요. (플레이·도전과제 코인 함수는 supabase-ce-guard.sql 에 있어요. 이 파일은 그걸 건드리지 않아요)
 -- 규칙: 게임 플레이 15턴마다 +10cC (하루 최대 100cC), 도전과제 +5~50cC (한 번씩),
 --       허브 코인 1개 = 20cC, 시나리오 가격 0~500cC (기존 공유 시나리오는 모두 무료),
 --       구매하면 판매 금액 전부가 올린 사람에게 가요 (수수료 없음).
@@ -66,49 +66,7 @@ begin
   return query select w.balance, w.earned_today;
 end $$;
 
--- 게임 플레이 보상: 부를 때마다 +10cC, 하루 100cC까지 (20초에 한 번)
-create or replace function public.ce_coin_play()
-returns table(balance int, got int, today int)
-language plpgsql security definer set search_path = public as $$
-declare uid uuid := auth.uid(); d date := (now() at time zone 'Asia/Seoul')::date; w public.ce_wallet; g int;
-begin
-  if uid is null then raise exception 'login required'; end if;
-  insert into public.ce_wallet(user_id) values (uid) on conflict (user_id) do nothing;
-  select * into w from public.ce_wallet x where x.user_id = uid for update;
-  if w.day is distinct from d then w.earned_today := 0; end if;
-  g := least(10, 100 - w.earned_today);
-  if g <= 0 or (w.last_play is not null and now() - w.last_play < interval '20 seconds') then g := 0; end if;
-  update public.ce_wallet x set balance = x.balance + g, earned_today = w.earned_today + g, day = d,
-    last_play = case when g > 0 then now() else x.last_play end, updated_at = now()
-   where x.user_id = uid returning * into w;
-  if g > 0 then insert into public.ce_coin_log(user_id, delta, reason) values (uid, g, 'play'); end if;
-  return query select w.balance, g, w.earned_today;
-end $$;
-
--- 도전과제 보상: p_items = [{"id":"phoenix","n":30}, ...]. 도전과제마다 한 번만, 5~50cC. 하루 한도에는 안 들어가요
-create or replace function public.ce_coin_ach(p_items jsonb)
-returns table(balance int, got int)
-language plpgsql security definer set search_path = public as $$
-declare uid uuid := auth.uid(); it jsonb; k text; n int; tot int := 0; ins int; b int;
-begin
-  if uid is null then raise exception 'login required'; end if;
-  if jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) > 60 then raise exception 'bad items'; end if;
-  insert into public.ce_wallet(user_id) values (uid) on conflict (user_id) do nothing;
-  perform 1 from public.ce_wallet x where x.user_id = uid for update;
-  for it in select * from jsonb_array_elements(p_items) loop
-    k := left(coalesce(it->>'id',''), 40);
-    n := least(50, greatest(5, coalesce((it->>'n')::int, 5)));
-    if k = '' then continue; end if;
-    insert into public.ce_coin_ach(user_id, key, amount) values (uid, k, n) on conflict do nothing;
-    get diagnostics ins = row_count;
-    if ins > 0 then
-      tot := tot + n;
-      insert into public.ce_coin_log(user_id, delta, reason, ref) values (uid, n, 'ach', k);
-    end if;
-  end loop;
-  update public.ce_wallet x set balance = x.balance + tot, updated_at = now() where x.user_id = uid returning x.balance into b;
-  return query select b, tot;
-end $$;
+-- (게임 플레이 코인 ce_coin_play · 도전과제 코인 ce_coin_ach 는 supabase-ce-guard.sql 에만 있어요. 여기서 다시 만들면 방어가 풀려요)
 
 -- ================= 2) 공유 시나리오 가격 · 체험 · 구매 =================
 alter table public.ce_scenarios add column if not exists price int not null default 0;
@@ -213,15 +171,11 @@ begin
 end $$;
 
 revoke all on function public.ce_wallet_get() from public, anon;
-revoke all on function public.ce_coin_play() from public, anon;
-revoke all on function public.ce_coin_ach(jsonb) from public, anon;
 revoke all on function public.ce_scen_share(uuid,text,text,int,jsonb,int) from public, anon;
 revoke all on function public.ce_scen_get(uuid) from public, anon;
 revoke all on function public.ce_scen_trial(uuid) from public, anon;
 revoke all on function public.ce_scen_buy(uuid) from public, anon;
 grant execute on function public.ce_wallet_get() to authenticated;
-grant execute on function public.ce_coin_play() to authenticated;
-grant execute on function public.ce_coin_ach(jsonb) to authenticated;
 grant execute on function public.ce_scen_share(uuid,text,text,int,jsonb,int) to authenticated;
 grant execute on function public.ce_scen_get(uuid) to authenticated;
 grant execute on function public.ce_scen_trial(uuid) to authenticated;
@@ -232,6 +186,6 @@ grant execute on function public.ce_scen_buy(uuid) to authenticated;
 select 'ce_wallet 표' as item, to_regclass('public.ce_wallet') is not null as ok
 union all select 'ce_scen_buyers 표', to_regclass('public.ce_scen_buyers') is not null
 union all select 'price 열', exists(select 1 from information_schema.columns where table_name='ce_scenarios' and column_name='price')
-union all select '함수 7개', (select count(*) from pg_proc where proname in ('ce_wallet_get','ce_coin_play','ce_coin_ach','ce_scen_share','ce_scen_get','ce_scen_trial','ce_scen_buy')) >= 7
+union all select '함수 5개', (select count(*) from pg_proc where proname in ('ce_wallet_get','ce_scen_share','ce_scen_get','ce_scen_trial','ce_scen_buy')) >= 5
 union all select '환전 비율 20cC', exists(select 1 from public.ff_coin_rates where game='crownenvoy' and per_coin=20 and active)
 union all select 'data 열 직접 조회 막힘', not has_column_privilege('authenticated','public.ce_scenarios','data','select');
