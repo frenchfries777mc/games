@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <!-- 새 빌드마다 아래 ?v=271 숫자를 BUILD와 같게 올려요 (브라우저가 옛 파일을 쓰지 않게) -->
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","./js/data.js":"./js/data.js?v=322","./js/main.js":"./js/main.js?v=322","./js/map.js":"./js/map.js?v=310","./js/music.js":"./js/music.js?v=310","./js/render.js":"./js/render.js?v=310","./js/sfx.js":"./js/sfx.js?v=310","./js/sim.js":"./js/sim.js?v=310","./js/tr.js":"./js/tr.js?v=310"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","./js/data.js":"./js/data.js?v=323","./js/main.js":"./js/main.js?v=323","./js/map.js":"./js/map.js?v=310","./js/music.js":"./js/music.js?v=310","./js/render.js":"./js/render.js?v=310","./js/sfx.js":"./js/sfx.js?v=310","./js/sim.js":"./js/sim.js?v=310","./js/tr.js":"./js/tr.js?v=310"}}</script>
 <script src="../../ff-presence.js" async></script>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://frenchfries777.com/games/ff-lang.js"></script>
@@ -178,16 +178,6 @@ input[type=range]{width:220px;accent-color:#d9b75a}
 #introBar i{display:block;height:100%;width:0;background:#d9b75a}
 /* 전투 화면 */
 #hud{position:fixed;inset:0;z-index:3;pointer-events:none;display:none}
-/* 게임 중 대사: 화면 아래 흰 테두리 검은 상자, 픽셀 글씨, 왼쪽 위 모서리에 말하는 캐릭터 얼굴 */
-#talk{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);width:min(620px,calc(100vw - 40px));box-sizing:border-box;background:#000;border:3px solid #fff;padding:20px 18px 14px 18px;font-family:Galmuri,monospace;color:#fff;opacity:0;transition:opacity .2s;image-rendering:pixelated}
-#talk.on{opacity:1}
-#talk .face{position:absolute;left:-10px;top:-44px;width:60px;height:60px;background:#000;border:3px solid #fff;image-rendering:pixelated}
-#talk .who{position:absolute;left:62px;top:-13px;background:#000;padding:0 8px;font-size:15px;line-height:22px}
-#talk p{margin:0;font-size:16px;line-height:1.6;min-height:26px;word-break:keep-all}
-body.touch #talk{bottom:228px}
-@media (max-aspect-ratio:1/1){#talk{bottom:236px}#talk p{font-size:14px}}
-/* 휴대폰 가로: 대사 상자가 캐릭터를 가리지 않게 화면 위쪽에 둬요 */
-@media (max-height:520px) and (min-aspect-ratio:1/1){body.touch #talk{top:74px;bottom:auto;width:min(540px,calc(100vw - 300px));padding:14px 14px 10px 16px}body.touch #talk p{font-size:14px}body.touch #talk .face{width:46px;height:46px;top:-36px}body.touch #talk .who{left:48px}body.touch #prompt.up{bottom:110px}}
 
 #hud.on{display:block}
 #roomTag{position:absolute;left:14px;top:12px;background:var(--panel);border:3px solid var(--line);padding:8px 14px;font-weight:700;color:#d9b75a;font-size:15px}
@@ -234,9 +224,6 @@ body.touch #talk{bottom:228px}
 #bigMsg{font-size:clamp(22px,3vw,36px);font-weight:800;opacity:0;transition:opacity .4s}
 #subMsg{font-size:clamp(14px,1.6vw,18px);color:#d8ccb4;margin-top:6px;opacity:0;transition:opacity .4s}
 #prompt{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:var(--panel);border:2px solid #d9b75a;padding:6px 14px;font-weight:700;display:none}
-#prompt.up{bottom:200px}
-body.touch #prompt.up{bottom:324px}
-@media (max-aspect-ratio:1/1){#prompt.up{bottom:332px}}
 #specTag{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);background:var(--panel);border:2px solid var(--gold);padding:7px 16px;font-weight:700;color:var(--gold);font-size:15px;white-space:nowrap}
 #toast{position:absolute;left:50%;top:84px;transform:translateX(-50%);background:var(--panel);border:2px solid var(--line);padding:6px 14px;font-size:14px;display:none}
 /* 축복 */
@@ -393,7 +380,7 @@ body.touch #exitBtn{top:auto;bottom:auto}
 <div id="rpBar" style="display:none;position:fixed;left:10px;bottom:10px;z-index:58;gap:6px;align-items:center;padding:6px 8px;background:rgba(20,15,24,.8);border:1px solid #6b5a3a;border-radius:8px"><button class="btn" id="rpPrev">◀</button><span id="rpWho" style="min-width:90px;text-align:center;font:bold 13px Galmuri,system-ui;color:#efe3c8"></span><button class="btn" id="rpNext">▶</button><button class="btn gold" id="rpPlay">일시정지</button><button class="btn" id="rpSpd">×1</button></div>
 <div id="devAsk"><div class="ga"><h2>어떤 기기로 하나요?</h2><p>기기에 맞게 화면을 맞춰 줄게요. 나중에 설정에서 바꿀 수 있어요.</p><button class="btn gold" data-d="pc">컴퓨터</button><button class="btn gold" data-d="m">모바일</button><p class="note">모바일은 그림자와 빛 번짐을 끄고 화면을 더 크게 그려서 훨씬 부드럽게 돌아가요.</p></div></div>
 <div id="guestAsk"><div class="ga"><button class="x" id="gaX">×</button><h2>온라인 대전</h2><p>로그인하면 친구와 프로필, 허브 기록을 쓸 수 있어요.</p><button class="btn gold" id="gaLogin">로그인</button><button class="btn" id="gaGuest">게스트 모드로 하기</button><p class="note">게스트 모드에서는 온라인 게임은 할 수 있지만 친구·프로필·허브 기록은 쓸 수 없어요.</p></div></div>
-<div id="fpsBox" style="display:none;position:fixed;top:6px;right:8px;z-index:60;padding:2px 7px;font:bold 13px Galmuri,system-ui;color:#9af0a8;background:rgba(20,15,24,.65);border-radius:4px;pointer-events:none"></div><div id="hud"><div id="lbT" class="lb"></div><div id="lbB" class="lb"></div><div id="wflash"></div><div id="talk"><img class="face" alt="" id="talkFace"><b class="who" id="talkWho"></b><p id="talkText"></p></div>
+<div id="fpsBox" style="display:none;position:fixed;top:6px;right:8px;z-index:60;padding:2px 7px;font:bold 13px Galmuri,system-ui;color:#9af0a8;background:rgba(20,15,24,.65);border-radius:4px;pointer-events:none"></div><div id="hud"><div id="lbT" class="lb"></div><div id="lbB" class="lb"></div><div id="wflash"></div>
   <div id="roomTag"></div>
   <button id="exitBtn">나가기</button>
   <button id="chatBtn">채팅</button><div id="chatLog"></div><div id="chatBox"><div id="chatE" style="display:flex;gap:6px;margin-bottom:6px"></div><div id="chatQ"></div><div class="row"><input id="chatIn" maxlength="40" autocomplete="off" placeholder="메시지 (40자)"><button id="chatSend">보내기</button><button id="chatX">닫기</button></div></div>
@@ -412,7 +399,7 @@ body.touch #exitBtn{top:auto;bottom:auto}
 <div id="touch"><div id="joy"><div id="joyBase"><div id="joyKnob"></div></div></div>
   <div id="tbtns"><button id="tA"><span>공격</span></button><button id="tQ"><i class="cd"></i><span>Q</span></button><button id="tE"><i class="cd"></i><span>E</span></button><button id="tR"><i class="cd"></i><span>R</span></button><button id="tRoll"><i class="cd"></i><span>구르기</span></button><button id="tF"><i class="cd"></i><span>귀환</span></button></div>
 </div>
-<script type="module" src="js/main.js?v=322"></script>
+<script type="module" src="js/main.js?v=323"></script>
 <div id="findBlock" style="position:fixed;inset:0;z-index:60;display:none;cursor:wait"></div>
 </body>
 </html>
