@@ -227,7 +227,7 @@ html[data-ff-theme=light] .tb .ffa-chip{color:var(--hb-text)!important;}
 html[data-ff-theme=light] .hn-bg{background:rgba(255,255,255,.72); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);}
 html[data-ff-theme=light] .hn-b,html[data-ff-theme=light] .cc-dd{box-shadow:0 18px 50px rgba(0,0,0,.16);}
 .ffhb-strip{position:fixed;top:0;left:0;right:0;z-index:2147481400;height:62px;box-sizing:border-box;background:var(--hb-bg);border-bottom:2px solid var(--hb-fry);color:var(--hb-text);font-family:'Oswald','Noto Sans KR',sans-serif;line-height:1.2;--ffw-bg:var(--hb-panel);--ffw-tx:var(--hb-text);--ffw-ln:var(--hb-line);--ffw-dim:var(--hb-dim);--ffw-gold:var(--hb-fry)}
-.ffhb-in{max-width:1180px;margin:0 auto;height:100%;padding:0 16px;display:flex;align-items:center;gap:14px;box-sizing:border-box;white-space:nowrap}
+.ffhb-in{max-width:none;margin:0 auto;height:100%;padding:0 clamp(16px,3vw,40px);display:flex;align-items:center;gap:14px;box-sizing:border-box;white-space:nowrap}
 .ffhb-logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px;letter-spacing:.04em;color:var(--hb-text);text-decoration:none}
 .ffhb-logo i{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-size:20px;background:linear-gradient(135deg,#ffc93c,#ff8a3d)}
 .ffhb-logo b{color:var(--hb-fry);font-weight:700}
@@ -267,21 +267,14 @@ html[data-ff-theme=light] .ffhb-slogo span:nth-child(3){color:#d4983e}
 html[data-ff-theme=light] .ffhb-m{color:#6b6b6b}
 html[data-ff-theme=light] .ffhb-m:hover{background:#f5f5f5;color:#000}
 html[data-ff-theme=light] .ffhb-m.on,html[data-ff-theme=light] .ffhb-m.on:hover{background:#d4983e;color:#000}
-.ffhb-mmenu{display:none}
-@media(min-width:861px){
-  html.ffhb-on{padding-left:232px}
-  .ffhb-strip{left:232px;width:auto}
-  .ffhb-strip .ffhb-logo{display:none}
-  html.ffhb-on .top{left:232px!important}
-}
+.ffhb-side{display:none!important}
+.ffhb-mmenu{display:flex;flex:1 1 0;min-width:0;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none}
+.ffhb-mmenu::-webkit-scrollbar{display:none}
+.ffhb-mmenu .ffhb-m{padding:7px 12px;font-size:14px;gap:7px;flex:0 0 auto}.ffhb-mmenu .ffhb-m i,.ffhb-mmenu .ffhb-m svg{width:16px;height:16px}
+.ffhb-strip .ffhb-sp{display:none}
+.ffhb-strip .swr{flex:0 0 auto!important;order:0!important;margin:0!important}
 @media(max-width:860px){
-  .ffhb-side{display:none}
   .ffhb-strip .ffhb-logo{display:none}
-  .ffhb-mmenu{display:flex;flex:1 1 0;min-width:0;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none}
-  .ffhb-mmenu::-webkit-scrollbar{display:none}
-  .ffhb-mmenu .ffhb-m{padding:7px 12px;font-size:14px;gap:7px;flex:0 0 auto}.ffhb-mmenu .ffhb-m i,.ffhb-mmenu .ffhb-m svg{width:16px;height:16px}
-  .ffhb-strip .ffhb-sp{display:none}
-  .ffhb-strip .swr{flex:0 0 auto!important;order:0!important;margin:0!important}
 }
 /* short landscape phones: slimmer fixed bar */
 @media(max-width:900px) and (max-height:480px) and (orientation:landscape){
@@ -297,17 +290,9 @@ html[data-ff-theme=light] .ffhb-m.on,html[data-ff-theme=light] .ffhb-m.on:hover{
   html.ffhb-on a.logo::after,html.ffhb-on footer a::after{content:"";position:absolute;inset:-9px -5px}
   #onlineBar .on-n::after{content:"";position:absolute;inset:-12px -6px}
 }
-@media(min-width:861px){html.ffhb-on body{overflow-x:clip}}
 
 /* top buttons like the hub: no bar, just search, online chip, bell / vote / profile floating at the right */
 #onlineBar:empty{display:none}
 .ffhb-strip #onlineBar{display:flex;align-items:center;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;max-width:40vw;gap:8px 12px;height:44px;box-sizing:border-box;padding:0 16px;border-radius:10px;background:var(--hb-panel);border:1px solid var(--hb-line);font:500 14px 'Noto Sans KR',system-ui,sans-serif;color:var(--hb-text)}
-@media(min-width:861px){
-  .ffhb-strip{background:transparent;border-bottom:0;pointer-events:none}
-  .ffhb-strip .ffhb-in>*{pointer-events:auto}
-  .ffhb-strip .ffhb-in{max-width:none;justify-content:flex-end;padding:0 clamp(16px,3vw,40px);gap:14px}
-  .ffhb-strip .ffhb-sp,.ffhb-strip .ffhb-mmenu{display:none}
-  .ffhb-strip .srx-btn{width:44px;height:44px;border-radius:10px;background:var(--hb-panel);border:1px solid var(--hb-line)}
-  .ffhb-strip .srx-btn:hover{border-color:var(--hb-fry)}
-}
-@media(max-width:860px){.ffhb-strip #onlineBar{display:none}}
+@media(max-width:1800px){.ffhb-strip #onlineBar{display:none}}
+@media(max-width:1280px){.ffhb-logo span{display:none}.ffhb-mmenu .ffhb-m{padding:7px 9px}}
