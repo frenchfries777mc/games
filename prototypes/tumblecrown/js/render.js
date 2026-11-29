@@ -528,7 +528,7 @@ export class View {
   }
   resize() {
     // 화면 픽셀 칸이 고르게 나오도록 캔버스를 기기 픽셀 단위로, 픽셀 크기의 배수로 맞춰요 (지글거림 방지)
-    const dpr = (devicePixelRatio || 1) * (this.mobile ? 0.5 : 1), sc = Math.max(0.45, Math.min(1, Math.min(innerWidth, innerHeight) / 720)), P = Math.max(1, Math.round(this.ps * sc * dpr * (this.mobile ? 1.6 : 1))); this.P = P;   // 모바일은 픽셀 칸을 더 크게(그리는 점 수를 크게 줄여요)   // 작은 화면은 픽셀을 더 잘게
+    const dpr = (devicePixelRatio || 1) * (this.mobile ? 0.5 : 1), sc = Math.max(0.45, Math.min(1, Math.min(innerWidth, innerHeight) / 720)), P = Math.max(1, Math.round(this.ps * sc * dpr * (this.mobile ? 1.1 : 1))); this.P = P;   // 모바일은 픽셀 칸을 더 크게(그리는 점 수를 크게 줄여요)   // 작은 화면은 픽셀을 더 잘게
     const w = Math.ceil(innerWidth * dpr / P) * P, h = Math.ceil(innerHeight * dpr / P) * P; this.W = w; this.H = h;
     this.r.setPixelRatio(1); this.r.setSize(w, h, false);
     this.cw = w / dpr; this.ch = h / dpr; this.r.domElement.style.width = (w / dpr) + 'px'; this.r.domElement.style.height = (h / dpr) + 'px';
