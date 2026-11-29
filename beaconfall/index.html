@@ -58,8 +58,7 @@ h2::before{content:"■ ";color:var(--gold)}
 /* 섬 보기 */
 #shot{display:block;width:100%;aspect-ratio:429/242;object-fit:cover;border:3px solid var(--gold);box-shadow:5px 5px 0 #000b;margin-top:16px;background:#000}
 /* 아이템 */
-.trl{max-width:640px;border:3px solid var(--gold);background:#000;box-shadow:6px 6px 0 #000b;line-height:0}.trl video{width:100%;height:auto;display:block}
-.trl{position:relative}.trl button{position:absolute;right:10px;top:10px;padding:8px 12px;font-size:22px;line-height:1;border:3px solid var(--gold);background:var(--btn);color:var(--cream);cursor:pointer;box-shadow:3px 3px 0 #000b}
+#trlo{position:fixed;inset:0;z-index:2147483000;background:#000;display:flex;align-items:center;justify-content:center}#trlo video{width:100%;height:100%;object-fit:contain;background:#000}#trlo button{position:absolute;top:14px;padding:10px 14px;font-size:22px;line-height:1;border:3px solid var(--gold,#e9d9a4);background:#000a;color:#fff;cursor:pointer;box-shadow:3px 3px 0 #000b}#trlx{right:14px}#trls{right:76px}html.trlon{overflow:hidden}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}
 .items .pb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;font-size:12px;font-weight:400}
 .items img{width:48px;height:48px}
@@ -93,6 +92,20 @@ footer{padding:50px 0 40px;color:var(--gold);font-size:13px;text-shadow:2px 2px 
 <script src="https://frenchfries777.com/games/ff-hubbar.js?v=6" defer></script>
 </head>
 <body>
+<div id="trlo"><video id="trlv" src="coal-trailer-web.mp4" playsinline preload="auto" aria-label="Beaconfall trailer"></video><button id="trls" type="button" aria-label="Sound on" style="display:none">🔊</button><button id="trlx" type="button" aria-label="Close">✕</button></div>
+<script>
+/* 사이트에 들어오면 트레일러가 전체 화면으로 먼저 나와요. 소리 있게 시도하고, 브라우저가 막으면 소리 없이 시작해서 첫 클릭·터치·키 입력에 소리를 켜요. 끝나거나 ✕·Esc를 누르면 닫혀요 */
+(function(){var o=document.getElementById('trlo'),v=document.getElementById('trlv'),b=document.getElementById('trls'),x=document.getElementById('trlx');if(!o)return;
+ var E=['pointerdown','keydown','touchstart'];document.documentElement.classList.add('trlon');
+ function close(){try{v.pause();}catch(e){}o.style.display='none';document.documentElement.classList.remove('trlon');off();document.removeEventListener('keydown',esc,true);}
+ function esc(e){if(e.key==='Escape')close();}
+ function on(e){if(e&&e.target&&(e.target===x))return;try{v.muted=false;v.volume=1;var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(_){}b.style.display='none';off();}
+ function off(){E.forEach(function(n){document.removeEventListener(n,on,true);});}
+ function fall(){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});b.style.display='';E.forEach(function(n){document.addEventListener(n,on,true);});}
+ x.onclick=close;b.onclick=function(){on();};v.addEventListener('ended',close);document.addEventListener('keydown',esc,true);
+ v.muted=false;var p=v.play();if(p&&p.then)p.then(function(){if(v.muted)fall();}).catch(fall);
+})();
+</script>
 <div id="bg"></div><div id="bgshade"></div>
 <div class="top"><div class="wrap">
  <div class="nav">
@@ -103,7 +116,6 @@ footer{padding:50px 0 40px;color:var(--gold);font-size:13px;text-shadow:2px 2px 
 </div></div>
 <div class="wrap">
 <header class="hero" id="play">
- <div class="trl"><video id="trlv" src="coal-trailer-web.mp4" loop playsinline controls preload="auto" aria-label="Beaconfall trailer"></video><button id="trls" type="button" aria-label="Sound on" style="display:none">🔊</button></div>
  <h1>BEACONFALL</h1>
  <p data-i="sub"></p>
  <div class="row">
@@ -247,16 +259,5 @@ fetch('patchnotes.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject
 fetch('versions.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(render).catch(()=>{});
 </script>
 <script src="https://frenchfries777.com/games/ff-auth.js?v=20261126e"></script>
-<script>
-/* 트레일러: 소리 있게 먼저 시도하고, 브라우저가 막으면 소리 없이 시작해서 첫 클릭·터치·키 입력에 소리를 켜요 */
-(function(){var v=document.getElementById('trlv'),b=document.getElementById('trls');if(!v)return;
- function on(){try{v.muted=false;v.volume=1;var p=v.play();if(p&&p.catch)p.catch(function(){});}catch(e){}b.style.display='none';off();}
- function off(){['pointerdown','keydown','touchstart'].forEach(function(e){document.removeEventListener(e,on,true);});}
- b.onclick=on;
- function fall(){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});b.style.display='';['pointerdown','keydown','touchstart'].forEach(function(e){document.addEventListener(e,on,true);});}
- v.muted=false;var p=v.play();if(p&&p.then)p.then(function(){if(v.muted)fall();}).catch(fall);
- v.addEventListener('volumechange',function(){if(!v.muted)b.style.display='none';});
-})();
-</script>
 </body>
 </html>
