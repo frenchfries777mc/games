@@ -224,3 +224,9 @@ window.FF_PLACES={games:'Games',educations:'Educations',tools:'Tools',edu_planet
 })();
 window.FFLang={ get:function(){ return now; }, script:function(){ return scr(); }, pick:function(){ return scr()||now; }, slogan:slogan, set:function(l){ set(l); now=SCR[l]?'en':l; }, sync:function(){ now=sync()||now; if(SCR[now]) now='en'; return now; } };
 })();
+/* Taloric에게 묻기: 글을 고르면 버튼이 떠요 (모든 사이트 공통). 로그인·계정·결제·키 입력·게임 화면과 액자(iframe) 안에서는 안 붙어요. 끄기: 설정 화면 스위치 또는 TaloricAskButton.setEnabled(false) */
+(function(){ try{
+  if(window.__ffTaloric||window.top!==window||!/^(.+\.)?frenchfries777\.com$/.test(location.hostname)||/^apps\./.test(location.hostname)) return;
+  if(/(^|\/)(log-in|oauth|itch-login|store|claude-key|play)(\/|$)/.test(location.pathname)||/\/[^\/]*(Stickseum|BEACONFALL|CrownEnvoy)-v?[\w.]+\.html$/i.test(location.pathname)) return;
+  window.__ffTaloric=1; var s=document.createElement('script'); s.src='https://taloric.frenchfries777.com/embed/ask-taloric.js'; s.defer=true; (document.head||document.documentElement).appendChild(s);
+}catch(e){} })();
