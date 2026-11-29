@@ -2,7 +2,7 @@
 // 화면 흐름, 조작, 멀티(친구 초대, PeerJS), 저장
 import { View } from './render.js';
 import { createGame, step, snapshot, chooseBless, carryOver, koPlayer, surVote, INTRO_T, HV_DELAY, wallClamp, setupRange, callBots } from './sim.js';
-import { useMode, RECALL_CD, pushTime, TEAMS, FLAG_T, FLAG_R, RESP_T, MODES, ROLES, ROLE_IDS, COLORS, BOT_NAMES, MAX_PLAYERS, BLESSINGS, CHAPTERS, CH, FOES, MAP, ACHIEVEMENTS, TALK, COSMETICS, WEEKLY, weekInfo, VERSION, BUILD, roleLevel, CHAR_RANKS, charRankFor, rankImg, roleImg, typeImg, typeFile, MASTERY_PT, MASTERY_BASE, MODE_MASTERY, streakBonusFor, COMBOS, DEEP, DEEP_I, TALK_X, ROLE_PUZ, flagShown, achImg, itemImg } from './data.js';
+import { useMode, RECALL_CD, pushTime, TEAMS, FLAG_T, FLAG_R, RESP_T, MODES, ROLES, ROLE_IDS, COLORS, BOT_NAMES, MAX_PLAYERS, BLESSINGS, CHAPTERS, CH, FOES, MAP, ACHIEVEMENTS, COSMETICS, WEEKLY, weekInfo, VERSION, BUILD, roleLevel, CHAR_RANKS, charRankFor, rankImg, roleImg, typeImg, typeFile, MASTERY_PT, MASTERY_BASE, MODE_MASTERY, streakBonusFor, COMBOS, DEEP, DEEP_I, ROLE_PUZ, flagShown, achImg, itemImg } from './data.js';
 import { collide as mapCollide, areaAt, floorCell, MW, MH, CS, cw, useChapter, chapterIndex, SOPEN, openSecret, resetSecrets, hiddenCell, GOPEN, openGate, setDoors, DSTATE, setBridges, BR, HOLE, PDOWN, dropPillar, LIFTH, liftOk, CUT } from './map.js';
 import * as SFX from './sfx.js';
 import * as MUS from './music.js';
@@ -161,32 +161,6 @@ function flashScreen() { const f = $('wflash'); f.style.transition = 'none'; f.s
 function bigMsg(a, b, ms = 2400) { $('bigMsg').textContent = a || ''; $('subMsg').textContent = b || ''; $('bigMsg').style.opacity = a ? 1 : 0; $('subMsg').style.opacity = b ? 1 : 0; clearTimeout(bigMsg._t); if (ms) bigMsg._t = setTimeout(() => { $('bigMsg').style.opacity = 0; $('subMsg').style.opacity = 0; }, ms); }
 
 /* ---------- 게임 중 대사 ---------- */
-// 구역에 처음 들어가거나 보스가 나타나면 동료들이 한두 마디씩 해요. 한 줄씩 글자가 찍히고 잠시 뒤 다음 줄로 넘어가요
-const TK = { q: [], cur: null, wait: 0, gen: 0 };
-function talk(key, delay = 0) {
-  return;   // 대전에는 이야기도 대사도 없어요
-  const gen = TK.gen, L = (TALK[chapterIndex()] || {})[key] || TALK_X[key]; if (!L) return;
-  setTimeout(() => { if (gen !== TK.gen) return; for (const [r, t] of L) TK.q.push({ r, t }); }, delay);
-}
-// 옛 기록 얼굴 칸: 금빛 글자가 새겨진 비석 그림
-function loreIcon() {
-  if (loreIcon.u) return loreIcon.u; const c = document.createElement('canvas'); c.width = c.height = 30; const g = c.getContext('2d');
-  g.fillStyle = '#000'; g.fillRect(0, 0, 30, 30); g.fillStyle = '#5a5662'; g.fillRect(8, 6, 14, 22); g.fillRect(10, 4, 10, 2); g.fillStyle = '#7a7686'; g.fillRect(9, 7, 3, 20);
-  g.fillStyle = '#ffd36b'; for (const [x, y, w] of [[12, 9, 7], [11, 13, 8], [13, 17, 5], [11, 21, 8]]) g.fillRect(x, y, w, 2); g.fillStyle = '#3a3640'; g.fillRect(6, 27, 18, 3);
-  return loreIcon.u = c.toDataURL();
-}
-function talkReset() { TK.gen++; TK.q.length = 0; TK.cur = null; TK.wait = 0; $('talk').classList.remove('on'); }
-function talkTick(dt, on) {
-  const el = $('talk');
-  if (!on) { el.classList.remove('on'); return; }
-  if (!TK.cur) {
-    if ((TK.wait -= dt) > 0 || !TK.q.length) { if (!TK.q.length) el.classList.remove('on'); return; }
-    TK.cur = TK.q.shift(); TK.cur.age = 0; const R = ROLES[TK.cur.r] || { name: T('옛 기록'), color: '#ffd36b' };
-    $('talkFace').src = TK.cur.r === 'lore' ? loreIcon() : view.portrait(TK.cur.r, true); $('talkWho').textContent = R.name; $('talkWho').style.color = R.color === '#e8e4ef' ? '#efe3c8' : R.color; el.classList.add('on');
-  }
-  const c = TK.cur; c.age += dt; const n = Math.min(c.t.length, Math.floor(c.age * 30)); $('talkText').textContent = c.t.slice(0, n);
-  if (c.age > c.t.length / 30 + 2.4) { TK.cur = null; TK.wait = 0.25; }
-}
 
 /* ---------- 로그인 ---------- */
 function loggedIn() { try { return !!(window.FFAuth && FFAuth.user()); } catch (e) { return false; } }
@@ -854,7 +828,7 @@ function beginGame(prevG) {
   startClient();
 }
 function startClient() {
-  hlReset(); talkReset(); if (!S.G) resetSecrets(); S.overT = 0; S.cleared = false; S.built = false; S.area = -2; S.seenA = {}; S.voted = false; S.lastPh = ''; S.saved = false; S.resultShown = false; S.everDown = false; S.local = null; S.nums = []; S.evq = []; S.wonT = 0; S.lastBless = null; S.solvedP = {}; S.flagGot = 0;
+  hlReset(); if (!S.G) resetSecrets(); S.overT = 0; S.cleared = false; S.built = false; S.area = -2; S.seenA = {}; S.voted = false; S.lastPh = ''; S.saved = false; S.resultShown = false; S.everDown = false; S.local = null; S.nums = []; S.evq = []; S.wonT = 0; S.lastBless = null; S.solvedP = {}; S.flagGot = 0;
   if (S.G) S.snap = snapshot(S.G);
   unlock('first');
   setHud(false); show('sIntro'); $('introCh').textContent = CH.title; $('introLine').classList.remove('on'); S.introIdx = -1;
@@ -1304,7 +1278,7 @@ function onEvent(e) {
       view.shake = Math.max(view.shake, 1.1); SFX.play('parry'); if (S.net === 'solo') S.slowT = Math.max(S.slowT || 0, 0.25); break; }
     case 'combo1': if (e.pid === me) { SAVE.combos[e.c] = 1; save(); if (COMBOS.every(c => SAVE.combos[c.id])) unlock('combo5'); } break;
     case 'over': bigMsg(T('모두 쓰러졌어요'), T('끝없는 심연 {0}층에서 원정이 끝났어요', e.floor), 3400); SFX.play('wipe'); break;
-    case 'mimic': bigMsg(T('미믹이에요!'), T('상자가 이빨을 드러냈어요'), 2400); TK.q.length = 0; TK.cur = null; talk('mimic'); view.shock(e.x, e.z, 4, 0xff3a2a, 0.4); view.burst(e.x, 1.2, e.z, 0xe8b48a, 14, 6, 0.5, 0.12); view.shake = Math.max(view.shake, 0.8); SFX.play('roar'); break;
+    case 'mimic': bigMsg(T('미믹이에요!'), T('상자가 이빨을 드러냈어요'), 2400); view.shock(e.x, e.z, 4, 0xff3a2a, 0.4); view.burst(e.x, 1.2, e.z, 0xe8b48a, 14, 6, 0.5, 0.12); view.shake = Math.max(view.shake, 0.8); SFX.play('roar'); break;
     case 'psolve': bigMsg(T('수수께끼를 풀었어요'), T('창살문이 올라가요'), 2600); SFX.play('door'); view.burst(e.x, 2, e.z, 0x9a9aa6, 20, 5, 0.8, 0.14); view.flash(e.x, e.z, 0x9af0a8, 120); view.shake = Math.max(view.shake, 0.5);
       if (e.pk != null && !S.solvedP[e.pk]) { S.solvedP[e.pk] = 1; SAVE.puz = (SAVE.puz | 0) + 1; save(); if (SAVE.puz >= 10) unlock('puzzle10'); } break;
     case 'plit': SFX.play('fire'); view.rise(e.x, e.z, 0xffd36b, 10, 0.8, 0.7, 6); view.flash(e.x, e.z, 0xffb050, 70); break;
@@ -1324,7 +1298,7 @@ function onEvent(e) {
     case 'lifted': bigMsg(T('모두 위층에 올라왔어요'), T('이제 승강기는 혼자 타도 움직여요'), 2600); SFX.play('clear'); break;
     case 'flaggot': S.flagGot = 1; break;
     case 'torch': if (e.id === me) toast(e.on ? T('횃불을 들었어요. 들고 있는 동안은 기술을 못 써요.') : T('횃불을 내려놓았어요.'), 2400); SFX.play('fire'); break;
-    case 'esc': TK.q.length = 0; TK.cur = null; talk('esc'); bigMsg(T('성이 무너지기 시작해요!'), T('초록빛 출구까지 모두 달려요'), 3200); SFX.play('slam'); view.shake = Math.max(view.shake, 1.4); flashScreen(); break;
+    case 'esc': bigMsg(T('성이 무너지기 시작해요!'), T('초록빛 출구까지 모두 달려요'), 3200); SFX.play('slam'); view.shake = Math.max(view.shake, 1.4); flashScreen(); break;
     case 'rock': view.shatter(e.x, e.z, [0x6a625a, 0x58504a, 0x8a8076], 12, false); view.ring(e.x, e.z, 2, 0x8a7a6a, 0.4); view.burst(e.x, 0.4, e.z, 0x8a7a6a, 10, 5, 0.6, 0.14); if (Math.random() < 0.5) SFX.play('slam'); break;
     case 'escfail': bigMsg(T('무너진 돌에 길이 막혔어요'), T('보스 방에서 다시 달려요'), 3000); SFX.play('wipe'); break;
     case 'escaped': bigMsg(T('무너지는 곳을 빠져나왔어요'), '', 2400); SFX.play('clear'); break;
@@ -1332,7 +1306,7 @@ function onEvent(e) {
     case 'altar': bigMsg(T('제단의 축복'), T('축복을 하나 골라요'), 2200); SFX.play('clear'); view.column(e.x, e.z, 0xffe08a, 1.2); break;
     case 'checkpoint': bigMsg(T('모닥불에 불을 붙였어요'), T('모두 쓰러지면 여기서 다시 시작해요'), 3000); SFX.play('door'); break;
     case 'wake': if (!S.wakeT || performance.now() - S.wakeT > 1500) { S.wakeT = performance.now(); SFX.play('spawn'); } view.burst(e.x, 0.3, e.z, 0x6a5a7a, 6, 3, 0.6, 0.12); break;
-    case 'bossIntro': { view.roar(); talk('boss', 3400); bigMsg(CH.boss.name, MAP.areas.find(a => a.boss).line, 3400); const b = S.snap && S.snap.en.find(q => q.k === 'boss'); if (b) { view.focusOn(b.x, b.z, 3); view.shock(b.x, b.z, 8, 0xff5a3a, 0.8); view.flash(b.x, b.z, 0xff5a3a, 200); } view.shake = Math.max(view.shake, 0.8); letterbox(3000); break; }
+    case 'bossIntro': { view.roar(); bigMsg(CH.boss.name, MAP.areas.find(a => a.boss).line, 3400); const b = S.snap && S.snap.en.find(q => q.k === 'boss'); if (b) { view.focusOn(b.x, b.z, 3); view.shock(b.x, b.z, 8, 0xff5a3a, 0.8); view.flash(b.x, b.z, 0xff5a3a, 200); } view.shake = Math.max(view.shake, 0.8); letterbox(3000); break; }
     case 'bvolley': SFX.play('arrow'); view.burst(e.x, 1.8, e.z, 0xffb060, 8, 4, 0.3, 0.1); break;
     case 'nova': SFX.play('orb'); { const nc = CH.boss.col || (CH.boss.ai === 'king' ? 0xff7a20 : 0x6ab0ff); view.shock(e.x, e.z, 4, nc, 0.4); view.flash(e.x, e.z, nc, 120); } break;
     case 'throw': view.throwBomb(e.x, e.z, e.tx, e.tz, e.T); SFX.play('swing'); break;
@@ -1441,7 +1415,7 @@ function syncScene() {
   const me = myP();
   if (me && sn.ph !== 'intro') {
     const pos = S.local || me, a = areaAt(pos.x, pos.z);
-    if (a >= 0 && a !== S.area) { S.area = a; if (!S.seenA[a]) { S.seenA[a] = 1; const A = MAP.areas[a]; if (!A.boss && !sn.w.es) { bigMsg(A.name, A.line, 3200); talk(A.puz || (A.dark ? 'dark' : A.t), 2600); } } }
+    if (a >= 0 && a !== S.area) { S.area = a; if (!S.seenA[a]) { S.seenA[a] = 1; const A = MAP.areas[a]; if (!A.boss && !sn.w.es) { bigMsg(A.name, A.line, 3200);  } } }
     mini.reveal(pos.x, pos.z);
   }
 }
@@ -1533,7 +1507,7 @@ function paintHud() {
     else if (MAP.fires.some(([x, y], k) => sn.w.fi[k] && Math.hypot(cw(x) - pos.x, cw(y) - pos.z) < 4) && me.hp < me.mx) pr = T('모닥불 곁에서 체력이 차올라요');
     else if (sn.bless && Object.values(sn.bless).some(Boolean) && !(sn.bless[S.me])) pr = T('동료가 축복을 고르는 중이에요');
   }
-  const pe = $('prompt'); pe.textContent = pr; pe.style.display = pr ? 'block' : 'none'; pe.classList.toggle('up', $('talk').classList.contains('on'));
+  const pe = $('prompt'); pe.textContent = pr; pe.style.display = pr ? 'block' : 'none';
 }
 // 수수께끼 방 안내
 function puzPrompt(sn, pos) {
@@ -1953,7 +1927,7 @@ function frame(now) {
   if (!lowHintDone && inGame() && S.scr === '' && !SAVE.set.opt) { S.hintAvg = (S.hintAvg || 16) * 0.95 + Math.min(raw, 100) * 0.05; S.hintN = S.hintAvg > 45 ? (S.hintN | 0) + 1 : 0; if (S.hintN > 90) { lowHintDone = true; try { localStorage.setItem('tc_lowHint', '1'); } catch (e) { } SAVE.set.opt = 1; try { if (window.FFPerf) FFPerf.set({ low: true, fx: 'low', fps: 30 }); } catch (e) { } save(); perfApply(); toast(T('화면이 느려서 낮은 사양 설정으로 바꿨어요. 설정의 「최적화」에서 되돌릴 수 있어요.'), 5000); } }   // 처음 몇 초의 화면 간격을 재서 느리면 스스로 낮춰요 (기기당 한 번)
  const t = (now - S.t0) / 1000;
   if (S.replay) { hlFrame(dt, t); view.tick(dt, t); view.render(); oc.clearRect(0, 0, innerWidth, innerHeight); return; }
-  musicTick(dt, now); talkTick(dt, !!S.snap && S.scr === '' && (S.snap.ph === 'play' || S.snap.ph === 'bossIntro'));
+  musicTick(dt, now);
   if (S.snap && (S.G || S.net === 'guest') && S.scr !== 'sLobby' && S.scr !== 'sRoom') {
     const me = myP();
     // 귀환 중에는 (나·아군·상대 모두) 몸 둘레로 민트색 빛이 솟구쳐요
