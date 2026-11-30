@@ -1799,3 +1799,95 @@ on kill slime by player:
         say "Ten kills! Total {:total_kills:}"
 ```
 
+<!-- AUTO:ELEMENTS -->
+## 게임의 모든 요소
+
+이 자료는 위키 문서가 아직 없어서 위의 명령 목록이 전부이다.
+<!-- /AUTO:ELEMENTS -->
+
+<!-- AUTO:HISTORY -->
+## 버전별 변천사
+
+출처: git 기록: 커밋 제목에 BeaconScript 가 들어간 것(번역·Fry 도구 커밋 제외)와 Beaconfall 패치노트에서 BeaconScript 를 말하는 항목. BeaconScript 는 자기 패치노트나 빌드 번호를 쓰지 않는다. 80건, 2026-11-04 ~ 2026-11-09. 새 것이 위에 있다. 원문 그대로 옮겼고, 기록이 없는 시기는 비어 있다.
+
+- **2026-11-09** BeaconScript: 새 명령 12가지
+- **2026-11-07** Revert: BeaconScript player x|y|z 읽기 (#1675)
+- **2026-11-07** BeaconScript: 클릭·우클릭 감지, cancel event
+- **2026-11-07** BeaconScript: 창에 add input/button, fill replace·chance 변수
+- **2026-11-07** BeaconScript: 옛 한 줄 속성은 오류로 안내
+- **2026-11-07** BeaconScript: 옛 api potato 지원 삭제, dimension 은 deep_void 만
+- **2026-11-07** BeaconScript: 글자색 \c(빨강), \9(파랑)
+- **2026-11-07** BeaconScript: window 는 오류, open window 만 허용
+- **2026-11-07** BeaconScript: set variable {x} to %별칭%
+- **2026-11-07** BeaconScript: player x|y|z 읽기, 글 안의 {변수} 합치기
+- **2026-11-07** BeaconScript: open window, close window
+- **2026-11-07** BeaconScript: on world load 추가
+- **2026-11-07** BeaconScript: on world generate 는 새 월드에서만, on game load 추가
+- **2026-11-07** BeaconScript: on click / on left_click / on right_click
+- **2026-11-07** BeaconScript: is not set or 숫자, variable 붙여 쓰기
+- **2026-11-07** BeaconScript: if {변수} is set / is not set
+- **2026-11-07** BeaconScript: if player dimension is overworld|deep_void
+- **2026-11-07** BeaconScript: if key "G" press: (누르고 있는 동안)
+- **2026-11-07** BeaconScript: give ... to player
+- **2026-11-07** BeaconScript: generate 나무·바위·광물·게임 구조물, player_hand 조건, mod_describtion
+- **2026-11-07** BeaconScript: generate island / mountain / forest / 구조물
+- **2026-11-07** BeaconScript: fill 하고 나면 게임이 멈추던 문제 고치기
+- **2026-11-07** BeaconScript: fill 음수 좌표(-255)는 캠프 기준
+- **2026-11-07** BeaconScript: fill 블록 놓기 렉 줄이기
+- **2026-11-07** BeaconScript: fill 렉 줄이기
+- **2026-11-07** BeaconScript: fill replace beach|hills|mountain
+- **2026-11-07** BeaconScript: fill hills, 회색 바위산 mountain
+- **2026-11-07** BeaconScript: fill chance·replace, 나무·광물·블록 채우기, 아무 때나 실행
+- **2026-11-07** BeaconScript: fill ... to %{변수}%
+- **2026-11-07** BeaconScript: fill ... replace water
+- **2026-11-07** BeaconScript: fill %{변수}% 좌표는 실제 좌표 그대로
+- **2026-11-07** BeaconScript: fill %{변수}% %{변수}%, %{변수}% 글, key Space
+- **2026-11-07** BeaconScript: defined window / open window "이름"
+- **2026-11-07** BeaconScript: define 속성을 weapon / place / spawn / tool 묶음으로
+- **2026-11-07** BeaconScript: cancel event 를 place·craft·eat·damage·interaction 에도
+- **2026-11-07** BeaconScript: Control 키, give to 플레이어 이름
+- **2026-11-06** BeaconScript: 아이템 제작법, 몹 바이옴·양·최대 마릿수
+- **2026-11-06** BeaconScript: 별도 월드 (define world, travel to world)
+- **2026-11-06** BeaconScript: 변수는 {f} {_f_} {:f:} 로만, is 지원
+- **2026-11-06** BeaconScript: 버전 추가 때 폴더 없이도 기존 모드 유지
+- **2026-11-06** BeaconScript: 버전 추가 때 기존 로고 유지
+- **2026-11-06** BeaconScript: 몹 적대 대상, 아이템 설치/데미지/쿨타임/들었을 때 효과
+- **2026-11-06** BeaconScript: 모드 이름에 버전이 붙어도 신호가 전달되게
+- **2026-11-06** BeaconScript: window action, interaction of custom items and mobs
+- **2026-11-06** BeaconScript: remove/clear and give with inventory slot
+- **2026-11-06** BeaconScript: raise event and define limits
+- **2026-11-06** BeaconScript: placeable true + 설치 그림
+- **2026-11-06** BeaconScript: has/kill 조건에 커스텀 아이템·몹, 아이템 이름표 갱신
+- **2026-11-06** BeaconScript: fill paint, build at, custom items in structures
+- **2026-11-06** BeaconScript: define structure
+- **2026-11-06** BeaconScript: define ore
+- **2026-11-06** BeaconScript: define mob/item needs image
+- **2026-11-06** BeaconScript: define mob / define item
+- **2026-11-06** BeaconScript: define item key: value (weapon, wearable, add_inventory, eatable, max_item_count)
+- **2026-11-06** BeaconScript: define biome, generate biome
+- **2026-11-05** Beaconfall b180: 모드 페이지 BeaconScript 설명 상자 삭제
+- **2026-11-05** BeaconScript: 올린 모드의 uuid 자동 + uuid 복사
+- **2026-11-05** BeaconScript: 별칭 정의, 신호, 변수 계산, 모드별 변수
+- **2026-11-05** BeaconScript: 버전 추가 때도 로고 고르기
+- **2026-11-05** BeaconScript: 모드 파일 용량 제한 제거
+- **2026-11-05** BeaconScript: 모드 로고를 따로 고를 수 있게
+- **2026-11-05** BeaconScript: 모드 uuid와 %uuid_이름%
+- **2026-11-05** BeaconScript: 글자 색과 효과 코드
+- **2026-11-05** BeaconScript: uuid 줄 없이도 별칭 사용
+- **2026-11-05** BeaconScript: use_mod_uuid
+- **2026-11-05** BeaconScript: roll, interaction, quit, spawn 이벤트, of/to 에 or
+- **2026-11-05** BeaconScript: publish_short 별칭 공유 변수, 내장 Potato API 제거
+- **2026-11-05** BeaconScript: on eat, api potato 줄, 업로드한 Potato API 가 있으면 내장 숨김
+- **2026-11-05** BeaconScript: load 지형 명령, if mod "이름"
+- **2026-11-05** BeaconScript: if player/world 조건 검사
+- **2026-11-05** BeaconScript: else, else if
+- **2026-11-05** BeaconScript: Potato API 모드가 %...% 값을 직접 제공 (provide)
+- **2026-11-05** BeaconScript: %변수% 로도 변수 읽기
+- **2026-11-04** Beaconfall b175: BeaconScript 명령 확장 (월드 생성, 화면, 키, 위치, 아이템 수치)
+- **2026-11-05 · v0.5 b190** (Beaconfall 패치노트) BeaconScript 새 명령: loop N times, heal/damage player, set time, set weather, give effect, play sound, broadcast, set variable ... to random A to B
+- **2026-11-05 · v0.5 b183** (Beaconfall 패치노트) 모드/리소스팩 구분이 폴더 이름이 아니라 mode.bs 파일로 바뀌었어요: 폴더에 mode.bs가 있으면 모드, 없으면 리소스팩
+- **2026-11-05 · v0.5 b182** (Beaconfall 패치노트) 모드/리소스팩 올리기가 폴더 방식으로 바뀌었어요: mod 또는 resourcepack 폴더 안에 .bs 파일(여러 개)과 PNG 그림을 넣고 폴더째 올려요
+- **2026-11-05 · v0.5 b180** (Beaconfall 패치노트) 모드/리소스팩 페이지의 BeaconScript 설명 상자를 지웠어요
+- **2026-11-04 · v0.5 b175** (Beaconfall 패치노트) 모드 언어 이름은 BeaconScript, 파일 확장자는 .bs예요 (.beaconfall도 받아요)
+- **2026-11-04 · v0.5 b175** (Beaconfall 패치노트) 모드 페이지에 BeaconScript 문법 도움말이 생겼어요
+<!-- /AUTO:HISTORY -->
