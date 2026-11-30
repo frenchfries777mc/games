@@ -19,7 +19,7 @@ def sh(cwd, *cmd):
 # ---------- 위키에서 모든 요소
 PAGES = json.load(open(os.path.join(A.hub, 'wiki', 'pages.json'), encoding='utf-8'))
 def wiki_section(game):
-    ps = sorted([p for p in PAGES if p['game'] == game and p['slug'] not in ('patch-history','all-recipes','all-items')], key=lambda p: p['sort'])
+    ps = sorted([p for p in PAGES if p['game'] == game and p['slug'] not in ('patch-history','all-recipes','all-items','chapter-maps')], key=lambda p: p['sort'])
     if not ps: return None
     out = []
     for p in ps:
