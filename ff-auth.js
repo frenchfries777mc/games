@@ -67,9 +67,13 @@ var T=L[lang()];
 var LOGIN_URL='https://frenchfries777.com/log-in/', onLP=/^\/log-in\/?/.test(location.pathname||'')&&/(^|\.)frenchfries777\.com$/.test(location.hostname), lpBusy=false;
 /* 로그인 왕복 표(state): 나갈 때 만든 값이 돌아올 때 같아야 로그인표를 받아요 (남이 만든 #ffsso= 링크로 내 브라우저가 남의 계정에 로그인되는 걸 막아요) */
 function ssoSt(){ var v=''; try{ var a=new Uint8Array(12); (window.crypto||window.msCrypto).getRandomValues(a); for(var i=0;i<a.length;i++) v+=('0'+a[i].toString(16)).slice(-2); sessionStorage.setItem('ffSsoSt',v); }catch(e){ v=''; } return v?'&st='+v:''; }
+/* Taloric 주소(taloric·trlc·github.io/taloric/)의 로그인은 항상 chat 인증 화면(업데이트 소식으로 코드)을 거쳐요 */
+var TAL_AUTH='https://chat.frenchfries777.com/auth/';
+function talHost(){ var h=location.hostname; return h==='taloric.frenchfries777.com'||h==='trlc.frenchfries777.com'||(h==='frenchfries777mc.github.io'&&/^\/taloric(\/|$)/.test(location.pathname||'')); }
+function loginUrl(){ return talHost()?TAL_AUTH:LOGIN_URL; }
 function lpNext(){ try{ var n=new URLSearchParams(location.search).get('next'), u=new URL(n,location.href); if(/^https:$/.test(u.protocol)&&(/(^|\.)frenchfries777\.com$/.test(u.hostname)||u.hostname==='frenchfries777mc.github.io')&&!/^\/(hub\/)?log-in\//.test(u.pathname)) return u.href; }catch(e){} return 'https://frenchfries777.com/'; }
 /* 서브도메인(chat.frenchfries777.com)은 저장소가 따로라서, 로그인 페이지가 한 번만 쓰는 표를 받아 넘겨주고 서브도메인이 그 표로 자기 세션을 만들어요 */
-var SSO_HOSTS=['chat.frenchfries777.com','frenchfries777mc.github.io'].concat(['games','tools','educations','wiki','prototypes','lounge','community','setting','edu','proto','dd','comm','dumbduck','settings'].map(function(x){ return x+'.frenchfries777.com'; })), ssoSub=SSO_HOSTS.indexOf(location.hostname)>=0, lpSso=onLP&&/[?&]sso=1(&|$)/.test(location.search), lpGoing=false;
+var SSO_HOSTS=['chat.frenchfries777.com','frenchfries777mc.github.io'].concat(['games','tools','educations','wiki','prototypes','lounge','community','setting','edu','proto','dd','comm','dumbduck','settings','taloric','trlc'].map(function(x){ return x+'.frenchfries777.com'; })), ssoSub=SSO_HOSTS.indexOf(location.hostname)>=0, lpSso=onLP&&/[?&]sso=1(&|$)/.test(location.search), lpGoing=false;
 /* 기기 저장 맞추기: github.io 와 frenchfries777.com 은 브라우저 저장소가 따로라서, github.io 가 로그인 페이지를 다녀올 때 두 쪽의 저장값을 주고받아 같게 만들어요.
    마지막으로 맞춘 뒤 한쪽만 바뀐 값은 그쪽 것을, 둘 다 바뀐 값은 더 최근에 쓴 주소의 것을 써요. 로그인 정보(sb-...)와 400KB 를 넘는 부분은 빼요. */
 var GH='frenchfries777mc.github.io', SYNC_MAX=400000;
@@ -117,7 +121,7 @@ async function lpGo(){ if(lpGoing) return; lpGoing=true; var n=lpNext();
   location.replace(n); }
 async function ssoIn(u){ if(/[?&]dedicated=1(&|$)/.test(location.search||'')) return u||null;   /* 서버의 전용 방장(화면 없는 브라우저)은 로그인 페이지를 다녀오지 않아요: 다녀오면 방장 창이 계속 끊겨요 */
   if(!u&&location.hostname!=='frenchfries777mc.github.io'&&!/^#ffsso=/.test(location.hash||'')&&/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent||'')) return null;   /* 검색 로봇은 로그인 페이지를 왔다 갔다 하지 않아요 */
-  var m=/^#ffsso=([^&]*)/.exec(location.hash||''), gh=location.hostname===GH, auto=false, off=false;
+  var m=/^#ffsso=([^&]*)/.exec(location.hash||''), gh=location.hostname===GH&&!talHost(), auto=false, off=false;
   try{ auto=sessionStorage.getItem('ffSsoAuto')==='1'; sessionStorage.removeItem('ffSsoAuto'); off=!!localStorage.getItem('ffSsoOff'); }catch(e){}
   if(ffPull) return u||null;
   var stOk=false; if(m){ try{ var sm=/[#&]st=([0-9a-f]+)/.exec(location.hash||''), sv=sessionStorage.getItem('ffSsoSt'); stOk=!!(sm&&sv&&sm[1]===sv); sessionStorage.removeItem('ffSsoSt'); }catch(e){} }   /* 표가 없거나 다르면 로그인표를 쓰지 않아요 */
@@ -129,7 +133,7 @@ async function ssoIn(u){ if(/[?&]dedicated=1(&|$)/.test(location.search||'')) re
   /* github.io 는 로그인돼 있거나 일부러 로그아웃했어도 탭마다 한 번은 다녀와요 (기기 저장 맞추기). 그때는 로그인 표를 새로 받지 않거나, 받아도 쓰지 않아요 */
   try{ if(sessionStorage.getItem('ffSsoTried')||(off&&!gh)) return u||null; sessionStorage.setItem('ffSsoTried','1'); sessionStorage.setItem('ffSsoAuto','1'); }catch(e){ return u||null; }
   var sy=''; if(gh){ try{ sy='#ffsync='+syncPack(); }catch(e){ sy=''; } }
-  location.replace(LOGIN_URL+'?sso=1'+(u||off?'&tok=0':'')+ssoSt()+'&next='+encodeURIComponent(location.href.replace(/#.*$/,''))+sy); return u||null; }
+  location.replace(loginUrl()+'?sso=1'+(u||off?'&tok=0':'')+ssoSt()+'&next='+encodeURIComponent(location.href.replace(/#.*$/,''))+sy); return u||null; }
 function lpMine(){ return !onLP&&(/(^|\.)frenchfries777\.com$/.test(location.hostname)||location.hostname==='frenchfries777mc.github.io'); }
 var ACHL={es:'🏆 Logros',fr:'🏆 Succès',de:'🏆 Erfolge',ja:'🏆 実績',zh:'🏆 成就',pt:'🏆 Conquistas',ru:'🏆 Достижения',tr:'🏆 Başarımlar',it:'🏆 Obiettivi',pl:'🏆 Osiągnięcia',ar:'🏆 الإنجازات',nw:'🏆 Plusdoings',gk:'🏆 업적'};   // 도전과제 버튼 이름 (ko/en은 위 사전에 있어요)
 /* the shared language setting (ff-lang.js): pages that load only this script still keep the games' language keys in step */
@@ -535,7 +539,7 @@ function fill(){ var el=modal(); el.querySelector('h3').textContent=mode==='in'?
   el.querySelector('.sw span').textContent=mode==='in'?T.noAcc:T.hasAcc; el.querySelector('.sw a').textContent=mode==='in'?T.signup:T.login;
   el.querySelector('input[name=password]').setAttribute('autocomplete',mode==='in'?'current-password':'new-password'); el.querySelector('.m').textContent='';
   el.querySelector('form').classList.toggle('ffa-in',mode==='in'); }
-function openLogin(m){ if(ffPull) return; if(lpMine()){ location.href=LOGIN_URL+'?next='+encodeURIComponent(location.href)+(m==='up'?'&m=up':'')+ssoSt(); return; }
+function openLogin(m){ if(ffPull) return; if(lpMine()){ location.href=loginUrl()+'?next='+encodeURIComponent(location.href)+(m==='up'?'&m=up':'')+ssoSt(); return; }
   mode=m==='up'?'up':'in'; fill(); var el=modal(); el.style.display='flex'; setTimeout(function(){ try{ el.querySelector('input').focus(); }catch(e){} },30); }
 function close(){ if(onLP){ lpGo(); return; } var el=document.getElementById('ffaModal'); if(el) el.style.display='none'; }
 
