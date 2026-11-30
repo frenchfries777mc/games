@@ -2449,6 +2449,7 @@ const sanitize=(arr,n=7)=>{const o=Array(n).fill(null);if(Array.isArray(arr))arr
 const inv=sanitize(settings.inv), craft=sanitize(settings.craft,7);
 let held=null, outs=[null,null,null], active=null, crafting=false, craftMode='hand';
 let smeltRef=null,smeltLast=0;
+const SMELT_T=2;   // 광물 1개 제련 시간(초)
 const SMELT_ORE={iron:'iron_ingot',copper:'copper_ingot',gold:'gold_ingot',zinc:'zinc_ingot',obsidian:'obsidian_ingot',void_ore:'void_ingot'};
 const slotEls=[],cinEls=[],coutEls=[],chestEls=[],bagEls=[];
 let chestArr=null,chestRef=null,bulk=false,hoverRI=null;
@@ -4154,7 +4155,7 @@ function renderInv(){
     }
     el.style.display='';el.style.opacity='1';drawSlot(el,outs[i]);el.classList.toggle('ready',!!outs[i]);
   });
-  {const cb=document.querySelector('#craft .coalbtn');if(cb&&craftMode==='smelt'&&smeltRef){const hv=coalHave(),fc=smeltRef.fc|0;cb.textContent=`석탄 넣기 (가속 ${fc}개 남음 · 보유 ${hv})`;cb.disabled=hv<1||fc>=50;cb.title='석탄 1개로 다음 광물 5개를 두 배 빨리 녹여요';}}
+  {const cb=document.querySelector('#craft .coalbtn');if(cb&&craftMode==='smelt'&&smeltRef){const hv=coalHave(),fc=smeltRef.fc|0;cb.textContent=`석탄 넣기 (가속 ${fc}개 남음 · 보유 ${hv})`;cb.disabled=hv<1||fc>=50;cb.title='석탄 1개로 다음 광물 7개를 두 배 빨리 녹여요';}}
   const h=$('#held');if(held){drawSlot(h,held);h.style.display='block';}else h.style.display='none';
   chestEls.forEach((el,i)=>drawSlot(el,chestArr?chestArr[i]:null));
   document.body.classList.toggle('hasbag',bagSlot);
@@ -4413,13 +4414,13 @@ function furnacePutFromInv(i){
 }
 function coalHave(){let n=0;for(const q of inv)if(q&&q.id==='coal')n+=q.n;if(bagSlot)for(let i=0;i<bagN();i++){const q=bag[i];if(q&&q.id==='coal')n+=q.n;}return n;}
 function coalTake1(){for(const a of [inv,bagSlot?bag:null]){if(!a)continue;for(let i=0;i<a.length;i++){const q=a[i];if(q&&q.id==='coal'){q.n--;if(q.n<=0)a[i]=null;return true;}}}return false;}
-function furnaceCoal(){   // '석탄 넣기': 석탄 1개 → 다음 광물 5개를 두 배 빨리 녹여요
+function furnaceCoal(){   // '석탄 넣기': 석탄 1개 → 다음 광물 7개를 두 배 빨리 녹여요
   const b=smeltRef;if(!b)return;
   if((b.fc|0)>=50){toast('석탄이 이미 충분히 들어 있어요.');return;}
   if(coalHave()<1){toast('석탄이 없어요.');return;}
   coalTake1();
   if(isGuest())sendHost({t:'fop',gx:b.gx,gy:b.gy,op:'coal'});
-  else{b.fc=(b.fc|0)+5;furnaceSync(b);saveWorld(true);}
+  else{b.fc=(b.fc|0)+7;furnaceSync(b);saveWorld(true);}
   afterChange();renderInv();
 }
 function furnaceBurst(fz){
@@ -4435,7 +4436,7 @@ function updateAutoFurnaces(dt){   // 호스트: 컨베이어로 받은 광석�
     if(!ing){b.fp=0;continue;}
     b.fp=(b.fp||0)+dt*2;b.hot=time+0.3;
     if(Math.random()<dt*10&&onScr(b.x,b.y))parts.push({x:b.x-2+Math.random()*4,y:b.y-12,vx:(Math.random()-0.5)*14,vy:-14-Math.random()*16,life:0.5,c:Math.random()<0.5?'#ff9a2e':'#ffe27a'});
-    if(b.fp>=3){
+    if(b.fp>=SMELT_T){
       b.fp=0;ore.n--;if(ore.n<=0)b.fi=null;
       b.co={id:ing,n:1};furnaceBurst(b);crafterEject(b);saveWorld();
     }
@@ -4451,7 +4452,7 @@ function updateFurnaces(dt){   // 호스트(혼자 할 때 포함): 모든 용�
       const cb=(b.fc|0)>0?2:1;   // 석탄을 넣었으면 두 배
       b.fp=(b.fp||0)+dt*hs*cb;b.hot=time+0.3;
       if(Math.random()<dt*10*hs&&onScr(b.x,b.y))parts.push({x:b.x-2+Math.random()*4,y:b.y-12,vx:(Math.random()-0.5)*14,vy:-14-Math.random()*16,life:0.5,c:Math.random()<0.5?'#ff9a2e':'#ffe27a'});
-      if(b.fp>=3){
+      if(b.fp>=SMELT_T){
         b.fp=0;ore.n--;if(ore.n<=0)b.fi=null;if(b.fc>0)b.fc--;
         b.fo=b.fo?{id:ing,n:b.fo.n+1}:{id:ing,n:1};
         furnaceBurst(b);furnaceSync(b);saveWorld(true);
@@ -4464,10 +4465,10 @@ function updateFurnaces(dt){   // 호스트(혼자 할 때 포함): 모든 용�
 function smeltTick(dt){   // 창이 열려 있을 때 화면 갱신
   const b=smeltRef,ar=document.querySelector('#craft .arrow');if(!b)return;
   const n=(b.fo?b.fo.n:0);
-  if(isGuest()&&b.fi&&SMELT_ORE[b.fi.id]){b.fp=Math.min(3,(b.fp||0)+dt*((b.fc|0)>0?2:1));b.hot=time+0.3;}
+  if(isGuest()&&b.fi&&SMELT_ORE[b.fi.id]){b.fp=Math.min(SMELT_T,(b.fp||0)+dt*((b.fc|0)>0?2:1));b.hot=time+0.3;}
   if(n>smeltLast){const oe=coutEls[0];if(oe){oe.classList.remove('flash');void oe.offsetWidth;oe.classList.add('flash');}if(ar){ar.classList.remove('pop');void ar.offsetWidth;ar.classList.add('pop');}if(isGuest())furnaceBurst(b);}
   if(n!==smeltLast){smeltLast=n;renderInv();}
-  const pct=b.fi&&b.fp>0?Math.round(Math.min(1,b.fp/3)*100):0;
+  const pct=b.fi&&b.fp>0?Math.round(Math.min(1,b.fp/SMELT_T)*100):0;
   if(ar)ar.style.background=pct?`linear-gradient(90deg,rgba(255,170,50,.65) ${pct}%,transparent ${pct}%)`:'';
 }
 function openCraft(m){craftMode=m||'hand';crafting=true;P.hold=false;document.body.classList.add('crafting');document.body.classList.toggle('chest',craftMode==='chest');document.body.classList.toggle('armor',craftMode==='armor');document.body.classList.toggle('anvil',craftMode==='anvil');document.body.classList.toggle('smelt',craftMode==='smelt');$('#craft .clabel').textContent={bench:'작업대',cook:'요리',smelt:'제련',armor:'갑옷제작대',anvil:'모루'}[craftMode]||'맨손';computeOut();renderInv();}
@@ -15062,7 +15063,7 @@ function onHostData(c,d){
         const st=furnaceTake(b,d.s==='o'?'o':'i');
         if(st)try{c.send({t:'fgrant',id:st.id,n:st.n,h:d.h?1:0});}catch(e){}
       }else if(d.op==='coal'){
-        if((b.fc|0)<50){b.fc=(b.fc|0)+5;furnaceSync(b);saveWorld(true);}else try{c.send({t:'fgrant',id:'coal',n:1,h:0});}catch(e){}
+        if((b.fc|0)<50){b.fc=(b.fc|0)+7;furnaceSync(b);saveWorld(true);}else try{c.send({t:'fgrant',id:'coal',n:1,h:0});}catch(e){}
       }
     }else if(d.op==='coal')try{c.send({t:'fgrant',id:'coal',n:1,h:0});}catch(e){}
   }else if(d.t==='fspc'){
