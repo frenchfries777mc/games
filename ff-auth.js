@@ -942,8 +942,11 @@ setInterval(function(){ var el=document.getElementById('ffaFriends'); if(user&&e
 
 /* hub achievements: worked out from this account's games, friends and posts, then saved so others see them on the card (ff-profile.js) */
 var hubT=null;
-function syncHub(){ clearTimeout(hubT); hubT=setTimeout(function(){ if(!sb||!user) return; profileLib().then(function(ok){ if(ok&&window.FFProfile.syncHub) window.FFProfile.syncHub(sb, user.id); }); }, 1500); }
-subs.push(function(u){ if(u) syncHub(); });
+function syncHub(auto){ clearTimeout(hubT); hubT=setTimeout(function(){ if(!sb||!user) return;
+    /* 페이지를 열 때마다 하면 프로필 파일(400KB)과 요청 20개가 매번 나가요: 계정마다 30분에 한 번만 (내 프로필 창을 열면 그때는 따로 바로 맞춰요) */
+    if(auto===true) try{ var tk='ffHubSyncAt:'+user.id, now=Date.now(), last=+localStorage.getItem(tk)||0; if(now-last<30*60*1000) return; localStorage.setItem(tk,String(now)); }catch(e){}
+    profileLib().then(function(ok){ if(ok&&window.FFProfile.syncHub) window.FFProfile.syncHub(sb, user.id); }); }, 1500); }
+subs.push(function(u){ if(u) syncHub(true); });      /* 페이지를 열었을 때 자동으로 도는 것만 30분에 한 번이고, 글·댓글·좋아요·코인 뒤의 호출(hub.js)은 그대로 바로 해요 */
 
 /* a shared card link: <hub>/?card=<login id> opens that person's profile card */
 (function(){ var m=/[?&]card=([^&#]+)/.exec(location.search); if(!m) return; var id=decodeURIComponent(m[1]).slice(0,32);
