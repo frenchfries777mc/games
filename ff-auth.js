@@ -824,7 +824,7 @@ async function loadFriends(){
   badge(); return friends;
 }
 /* what a friend is playing: "🟢 Stickseum 하는 중" while the game is open (it pings every minute), else the last game and how long ago */
-var GNAME={stickseum:'Stickseum',crownenvoy:'Crown Envoy',beaconfall:'Beaconfall',isleport:'Isleport',dummyparty:'Dummy Party',vowkeep:'Vowkeep'};
+var GNAME={stickseum:'Stickseum',crownenvoy:'Crown Envoy',beaconfall:'Beaconfall',isleport:'Isleport',dummyparty:'Dummy Party',vowkeep:'Vowkeep',seumarena:'SeumArena'};
 function online(f){ var t=f&&f.pres&&Date.parse(f.pres.at); return !!(t&&Date.now()-t<150000); }
 function placeName(id){ var l=(window.FF_REG||[]).concat(window.FF_SITES||[]); for(var i=0;i<l.length;i++) if(l[i].id===id) return l[i].name; return GNAME[id]||id; }
 function isGame(id){ return id&&id!=='hub'&&id!=='educations'&&id!=='tools'; }
