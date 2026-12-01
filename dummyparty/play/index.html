@@ -9267,7 +9267,7 @@ function dpAsk(msg, okLabel, onOk) {
   $('pracClose').onclick = function () { $('pracModal').classList.remove('on'); };
   $('pracModal').onclick = function (e) { if (e.target === this) this.classList.remove('on'); };
   // 친구 초대 (비공개 방): 친구와 지금 접속 중인 사람에게 허브 알림으로 초대를 보내요. 보낸 초대는 취소할 수 있고, 방을 닫으면 모두 취소돼요
-  var INV_T = 30 * 60 * 1000, invSent = {}, GNAME = { stickseum: 'Stickseum', crownenvoy: 'Crown Envoy', beaconfall: 'Beaconfall', isleport: 'Isleport', dummyparty: 'Dummy Party', vowkeep: 'Vowkeep', hub: 'Hub' };
+  var INV_T = 30 * 60 * 1000, invSent = {}, GNAME = { stickseum: 'Stickseum', crownenvoy: 'Crown Envoy', beaconfall: 'Beaconfall', isleport: 'Isleport', dummyparty: 'Dummy Party', vowkeep: 'Vowkeep', hub: 'Hub' , seumarena: 'SeumArena', tumblecrown: 'Tumble Crown', gatecrash: 'Gatecrash'};
   function invLive(id) { var v = invSent[id]; if (!v || v.code !== G.code || Date.now() - v.at >= INV_T) return null; return v; }
   window.cancelInvites = function () {
     var sb = walClient(); for (var id in invSent) { var v = invLive(id); if (sb && v && v.id != null) try { sb.rpc('ff_uninvite', { p_id: v.id }).then(function () { }, function () { }); } catch (e) { } }

@@ -14,7 +14,7 @@ if(location.hostname==='frenchfries777mc.github.io'&&!window.__ffRedir){var s=do
 if(window.FFLang) return;
 var SNAP='ffLangSnap';
 var KEYS=[
-  {k:'arenaClashLang'},                         // Stickseum 게임 · Stickseum 사이트 · 허브
+  {k:'arenaClashLang'},                         /* newgame-ok: 언어 설정이 있는 게임만 */ // Stickseum 게임 · Stickseum 사이트 · 허브
   {k:'ce_lang'},                                // Crown Envoy 사이트
   {k:'cq_lang'},                                // Crown Envoy 게임
   {k:'beaconfallSiteLang'},                     // Beaconfall 사이트

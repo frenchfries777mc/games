@@ -39,12 +39,25 @@ for g in cards:
     if miss: bad += 1; print('빠짐', g, '->', ', '.join(miss))
 print('게임 카드', len(cards), '개:', ', '.join(cards)); print('모두 반영됨' if not bad else '빠진 곳 %d개 게임' % bad)
 
-# ---- (2) 모든 저장소에서 게임 이름을 나열하는 파일 훑기 ----
-NAMES = [r'stickseum', r'crown\W?envoy', r'beaconfall', r'isleport', r'vowkeep', r'dummy\W?party', r'gatecrash', r'tumble\W?crown']
-NP = [re.compile(n, re.I) for n in NAMES]
-SKIP = re.compile(r'(^|/)(\.git|node_modules|old-design[^/]*|ai|tr|guides)/|patchnotes|\.sql$|\.md$|\.(png|jpe?g|webp|mp3|ogg|pdf|woff2?|zip|gz|ico|svg|wav|gif|mp4)$|pages\.json$|i18n')
-# 새 게임을 더 넣을 필요가 없는 곳(이유): 게임 자기 코드, 번역 덩어리 안의 문장, 스크린샷 모음, 오프라인 저장 목록, 자동 생성 파일
-OK = re.compile(r'^(skins\.json|ff-emoji\.js|scripts/count-skins\.js|ff-offline\.js|sw\.js|gallery/index\.html|settings/index\.html|music/index\.html|community/index\.html|lounge/index\.html|prototypes/index\.html|prototypes/tumblecrown/.*|dummyparty/play/.*|vowkeep/play/.*|hubui\.css|ff-hubbar\.css|ai-chat/site-index\.json|site/index\.html|README\.txt|\.github/workflows/itch\.yml|[a-z]+/v[0-9.]+/.*)$')
+# ---- (2) 모든 저장소에서 게임 이름이 줄줄이 나열된 곳 훑기 (화면 글, 칩, 번역 문장, meta, 이름표 코드 전부) ----
+# 파일 하나에 이름이 4개쯤 있나 보는 방식은 "3~4개짜리 문장·칩 목록"을 놓쳤어요(2026-12-01 로그인 카드 문장). 그래서 이름이 3개 이상 이어진 "나열"마다 따로 보고,
+# 그 나열 안에 게임 카드의 모든 게임이 들어 있는지 봐요. 빠진 게임 이름을 알려줘요.
+regn = re.findall(r"\{id:'([a-z0-9]+)',name:'([^']+)'", open(G + '/ff-lang.js', encoding='utf-8').read())
+gname = {i: n for i, n in regn if i in set(cards)}
+for c in cards: gname.setdefault(c, c)
+gname['tumblecrown'] = 'Tumble Crown'  # FF_REG 에는 Tumblecrown 으로 붙어 있지만 화면에는 띄어 써요 (둘 다 잡아요)
+def pat(n):
+    if n == 'Crown Envoy': return r'(?:Crown\W?Envoy|왕관 Envoy)'  # 재미 번역(gk)에서 이렇게 나와요
+    if n == 'Tumble Crown': return r'Tumble\W?[Cc]rown'
+    return re.sub(r'\\ ', r'\\W?', re.escape(n)) if ' ' in n else re.escape(n)
+NMP = {c: re.compile(pat(n)) for c, n in gname.items()}
+NM = '(?:' + '|'.join(pat(n) for n in gname.values()) + ')'
+NMR = re.compile(NM)  # 화면에 보이는 이름(대문자 시작)만 봐요. 소문자 id 나열(코드 분기)은 새 게임을 일부러 안 넣는 곳이 많아서 따로 둬요
+GAP = 70  # 이름과 이름 사이가 이만큼 이하면 같은 나열로 봐요 (한 줄에 'hub: 허브,' 같은 군더더기가 끼어도 이어져요)
+SKIP = re.compile(r'(^|/)(\.git|node_modules|old-design[^/]*|tr|guides|scripts|train|ai)/|patchnotes|\.sql$|\.md$|\.(png|jpe?g|webp|mp3|ogg|pdf|woff2?|zip|gz|ico|svg|wav|gif|mp4|webm|jsonl)$|pages\.json$|hub-content\.json|site-index\.json|i18n-todo|/v[0-9.]+/|-v[0-9.]+\.html$|BEACONFALL|Stickseum-|CrownEnvoy-|IslandTrade')
+# 새 게임이 안 들어가도 되는 곳 (이유):
+#  gallery/index.html = 스크린샷이 있는 게임만 / games index.html 랭킹 탭(rk-f) = 점수를 보내는 게임만 / 음악 설명 = "…등" 예시 / 자동 생성·번역 덩어리
+OK = re.compile(r'^(gallery/index\.html|music/index\.html|skins\.json|ff-emoji\.js|ff-offline\.js|sw\.js|tools/itch/.*|\.github/workflows/itch\.yml|hubui\.css|ff-hubbar\.css|ai/.*)$')
 roots = []
 if '--repos' in sys.argv: roots = sys.argv[sys.argv.index('--repos') + 1:]
 else:
@@ -52,15 +65,25 @@ else:
     for n in sorted(os.listdir(par)):
         if re.match(r'^(games.*|hub|tools|educations|chat|prototypes|seumarena)$', n) and os.path.isdir(par + '/' + n) and os.path.abspath(par + '/' + n) != G: roots.append(par + '/' + n)
     roots.insert(0, G)
-miss2 = 0
+miss2 = 0; seen = set()
 for r in roots:
     for dp, dn, fn in os.walk(r):
         dn[:] = [d for d in dn if d not in ('.git', 'node_modules')]
         for f in fn:
             p = os.path.join(dp, f); rel = os.path.relpath(p, r)
-            if SKIP.search(rel) or OK.match(rel) or (rel == 'index.html' and re.match(r'^(hub|games.*|prototypes)$', os.path.basename(r))) or os.path.getsize(p) > 3000000: continue
+            if SKIP.search(rel) or OK.match(rel) or os.path.getsize(p) > 4000000: continue
             try: t = open(p, encoding='utf-8').read()
             except Exception: continue
-            if sum(1 for x in NP if x.search(t)) >= 4 and not re.search(r'seum\W?arena', t, re.I):
-                miss2 += 1; print('목록 빠짐', os.path.basename(r) + '/' + rel, '-> SeumArena(새 게임) 없음')
-print('게임 이름 목록 훑기:', '모두 반영됨' if not miss2 else '%d 곳 빠짐' % miss2)
+            n = 0; ex = ''
+            ms = list(NMR.finditer(t)); i = 0
+            while i < len(ms):
+                j = i
+                while j + 1 < len(ms) and ms[j + 1].start() - ms[j].end() <= GAP and '\n\n' not in t[ms[j].end():ms[j + 1].start()]: j += 1
+                seg = t[ms[i].start():ms[j].end()]; end = ms[j].end(); st = ms[i].start(); i = j + 1
+                names = {c for c, rx in NMP.items() if rx.search(seg)}
+                if len(names) < 3 or len(names) == len(NMP): continue
+                if 'rk-f' in t[max(0, st - 300):st] or 'newgame-ok' in t[max(0, st - 400):st] or re.match(r'\s*[\)"\']?\s*(and more|und mehr|など|등|y más|et plus)', t[end:end + 20]): continue
+                lack = [gname[c] for c in NMP if c not in names]
+                n += 1; ex = ex or '%s … (없음: %s)' % (seg[:60].replace('\n', ' '), ', '.join(lack))
+            if n: miss2 += 1; print('목록 빠짐', os.path.basename(r) + '/' + rel, '%d곳' % n, '->', ex)
+print('게임 이름 목록 훑기:', '모두 반영됨' if not miss2 else '%d 파일에 빠진 목록' % miss2)

@@ -498,7 +498,7 @@ $('capPlus').onclick = () => { SFX.play('click'); S.cap = Math.min(MAX_PLAYERS, 
 $('readyBtn').onclick = () => { SFX.unlock(); SFX.play('click'); if (S.ph !== 'pick') return; if (S.net === 'guest') send({ t: 'rdy' }); else { S.rdy[UID] = !S.rdy[UID]; hostLobby(); paintRoom(); } };
 $('inviteBtn').onclick = () => { SFX.play('click'); if (S.net === 'solo') { if (needLogin()) return; startHost(0, true); } else openInvite(); };   // 봇과 연습에서 누르면 친구가 들어올 수 있는 방으로 바뀌어요
 /* 초대 창: 친구는 접속 여부와 상관없이 맨 위(접속 중인 친구 먼저), 그 아래 지금 접속 중인 다른 플레이어 */
-const GN = { vowkeep: 'Vowkeep', stickseum: 'Stickseum', crownenvoy: 'Crown Envoy', beaconfall: 'Beaconfall', isleport: 'Isleport', dummyparty: 'Dummy Party', tumblecrown: 'Tumblecrown', hub: T('허브') };
+const GN = { vowkeep: 'Vowkeep', stickseum: 'Stickseum', crownenvoy: 'Crown Envoy', beaconfall: 'Beaconfall', isleport: 'Isleport', dummyparty: 'Dummy Party', tumblecrown: 'Tumblecrown', hub: T('허브') , seumarena: 'SeumArena', gatecrash: 'Gatecrash'};
 const INV_T = 30 * 60 * 1000; S.sent = {};
 function sentLive(id) { const v = S.sent[id]; if (!v || v.code !== S.code || Date.now() - v.at >= INV_T) return null; return v; }
 // 방을 나가면 아직 살아 있는 초대를 모두 취소해요
