@@ -1184,6 +1184,7 @@ function drawCamp(g){
 
 /* ---------- 월드 로딩 ---------- */
 async function loadWorld(seed,name,id){
+  {const q=(typeof settings!=='undefined'&&settings.worlds||[]).find(x=>x&&x.id===id);if(q&&q.sz){const alt=settings.worlds.find(x=>x&&!x.sz&&x.id!==id);if(alt){seed=alt.seed;name=alt.name;id=alt.id;try{settings.current=id;}catch(e){}}else{seed=1;name='불시착 섬';id='w1';}try{setTimeout(()=>toast('큰 월드(0.6 이후)는 이 옛 버전으로 열면 맵이 깨져서 다른 월드를 열었어요. 최신 버전으로 열어 주세요.'),2500);}catch(e){}}}   // 큰 월드(0.6~)를 옛 버전이 작은 크기로 열어 맵이 깨지고 저장까지 덮어쓰는 걸 막아요
   if(world)saveWorld(true);
   const L=$('#loading');L.classList.remove('done');L.style.display='flex';
   const progress=async(p,msg)=>{$('#barfill').style.width=(p*100)+'%';$('#loadmsg').textContent=msg;await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));};
