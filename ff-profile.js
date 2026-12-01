@@ -1,4 +1,4 @@
-/* Frenchfries777 공용 프로필 카드 (Stickseum · Crown Envoy · Beaconfall)
+/* Frenchfries777 공용 프로필 카드 (Stickseum · SeumArena · Crown Envoy · Beaconfall · Isleport · Vowkeep · Tumble Crown · Dummy Party · Gatecrash)
    쓰는 법 (게임 HTML에):
      <script src="https://frenchfries777.com/games/ff-profile.js"></script>
      로그인 직후 한 번:      FFProfile.markPlayed(sb, 'crownenvoy');      // 'stickseum' | 'crownenvoy' | 'beaconfall' | 'tumblecrown' …
@@ -116,6 +116,7 @@ var TITLES=[
 ];
 /* ---- profile photos: free ones, ones bought with Hub Coin, ones unlocked by a hub achievement.
    The prices and conditions are checked on the server (supabase-ff-avatar.sql); keep them in step with ff_avatar_items there ---- */
+/* newgame-ok: 프로필 사진은 서버(ff_avatar_items)에 있는 것만 */
 var AVATARS=[
  {id:'account',kind:'free',n:{ko:'내 계정',en:'My account'}},
  {id:'fries',kind:'free',n:{ko:'감자튀김',en:'Fries'}},
@@ -136,8 +137,9 @@ var AVATARS=[
  {id:'timeline',kind:'free',n:{ko:'타임라인',en:'Timeline'}}
 ];
 function avatarOf(id){ for(var i=0;i<AVATARS.length;i++) if(AVATARS[i].id===id) return AVATARS[i]; return null; }
-/* game characters as profile photos: avatars/stk_<skin>.png (Stickseum skins), ce_*_N.png / bf_*_N.png (Crown Envoy / Beaconfall); ids are in ff_avatar_items (supabase-ff-avatar-chars.sql) */
+/* newgame-ok: 캐릭터 사진이 있는 게임만 */ /* game characters as profile photos: avatars/stk_<skin>.png (Stickseum skins), ce_*_N.png / bf_*_N.png (Crown Envoy / Beaconfall); ids are in ff_avatar_items (supabase-ff-avatar-chars.sql) */
 var SKN={"stk_pistol":"미드나잇 블루 타이","stk_smg":"앰버 고글","stk_bow":"황혼의 후드","stk_sword":"흑기사 투구","stk_bat":"올스타 캡","stk_boomerang":"사막의 부시햇","stk_shuriken":"진홍 두건","stk_shotgun":"은빛 스텟슨","stk_rifle":"사막 위장모","stk_gloves":"챔피언 골드","stk_grenade":"매그마 고글","stk_bazooka":"스텔스 마스크","stk_dagger":"심연의 삿갓","stk_magiccard":"미드나잇 실크햇","stk_dracula":"로열 퍼플 망토","stk_gambler":"하이롤러 바이저","stk_wizard":"에메랄드 로브","stk_lightsaber":"사막 수련 로브","stk_puppeteer":"청록 광대 모자","stk_puppeteer_c":"자줏빛 광대 모자","stk_pizarro":"황금빛 모리온 투구","stk_pizarro_c":"흑강철 모리온 투구","stk_horemheb":"노을빛 왕의 두건","stk_flamethrower":"그을린 마스크","stk_samurai":"쪽빛 무사 머리띠","stk_samurai_c":"먹빛 낭인 머리띠","stk_pirate":"선장의 붉은 삼각모","stk_pirate_c":"푸른 항해사 모자","stk_portalgun":"보랏빛 차원 고글","stk_vacuum":"코발트 방진 마스크","stk_kurus":"핏빛 늪의 두건","stk_kurus_v":"독초 늪의 두건","stk_pistol_c":"회색 정장 타이","stk_smg_c":"카키 고글","stk_bow_c":"숲속 초록 후드","stk_sword_c":"은빛 견습 투구","stk_bat_c":"홈팀 레드 캡","stk_boomerang_c":"초원 부시햇","stk_shuriken_c":"밤색 두건","stk_shotgun_c":"갈색 카우보이 모자","stk_rifle_c":"정글 위장모","stk_gloves_c":"파랑 연습 글러브","stk_grenade_c":"회색 방진 고글","stk_bazooka_c":"올리브 마스크","stk_dagger_c":"회청 삿갓","stk_magiccard_c":"보라 연습 실크햇","stk_dracula_c":"붉은 안감 망토","stk_gambler_c":"초록 카지노 바이저","stk_wizard_c":"하늘빛 견습 로브","stk_kurus_c":"잿빛 안개 두건","stk_pistol_new":"바나나 제임스","stk_smg_new":"홀로그램 고글","stk_bow_new":"큐피트","stk_sword_new":"서리 왕의 투구","stk_bat_new":"감자튀김 선수","stk_boomerang_new":"정글 탐험가 모자","stk_shuriken_new":"벚꽃 닌자 두건","stk_shotgun_new":"사이버 카우보이 햇","stk_rifle_new":"도시 야간 위장모","stk_gloves_new":"오로라 헤드기어","stk_grenade_new":"레이저 고글","stk_bazooka_new":"팬텀 스텔스 마스크","stk_dagger_new":"불꽃 삿갓","stk_magiccard_new":"크리스마스 실크햇","stk_dracula_new":"블러드 문 망토","stk_gambler_new":"카지노 로열 바이저","stk_puppeteer_new":"무대 위 꼭두각시 모자","stk_wizard_new":"은하수 마법사 모자","stk_flamethrower_new":"화염 전사 방독면","stk_portalgun_new":"네온 포털 고글","stk_vacuum_new":"터보 청소부 반다나","stk_pirate_new":"유령선 선장 모자","stk_samurai_new":"달빛 무사 투구띠","stk_lightsaber_new":"은하 수도승 후드","stk_horemheb_new":"청금석 왕의 두건","stk_kurus_new":"심연의 별빛 두건","stk_pizarro_new":"황금 약탈자의 투구","stk_pistol_t1":"크리스탈 타이","stk_pistol_t2":"오로라 빛의 타이","stk_smg_t1":"네온 사이버 고글","stk_smg_t2":"오로라 빛줄기 헤드셋","stk_bow_t1":"서리 숲의 후드","stk_bow_t2":"오로라 숲의 후드","stk_sword_t1":"수정 기사 투구","stk_sword_t2":"극광 기사 투구","stk_bat_t1":"다이아 올스타 캡","stk_bat_t2":"북극광 홈런 캡","stk_boomerang_t1":"오로라 부시햇","stk_boomerang_t2":"극광 부시햇","stk_shuriken_t1":"월광 두건","stk_shuriken_t2":"오로라 그림자 두건","stk_shotgun_t1":"크롬 스텟슨","stk_shotgun_t2":"극광 보안관 스텟슨","stk_rifle_t1":"북극 위장모","stk_rifle_t2":"극지 오로라 방탄모","stk_gloves_t1":"다이아 챔프 헤드기어","stk_gloves_t2":"극광 챔피언 헤드기어","stk_grenade_t1":"다이아몬드 고글","stk_grenade_t2":"오로라 별빛 고글","stk_bazooka_t1":"메탈릭 방독면","stk_bazooka_t2":"극광 방독면","stk_dagger_t1":"월야 삿갓","stk_dagger_t2":"오로라 달빛 삿갓","stk_magiccard_t1":"다이아 실크햇","stk_magiccard_t2":"오로라 마술사 실크햇","stk_dracula_t1":"진홍 달의 망토","stk_dracula_t2":"극광 백작의 망토","stk_gambler_t1":"에메랄드 바이저","stk_gambler_t2":"오로라 잭팟 바이저","stk_puppeteer_t1":"붉은 실의 광대 모자","stk_puppeteer_t2":"오로라 광대 모자","stk_wizard_t1":"별빛 마법사 모자","stk_wizard_t2":"오로라 대마법사 모자","stk_vacuum_t1":"크리스탈 반다나","stk_vacuum_t2":"극광 청소왕 반다나","stk_portalgun_t1":"차원 균열 고글","stk_portalgun_t2":"오로라 차원 고글","stk_pirate_t1":"해골 선장 모자","stk_pirate_t2":"오로라 해적왕 모자","stk_samurai_t1":"벚꽃 무사 투구띠","stk_samurai_t2":"극광 쇼군 투구띠","stk_flamethrower_t1":"용암 방독면","stk_flamethrower_t2":"오로라 극지 방독면","stk_lightsaber_t1":"청광 수호자 후드","stk_lightsaber_t2":"오로라 수호자 후드","stk_horemheb_t1":"태양신 라의 두건","stk_horemheb_t2":"오로라 신성 두건","stk_kurus_t1":"자수정 늪의 두건","stk_kurus_t2":"오로라 밤하늘 두건","stk_pizarro_t1":"황금도시 정복자의 투구","stk_pizarro_t2":"오로라 황제 투구","stk_puppeteer_p":"심야 인형극장의 모자","stk_pizarro_p":"태양의 정복자 투구","stk_kan_p":"비취 뱀신의 깃털관","stk_horemheb_p":"황금 매의 두건","stk_lightsaber_p":"쌍성 수호자 후드","stk_pistol_p":"다이아 요원 타이","stk_smg_p":"블랙아웃 작전 고글","stk_bow_p":"달빛 궁수의 후드","stk_sword_p":"황금의 기사","stk_bat_p":"월드시리즈 캡","stk_boomerang_p":"사막 폭풍 부시햇","stk_shuriken_p":"천둥 닌자 두건","stk_shotgun_p":"무법자의 검은 스텟슨","stk_rifle_p":"특전사 야간 방탄모","stk_gloves_p":"세계 챔피언 헤드기어","stk_grenade_p":"불꽃놀이 고글","stk_bazooka_p":"강철 거신 방독면","stk_dagger_p":"그림자 연꽃 삿갓","stk_magiccard_p":"우노 마술사","stk_dracula_p":"핏빛 백작의 망토","stk_gambler_p":"다이아 잭팟 바이저","stk_wizard_p":"청룡의 마법사","stk_flamethrower_p":"태양 용광로 방독면","stk_portalgun_p":"다중우주 고글","stk_vacuum_p":"블랙홀 청소부 반다나","stk_pirate_p":"심해 해적왕 모자","stk_samurai_p":"천하 통일 투구띠","stk_kurus_p":"꿈의 쿠루스","stk_flamethrower_br":"입냄새 학살자"};
+/* newgame-ok: 캐릭터 사진이 있는 게임만 */
 var AVG=[{g:'stk',icon:'⚔️',name:'Stickseum'},{g:'ce',icon:'👑',name:'Crown Envoy'},{g:'bf',icon:'🔥',name:'Beaconfall'},{g:'ip',icon:'🏝️',name:'Isleport'},{g:'dp',icon:'🎉',name:'Dummy Party'},{g:'vk',icon:'🛡️',name:'Vowkeep'}];
 Object.keys(SKN).forEach(function(id){ AVATARS.push({id:id,kind:'free',grp:'stk',n:{ko:SKN[id],en:SKN[id]}}); });
 EXT_CHARS.forEach(function(x){ x.v.forEach(function(v,i){ var nm=x.n+' · '+v[0]; AVATARS.push({id:x.id+'_'+i,kind:'free',grp:x.id.slice(0,2),n:{ko:nm,en:nm}}); }); });
@@ -185,7 +187,7 @@ var AVS={
   achievements:['Medalla de logros','Médaille de succès','Erfolgsmedaille','実績メダル','成就奖章','Medalha de conquistas','Медаль достижений','Başarım Madalyası','Medaglia obiettivi','Medal osiągnięć','ميدالية الإنجازات','Plusdoing Medal','업적 메달'],
   timeline:['Cronología','Chronologie','Zeitleiste','タイムライン','时间线','Linha do tempo','Хронология','Zaman çizelgesi','Cronologia','Oś czasu','الخط الزمني','Rewritten history','시간 선']};
  AVATARS.forEach(function(x){ var v=N[x.id]; for(var i=0;i<LG.length;i++) if(!x.n[LG[i]]) x.n[LG[i]]=v?v[i]:x.n.en; });
-/* 게임 캐릭터 프로필 사진의 이름 (Stickseum 스킨 · Crown Envoy 병사 · Beaconfall 캐릭터 · Isleport 주민 · Vowkeep 역할). 키는 한국어 원문.
+/* newgame-ok: 캐릭터 사진이 있는 게임만 */ /* 게임 캐릭터 프로필 사진의 이름 (Stickseum 스킨 · Crown Envoy 병사 · Beaconfall 캐릭터 · Isleport 주민 · Vowkeep 역할). 키는 한국어 원문.
    Stickseum 스킨은 Stickseum 게임의 번역 표에서 가져왔어요. 두 낱말 이름(예: 보병 · 파랑)은 낱말마다 번역을 이어 붙여요. nw·gk(가상 언어)는 영어를 써요. */
 var CHL=["en", "es", "fr", "de", "ja", "zh", "pt", "ru", "tr", "it", "pl", "ar"];
 var CHN={
@@ -1029,7 +1031,7 @@ function modal(T){
   el.querySelector('.s').onclick=function(){ try{ el.querySelector('canvas').toBlob(function(b){ var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='Frenchfries777-card.png'; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); URL.revokeObjectURL(a.href); },500); }); }catch(e){} };
   return el;
 }
-/* the achievements window: one big scrollable window, hub / Stickseum / Crown Envoy / Beaconfall */
+/* the achievements window: one big scrollable window, hub / Stickseum / SeumArena / Crown Envoy / Beaconfall / Isleport / Vowkeep / Tumble Crown / Dummy Party / Gatecrash */
 function achWin(T){
   var w=document.getElementById('ffpAch');
   if(!w){ w=document.createElement('div'); w.id='ffpAch'; w.innerHTML='<div class="w"><div class="hd"><b></b><button type="button" class="x">✕</button></div><div class="L"></div></div>'; document.body.appendChild(w);

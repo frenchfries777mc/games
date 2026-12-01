@@ -539,7 +539,7 @@ async function ranking(){
   box.innerHTML=h;
 }
 
-/* 게임마다 순위 기준이 달라요: Stickseum = 이번 시즌(한국 달력 월) 랭크 점수(ranked_ratings), Isleport = 재산(ff_wealth, supabase-ff-wealth.sql), Beaconfall = 최장 생존 일수(ff_survival, supabase-ff-survival.sql) */
+/* newgame-ok: 순위가 있는 게임만 */ /* 게임마다 순위 기준이 달라요: Stickseum = 이번 시즌(한국 달력 월) 랭크 점수(ranked_ratings), Isleport = 재산(ff_wealth, supabase-ff-wealth.sql), Beaconfall = 최장 생존 일수(ff_survival, supabase-ff-survival.sql) */
 /* Stickseum 랭킹은 둘로 나눠 보여 줘요: 왼쪽 = 이번 시즌 랭크 레이팅(ranked_ratings), 오른쪽 = 캐릭터 마스터리 점수(profiles.stats.cp, 없으면 ck*10; stickseum/chars.json 에 캐릭터 이름) */
 var rkChars=null;
 async function rankingStk(box){
@@ -953,7 +953,7 @@ document.addEventListener('focusout',function(e){ if(e.target===mnFor) setTimeou
 window.addEventListener('scroll',function(){ if(mnFor) mnShow(mnFor); },{passive:true});
 
 /* ---- 피드백 · 버그 신고 ---- */
-var KIND={bug:'🐞 버그',idea:'💡 아이디어',other:'💬 기타'}, GN={hub:'허브',stickseum:'Stickseum',crownenvoy:'Crown Envoy',beaconfall:'Beaconfall',isleport:'Isleport',vowkeep:'Vowkeep',dummyparty:'Dummy Party'};
+var KIND={bug:'🐞 버그',idea:'💡 아이디어',other:'💬 기타'}, GN={hub:'허브',stickseum:'Stickseum',crownenvoy:'Crown Envoy',beaconfall:'Beaconfall',isleport:'Isleport',vowkeep:'Vowkeep',dummyparty:'Dummy Party',seumarena:'SeumArena',tumblecrown:'Tumble Crown',gatecrash:'Gatecrash'};
 async function feedback(){
   var p=$('.cm-p[data-p=fb]'); if(!p) return;
   if(!p.dataset.ready){ p.dataset.ready='1';

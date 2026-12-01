@@ -2,7 +2,7 @@
    Owned/equipped rows live in ff_user_borders / ff_border_equipped (supabase-profile-borders-2026-11-03.sql).
    A game grants a border after its shop sale:  FFBorders.grant(sb, 'st_pistol', 'stickseum')  */
 (function(){
-var G={stickseum:'Stickseum',crownenvoy:'Crown Envoy',beaconfall:'Beaconfall',isleport:'Isleport',tumblecrown:'Tumble Crown',vowkeep:'Vowkeep',dummyparty:'Dummy Party',seumarena:'SeumArena'};
+var G={stickseum:'Stickseum',crownenvoy:'Crown Envoy',beaconfall:'Beaconfall',isleport:'Isleport',tumblecrown:'Tumble Crown',vowkeep:'Vowkeep',dummyparty:'Dummy Party',seumarena:'SeumArena',gatecrash:'Gatecrash'};
 var RAW=[
 ["st_pistol", "stickseum", "제임스", "Pistol", "#ffd23f", "#b8860b"],
 ["st_rifle", "stickseum", "군인", "Rifle", "#6fbf5a", "#2e6b2a"],
