@@ -356,7 +356,7 @@ $('jnX').onclick = () => joinPanel(false);
 $('jnGo').onclick = () => { const c = $('jnIn').value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); if (c.length !== 6) { $('jnMsg').textContent = T('방 코드는 6자리예요.'); return; } joinPanel(false); startGuest(c); };
 $('jnIn').onkeydown = e => { if (e.key === 'Enter') $('jnGo').click(); e.stopPropagation(); };
 /* 초대 창: 친구는 접속 여부와 상관없이 맨 위(접속 중인 친구 먼저), 그 아래 지금 접속 중인 다른 플레이어 */
-const GN = { stickseum: 'Stickseum', crownenvoy: 'Crown Envoy', beaconfall: 'Beaconfall', isleport: 'Isleport', dummyparty: 'Dummy Party', vowkeep: 'Vowkeep', hub: T('허브') };
+const GN = { stickseum: 'Stickseum', crownenvoy: 'Crown Envoy', beaconfall: 'Beaconfall', isleport: 'Isleport', dummyparty: 'Dummy Party', vowkeep: 'Vowkeep', hub: T('허브') , seumarena: 'SeumArena', tumblecrown: 'Tumble Crown', gatecrash: 'Gatecrash'};
 const INV_T = 30 * 60 * 1000; S.sent = {};
 function sentLive(id) { const v = S.sent[id]; if (!v || v.code !== S.code || Date.now() - v.at >= INV_T) return null; return v; }
 // 방을 나가면 아직 살아 있는 초대를 모두 취소해요
