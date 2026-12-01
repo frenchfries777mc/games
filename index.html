@@ -667,7 +667,7 @@ html[data-ff-theme][data-ff-size]:root{--bg:#08090d;--panel:#10131b;--line:#2228
   </section>
 
   <section class="hstats" id="heroStats" aria-label="모든 게임에 적용되는 숫자">
-    <div><b data-n="8">8</b><span>게임</span></div>
+    <div><b data-n="9">9</b><span>게임</span></div>
     <div><b data-n="148">148</b><span>달성할 업적</span></div>
     <div><b data-n="17">17</b><span>언어 17개</span></div>
   </section>
@@ -837,6 +837,7 @@ html[data-ff-theme][data-ff-size]:root{--bg:#08090d;--panel:#10131b;--line:#2228
   var st=document.getElementById('heroStats');
   function count(b){ var n=+b.getAttribute('data-n')||0; if(rm||!n){ b.textContent=n; return; } var t0=null; function f(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/1100); b.textContent=Math.round(n*(1-Math.pow(1-p,3))); if(p<1)requestAnimationFrame(f); } b.textContent=0; requestAnimationFrame(f); }
   if(st){ var bs=[].slice.call(st.querySelectorAll('b'));
+    var gn=document.querySelectorAll('.games .game').length; if(gn) bs[0].setAttribute('data-n',gn);      /* 게임 수는 카드 수에서 자동으로 (새 게임 카드가 생기면 숫자도 같이 올라가요) */
     if(io){ new io(function(es,ob){ es.forEach(function(e){ if(e.isIntersecting){ bs.forEach(count); ob.disconnect(); } }); },{threshold:.4}).observe(st); } else bs.forEach(count);
   }
   /* 게임 카드: 스크롤하면 차례로 나타나기, 마우스를 따라 빛과 기울기 */

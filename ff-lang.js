@@ -199,7 +199,8 @@ var REG=[
  {id:'vowkeep',name:'Vowkeep',cls:'',c:'--g4',site:B+'vowkeep/',notes:'patchnotes.json'},
  {id:'dummyparty',name:'Dummy Party',cls:'',c:'--g0',site:B+'dummyparty/',tpl:'play/'},
  {id:'gatecrash',name:'Gatecrash',cls:'',c:'--g0',site:B+'gatecrash/',notes:'play/patchnotes.json',nowiki:1},
- {id:'tumblecrown',name:'Tumblecrown',cls:'',c:'--g0',site:B+'prototypes/tumblecrown/',notes:'patchnotes.json'}
+ {id:'tumblecrown',name:'Tumblecrown',cls:'',c:'--g0',site:B+'prototypes/tumblecrown/',notes:'patchnotes.json'},
+ {id:'seumarena',name:'SeumArena',cls:'',c:'--g0',site:'https://frenchfries777.com/seumarena/site/',tpl:'index.html'}
 ];
 function tplNotes(html){
   var d=new DOMParser().parseFromString(html,'text/html'), t=d.querySelector('template#patchnotes'); if(!t) return [];
