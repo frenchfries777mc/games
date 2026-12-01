@@ -25,6 +25,7 @@ def wiki_section(game):
     for p in ps:
         body = p['body'].split('\n'); lines = []
         for ln in body:
+            if re.match(r'^!img/', ln): continue      # 위키의 사진 줄은 글 공략집에는 넣지 않는다
             m = re.match(r'^:: (.+?) = (.*)$', ln)
             if m: lines.append('- ' + m.group(1) + ': ' + m.group(2)); continue
             lines.append(re.sub(r'^(#{2,4}) ', lambda mm: '#' * (len(mm.group(1)) + 2) + ' ', ln))
@@ -73,6 +74,11 @@ def history(game):
     P = lambda *a: os.path.join(G, *a)
     if game in ('stickseum', 'crownenvoy', 'beaconfall', 'isleport', 'vowkeep'):
         return notes_json(P(game, 'patchnotes.json')) + ('패치노트 (games/%s/patchnotes.json)' % game,)
+    if game == 'seumarena':
+        pp = [p for p in PAGES if p['game'] == 'seumarena' and p['slug'] == 'patch-history']
+        ls = [l for l in (pp[0]['body'].split('\n') if pp else []) if l.startswith('- ')]
+        ds = sorted(re.findall(r'\d{2}-\d{2}', ' '.join(ls)))
+        return '\n'.join(ls), len(ls), ds[0] if ds else '', ds[-1] if ds else '', '허브 위키 SeumArena 패치 기록 문서'
     if game == 'gatecrash': return notes_json(P('gatecrash', 'play', 'patchnotes.json')) + ('패치노트 (games/gatecrash/play/patchnotes.json)',)
     if game == 'tumblecrown': return notes_json(P('prototypes', 'tumblecrown', 'patchnotes.json')) + ('패치노트 (games/prototypes/tumblecrown/patchnotes.json)',)
     if game == 'dummyparty': return notes_template(P('dummyparty', 'play', 'index.html')) + ('패치노트 (games/dummyparty/play/index.html 의 patchnotes 템플릿)',)
@@ -91,7 +97,7 @@ def history(game):
         return (body, n, a, b) + ('git 기록: 커밋 제목에 BeaconScript 가 들어간 것(번역·Fry 도구 커밋 제외)와 Beaconfall 패치노트에서 BeaconScript 를 말하는 항목. BeaconScript 는 자기 패치노트나 빌드 번호를 쓰지 않는다',)
 
 WIKI = {'stickseum': 'stickseum', 'crownenvoy': 'crownenvoy', 'beaconfall': 'beaconfall', 'vowkeep': 'vowkeep', 'gatecrash': 'gatecrash',
-        'isleport': 'isleport', 'dummyparty': 'dummyparty', 'tumblecrown': 'tumblecrown'}
+        'isleport': 'isleport', 'dummyparty': 'dummyparty', 'tumblecrown': 'tumblecrown', 'seumarena': 'seumarena'}
 NOWIKI = {'kitchendefense': '이 게임은 위키 문서가 아직 없어서 모든 요소를 위의 자료에서만 확인했다.',
           'beaconscript': '이 자료는 위키 문서가 아직 없어서 위의 명령 목록이 전부이다.'}
 

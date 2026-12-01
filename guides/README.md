@@ -12,6 +12,7 @@
 | [isleport.md](isleport.md) | Isleport 전투·약점·강점 |
 | [dummyparty.md](dummyparty.md) | Dummy Party 미니게임 자료 |
 | [tumblecrown.md](tumblecrown.md) | Tumble Crown 직업 자료 |
+| [seumarena.md](seumarena.md) | SeumArena 캐릭터·모드·맵 자료 |
 | [kitchendefense.md](kitchendefense.md) | Kitchen Defense 타워·적 정리 |
 | [beaconscript.md](beaconscript.md) | BeaconScript(.bs) AI 학습용 자료 |
 
