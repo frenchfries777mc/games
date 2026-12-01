@@ -4819,6 +4819,20 @@ function bakPush(id){
   }
   bakT[id]=Date.now();return true;
 }
+/* 직접 만든 백업 — 자동 백업(3개, 15분마다 밀려남)과 따로, 5개까지 눌러서 만든 것만 남아요 */
+const BAKM_N=5,BAKM_KEY=(id,i)=>'stranded.bak.v1.'+id+'.m'+i;
+function bakmRead(id,i){try{const o=JSON.parse(bfGet(BAKM_KEY(id,i)));return (o&&typeof o.save==='string'&&Number.isFinite(o.t))?o:null;}catch(e){return null;}}
+function bakmList(id){const a=[];for(let i=0;i<BAKM_N;i++){const o=bakmRead(id,i);if(o)a.push(o);}return a;}
+function bakmPush(id){
+  let raw=null;try{raw=bfGet(SAVE_KEY(id));}catch(e){}
+  if(!raw)return false;
+  const rec=JSON.stringify({t:Date.now(),save:raw,inv:(settings.winv||{})[id]||null});
+  const olds=[];for(let i=0;i<BAKM_N;i++)olds.push(bfGet(BAKM_KEY(id,i)));
+  const arr=[rec].concat(olds.filter(Boolean)).slice(0,BAKM_N);
+  try{for(let i=0;i<BAKM_N;i++){if(arr[i]){if(!bfSetSave(BAKM_KEY(id,i),arr[i]))throw 0;}else bfDel(BAKM_KEY(id,i));}}catch(e){return false;}
+  try{if(window.bfCloudDirty)bfCloudDirty();}catch(e){}
+  return true;
+}
 function bakMaybe(id,force){
   try{
     if(bakT[id]===undefined){const l=bakList(id);bakT[id]=l.length?l[0].t:0;}
@@ -4836,15 +4850,17 @@ let bakArm='';
 function showBackups(id){
   const w=settings.worlds.find(x=>x.id===id);if(!w)return;
   bakArm='';
-  const l=bakList(id);
+  const l=bakList(id),lm=bakmList(id);
+  const dayOf=b=>{let day=1;try{const c=JSON.parse(b.save).clock;if(Number.isFinite(c))day=Math.floor((6+c/DAY_SEC*24)/24)+1;}catch(e){}return day;};
+  const rowsM=lm.map((b,i)=>`<li class="wrow"><div class="winfo"><b>직접 만든 백업 · ${bakWhen(b.t)}</b><span>${dayOf(b)}일째</span></div><div class="wbtn"><button class="btn sm" data-bakgo="${esc(id)}" data-bi="m${i}">되돌리기</button></div></li>`).join('');
   const rows=l.map((b,i)=>{
     let day=1;try{const c=JSON.parse(b.save).clock;if(Number.isFinite(c))day=Math.floor((6+c/DAY_SEC*24)/24)+1;}catch(e){}
     return `<li class="wrow"><div class="winfo"><b>${bakWhen(b.t)}</b><span>${day}일째</span></div><div class="wbtn"><button class="btn sm" data-bakgo="${esc(id)}" data-bi="${i}">되돌리기</button></div></li>`;
   }).join('');
   openModal(`<h2>백업<small>${esc(w.name)}</small></h2>
-    <p class="hint">월드를 저장할 때 15분마다 자동으로 백업해요. 최대 3개까지 남고, 되돌리기 전의 상태도 백업으로 남아요.</p>
-    ${l.length?`<ul class="wlist">${rows}</ul>`:'<p class="hint">아직 백업이 없어요. 플레이하다 보면 자동으로 만들어져요.</p>'}
-    <div class="actions"><button class="btn sm ghost" data-baknow="${esc(id)}">지금 백업</button><button class="btn sm ghost" data-baktoback>뒤로</button></div>`,null,'single');
+    <p class="hint">월드를 저장할 때 15분마다 자동으로 백업해요(최대 3개). 백업 만들기로 직접 만든 백업은 5개까지 오래 남아요. 되돌리기 전의 상태도 백업으로 남아요.</p>
+    ${(l.length||lm.length)?`<ul class="wlist">${rowsM}${rows}</ul>`:'<p class="hint">아직 백업이 없어요. 백업 만들기를 누르거나 플레이하다 보면 자동으로 만들어져요.</p>'}
+    <div class="actions"><button class="btn sm" data-baknow="${esc(id)}">백업 만들기</button><button class="btn sm ghost" data-baktoback>뒤로</button></div>`,null,'single');
 }
 /* 열 때마다: 이 기기에 남은 자동 백업이 지금 저장보다 확실히 더 많이 한 진행이면(저장이 덮이거나 못 써진 경우) 월드를 그 백업으로 자동 복구해요. 직접 '되돌리기'를 한 월드는 건드리지 않아요. 복구 전 상태도 백업으로 남아요 */
 function bakAuto(){
@@ -4862,8 +4878,8 @@ function bakAuto(){
     saveSettings();
   }catch(e){}
 }
-function bakRestore(id,i){
-  const b=bakRead(id,i);if(!b)return false;
+function bakRestore(id,i,man){
+  const b=man?bakmRead(id,i):bakRead(id,i);if(!b)return false;
   try{localStorage.setItem('bf.bak.manual.'+id,'1');}catch(e){}
   bakPush(id);   // 되돌리기 전 상태도 백업으로 남겨요 (순서가 밀려 i번 백업이 바뀌지 않도록 이미 읽어 둠)
   if(!bfSetSave(SAVE_KEY(id),b.save))return false;
@@ -14737,7 +14753,7 @@ function showSingle(){
   delArm='';
   const rows=settings.worlds.filter(w=>!w.dim).map(w=>`<li class="wrow${w.id===settings.current?' on':''}">
     <div class="winfo"><b>${esc(w.name)}</b><span>SEED ${esc(w.seed)}${wOptText(w)}</span></div>
-    <div class="wbtn"><button class="btn sm" data-open="${esc(w.id)}"${w.over?' disabled':''}>열기</button><button class="btn sm ghost" data-share="${esc(w.id)}">주소 만들기</button><button class="btn sm ghost" data-bak="${esc(w.id)}">백업</button><button class="btn sm ghost" data-sbtog="${esc(w.id)}">샌드박스 ${w.sandbox?'끄기':'켜기'}</button><button class="btn sm ghost" data-pvptog="${esc(w.id)}">PvP ${w.pvp?'끄기':'켜기'}</button><button class="btn sm ghost" data-del="${esc(w.id)}">삭제</button></div></li>`).join('');
+    <div class="wbtn"><button class="btn sm" data-open="${esc(w.id)}"${w.over?' disabled':''}>열기</button><button class="btn sm ghost" data-share="${esc(w.id)}">주소 만들기</button><button class="btn sm" data-baknow2="${esc(w.id)}">백업 만들기</button><button class="btn sm ghost" data-bak="${esc(w.id)}">백업</button><button class="btn sm ghost" data-sbtog="${esc(w.id)}">샌드박스 ${w.sandbox?'끄기':'켜기'}</button><button class="btn sm ghost" data-pvptog="${esc(w.id)}">PvP ${w.pvp?'끄기':'켜기'}</button><button class="btn sm ghost" data-del="${esc(w.id)}">삭제</button></div></li>`).join('');
   openModal(`<h2>싱글 플레이<small>SINGLE PLAY</small></h2>
     <ul class="wlist">${rows}</ul>
     <h3>새 월드 만들기</h3>
@@ -15432,14 +15448,15 @@ document.addEventListener('click',async e=>{
   }
   if(d.pvptog){const w=settings.worlds.find(q=>q.id===d.pvptog);if(w){w.pvp=!w.pvp;saveSettings();if(world&&world.id===w.id&&!isGuest()){WOPT.pvp=!!w.pvp;if(net.role==='host')bcastAll({t:'pvp',on:WOPT.pvp?1:0});toast('PvP '+(WOPT.pvp?'켜짐':'꺼짐'));}}showSingle();return;}
   if(d.sbtog){const w=settings.worlds.find(q=>q.id===d.sbtog);if(w){w.sandbox=!w.sandbox;if(w.sandbox)w.sbEver=true;saveSettings();}showSingle();return;}
+  if(d.baknow2){const ok=bakmPush(d.baknow2);t.textContent=ok?'백업했어요 ✓':'저장이 아직 없어요';setTimeout(()=>{try{t.textContent='백업 만들기';}catch(e){}},2500);return;}
   if(d.bak){showBackups(d.bak);return;}
   if('baktoback' in d){showSingle();return;}
-  if(d.baknow){const ok=bakPush(d.baknow);showBackups(d.baknow);if(!ok){const h=$('#modal .hint');if(h)h.textContent='백업할 저장이 아직 없어요.';}return;}
+  if(d.baknow){const ok=bakmPush(d.baknow);showBackups(d.baknow);if(!ok){const h=$('#modal .hint');if(h)h.textContent='백업할 저장이 아직 없어요.';}return;}
   if(d.bakgo){
     const key=d.bakgo+':'+d.bi;
     if(bakArm!==key){bakArm=key;t.textContent='한 번 더 누르면 되돌려요';return;}
     bakArm='';
-    const ok=bakRestore(d.bakgo,+d.bi);
+    const man=String(d.bi)[0]==='m',ok=bakRestore(d.bakgo,man?+String(d.bi).slice(1):+d.bi,man);
     showBackups(d.bakgo);
     const h=$('#modal .hint');if(h)h.textContent=ok?'되돌렸어요. 월드를 열면 그때 상태로 시작해요.':'되돌리지 못했어요.';
     return;
