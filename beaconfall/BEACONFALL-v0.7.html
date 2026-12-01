@@ -11767,7 +11767,7 @@ function modGen(){
   if(isGuest()||!world||!world.id||!MOD.ev.length)return;
   const done=world.mg||(world.mg=[]);let ran=false;
   for(const m of MOD.on){
-    if(done.includes(m.id)||(world.pt||0)>=1)continue;   // on world generate 는 월드가 새로 만들어졌을 때만 (게임을 켤 때마다 도는 건 on game load)
+    if(done.includes(m.id)||(world.pt||0)>=1||(world.clock||0)>DAY_SEC*3)continue;   // 이미 오래 한 월드엔 안 돌려요(옛 월드는 pt 가 0이라 모드를 켤 때마다 지형이 덮어씌워졌어요) // on world generate 는 월드가 새로 만들어졌을 때만 (게임을 켤 때마다 도는 건 on game load)
     const evs=MOD.ev.filter(e=>e.mid===m.id&&e.on==='generate');if(!evs.length)continue;
     MOD.tfHold=1;try{for(const e of evs){try{modRun(e.do,0,{n:100000,gen:1,fresh:(world.pt||0)<1});}catch(x){}}}finally{MOD.tfHold=0;}
     done.push(m.id);ran=true;
