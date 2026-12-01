@@ -66,12 +66,13 @@ function picker(){
 function start(){
   picker();
   document.documentElement.lang=lang;
-  if(lang==='ko') return;
+  if(lang==='ko'){ try{ window.ffReveal&&ffReveal(); }catch(e){} return; }      /* 번역할 게 없으면 바로 보여줘요 (예전에는 2.5초 타이머까지 빈 화면이었어요) */
   var tt=document.querySelector('title'); if(tt) tt.textContent=T(tt.textContent);
   var md=document.querySelector('meta[name="description"]'); if(md) md.setAttribute('content',T(md.getAttribute('content')||''));
   walk(document.body);
   if(window.MutationObserver) new MutationObserver(function(ms){ ms.forEach(function(m){ if(m.type==='characterData') doText(m.target); else m.addedNodes.forEach(walk); }); })
     .observe(document.body,{childList:true,subtree:true,characterData:true});
+  try{ window.ffReveal&&ffReveal(); }catch(e){}      /* 번역을 끝낸 뒤 보여줘요 */
 }
 window.SI18N={lang:lang, T:T, F:F, pick:function(o){ return (lang!=='ko' && o && o.tr && (o.tr[lang] || (['zh','pt','ru','tr','it','pl','ar','nw'].indexOf(lang)>=0 && o.tr.en))) || o; }};
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
@@ -855,6 +856,8 @@ html[data-ff-theme][data-ff-size]:root{--bg:#08090d;--panel:#10131b;--line:#2228
 </script>
 <script>
 (function(){
+  /* 첫 화면 그림과 글이 먼저 나오게, 배경 영상(4개, 약 8MB)은 페이지가 다 열린 뒤 한가할 때 불러와요. 데이터 절약 모드나 느린 회선(2g)이면 불러오지 않아요 */
+  function run(){
   var bg=document.querySelector('.hero-bg'); if(!bg) return;
   try{ if(window.FFLang&&FFLang.get()==='nw') return; }catch(e){}      /* Newspeak: ff-hate.js draws the Two Minutes Hate instead */
   var rm=matchMedia('(prefers-reduced-motion:reduce)').matches, narrow=matchMedia('(max-width:640px)').matches;
@@ -874,6 +877,10 @@ html[data-ff-theme][data-ff-size]:root{--bg:#08090d;--panel:#10131b;--line:#2228
   ['touchstart','pointerdown','scroll','keydown'].forEach(function(ev){ addEventListener(ev,function(){ if(vis&&tab) go(true); },{once:true,passive:true}); });
   new IntersectionObserver(function(e){ vis=e[0].isIntersecting; upd(); }).observe(document.querySelector('.hero'));
   document.addEventListener('visibilitychange',function(){ tab=!document.hidden; upd(); });
+  }
+  var cn=navigator.connection; if(cn&&(cn.saveData||/(^|-)2g$/.test(cn.effectiveType||''))) return;
+  function later(){ if(window.requestIdleCallback) requestIdleCallback(run,{timeout:2500}); else setTimeout(run,1200); }
+  if(document.readyState==='complete') later(); else addEventListener('load',later,{once:true});
 })();
 </script>
 <script src="ff-hate.js?v=20261021r"></script><script src="ff-auth.js?v=20261128a"></script><script src="hub.js?v=20261128a"></script><script src="ff-splash.js?v=20261107a" defer></script><script src="https://frenchfries777.com/games/ff-sidemenu.js?v=20261126d" defer></script></body>
