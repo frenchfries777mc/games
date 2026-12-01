@@ -20,6 +20,7 @@ function which(){
   if(/\/prototypes\/tumblecrown\//i.test(p)) return 'tumblecrown';
   if(/\/(prototypes\/gatecrash|gatecrash\/play)\//i.test(p)) return 'gatecrash';
   if(/\/prototypes\/kitchendefense\//i.test(p)) return 'kitchendefense';
+  if(/^\/seumarena(\/|$)/i.test(p)) return 'seumarena';     /* SeumArena 는 games 폴더 밖(/seumarena/)에 있어요: 게임 화면과 사이트 모두 'SeumArena' 로 쳐요 */
   return null;
 }
 /* 게임이 아닌 곳은 '장소'로 따로 세요: hub(허브) / games(게임 사이트) / educations·tools(사이트) / edu_이름·tools_이름(그 프로그램) */
