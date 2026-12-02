@@ -169,7 +169,7 @@ function myAid() { try { const u = window.FFAuth && FFAuth.user(); return u && u
 function openProf(aid) { try { if (aid && window.FFAuth && FFAuth.openProfile) FFAuth.openProfile(aid, { game: 'tumblecrown' }); } catch (e) { } }
 // 게스트 모드: 로그인 없이 온라인 대전에 들어가요. 계정(Supabase)이 필요한 일(친구·프로필·허브 기록)만 못 해요
 function isGuest() { if (loggedIn()) return false; try { return sessionStorage.getItem('tc.guest') === '1'; } catch (e) { return !!S.guestMem; } }
-function guestName() { if (S.gname) return S.gname; let n = ''; try { n = sessionStorage.getItem('tc.gname') || ''; } catch (e) { } if (!/^게스트\d{6}$/.test(n)) { n = '게스트' + String(Math.floor(Math.random() * 1e6)).padStart(6, '0'); try { sessionStorage.setItem('tc.gname', n); } catch (e) { } } return S.gname = n; }   // 게스트(무작위 숫자 6개)
+function guestName() { try { if (window.FFAuth && FFAuth.guestName) return FFAuth.guestName(); const v = localStorage.getItem('ff.guestname'); if (v && v.trim()) return v.trim().slice(0, 15); } catch (e) { } if (S.gname) return S.gname; let n = ''; try { n = sessionStorage.getItem('tc.gname') || ''; } catch (e) { } if (!/^게스트\d{6}$/.test(n)) { n = '게스트' + String(Math.floor(Math.random() * 1e6)).padStart(6, '0'); try { sessionStorage.setItem('tc.gname', n); } catch (e) { } } return S.gname = n; }   // 게스트(무작위 숫자 6개)
 function myName() { try { const n = window.FFAuth && FFAuth.user() && FFAuth.nickname(); if (n) return String(n).slice(0, 15); } catch (e) { } return isGuest() ? guestName() : T('기사'); }
 // 로그인 안 한 채 온라인으로 가면 로그인 창을 보여 주고, 그 아래에 게스트 모드 단추를 둬요
 function askGuest(then) {

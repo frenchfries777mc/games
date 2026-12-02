@@ -121,7 +121,7 @@ function talkTick(dt, on) {
 /* 게스트 모드: 로그인 없이 온라인(방 코드·링크)은 되고, Supabase를 쓰는 기능(프로필·업적 올리기·퀘스트·친구·초대·접속 표시)은 안 써요. 탭을 닫으면 다시 물어봐요 */
 let GUEST = false; try { GUEST = sessionStorage.getItem('vk.guest') === '1'; } catch (e) { }
 const isGuest = () => !loggedIn() && (GUEST || !window.FFAuth);
-function guestName() { let n = 7; for (const c of UID) n = (n * 131 + c.charCodeAt(0)) % 1000000; return T('게스트') + String(n).padStart(6, '0'); }  // 이름은 "게스트" + 무작위 숫자 6개
+function guestName() { try { if (window.FFAuth && FFAuth.guestName) return FFAuth.guestName(); const v = localStorage.getItem('ff.guestname'); if (v && v.trim()) return v.trim().slice(0, 15); } catch (e) { } let n = 7; for (const c of UID) n = (n * 131 + c.charCodeAt(0)) % 1000000; return T('게스트') + String(n).padStart(6, '0'); }  // 이름은 "게스트" + 무작위 숫자 6개
 function loggedIn() { try { return !!(window.FFAuth && FFAuth.user()); } catch (e) { return false; } }
 function myName() { try { const n = window.FFAuth && FFAuth.user() && FFAuth.nickname(); if (n) return String(n).slice(0, 15); } catch (e) { } return isGuest() ? guestName() : T('기사'); }
 function paintWho() {
