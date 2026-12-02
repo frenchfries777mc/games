@@ -1354,7 +1354,7 @@ function lowHintTick(gap){
   saveSettings();
 }
 const optOn=()=>PERF.low;
-let S=4,VW=0,VH=0,panelW=0;
+let S=4,VW=0,VH=0,panelW=0,airOff=0;   // airOff: 열기구가 높이 뜨면 화면을 한두 단계 넓게 (멀어 보여요)
 const cam={x:0,y:0}, vel={x:0,y:0};
 let time=0, lastInput=-99, drag=null;
 
@@ -1362,6 +1362,7 @@ function resize(){
   const small=innerWidth<720;
   const auto=Math.min(Math.max(2,Math.round(innerHeight/220))+(optOn()?1:0)+(PERF.mob?1:0),PERF.mob?5:small?4:7);
   S=settings.scale==='auto'?auto:+settings.scale;
+  if(airOff>0)S=Math.max(2,S-airOff);
   VW=Math.ceil(innerWidth/S)+2; VH=Math.ceil(innerHeight/S)+2;
   cv.width=VW;cv.height=VH;
   cv.style.width=VW*S+'px';cv.style.height=VH*S+'px';
@@ -3169,6 +3170,14 @@ function skyBirdsDraw(g,x0,y0,x1,y1){
 }
 function drawSkyReef(g,x0,y0,x1,y1){
   if(mode==='play')drawOreDet(g);
+  if(P.air&&mode==='play'){   // 열기구 높이 연출: 2단계는 안개와 가끔 구름, 3단계는 구름 위
+    const st=airStage(),ga=g.globalAlpha,cl=settings.clouds&&PERF.fx!=='low';
+    if(st.fog>0){
+      g.globalAlpha=ga*(0.13*st.fog+0.5*st.top);g.fillStyle='#dbe7f4';g.fillRect(x0,y0,x1-x0,y1-y0);
+      if(cl)airCloudField(g,x0,y0,x1,y1,0.08*st.fog+0.92*st.top,0.55*st.fog+0.4*st.top);
+      g.globalAlpha=ga;
+    }
+  }
   if(P.air&&mode==='play'&&skyA()>0){const ga=g.globalAlpha;g.globalAlpha=ga*skyA();skyIslesDraw(g,x0,y0,x1,y1);skyWhaleDraw(g,x0,y0,x1,y1);drawSkyFort(g,x0,y0,x1,y1);g.globalAlpha=ga;}
   if(P.air){
     for(const c of skyClouds()){
@@ -3183,7 +3192,6 @@ function drawSkyReef(g,x0,y0,x1,y1){
     }
   }
   if(P.air&&mode==='play'){
-    if(settings.clouds&&PERF.fx!=='low'){g.globalAlpha=0.42;for(const c of clouds){const x=((c.x0+time*c.v*1.6)%(W+400))-200,y=c.y-30;const sw=c.sp.w*2,sh=c.sp.h*2;if(x+sw<x0||x>x1||y+sh<y0||y>y1)continue;g.drawImage(c.sp.c,Math.round(x),Math.round(y),sw,sh);}g.globalAlpha=1;}
     skyBirdsDraw(g,x0,y0,x1,y1);drawBalloonEnv(g,P.x,P.y,P.alt||0);
     {const a=P.alt||0,gx=Math.round(P.x)+16,gy=Math.round(P.y)-24;for(let k=0;k<3;k++){g.fillStyle='#14161c';g.fillRect(gx-1,gy+(2-k)*5-1,8,5);g.fillStyle=a>=k+0.6?(k===2?'#7ad0ff':'#f4ecd6'):'rgba(255,255,255,0.25)';g.fillRect(gx,gy+(2-k)*5,6,3);}}
   }
@@ -3242,7 +3250,31 @@ function drawGhostShip(g,m){
   if(!m.burn&&m.hp>0){const bw=40,fw=Math.max(1,Math.round((bw-2)*m.hp/(m.mhp||T.hp)));g.fillStyle='#1a0f24';g.fillRect(x-20,y-41+bob,bw,4);g.fillStyle='#8fe8d8';g.fillRect(x-19,y-40+bob,fw,2);}
 }
 /* ----- 매 프레임 ----- */
+function airZoomTick(){   // 열기구 2단계부터 화면이 조금 멀어지고, 3단계에서는 더 멀어져요 (오르내릴 때 깜빡이지 않게 경계에 여유를 둬요)
+  const a=(P.air&&mode==='play'&&!P.dead)?(P.alt||0):0;let w=airOff;
+  if(a>=2.7)w=2;else if(a>=1.7&&w<1)w=1;
+  if(w===2&&a<2.55)w=1;
+  if(w>=1&&a<1.55)w=0;
+  if(w!==airOff){airOff=w;const cx=cam.x+VW/2,cy=cam.y+VH/2;resize();cam.x=cx-VW/2;cam.y=cy-VH/2;clampCam();}
+}
+function airStage(){const a=P.alt||0;return {fog:sm01((a-1.3)/0.9),top:sm01((a-2.3)/0.7)};}   // fog: 2단계 안개·구름, top: 3단계 구름 위
+function airCloudField(g,x0,y0,x1,y1,dens,al){   // 하늘 위에서 보이는 구름: 칸마다 구름을 놓고 천천히 흘러요 (dens: 얼마나 빽빽한지)
+  const CWD=56,CHD=36,off=time*5;
+  const a0=Math.floor((x0-off-40)/CWD),a1=Math.floor((x1-off+40)/CWD),b0=Math.floor((y0-24)/CHD),b1=Math.floor((y1+24)/CHD);
+  const ga=g.globalAlpha;
+  for(let cy=b0;cy<=b1;cy++)for(let cx=a0;cx<=a1;cx++){
+    const h=(Math.imul(cx,73856093)^Math.imul(cy,19349663))>>>0;
+    if((h%1000)/1000>=dens)continue;
+    const w=34+((h>>>5)%30),ht=12+((h>>>8)%10),bx=Math.round(cx*CWD+off+((h>>>10)%24)-12-w/2),by=Math.round(cy*CHD+((h>>>16)%16)-8);
+    g.globalAlpha=ga*al;
+    g.fillStyle='#b9cbe2';g.fillRect(bx+2,by+ht-2,w-4,4);
+    g.fillStyle='#e3ecf8';g.fillRect(bx,by,w,ht);g.fillRect(bx+6,by-5,w-14,7);
+    g.fillStyle='#ffffff';g.fillRect(bx+3,by+1,w-8,3);g.fillRect(bx+9,by-5,w-22,3);
+  }
+  g.globalAlpha=ga;
+}
 function skyReefTick(dt){
+  airZoomTick();
   if(mode!=='play'||P.dead){if(P.recall)P.recall=null;return;}
   recallTick(dt);oreDetTick(dt);
   downTick(dt);
