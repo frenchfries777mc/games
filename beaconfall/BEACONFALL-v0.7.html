@@ -2036,6 +2036,21 @@ ITEMS.soulwisp={name:'혼불 등',max:1,icon(g){
 }};
 ITEMS.compass={name:'나침반',icon(g){g.fillStyle='#14161c';g.fillRect(2,2,8,8);g.fillRect(3,1,6,10);g.fillStyle='#b8bcc8';g.fillRect(3,2,6,8);g.fillStyle='#2a3350';g.fillRect(4,3,4,6);g.fillStyle='#e0434f';g.fillRect(5,3,2,3);g.fillStyle='#ffffff';g.fillRect(5,6,2,3);}};
 ITEMS.island_map={name:'섬 지도',max:1,icon(g){g.fillStyle='#6b5a3a';g.fillRect(1,2,10,8);g.fillStyle='#e8dcb8';g.fillRect(2,3,8,6);g.fillStyle='#4f9a5a';g.fillRect(3,4,2,2);g.fillRect(7,6,2,2);g.fillStyle='#e0434f';g.fillRect(6,4,1,1);g.fillRect(4,7,1,1);}};
+/* 탐험 지도: 지도 하나가 목적지 하나만 가리켜요 (id 끝 숫자 = 목적지 번호). s=하늘 섬 · r=소용돌이 · i=섬 */
+const XMAPN={s:40,r:16,i:40};
+const isMapId=id=>id==='island_map'||/^map_[sri]\d+$/.test(id||'');
+for(const k of ['s','r','i'])for(let n=0;n<XMAPN[k];n++){
+  ITEMS['map_'+k+n]={get name(){
+    if(k==='s')return '하늘 섬 탐험 지도';if(k==='r')return '소용돌이 탐험 지도';
+    try{const o=world.islands[n];return islName(o)+' 탐험 지도';}catch(e){return '섬 탐험 지도';}
+  },set name(v){},max:1,hidden:true,xmap:k,icon(g){
+    g.fillStyle='#6b5a3a';g.fillRect(1,2,10,8);g.fillStyle='#e8dcb8';g.fillRect(2,3,8,6);
+    if(k==='s'){g.fillStyle='#ffffff';g.fillRect(3,4,5,3);g.fillRect(4,3,3,1);g.fillStyle='#f2c75a';g.fillRect(5,5,2,2);g.fillStyle='#9ab0d8';g.fillRect(3,7,5,1);}
+    else if(k==='r'){g.fillStyle='#4aa8d8';g.fillRect(4,4,4,1);g.fillRect(3,5,1,3);g.fillRect(8,5,1,3);g.fillRect(4,8,4,1);g.fillStyle='#d8f6ff';g.fillRect(5,5,2,1);g.fillRect(5,7,2,1);}
+    else{g.fillStyle='#4f9a5a';g.fillRect(3,4,4,3);g.fillRect(4,3,2,1);g.fillRect(4,7,2,1);g.fillStyle='#e0434f';g.fillRect(7,6,3,1);g.fillRect(8,5,1,3);}
+    g.fillStyle='#e0434f';g.fillRect(9,2,1,2);g.fillRect(10,2,1,1);
+  }};
+}
 ITEMS.bag={name:'아이템 가방',max:1,icon(g){g.fillStyle='#2a1a0c';g.fillRect(3,1,6,2);g.fillRect(2,3,8,8);g.fillStyle='#8a5a2b';g.fillRect(3,4,6,6);g.fillStyle='#b57d3f';g.fillRect(3,4,6,2);g.fillStyle='#d9b27a';g.fillRect(5,6,2,2);g.fillStyle='#5a3a1a';g.fillRect(4,2,4,1);}};
 ITEMS.trash={name:'쓰레기통',place:'trash',icon(g){g.fillStyle='#14161c';g.fillRect(2,1,8,2);g.fillRect(3,0,6,1);g.fillRect(2,3,8,9);g.fillStyle='#7d8090';g.fillRect(3,3,6,8);g.fillStyle='#a6a8b6';g.fillRect(3,3,1,8);g.fillStyle='#4a4f60';g.fillRect(5,4,1,6);g.fillRect(7,4,1,6);g.fillStyle='#c3c5cf';g.fillRect(3,1,6,1);}};
 ITEMS.circuit={name:'회로조각',icon(g){
@@ -2964,6 +2979,7 @@ function chestFill(list,rnd){   // 상자: 최대 12종류를 랜덤한 칸에 �
 function reefLoot(rnd){
   const it=Array(CH_N).fill(null),pool=[['coral',2,5],['pearl',1,2],['crystal',1,2],['gold_ingot',1,3],['pot_breath',1,1],['rubber',1,3],['pearl',1,1]];let n=0;
   for(let i=0,cnt=3+((rnd()*2)|0);i<cnt;i++){const [id,a,b]=pool[(rnd()*pool.length)|0];if(!it.some(q=>q&&q.id===id))it[n++]={id,n:a+((rnd()*(b-a+1))|0)};}
+  if(rnd()<0.25){const L=[...xmapIds('s'),...xmapIds('i')];if(L.length)it[n++]={id:L[(rnd()*L.length)|0],n:1};}   // 가끔 탐험 지도
   it[n]={id:'coin',n:30+((rnd()*40)|0)};return chestFill(it,rnd);
 }
 function drawReefMarks(g,x0,y0,x1,y1){
@@ -2992,7 +3008,9 @@ function skyClouds(){
 const skyDone=c=>((world.skyDay||{})[c.i]|0)>dayNow();
 function skyItems(){
   const out=[];for(const q of lootTable(Math.random)){if(q&&ITEMS[q.id])out.push([q.id,q.n]);}
-  out.push(['coin',15+((Math.random()*30)|0)]);if(Math.random()<0.4)out.push(['pearl',1]);return out;
+  out.push(['coin',15+((Math.random()*30)|0)]);if(Math.random()<0.4)out.push(['pearl',1]);
+  if(Math.random()<0.15){const L=[...xmapIds('r'),...xmapIds('i')];if(L.length)out.push([L[(Math.random()*L.length)|0],1]);}   // 가끔 탐험 지도
+  return out;
 }
 function skyClaim(c){
   world.skyDay=world.skyDay||{};world.skyDay[c.i]=dayNow()+2;jrAdd('sky');
@@ -3195,31 +3213,6 @@ function drawSkyReef(g,x0,y0,x1,y1){
     {const a=P.alt||0,gx=Math.round(P.x)+16,gy=Math.round(P.y)-24;for(let k=0;k<3;k++){g.fillStyle='#14161c';g.fillRect(gx-1,gy+(2-k)*5-1,8,5);g.fillStyle=a>=k+0.6?(k===2?'#7ad0ff':'#f4ecd6'):'rgba(255,255,255,0.25)';g.fillRect(gx,gy+(2-k)*5,6,3);}}
   }
   for(const r of remotes.values())if(r.air&&!r.dead)drawBalloonEnv(g,r.x,r.y,r.alt||0);
-  try{drawFindArrows(g,x0,y0,x1,y1);}catch(e){}
-}
-/* ----- 찾기 쉽게: 화면 밖에 있는 소용돌이·하늘 보물 구름·하늘 요새는 화면 가장자리에 화살표로 알려 줘요 ----- */
-function edgeArrow(g,x0,y0,x1,y1,tx,ty,col){
-  const cx=(x0+x1)/2,cy=(y0+y1)/2,dx=tx-cx,dy=ty-cy;
-  if(tx>x0+30&&tx<x1-30&&ty>y0+30&&ty<y1-30)return;   // 화면 안에 보이면 필요 없어요
-  const hx=(x1-x0)/2-16,hy=(y1-y0)/2-16,k=Math.min(hx/(Math.abs(dx)||1e-6),hy/(Math.abs(dy)||1e-6),1);
-  const ax=cx+dx*k,ay=cy+dy*k,an=Math.atan2(dy,dx),pu=0.65+0.35*Math.sin(time*5),ga=g.globalAlpha;
-  g.globalAlpha=ga*pu;
-  for(const [r,c] of [[7,'#14161c'],[5,col]]){
-    g.fillStyle=c;g.beginPath();
-    g.moveTo(ax+Math.cos(an)*r,ay+Math.sin(an)*r);
-    g.lineTo(ax+Math.cos(an+2.5)*r,ay+Math.sin(an+2.5)*r);
-    g.lineTo(ax+Math.cos(an-2.5)*r,ay+Math.sin(an-2.5)*r);g.closePath();g.fill();
-  }
-  g.globalAlpha=ga;
-}
-function drawFindArrows(g,x0,y0,x1,y1){
-  if(mode!=='play'||!world||P.dead)return;
-  const pick=(list,r)=>{let b=null,bd=r;for(const q of list){const d=Math.hypot(q.x-P.x,q.y-P.y);if(d<bd){bd=d;b=q;}}return b;};
-  if(P.sailing&&DUN&&DUN.reef){const q=pick(reefMarks(),1e9);if(q)edgeArrow(g,x0,y0,x1,y1,q.x,q.y,'#7ad0ff');}   // 바다의 소용돌이
-  if(P.air){
-    if((P.alt||0)>=1){const q=pick(skyClouds().filter(c=>!skyDone(c)),1e9);if(q)edgeArrow(g,x0,y0,x1,y1,q.x,q.y,'#f2c75a');}   // 하늘 보물 구름
-    if((P.alt||0)>=2&&world.fort&&DUN&&DUN.fort){const gt=fortGate();edgeArrow(g,x0,y0,x1,y1,gt.x,gt.y,'#c58bff');}   // 하늘 요새
-  }
 }
 /* ----- 유령선 ----- */
 function ghostTick(dt){
@@ -3897,7 +3890,7 @@ setInterval(()=>{try{deviceAsk();}catch(e){}},1500);
 function mapBtn(){
   if(mode!=='play'||P.dead||P.sleeping)return;
   if(mapOn){toggleMap(false);return;}
-  let i=inv.findIndex(q=>q&&q.id==='island_map');
+  let i=inv[P.sel]&&isMapId(inv[P.sel].id)?P.sel:inv.findIndex(q=>q&&isMapId(q.id));
   if(i<0)return;
   P.sel=i;renderInv();toggleMap();
 }
@@ -3931,7 +3924,7 @@ function buildTouch(){
     const o=nearInteract();
     if(o){keyTap('KeyF','f');return;}
     const id=heldId(),it=id&&ITEMS[id];
-    if(id==='island_map'){mapBtn();return;}
+    if(isMapId(id)){mapBtn();return;}
     if(it&&(it.place||it.vehicle||id==='boat'||id==='balloon'||id==='horse'||id==='saddle'||id==='train')){keyTap('ShiftLeft','Shift');return;}
     if(it&&(foodV(id)||POT[id])){useSelected();return;}
     keyTap('KeyE','e');
@@ -4260,7 +4253,7 @@ function addStack(id,n,dur){
 
 const WHERE_HINT={armor:'갑옷은 갑옷제작대에서 만들어요.',cook:'요리는 모닥불이나 화덕 앞에서 F로 할 수 있어요.',smelt:'제련은 용광로 앞에서 F로 할 수 있어요.',bench:'작업대에서만 만들 수 있어요. (작업대 앞에서 F)'};
 const HAND_OK=['paper','glue','bench','log','plank','sapling','thread','bed'];
-const needBench=r=>!r.st&&(r.bench||!(r.out&&r.out[0]&&HAND_OK.includes(r.out[0].id)));
+const needBench=r=>!r.st&&(r.bench||!(r.hand||(r.out&&r.out[0]&&HAND_OK.includes(r.out[0].id))));
 const BOOKS=[
   {id:'mach',name:'기계공학 입문',price:150,grp:['작업대 · 기계','자동화'],nm:['컨베이어 벨트','분류기','경비초소']},
   {id:'rsig',name:'원격 신호',price:1200,grp:[],nm:['신호기']},
@@ -4276,7 +4269,7 @@ function bookOf(r){
   return r._bk;
 }
 const recipeLocked=r=>{const k=bookOf(r);return !!k&&!hasBook(k);};
-const recipeOk=r=>!recipeLocked(r)&&(!r.tool||inv.some(q=>q&&q.id===r.tool))&&(r.st?craftMode===r.st:(!needBench(r)||craftMode==='bench'));
+const recipeOk=r=>!recipeLocked(r)&&(!r.tool||inv.some(q=>q&&q.id===r.tool))&&(!r.need||r.need())&&(r.st?craftMode===r.st:(!needBench(r)||craftMode==='bench'));
 const recipeWhere=r=>recipeLocked(r)?('📕 '+BOOKS.find(b=>b.id===bookOf(r)).name+' 필요'):r.st==='cook'?'요리':r.st==='smelt'?'제련':needBench(r)?'작업대':'맨손';
 function matchSlot(p,q){
   if(!p)return !q;
@@ -8123,19 +8116,73 @@ function prefetchAround(px,py,R,all){
   if(best)loadChunk(best[0],best[1]);
   else if(bc)chunkCanvas(bc);
 }
+let mapReg=null,MAPT=null,XMN=(Math.random()*1000)|0;
+/* ----- 탐험 지도: 목적지 하나와 그 주변만 보여 주고, 내가 지도 밖에 있으면 테두리에 내 쪽 화살표를 그려요 ----- */
+function xmapIds(k,drop){   // 지금 월드에서 가리킬 수 있는 목적지들
+  if(!world)return [];
+  let L=[];
+  if(k==='s')L=skyClouds().map(c=>'map_s'+c.i);
+  else if(k==='r')L=(DUN&&DUN.reef)?reefMarks().map(c=>'map_r'+c.i):[];
+  else{
+    const bs=drop?XM_DROP[drop]:null;
+    (world.islands||[]).forEach((o,i)=>{if(i>0&&(o.b|0)<9&&(!bs||bs.includes(o.b|0)))L.push('map_i'+i);});
+  }
+  return L.filter(id=>ITEMS[id]);
+}
+function xmapTarget(id){
+  const m=/^map_([sri])(\d+)$/.exec(id||'');if(!m||!world)return null;
+  const k=m[1],i=+m[2];
+  if(k==='s'){const c=skyClouds().find(q=>q.i===i);return c?{k,x:c.x,y:c.y,done:skyDone(c),r:0}:null;}
+  if(k==='r'){if(!(DUN&&DUN.reef))return null;const c=reefMarks().find(q=>q.i===i);return c?{k,x:c.x,y:c.y,done:!!((jr().r||{})[i]),r:0}:null;}
+  const o=(world.islands||[])[i];return o?{k,x:o.cx,y:o.cy,done:!!(world.disc&&world.disc[i]),r:Math.max(o.rx||120,o.ry||120),n:islName(o)}:null;
+}
+function xmapPick(k,drop){   // 만들 때 목적지: 아직 안 가 본 곳 먼저, 만들 때마다 다음 곳으로
+  let L=xmapIds(k,drop);if(!L.length)return null;
+  const todo=L.filter(id=>{const t=xmapTarget(id);return t&&!t.done;});if(todo.length)L=todo;
+  return L[(hashStr((world.seedStr||shown.seed)+'xm'+k)+XMN)%L.length];
+}
 function drawMap(){
-  const cv=$('#mapcv'),g=cv.getContext('2d');
+  const cv=$('#mapcv'),mt=$('#maptxt');
+  if(!mapReg){
+    if(cv._rg){cv._rg=0;cv.style.aspectRatio='';cv.style.width='';if(mt&&mt._o)mt.textContent=mt._o;}
+    drawMapOn(cv,false);return;
+  }
+  const T=xmapTarget(mapReg),t=MAPT||(MAPT=document.createElement('canvas'));
+  drawMapOn(t,true,T);
+  const mw=t.width,mh=t.height,m16=v=>Math.round(v/MS);
+  let hw=180;if(T&&T.k==='i')hw=Math.max(hw,Math.ceil(T.r/MS)+80);
+  hw=Math.max(40,Math.min(hw,mw>>1,mh>>1));const win=hw*2;
+  const cx=T?T.x:P.x,cy=T?T.y:P.y;
+  const sx=Math.max(0,Math.min(mw-win,m16(cx)-hw)),sy=Math.max(0,Math.min(mh-win,m16(cy)-hw));
+  if(cv.width!==win||cv.height!==win){cv.width=win;cv.height=win;}
+  if(!cv._rg){cv._rg=1;cv.style.aspectRatio='1/1';cv.style.width='min(88vw,80vh)';if(mt&&!mt._o)mt._o=mt.textContent;}
+  if(mt){const nm=ITEMS[mapReg]?ITEMS[mapReg].name:'탐험 지도';mt.textContent=T?`${nm} · 붉은 표시가 목적지예요 · 내가 지도 밖에 있으면 테두리 화살표가 내가 있는 쪽을 가리켜요 · Ctrl 또는 Esc로 닫기`:`${nm} · 이 월드에서는 찾을 수 없는 곳이에요 · Ctrl 또는 Esc로 닫기`;}
+  const g=cv.getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,win,win);g.drawImage(t,sx,sy,win,win,0,0,win,win);
+  g.strokeStyle='#0b1226';g.lineWidth=4;g.strokeRect(0,0,win,win);
+  const px=m16(P.x)-sx,py=m16(P.y)-sy,blink=((time*2)|0)&1;
+  if(px>=5&&py>=5&&px<win-5&&py<win-5){
+    g.fillStyle='#1a1410';g.fillRect(px-4,py-4,9,9);g.fillStyle='#ffffff';g.fillRect(px-3,py-3,7,7);g.fillStyle=blink?'#e8833a':'#f5a55a';g.fillRect(px-2,py-2,5,5);
+  }else{
+    const dx=px-win/2,dy=py-win/2,lim=win/2-12,kk=Math.min(lim/(Math.abs(dx)||1e-6),lim/(Math.abs(dy)||1e-6)),ax=win/2+dx*kk,ay=win/2+dy*kk,an=Math.atan2(dy,dx);
+    for(const [r,c] of [[11,'#1a1410'],[8,blink?'#e8833a':'#f5a55a']]){
+      g.fillStyle=c;g.beginPath();
+      g.moveTo(ax+Math.cos(an)*r,ay+Math.sin(an)*r);g.lineTo(ax+Math.cos(an+2.45)*r,ay+Math.sin(an+2.45)*r);g.lineTo(ax+Math.cos(an-2.45)*r,ay+Math.sin(an-2.45)*r);g.closePath();g.fill();
+    }
+  }
+}
+function drawMapOn(cv,reg,T){
+  const g=cv.getContext('2d');
   if(!world.mapBase)world.mapBase=buildMapBase();
   if(cv.width!==world.mapBase.width||cv.height!==world.mapBase.height){cv.width=world.mapBase.width;cv.height=world.mapBase.height;}
   g.imageSmoothingEnabled=false;g.drawImage(world.mapBase,0,0);
   const k=EC/MS;
-  if(!world.mapFog){   // 안개 층은 한 번만 만들고, 탐험한 칸만 지워요 (매번 28만 칸을 다시 칠하면 끊겨요)
+  if(!reg&&!world.mapFog){   // 안개 층은 한 번만 만들고, 탐험한 칸만 지워요 (매번 28만 칸을 다시 칠하면 끊겨요)
     const fc=document.createElement('canvas');fc.width=world.mapBase.width;fc.height=world.mapBase.height;
     const f=fc.getContext('2d');f.fillStyle='rgba(8,12,28,0.94)';f.fillRect(0,0,fc.width,fc.height);
     for(let cy=0;cy<EH;cy++)for(let cx=0;cx<EW;cx++)if(world.expl[cy*EW+cx])f.clearRect(cx*k,cy*k,k,k);
     world.mapFog=fc;
   }
-  g.drawImage(world.mapFog,0,0);
+  if(!reg)g.drawImage(world.mapFog,0,0);
   const mx=v=>Math.round(v/MS),seen=(x,y)=>world.expl[((y/EC)|0)*EW+((x/EC)|0)]===1;
   for(const b of world.structs){
     if(b.id!=='chest'||!b.tr||!seen(b.x,b.y))continue;
@@ -8155,7 +8202,7 @@ function drawMap(){
   for(const r of remotes.values()){g.fillStyle='#ffffff';g.fillRect(mx(r.x)-2,mx(r.y)-2,5,5);g.fillStyle=SUITS[r.suit%SUITS.length].b;g.fillRect(mx(r.x)-1,mx(r.y)-1,3,3);}
   g.font='bold 15px sans-serif';g.textAlign='center';g.textBaseline='middle';
   world.islands.forEach((o,i)=>{if(!world.disc[i])return;const x=mx(o.cx),y=mx(o.cy)-(i===0?0:0);g.lineWidth=3;g.strokeStyle='#0b1226';g.strokeText(islName(o),x,y-12);g.fillStyle='#ffffff';g.fillText(islName(o),x,y-12);});
-  if(inv.some(q=>q&&q.id==='island_map')){
+  if(!reg&&inv.some(q=>q&&q.id==='island_map')){
     g.font='bold 13px sans-serif';
     world.islands.forEach((o,i)=>{
       const x=mx(o.cx),y=mx(o.cy);
@@ -8163,11 +8210,25 @@ function drawMap(){
       if(!world.disc[i]){g.lineWidth=3;g.strokeStyle='#0b1226';g.strokeText(islName(o),x,y-14);g.fillStyle='#f2c75a';g.fillText(islName(o),x,y-14);}
     });
   }
-  const blink=((time*2)|0)&1;
-  g.fillStyle='#1a1410';g.fillRect(mx(P.x)-4,mx(P.y)-4,9,9);g.fillStyle='#ffffff';g.fillRect(mx(P.x)-3,mx(P.y)-3,7,7);g.fillStyle=blink?'#e8833a':'#f5a55a';g.fillRect(mx(P.x)-2,mx(P.y)-2,5,5);
+  if(reg&&T){   // 탐험 지도의 목적지 표시
+    const x=mx(T.x),y=mx(T.y),pu=((time*3)|0)%3;
+    g.lineWidth=5;g.strokeStyle='#0b1226';g.beginPath();g.arc(x,y,17+pu,0,6.2832);g.stroke();
+    g.lineWidth=2.5;g.strokeStyle='#ff5a5a';g.beginPath();g.arc(x,y,17+pu,0,6.2832);g.stroke();
+    if(T.k==='s'){g.fillStyle='#0b1226';g.fillRect(x-8,y-6,17,12);g.fillStyle='#ffffff';g.fillRect(x-7,y-3,15,8);g.fillRect(x-4,y-5,9,4);g.fillStyle='#f2c75a';g.fillRect(x-3,y-2,7,5);g.fillStyle='#b8862a';g.fillRect(x-3,y,7,1);}
+    else if(T.k==='r'){g.fillStyle='#0b1226';g.fillRect(x-5,y-5,11,11);g.fillStyle='#7ad0ff';g.fillRect(x-4,y-4,9,9);g.fillStyle='#0b1226';g.fillRect(x-2,y-2,5,5);g.fillStyle='#d8f6ff';g.fillRect(x,y-4,1,3);g.fillRect(x+3,y,2,1);g.fillRect(x,y+3,1,2);g.fillRect(x-4,y,2,1);}
+    else{g.fillStyle='#0b1226';g.fillRect(x-6,y-6,13,13);g.fillStyle=T.done?'#7ee08a':'#f2c75a';g.fillRect(x-5,y-5,11,11);g.fillStyle='#0b1226';g.fillRect(x-2,y-2,5,5);}
+    g.font='bold 15px sans-serif';g.textAlign='center';g.textBaseline='middle';
+    const lb=T.k==='s'?'하늘 섬':T.k==='r'?'소용돌이':(T.n||'섬');
+    g.lineWidth=3;g.strokeStyle='#0b1226';g.strokeText(lb,x,y-27);g.fillStyle='#ffd27a';g.fillText(lb,x,y-27);
+  }
+  if(!reg){
+    const blink=((time*2)|0)&1;
+    g.fillStyle='#1a1410';g.fillRect(mx(P.x)-4,mx(P.y)-4,9,9);g.fillStyle='#ffffff';g.fillRect(mx(P.x)-3,mx(P.y)-3,7,7);g.fillStyle=blink?'#e8833a':'#f5a55a';g.fillRect(mx(P.x)-2,mx(P.y)-2,5,5);
+  }
 }
 function toggleMap(v){
   mapOn=v===undefined?!mapOn:v;
+  if(mapOn){const h=inv[P.sel];mapReg=h&&/^map_[sri]\d+$/.test(h.id)?h.id:null;}   // 탐험 지도를 들고 열면 그 지도만 보여요
   $('#mapwrap').classList.toggle('on',mapOn);
   if(mapOn)drawMap();
 }
@@ -8182,7 +8243,7 @@ const LOOT=[
 const TCHEST=[   // 보상 상자 목록: [아이템, 확률, 최소, 최대]
   ['controller',1,1,1],['coin',1,10,16],['crystal',1,2,8],['stone',0.8,10,15],['stick',0.8,8,16],['log',0.75,1,3],
   ['*mon',0.7,2,5],['plank',0.5,3,5],['circuit',0.5,3,6],['iron_ingot',0.45,3,5],['copper_ingot',0.45,3,5],
-  ['gold_ingot',0.3,1,5],['rwood',0.3,2,2],['brass',0.25,3,5],['riron',0.25,1,3],['rcopper',0.25,1,3],['zinc_ingot',0.25,5,7],
+  ['gold_ingot',0.3,1,5],['rwood',0.3,2,2],['*xs',0.12,1,1],['*xr',0.12,1,1],['*xi',0.12,1,1],['brass',0.25,3,5],['riron',0.25,1,3],['rcopper',0.25,1,3],['zinc_ingot',0.25,5,7],
   ['rgold',0.2,1,1],['monument',0.2,1,1],['boat',0.2,1,1],
   ['sword_copper',0.2,1,1],['pickaxe_copper',0.2,1,1],['axe_copper',0.2,1,1],['hoe_copper',0.2,1,1],
   ['sword_gold',0.15,1,1],['pickaxe_gold',0.15,1,1],['axe_gold',0.15,1,1],['hoe_gold',0.15,1,1],
@@ -8197,11 +8258,14 @@ const TCHEST=[   // 보상 상자 목록: [아이템, 확률, 최소, 최대]
 ];
 const BIO_MON={9:'vslime',0:'slime',1:'wolf',2:'scorpion',3:'spirit',4:'spider',5:'snake',6:'golem',7:'croc',8:'yeti'};
 function treasureTable(rnd,gx,gy){   // 최대 12종류, 그중 2칸은 확률 50% 이하 아이템
-  let bi=0,bd=1e9;
-  if(world.islands)world.islands.forEach(o=>{const d=Math.hypot((gx*16-o.cx)/o.rx,(gy*16-o.cy)/o.ry);if(d<bd){bd=d;bi=o.b|0;}});
+  let bi=0,bd=1e9,ni=0;
+  if(world.islands)world.islands.forEach((o,ix)=>{const d=Math.hypot((gx*16-o.cx)/o.rx,(gy*16-o.cy)/o.ry);if(d<bd){bd=d;bi=o.b|0;ni=ix;}});
   const mk=([id0,pr,mn,mx])=>{
     let id=id0,n=mn+Math.floor(rnd()*(mx-mn+1));
-    if(id0==='*mon'){
+    if(/^\*x[sri]$/.test(id0)){   // 탐험 지도: 하늘 섬 · 소용돌이 · 다른 섬
+      const L=xmapIds(id0[2]).filter(q=>q!=='map_i'+ni);if(!L.length)return null;
+      id=L[Math.floor(rnd()*L.length)];n=1;
+    }else if(id0==='*mon'){
       const T=MTYPES[BIO_MON[bi]||'slime'],ds=(T&&T.drop)||[];
       if(!ds.length)return null;
       let e=ds[Math.floor(rnd()*ds.length)];if(e[0]==='*')e=e[1][Math.floor(rnd()*e[1].length)];
@@ -8248,6 +8312,7 @@ function pirLoot(rnd){
     if(ITEMS[id]&&!it.some(q=>q&&q.id===id))it[i]={id,n:Math.min(n,maxStack(id))};
   }
   it[7]={id:'coin',n:Math.min(maxStack('coin'),60+((rnd()*90)|0))};
+  if(rnd()<0.3){const L=[...xmapIds('r'),...xmapIds('s')];if(L.length)it[6]={id:L[(rnd()*L.length)|0],n:1};}   // 가끔 탐험 지도
   return chestFill([it[7],...it.slice(0,7)],rnd);
 }
 function placePirChests(){   // 해적섬 보물 창고 (방장이 한 번만)
@@ -12201,6 +12266,7 @@ function achKill(ty){
   if(ACH_BOSSES.includes(ty)){achGrant('boss_1');if(achMark('bosses',ty)>=ACH_BOSSES.length)achGrant('boss_all');}
 }
 function achCraft(id){
+  if(/^map_[sri]\d+$/.test(id))XMN++;   // 다음에 만들 탐험 지도는 다른 목적지로
   if(id==='voidcore')achGrant('vcore');
   if(id==='rgold')achGrant('craft_rgold');
   if(['rwood','riron','rcopper','rgold'].includes(id)&&achMark('reinf',id)>=4)achGrant('reinf_all');
@@ -12668,6 +12734,20 @@ const MTYPES={
   bvoid:{name:'공허의 군주',boss:1,void:1,fast:1,isl:99,hp:700,dmg:5.5,wander:16,chase:52,aggro:700,rng:30,wind:0.42,cd:1.05,persist:1,kb:0.03,fx:'burn',col:'#8a4aff',drop:[]},
   bsky:{name:'하늘 수호자',boss:1,isl:98,hp:260,dmg:4.5,wander:7,chase:26,aggro:260,rng:24,wind:0.55,cd:1.3,persist:1,kb:0.06,col:'#9fc4e8',drop:[['crystal',2,3]]}
 };
+
+/* ----- 탐험 지도 레시피: 섬 지도 + 나침반 + (깃털 / 아무 물고기 / 그 섬 몬스터의 전리품) ----- */
+const XM_DROP={};   // 전리품 아이템 → 그 몬스터가 사는 섬 바이옴들
+for(const b in BIO_MON){
+  const T=MTYPES[BIO_MON[b]];if(!T||!T.drop||!(+b>0&&+b<9))continue;
+  for(let e of T.drop){const L=e[0]==='*'?e[1]:[e];for(const q of L){if(ITEMS[q[0]]){(XM_DROP[q[0]]=XM_DROP[q[0]]||[]).includes(+b)||XM_DROP[q[0]].push(+b);}}}
+}
+{
+  const MAPI={id:'island_map',n:1},COMP={id:'compass',n:1};
+  RECIPES.push({grp:'탐험',hand:true,name:'하늘 섬 탐험 지도',showId:'map_s0',note:'섬 지도 · 나침반 · 깃털 — 하늘 섬 하나와 그 주변만 보여 줘요. 들고 Ctrl로 열어요',pat:[MAPI,COMP,{id:'feather',n:1}],out:()=>[{id:xmapPick('s')||'map_s0',n:1}],need:()=>xmapIds('s').length>0});
+  RECIPES.push({grp:'탐험',hand:true,name:'소용돌이 탐험 지도',showId:'map_r0',note:'섬 지도 · 나침반 · 아무 물고기 — 바다의 소용돌이 하나와 그 주변만 보여 줘요. 들고 Ctrl로 열어요',pat:[MAPI,COMP,{any:FISH.map(f=>f.id),n:1}],out:()=>[{id:xmapPick('r')||'map_r0',n:1}],need:()=>xmapIds('r').length>0});
+  for(const id of Object.keys(XM_DROP))
+    RECIPES.push({grp:'탐험',hand:true,name:'섬 탐험 지도 · '+ITEMS[id].name,showId:'map_i0',note:'섬 지도 · 나침반 · '+ITEMS[id].name+' — 그 전리품을 떨어뜨리는 몬스터가 사는 섬과 그 주변만 보여 줘요. 들고 Ctrl로 열어요',pat:[MAPI,COMP,{id,n:1}],out:()=>[{id:xmapPick('i',id)||'map_i1',n:1}],need:()=>xmapIds('i',id).length>0});
+}
 const MT_KEYS=Object.keys(MTYPES);
 for(const k of MT_KEYS){const T=MTYPES[k];if(T.boss){delete T.base;delete T.scale;delete T.tint;}}   // 보스는 몬스터를 키운 게 아니라 따로 그려요
 const MT=m=>MTYPES[m.ty||'slime']||MTYPES.slime;
@@ -14772,7 +14852,7 @@ addEventListener('keydown',e=>{
   else if(e.code==='KeyE'){if(!e.repeat)toggleCraft();e.preventDefault();}
   else if(e.code==='KeyQ'){if(!e.repeat)qStart();e.preventDefault();}
   else if((e.code==='ControlLeft'||e.code==='ControlRight')&&!e.repeat&&!crafting&&!mapOn&&inv[P.sel]&&POT[inv[P.sel].id]){potThrow();e.preventDefault();}   // 물약을 든 채 Ctrl: 던지기
-  else if((e.code==='ControlLeft'||e.code==='ControlRight')&&!e.repeat&&!P.sleeping&&!crafting&&(mapOn||(inv[P.sel]&&inv[P.sel].id==='island_map'))){toggleMap();e.preventDefault();}   // 지도를 든 채 Ctrl: 지도 열기/닫기
+  else if((e.code==='ControlLeft'||e.code==='ControlRight')&&!e.repeat&&!P.sleeping&&!crafting&&(mapOn||(inv[P.sel]&&isMapId(inv[P.sel].id)))){toggleMap();e.preventDefault();}   // 지도를 든 채 Ctrl: 지도 열기/닫기
   else if((e.code==='ControlLeft'||e.code==='ControlRight')&&!P.sailing&&!P.sleeping&&(()=>{const q=inv[P.sel];return q&&ITEMS[q.id]&&ITEMS[q.id].place&&!ITEMS[q.id].vehicle;})()){ctrlDown=true;e.preventDefault();}   // 설치할 물건을 든 채 Ctrl: 커서 위치 미리보기
   else if((e.code==='ShiftLeft'||e.code==='ShiftRight')&&P.air){keys.add(e.code);if(!e.repeat&&(P.alt||0)<=0.02)airLand(false);}
   else if((e.code==='ShiftLeft'||e.code==='ShiftRight')&&!e.repeat&&P.sailing){landBoat();}
