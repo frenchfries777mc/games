@@ -3213,6 +3213,31 @@ function drawSkyReef(g,x0,y0,x1,y1){
     {const a=P.alt||0,gx=Math.round(P.x)+16,gy=Math.round(P.y)-24;for(let k=0;k<3;k++){g.fillStyle='#14161c';g.fillRect(gx-1,gy+(2-k)*5-1,8,5);g.fillStyle=a>=k+0.6?(k===2?'#7ad0ff':'#f4ecd6'):'rgba(255,255,255,0.25)';g.fillRect(gx,gy+(2-k)*5,6,3);}}
   }
   for(const r of remotes.values())if(r.air&&!r.dead)drawBalloonEnv(g,r.x,r.y,r.alt||0);
+  try{drawFindArrows(g,x0,y0,x1,y1);}catch(e){}
+}
+/* ----- 찾기 쉽게: 화면 밖에 있는 소용돌이·하늘 보물 구름·하늘 요새는 화면 가장자리에 화살표로 알려 줘요 ----- */
+function edgeArrow(g,x0,y0,x1,y1,tx,ty,col){
+  const cx=(x0+x1)/2,cy=(y0+y1)/2,dx=tx-cx,dy=ty-cy;
+  if(tx>x0+30&&tx<x1-30&&ty>y0+30&&ty<y1-30)return;   // 화면 안에 보이면 필요 없어요
+  const hx=(x1-x0)/2-16,hy=(y1-y0)/2-16,k=Math.min(hx/(Math.abs(dx)||1e-6),hy/(Math.abs(dy)||1e-6),1);
+  const ax=cx+dx*k,ay=cy+dy*k,an=Math.atan2(dy,dx),pu=0.65+0.35*Math.sin(time*5),ga=g.globalAlpha;
+  g.globalAlpha=ga*pu;
+  for(const [r,c] of [[7,'#14161c'],[5,col]]){
+    g.fillStyle=c;g.beginPath();
+    g.moveTo(ax+Math.cos(an)*r,ay+Math.sin(an)*r);
+    g.lineTo(ax+Math.cos(an+2.5)*r,ay+Math.sin(an+2.5)*r);
+    g.lineTo(ax+Math.cos(an-2.5)*r,ay+Math.sin(an-2.5)*r);g.closePath();g.fill();
+  }
+  g.globalAlpha=ga;
+}
+function drawFindArrows(g,x0,y0,x1,y1){
+  if(mode!=='play'||!world||P.dead)return;
+  const pick=(list,r)=>{let b=null,bd=r;for(const q of list){const d=Math.hypot(q.x-P.x,q.y-P.y);if(d<bd){bd=d;b=q;}}return b;};
+  if(P.sailing&&DUN&&DUN.reef){const q=pick(reefMarks(),1e9);if(q)edgeArrow(g,x0,y0,x1,y1,q.x,q.y,'#7ad0ff');}   // 바다의 소용돌이
+  if(P.air){
+    if((P.alt||0)>=1){const q=pick(skyClouds().filter(c=>!skyDone(c)),1e9);if(q)edgeArrow(g,x0,y0,x1,y1,q.x,q.y,'#f2c75a');}   // 하늘 보물 구름
+    if((P.alt||0)>=2&&world.fort&&DUN&&DUN.fort){const gt=fortGate();edgeArrow(g,x0,y0,x1,y1,gt.x,gt.y,'#c58bff');}   // 하늘 요새
+  }
 }
 /* ----- 유령선 ----- */
 function ghostTick(dt){
