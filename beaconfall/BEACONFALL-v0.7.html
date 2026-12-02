@@ -5890,6 +5890,12 @@ function smashStructAuth(gx,gy,layer,belt,sap,burn){
   }
   if(b.id==='tree'&&sap){let tx=cx,ty=cy+3;if(belt){const sp=beltSpot(belt);tx=sp[0];ty=sp[1];}ds.push({id:nextDropId++,item:'leaf',sx:cx,sy:cy,tx:Math.round(tx*10)/10,ty:Math.round(ty*10)/10,v:(Math.random()*3)|0});}
   if(burn&&Math.random()<0.6)ds.push({id:nextDropId++,item:'ash',sx:cx,sy:cy,tx:Math.round((cx+(Math.random()-0.5)*8)*10)/10,ty:Math.round((cy+3)*10)/10,v:(Math.random()*3)|0});
+  if(b.id==='rail'){   // 선로를 부수면 그 칸에 서 있던 기차도 아이템으로 돌려받아요 (선로 없이 기차만 남지 않게)
+    const L=world.trains||[];
+    for(let k=L.length-1;k>=0;k--){const T=L[k],c=T.p<0.5?[T.gx,T.gy]:[T.gx+T.dx,T.gy+T.dy];if(c[0]!==gx||c[1]!==gy)continue;
+      L.splice(k,1);if(trainRef===T){trainRef=null;if(crafting&&craftMode==='chest')closeCraft();}
+      for(const d of trainDropList(T))ds.push(d);}
+  }
   const rp=sap?takeSapMats(ds):false;
   applySmashed(gx,gy,ds,true,layer);
   saveWorld(true);
@@ -14518,12 +14524,21 @@ function openTrainCargo(T){
   const l=document.querySelector('#chest .clabel');if(l)l.textContent=i18nTr('기차 (화물칸)');
   if(l&&!isGuest()&&(world.trains||[]).includes(T)){const bt=document.createElement('button');bt.className='btn sm';bt.textContent=i18nTr('기차 치우기');bt.style.marginLeft='10px';bt.onclick=()=>pickTrain(T);l.appendChild(bt);}
 }
-function pickTrain(T){   // 세워 둔 기차를 치워요: 기차 아이템과 화물칸 물건을 가방으로
+function trainDropList(T){   // 기차 아이템과 화물칸 물건을 바닥에 떨어뜨릴 목록
+  const ps=trainPos(T),ds=[],one=(id,n,dur)=>{if(ITEMS[id]&&n>0)ds.push({id:nextDropId++,item:id,n,dur,sx:ps.x,sy:ps.y+7,tx:Math.round((ps.x+(Math.random()-0.5)*14)*10)/10,ty:Math.round((ps.y+7+Math.random()*6)*10)/10,v:(Math.random()*3)|0});};
+  one('train',1);for(const q of (T.it||[]))if(q)one(q.id,q.n,q.d);
+  return ds;
+}
+function pickTrain(T){   // 세워 둔 기차를 치워요: 기차 아이템과 화물칸 물건을 가방으로 (가방이 가득 차면 못 넣은 것은 바닥에 떨어져요)
   const L=world.trains||[],i=L.indexOf(T);if(i<0)return;
-  const cargo=(T.it||[]).filter(Boolean);
-  if(!roomFor('train',1)||cargo.some(q=>!roomFor(q.id,q.n))){toast(i18nTr('인벤토리가 가득 찼어요.'));return;}
-  L.splice(i,1);addStack('train',1);for(const q of cargo)addStack(q.id,q.n,q.dur);
-  trainRef=null;closeCraft();saveWorld(true);toast(i18nTr('기차를 치웠어요'));
+  L.splice(i,1);
+  const ds=[],ps=trainPos(T);
+  const give=(id,n,dur)=>{if(!(n>0))return;if(roomFor(id,n)){addStack(id,n,dur);return;}
+    ds.push({id:nextDropId++,item:id,n,dur,sx:ps.x,sy:ps.y+7,tx:Math.round((ps.x+(Math.random()-0.5)*14)*10)/10,ty:Math.round((ps.y+7+Math.random()*6)*10)/10,v:(Math.random()*3)|0});};
+  give('train',1);for(const q of (T.it||[]))if(q)give(q.id,q.n,q.dur);
+  trainRef=null;closeCraft();
+  if(ds.length)applySmashed(T.gx,T.gy,ds,true,'f');
+  saveWorld(true);toast(i18nTr(ds.length?'가방이 가득 차서 일부는 바닥에 떨어졌어요':'기차를 치웠어요'));
 }
 function trainPick(T){
   const opts=[[T.dx,T.dy],[T.dy,-T.dx],[-T.dy,T.dx]].filter(d=>railAt(T.gx+d[0],T.gy+d[1]));
@@ -14604,6 +14619,10 @@ function unloadTrain(T){
 }
 function updateTrains(dt){
   const L=world.trains;if(!L||!L.length)return;
+  if(!isGuest())for(let k=L.length-1;k>=0;k--){   // 선로가 없어진 칸에 서 있는 기차는 아이템으로 돌려줘요 (불러오기·되돌리기로 선로만 사라진 경우)
+    const T=L[k];
+    if(!T.rider&&!(T.p>0)&&!railAt(T.gx,T.gy)){L.splice(k,1);if(trainRef===T){trainRef=null;if(crafting&&craftMode==='chest')closeCraft();}const ds=trainDropList(T);applySmashed(T.gx,T.gy,ds,true,'f');}
+  }
   for(const T of L){
     if(trainGo(T)&&!trainHeld(T))trainAdvance(T,dt);
     else if(!isGuest()){T.ut=(T.ut||0)-dt;if(T.ut<=0){T.ut=0.5;unloadTrain(T);}}
