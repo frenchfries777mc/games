@@ -87,3 +87,19 @@ for r in roots:
                 n += 1; ex = ex or '%s … (없음: %s)' % (seg[:60].replace('\n', ' '), ', '.join(lack))
             if n: miss2 += 1; print('목록 빠짐', os.path.basename(r) + '/' + rel, '%d곳' % n, '->', ex)
 print('게임 이름 목록 훑기:', '모두 반영됨' if not miss2 else '%d 파일에 빠진 목록' % miss2)
+
+# ---- (3) 한국어 게임 이름 표기 ----
+# 오너 지정 표기: Stickseum = 스틱세움, SeumArena = 세움아레나 (붙여 씀). 스틱시엄/스틱시움/스티크시엄/스움아레나/세움 아레나 는 틀린 표기예요.
+WRONG = re.compile('스틱시[엄움]|스티크[시세][엄움]|스움\\s?아레나|세움 아레나')
+bad3 = 0
+for r in roots:
+    for dp, dn, fn in os.walk(r):
+        dn[:] = [d for d in dn if d not in ('.git', 'node_modules')]
+        for f in fn:
+            p = os.path.join(dp, f)
+            if f == 'newgame-check.py' or not f.endswith(('.md', '.json', '.html', '.js', '.mjs', '.py', '.txt')) or os.path.getsize(p) > 9000000: continue
+            try: t = open(p, encoding='utf-8').read()
+            except Exception: continue
+            m = WRONG.search(t)
+            if m: bad3 += 1; print('이름 표기 틀림', os.path.basename(r) + '/' + os.path.relpath(p, r), '->', m.group(0), '(스틱세움 / 세움아레나 로 고치기)')
+print('한국어 이름 표기:', '모두 맞음' if not bad3 else '%d 파일 틀림' % bad3)
