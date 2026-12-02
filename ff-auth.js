@@ -164,7 +164,7 @@ async function setUser(u){
   nickEmit();
   if(onLP){ if((user||lpSso)&&!lpBusy) setTimeout(lpGo,0); return; }   // 로그인 페이지: 이미 로그인돼 있거나 GitHub/Google에서 돌아왔으면 바로 원래 사이트로
   if(user&&!prof&&!isIdAcct(user)) setTimeout(openSetup,0);
-  setTimeout(noticeAck,300);
+  setTimeout(noticeAck,300); setTimeout(evCheck,1500);
   try{ if(user&&prof&&localStorage.getItem('ff.welcomePending')==='1'){ localStorage.removeItem('ff.welcomePending'); setTimeout(welcome,500); } }catch(e){}   // log-in 페이지에서 새로 가입하고 돌아왔을 때
 }
 /* 확인 창: 지정한 사용자가 접속하면 체크해야 닫히는 창을 띄우고, 닫으면 ff_notice_ack 에 기록해요 */
@@ -530,15 +530,59 @@ function modal(){
     go.disabled=false; lpBusy=false;
     if(r.error){ m.textContent=r.error; return; }
     f.password.value='';
-    if(onLP){ if(mode==='up'){ try{ localStorage.setItem('ff.welcomePending','1'); }catch(e){} } lpGo(); return; }   // 가입이면 돌아간 사이트에서 닉네임·프로필 창이 떠요
-    close(); if(mode==='up') setTimeout(welcome,400);
+    var up=mode==='up', next=function(){
+      if(onLP){ if(up){ try{ localStorage.setItem('ff.welcomePending','1'); }catch(e){} } lpGo(); return; }   // 가입이면 돌아간 사이트에서 닉네임·프로필 창이 떠요
+      close(); if(up) setTimeout(welcome,400); };
+    if(up){ lpBusy=true; verifyStep(function(){ lpBusy=false; next(); }); } else next();      // 새로 가입하면 Gmail 인증을 한 번 해요
   };
   return el;
 }
 function fill(){ var el=modal(); el.querySelector('h3').textContent=mode==='in'?T.title:T.signup; el.querySelector('.go').textContent=mode==='in'?T.login:T.signup;
   el.querySelector('.sw span').textContent=mode==='in'?T.noAcc:T.hasAcc; el.querySelector('.sw a').textContent=mode==='in'?T.signup:T.login;
   el.querySelector('input[name=password]').setAttribute('autocomplete',mode==='in'?'current-password':'new-password'); el.querySelector('.m').textContent='';
-  el.querySelector('form').classList.toggle('ffa-in',mode==='in'); }
+  var vf=el.querySelector('.ffv'); if(vf) vf.style.display='none'; el.querySelector('form:not(.ffv)').style.display='';
+  el.querySelector('form:not(.ffv)').classList.toggle('ffa-in',mode==='in'); }
+/* ---- 새 가입자 Gmail 인증 (supabase-gmail-verify-2026-12-02.sql): 가입 뒤 Gmail 주소로 6자리 코드를 받아 한 번 확인해요.
+   Gmail만, 1계정 1Gmail(점·+별칭도 같은 주소로 봐요). 이 SQL 을 실행하기 전이나 옛 계정은 아무것도 안 떠요. ---- */
+var EV_FROM=Date.UTC(2026,11,2);
+var EVT={
+ ko:{t:'Gmail 인증',p:'가입을 마치려면 Gmail 주소를 한 번 인증해 주세요. 계정 하나에 Gmail 하나만 쓸 수 있고, 점(.)이나 +별칭을 바꿔도 같은 Gmail로 봐요.',ph:'이름@gmail.com',send:'인증 코드 받기',resend:'코드 다시 받기',sent:'코드를 보냈어요. 메일함을 확인해 주세요. 10분 안에 입력해 주세요.',code:'6자리 코드',ok:'인증하기',done:'Gmail 인증이 끝났어요.',bad:'코드가 맞지 않아요.',gmail:'Gmail 주소(@gmail.com)만 쓸 수 있어요.',taken:'이미 다른 계정에서 쓰는 Gmail이에요.',wait:'잠시 후 다시 눌러 주세요.',limit:'너무 많이 보냈어요. 한 시간 뒤에 다시 해 주세요.',exp:'코드가 만료됐거나 틀린 횟수가 많아요. 코드를 다시 받아 주세요.',err:'보내지 못했어요. 잠시 후 다시 해 주세요.',later:'나중에 하기'},
+ en:{t:'Verify your Gmail',p:'To finish signing up, verify a Gmail address once. One Gmail can be used for one account only, and dots or +aliases count as the same Gmail.',ph:'name@gmail.com',send:'Send code',resend:'Send a new code',sent:'Code sent. Check your inbox and enter it within 10 minutes.',code:'6-digit code',ok:'Verify',done:'Gmail verified.',bad:'That code is not right.',gmail:'Only Gmail addresses (@gmail.com) are accepted.',taken:'That Gmail is already used by another account.',wait:'Please wait a moment and try again.',limit:'Too many codes. Try again in an hour.',exp:'The code expired or had too many wrong tries. Get a new code.',err:'Could not send. Try again in a moment.',later:'Later'}};
+function EVL(){ return EVT[lang()]||EVT.en; }
+function verifyStep(done){ return (async function(){
+  var d=null; try{ var s=await sb.rpc('ff_email_status'); d=s&&s.data; }catch(e){}
+  if(!d||!d.required){ if(done) done(); return; }
+  var V=EVL(), el=modal(), fin=function(){ if(done) done(); else close(); }, lf=el.querySelector('form:not(.ffv)'), vf=el.querySelector('.ffv');
+  if(!vf){ el.insertAdjacentHTML('beforeend','<form class="b ffv" autocomplete="off" style="display:none"><button type="button" class="x" aria-label="'+esc(T.close)+'">×</button><h3></h3><p></p>'+
+    '<input name="gm" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254"><button type="button" class="ffa-btn snd"></button>'+
+    '<div class="cd" style="display:none;margin-top:12px"><input name="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><button type="submit" class="ffa-btn ok"></button></div>'+
+    '<div class="m"></div><div class="sw"><a class="lt"></a></div></form>'); vf=el.querySelector('.ffv'); }
+  var m=vf.querySelector('.m'), snd=vf.querySelector('.snd'), cdw=vf.querySelector('.cd'), gm=vf.elements.gm, cd=vf.elements.cd;
+  vf.querySelector('h3').textContent=V.t; vf.querySelector('p').textContent=V.p; gm.placeholder=V.ph; cd.placeholder=V.code; snd.textContent=V.send; vf.querySelector('.ok').textContent=V.ok; vf.querySelector('.lt').textContent=V.later;
+  m.textContent=''; m.style.color=''; cdw.style.display='none'; cd.value='';
+  lf.style.display='none'; vf.style.display=''; el.style.display='flex';
+  vf.querySelector('.x').onclick=fin; vf.querySelector('.lt').onclick=fin;
+  var say=function(t,good){ m.textContent=t; m.style.color=good?'var(--ffw-ok,#7fd18b)':''; };
+  snd.onclick=async function(){
+    var v=String(gm.value||'').trim(); if(!v) return; say(T.busy,true); snd.disabled=true;
+    try{ var ss=(await sb.auth.getSession()).data.session; if(!ss) throw 0;
+      var r=await fetch(SB_URL+'/functions/v1/ff-signup-mail',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+ss.access_token,apikey:SB_KEY},body:JSON.stringify({email:v})});
+      var j=await r.json().catch(function(){ return {}; });
+      if(r.ok&&j.ok){ say(V.sent,true); cdw.style.display=''; snd.textContent=V.resend; try{ cd.focus(); }catch(e){} }
+      else say(V[j.error]||V.err);
+    }catch(e){ say(V.err); }
+    snd.disabled=false; };
+  vf.onsubmit=async function(e){ e.preventDefault(); var c=String(cd.value||'').trim(); if(!/^[0-9]{6}$/.test(c)){ say(V.bad); return; } say(T.busy,true);
+    try{ var r=await sb.rpc('ff_email_confirm',{c:c});
+      if(r.error){ var msg=String(r.error.message||''); say(/ff:taken/.test(msg)?V.taken:/ff:(expired|locked)/.test(msg)?V.exp:V.err); return; }
+      if(r.data===true){ say(V.done,true); try{ localStorage.setItem('ffEmailOk:'+user.id,'1'); }catch(e2){} setTimeout(fin,900); } else say(V.bad);
+    }catch(e3){ say(V.err); } };
+  setTimeout(function(){ try{ gm.focus(); }catch(e){} },30);
+})(); }
+/* 가입한 지 얼마 안 된 계정이 아직 인증 전이면 세션마다 한 번 안내해요 */
+function evCheck(){ try{ if(!user||!sb||onLP) return; var t=Date.parse(user.created_at||''); if(!(t>=EV_FROM)) return; var k='ffEmailOk:'+user.id; if(localStorage.getItem(k)==='1') return; var id=user.id;
+  Promise.resolve(sb.rpc('ff_email_status')).then(function(r){ var d=r&&r.data; if(!d||!user||user.id!==id) return;
+    if(d.required){ if(!sessionStorage.getItem('ffEmailAsk')){ sessionStorage.setItem('ffEmailAsk','1'); verifyStep(); } } else localStorage.setItem(k,'1'); }).catch(function(){}); }catch(e){} }
 function openLogin(m){ if(ffPull) return; if(lpMine()){ location.href=loginUrl()+'?next='+encodeURIComponent(location.href)+(m==='up'?'&m=up':'')+ssoSt(); return; }
   mode=m==='up'?'up':'in'; fill(); var el=modal(); el.style.display='flex'; setTimeout(function(){ try{ el.querySelector('input').focus(); }catch(e){} },30); }
 function close(){ if(onLP){ lpGo(); return; } var el=document.getElementById('ffaModal'); if(el) el.style.display='none'; }
