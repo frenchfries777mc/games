@@ -734,18 +734,33 @@ async function grantPop(){
       });
       try{ await sb.rpc('ff_coin_grants_seen',{p_ids:[g.id]}); }catch(e){}
     }
-    if(rows.length){ var c=await sb.rpc('ff_coin_daily'); var x=(c&&c.data||[])[0]; if(x&&x.coins!=null){ coin.n=x.coins; paintCoin(); } }
+    if(rows.length) await coinStatus();
   }catch(e){}
   grantBusy=false;
 }
 async function coinDaily(){
   coin={n:null, streak:0, today:false, err:''}; paintCoin(); if(!me||!sb) return;
-  var r=await sb.rpc('ff_coin_daily');
-  if(r.error){ coin.err=errText(r.error); paintCoin(); return; }
-  var x=(r.data||[])[0]||{}; coin.n=x.coins||0; coin.streak=x.streak||0; coin.today=true; paintCoin();
-  if(x.got>0){ coinPop(x.got); hubSync(); }
+  if(!await coinStatus()) return;
   grantPop();
   coinDay=kstNow();
+}
+/* 출석 코인은 자동으로 들어오지 않아요. 상태만 읽고, 받기 버튼을 눌렀을 때만 서버(ff_coin_daily)가 줘요 */
+async function coinStatus(){
+  var r=await sb.from('ff_coins').select('coins,last_day,streak').eq('user_id',me.id).limit(1);
+  if(r.error){ coin.err=errText(r.error); paintCoin(); return false; }
+  var x=(r.data||[])[0]||{}, t=kstNow(), y=new Date(Date.parse(t+'T00:00:00Z')-864e5).toISOString().slice(0,10), ld=x.last_day||'';
+  coin.n=x.coins||0; coin.today=ld===t; coin.streak=(ld===t||ld===y)?(x.streak||0):0;
+  coin.next=ld===t?0:(ld===y?(x.streak||0)+1:1); coin.err=''; paintCoin(); return true;
+}
+var dailyBusy=false;
+async function coinClaim(){
+  if(dailyBusy||!me||!sb||coin.today) return; dailyBusy=true;
+  try{ var r=await sb.rpc('ff_coin_daily');
+    if(r.error){ coin.err=errText(r.error); paintCoin(); return; }
+    var x=(r.data||[])[0]||{}; coinFrom=coin.n||0; coin.n=x.coins||0; coin.streak=x.streak||0; coin.today=true; coin.next=0; coin.err=''; paintCoin();
+    if(x.got>0){ coinPop(x.got); hubSync(); }
+  }finally{ dailyBusy=false; }
+  if($('#coinBox')&&$('#coinBox').style.display!=='none') openCoin();
 }
 /* 페이지를 켜 둔 채 날짜(한국 시간)가 바뀌면 출석 코인을 자동으로 받아요 */
 var coinDay='';
@@ -760,10 +775,10 @@ function paintCoin(){
   var cw=document.querySelector('.cchip'); if(cw) cw.style.display=me?'':'none';      // 로그인 전에는 Hub Coin 표시를 숨겨요
   var cn=$('#coinChipN'); if(cn) cn.textContent=(me&&coin.n!=null)?coin.n:(me?'…':'0');
   var b=$('#coinBar'); if(!b) return;
-  if(!me){ b.innerHTML='<span class="cb-i">'+hIco('coin','big')+'</span><span class="cb-t"><b>Hub Coin</b><span class="cb-s">로그인하면 매일 10 Hub Coin을 받아요</span></span><button type="button" class="cm-btn cb-go">로그인</button>'; b.querySelector('.cb-go').onclick=login; return; }
+  if(!me){ b.innerHTML='<span class="cb-i">'+hIco('coin','big')+'</span><span class="cb-t"><b>Hub Coin</b><span class="cb-s">로그인하면 매일 10 Hub Coin을 받을 수 있어요</span></span><button type="button" class="cm-btn cb-go">로그인</button>'; b.querySelector('.cb-go').onclick=login; return; }
   if(coin.err){ b.innerHTML='<span class="cb-i">'+hIco('coin','big')+'</span><span class="cb-t"><b>Hub Coin</b><span class="cb-s">'+esc(coin.err)+'</span></span>'; return; }
   b.innerHTML='<span class="cb-i">'+hIco('coin','big')+'</span><span class="cb-t"><b>Hub Coin <span class="cb-n" data-notr>'+(coin.n==null?'…':coin.n)+'</span></b>'+
-    '<span class="cb-s">'+(coin.today?'<span>✓ 오늘 출석 완료</span>':'')+(coin.streak>1?' · <span>'+esc(F('{0}일 연속',coin.streak))+'</span>':'')+'</span></span><button type="button" class="cm-btn2 cb-q">📋 퀘스트</button><button type="button" class="cm-btn cb-go">교환하기</button>';
+    '<span class="cb-s">'+(coin.today?'<span>✓ 오늘 출석 완료</span>':'<span>오늘 코인을 받을 수 있어요</span>')+(coin.streak>1?' · <span>'+esc(F('{0}일 연속',coin.streak))+'</span>':'')+'</span></span><button type="button" class="cm-btn2 cb-q">'+(coin.today?'📋 퀘스트':'🪙 코인 받기')+'</button><button type="button" class="cm-btn cb-go">교환하기</button>';
   b.querySelector('.cb-go').onclick=openCoin; b.querySelector('.cb-q').onclick=function(){ coinTab='q'; openCoin(); };
 }
 var coinTab='ex', coinGame='', coinFrom=null;
@@ -773,7 +788,8 @@ async function questBox(el){
   var r=await sb.rpc('ff_quest_status');
   if(r.error){ Q.innerHTML='<div class="cm-e">'+esc(errText(r.error))+'</div>'; return; }
   var rows=r.data||[], n=rows.filter(function(x){ return x.claimed; }).length, dot=el.querySelector('.cx-dot'); if(dot) dot.hidden=!rows.some(function(x){ return x.done&&!x.claimed; });
-  Q.innerHTML='<div class="cm-note">하루 3개: 게임 한 판은 항상 있고 나머지 2개는 매일 바뀌어요. 한 판은 게임에 들어간 것만으로는 안 되고, 판을 끝까지 마치고 로비로 돌아와야 해요. (한국 시간 기준으로 매일 바뀌어요)</div>';
+  var dj=coin.today?'<button type="button" class="cm-btn2 cx-dly" disabled>'+hIco('coin')+' 오늘 코인 받음 ✓</button>':'<button type="button" class="cm-btn cx-dly">'+hIco('coin')+' <span data-notr>+'+(10+((coin.next||1)%7===0?20:0))+'</span> Hub Coin 받기</button>';
+  Q.innerHTML='<div class="cx-dw" style="margin:0 0 12px;text-align:center">'+dj+'</div><div class="cm-note">하루 3개: 게임 한 판은 항상 있고 나머지 2개는 매일 바뀌어요. 한 판은 게임에 들어간 것만으로는 안 되고, 판을 끝까지 마치고 로비로 돌아와야 해요. (한국 시간 기준으로 매일 바뀌어요)</div>';
   rows.forEach(function(x){ var d=document.createElement('div'); d.className='cx-l';
     var rw=x.reward||5, b=x.claimed?'<span class="cx-d up">✓ 받음</span>':(x.done?'<button type="button" class="cm-btn2" data-notr>'+rw+'C 받기</button>':'<small data-notr>+'+rw+'C</small>');
     d.innerHTML='<span>'+(x.done?'✅ ':'⬜ ')+esc(QN[x.qid]||x.qid)+(QH[x.qid]?' <small class="cx-h">('+esc(QH[x.qid])+')</small>':'')+'</span>'+b;
@@ -781,6 +797,7 @@ async function questBox(el){
       if(c.error){ bt.disabled=false; bt.textContent='다시 눌러 주세요'; return; }
       var y=(c.data||[])[0]||{}; if(y.coins!=null){ coinFrom=coin.n||0; coin.n=y.coins; paintCoin(); } if(y.got>0) coinPop(y.got); hubSync(); openCoin(); };
     Q.appendChild(d); });
+  var db=Q.querySelector('.cx-dly:not([disabled])'); if(db) db.onclick=coinClaim;
   if(n>=rows.length&&rows.length) Q.insertAdjacentHTML('beforeend','<div class="cx-ok">🎉 오늘 퀘스트를 모두 끝냈어요!</div>');
 }
 /* ===================== 코드 입력 (한글 자판으로 써도 영어 대문자, 띄어쓰기 없음) ===================== */
