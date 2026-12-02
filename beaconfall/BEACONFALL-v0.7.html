@@ -4168,7 +4168,7 @@ function drawSlot(el,it){
 }
 function renderInv(){
   slotEls.forEach((el,i)=>{drawSlot(el,inv[i]);el.classList.toggle('sel',i===P.sel);});
-  cinEls.forEach((el,i)=>{drawSlot(el,craftMode==='smelt'?(i===0&&smeltRef?smeltRef.fi:i===1&&smeltRef?(smeltRef.fk||{id:'coal',n:1}):null):craft[i]);if(craftMode==='smelt'&&i===1){const e=!(smeltRef&&smeltRef.fk);el.style.opacity=e?'0.3':'1';el.title='석탄 칸: 여러 개 넣어 두면 광물 하나를 녹일 때마다 석탄 1개를 쓰고 두 배 빨리 녹여요';}else if(craftMode==='smelt')el.style.opacity='1';el.style.display=craftMode==='smelt'?(i<2?'':'none'):craftMode==='armor'?(i===0?'':'none'):craftMode==='anvil'?(i<2?'':'none'):(i<7||craftMode==='bench'||craft[i])?'':'none';});
+  cinEls.forEach((el,i)=>{drawSlot(el,craftMode==='smelt'?(i===0&&smeltRef?smeltRef.fi:i===1&&smeltRef?(smeltRef.fk||{id:'coal',n:1}):null):craft[i]);if(craftMode==='smelt'&&i===1){const e=!(smeltRef&&smeltRef.fk);el.style.opacity=e?'0.3':'1';el.title='석탄 칸: 여러 개 넣어 두면 석탄 1개로 광물 5개를 두 배 빨리 녹여요';}else if(craftMode==='smelt')el.style.opacity='1';el.style.display=craftMode==='smelt'?(i<2?'':'none'):craftMode==='armor'?(i===0?'':'none'):craftMode==='anvil'?(i<2?'':'none'):(i<7||craftMode==='bench'||craft[i])?'':'none';});
   coutEls.forEach((el,i)=>{
     if(craftMode==='smelt'){el.style.display=i===0?'':'none';el.style.opacity='1';drawSlot(el,i===0&&smeltRef?smeltRef.fo:null);el.classList.toggle('ready',i===0&&!!(smeltRef&&smeltRef.fo));return;}
     if(craftMode==='armor'){
@@ -4393,7 +4393,7 @@ addEventListener('pointermove',e=>{$('#held').style.transform=`translate(${e.cli
 addEventListener('pagehide',()=>{saveWorld(true);if(held&&roomFor(held.id,held.n)){addStack(held.id,held.n,held.d);held=null;}persist();});
 
 /* 용광로: 창을 닫아도 계속 제련돼요 (상태는 용광로에 저장) */
-function furnaceSync(b){if(isHost())bcastAll({t:'fst',list:[[b.gx,b.gy,b.fi||null,b.fo||null,Math.round((b.fp||0)*10)/10,b.fc|0,b.fk||null]]});}
+function furnaceSync(b){if(isHost())bcastAll({t:'fst',list:[[b.gx,b.gy,b.fi||null,b.fo||null,Math.round((b.fp||0)*10)/10,b.fc|0,b.fk||null,b.fb|0]]});}
 function furnacePut(b,id,n){
   if(id==='coal'){   // 석탄 칸: 여러 개 넣어 두면 광물을 녹일 때마다 하나씩 쓰고 두 배 빨리 녹여요
     const t=Math.min(n,maxStack('coal')-(b.fk?b.fk.n:0));if(t<=0)return 0;
@@ -4486,11 +4486,11 @@ function updateFurnaces(dt){   // 호스트(혼자 할 때 포함): 모든 용�
     if(ing&&(!b.fo||(b.fo.id===ing&&b.fo.n<maxStack(ing)))){
       const hs=animals.some(a=>a.tame&&!a.baby&&a.type==='salamander'&&Math.hypot(a.x-b.x,a.y-b.y)<56)?2:1;   // 길들인 불도마뱀이 곁에 있으면 두 배로 빨리 구워요
       if((b.fc|0)>0){b.fk=b.fk?{id:'coal',n:b.fk.n+Math.ceil(b.fc/5)}:{id:'coal',n:Math.ceil(b.fc/5)};b.fc=0;}   // 예전 '석탄 넣기' 값은 석탄 칸으로 옮겨요
-      const cb=b.fk&&b.fk.n>0?2:1;   // 석탄 칸에 석탄이 있으면 두 배
+      const cb=((b.fb|0)>0||(b.fk&&b.fk.n>0))?2:1;   // 석탄이 타고 있거나 석탄 칸에 석탄이 있으면 두 배
       b.fp=(b.fp||0)+dt*hs*cb;b.hot=time+0.3;
       if(Math.random()<dt*10*hs&&onScr(b.x,b.y))parts.push({x:b.x-2+Math.random()*4,y:b.y-12,vx:(Math.random()-0.5)*14,vy:-14-Math.random()*16,life:0.5,c:Math.random()<0.5?'#ff9a2e':'#ffe27a'});
       if(b.fp>=3){
-        b.fp=0;ore.n--;if(ore.n<=0)b.fi=null;if(b.fk&&b.fk.n>0){b.fk.n--;if(b.fk.n<=0)b.fk=null;}   // 광물 하나에 석탄 하나
+        b.fp=0;ore.n--;if(ore.n<=0)b.fi=null;if((b.fb|0)<=0&&b.fk&&b.fk.n>0){b.fk.n--;if(b.fk.n<=0)b.fk=null;b.fb=5;}if((b.fb|0)>0)b.fb--;   // 석탄 1개로 광물 5개
         b.fo=b.fo?{id:ing,n:b.fo.n+1}:{id:ing,n:1};
         furnaceBurst(b);furnaceSync(b);saveWorld(true);
         if(crafting&&craftMode==='smelt'&&smeltRef===b)renderInv();
@@ -4502,7 +4502,7 @@ function updateFurnaces(dt){   // 호스트(혼자 할 때 포함): 모든 용�
 function smeltTick(dt){   // 창이 열려 있을 때 화면 갱신
   const b=smeltRef,ar=document.querySelector('#craft .arrow');if(!b)return;
   const n=(b.fo?b.fo.n:0);
-  if(isGuest()&&b.fi&&SMELT_ORE[b.fi.id]){b.fp=Math.min(3,(b.fp||0)+dt*(b.fk&&b.fk.n>0?2:1));b.hot=time+0.3;}
+  if(isGuest()&&b.fi&&SMELT_ORE[b.fi.id]){b.fp=Math.min(3,(b.fp||0)+dt*(((b.fb|0)>0||(b.fk&&b.fk.n>0))?2:1));b.hot=time+0.3;}
   if(n>smeltLast){const oe=coutEls[0];if(oe){oe.classList.remove('flash');void oe.offsetWidth;oe.classList.add('flash');}if(ar){ar.classList.remove('pop');void ar.offsetWidth;ar.classList.add('pop');}if(isGuest())furnaceBurst(b);}
   if(n!==smeltLast){smeltLast=n;renderInv();}
   const pct=b.fi&&b.fp>0?Math.round(Math.min(1,b.fp/3)*100):0;
@@ -5587,13 +5587,13 @@ function addStructCell(id,gx,gy,ex){
   if(def.layer==='c'?(gx>=CW||gy>=CH):(gx>=GW||gy>=GH))return null;
   const key=skey(def.layer,gx,gy),map=structMap(def.layer);if(map.has(key))return null;
   const b=def.layer==='c'?{id,gx,gy,layer:'c',x:gx*CG+4,y:gy*CG+8}:{id,gx,gy,layer:def.layer,x:gx*GRID+8,y:gy*GRID+15};
-  if(ex)for(const k of ['md','gr','tt','mat','it','ct','gt','tr','dr','lk','sr','fl','th','tg','to','rp','of','ru','rc','ob','cb','co','fq','sp','fi','fo','fp','fc','fk','lv','ar','ins','hd','op','aq','ps','pc','pl','pp','ow','on','ml','gb','fis','fnm','fnt','snm','rj','rn','rq'])if(ex[k]!==undefined&&ex[k]!==null){if(k==='fl'&&!ITEMS[ex[k]])continue;let v=(k==='it')?sanitize(ex[k],CH_N):ex[k];if(k==='tg'||k==='to')v=String(v).slice(0,8);if(k==='th')v=Math.max(1,Math.min(9999,(v|0)||10));if(k==='rp')v=Math.max(1,Math.min(9,(v|0)||1));if(k==='of')v=v?1:0;if(k==='ru')v=Math.max(0,v|0);if(k==='fq')v=String(v).slice(0,8);if(k==='rc')v=String(v).slice(0,90);if(k==='ob')v=Math.max(-1,Math.min(3,v|0));if(k==='cb'){const o={};for(const [i,n] of Object.entries(v||{}))if(ITEMS[i]&&n>0)o[i]=Math.min(999,n|0);v=o;}if(k==='fp')v=Math.max(0,Math.min(3,+v||0));if(k==='fc')v=Math.max(0,Math.min(60,v|0));if(k==='snm')v=stationClean(v);if(k==='rj')v=Math.max(-1,Math.min(4,v|0));if(k==='rn')v=Math.max(0,Math.min(11,v|0));if(k==='co'||k==='fi'||k==='fo'){if(!v||!ITEMS[v.id])continue;v={id:v.id,n:Math.max(1,v.n|0)};}b[k]=v;}
+  if(ex)for(const k of ['md','gr','tt','mat','it','ct','gt','tr','dr','lk','sr','fl','th','tg','to','rp','of','ru','rc','ob','cb','co','fq','sp','fi','fo','fp','fc','fk','fb','lv','ar','ins','hd','op','aq','ps','pc','pl','pp','ow','on','ml','gb','fis','fnm','fnt','snm','rj','rn','rq'])if(ex[k]!==undefined&&ex[k]!==null){if(k==='fl'&&!ITEMS[ex[k]])continue;let v=(k==='it')?sanitize(ex[k],CH_N):ex[k];if(k==='tg'||k==='to')v=String(v).slice(0,8);if(k==='th')v=Math.max(1,Math.min(9999,(v|0)||10));if(k==='rp')v=Math.max(1,Math.min(9,(v|0)||1));if(k==='of')v=v?1:0;if(k==='ru')v=Math.max(0,v|0);if(k==='fq')v=String(v).slice(0,8);if(k==='rc')v=String(v).slice(0,90);if(k==='ob')v=Math.max(-1,Math.min(3,v|0));if(k==='cb'){const o={};for(const [i,n] of Object.entries(v||{}))if(ITEMS[i]&&n>0)o[i]=Math.min(999,n|0);v=o;}if(k==='fp')v=Math.max(0,Math.min(3,+v||0));if(k==='fc')v=Math.max(0,Math.min(60,v|0));if(k==='snm')v=stationClean(v);if(k==='rj')v=Math.max(-1,Math.min(4,v|0));if(k==='rn')v=Math.max(0,Math.min(11,v|0));if(k==='co'||k==='fi'||k==='fo'){if(!v||!ITEMS[v.id])continue;v={id:v.id,n:Math.max(1,v.n|0)};}b[k]=v;}
   if(ex)for(const k in ex)if(PKEY(k)&&ex[k]!==undefined&&ex[k]!==null&&typeof ex[k]!=='function'&&JSON.stringify(ex[k]).length<4000)b[k]=ex[k];
   map.set(key,b);world.structs.push(b);world.structs.sort((a,c)=>a.y-c.y);return b;
 }
 /* 구조물 저장: 아래 목록 + 이름이 p_ 로 시작하는 값은 자동으로 월드 저장에 들어가요 (새 블록이 상태를 저장하려면 b.p_이름 에 넣기만 하면 돼요) */
 const PKEY=k=>/^p_[a-z0-9_]{1,14}$/.test(k);
-const exOf=b=>{const o={};for(const k of ['md','gr','tt','mat','it','ct','gt','tr','dr','lk','sr','fl','th','tg','to','rp','of','ru','rc','ob','cb','co','fq','sp','fi','fo','fp','fc','fk','lv','ar','ins','hd','op','aq','ps','pc','pl','pp','ow','on','ml','gb','fis','fnm','fnt','snm','rj','rn','rq'])if(b[k]!==undefined)o[k]=b[k];for(const k in b)if(PKEY(k)&&b[k]!==undefined&&b[k]!==null&&typeof b[k]!=='function')o[k]=b[k];return o;};
+const exOf=b=>{const o={};for(const k of ['md','gr','tt','mat','it','ct','gt','tr','dr','lk','sr','fl','th','tg','to','rp','of','ru','rc','ob','cb','co','fq','sp','fi','fo','fp','fc','fk','fb','lv','ar','ins','hd','op','aq','ps','pc','pl','pp','ow','on','ml','gb','fis','fnm','fnt','snm','rj','rn','rq'])if(b[k]!==undefined)o[k]=b[k];for(const k in b)if(PKEY(k)&&b[k]!==undefined&&b[k]!==null&&typeof b[k]!=='function')o[k]=b[k];return o;};
 function removeStructCell(gx,gy,layer){
   const map=structMap(layer),key=skey(layer,gx,gy),b=map.get(key);if(!b)return null;
   map.delete(key);const i=world.structs.indexOf(b);if(i>=0)world.structs.splice(i,1);return b;
@@ -6173,7 +6173,7 @@ function mineBoulderAuth(k,noDrop,respawn,belt){
   if(respawn)world.pend.set(k,3);
   const tt=B.t[k],bid=bioRaw(B.x[k],B.y[k])&127,items=[];
   let item='stone',n=1+((Math.random()*2)|0);
-  if(tt===2){item='iron';n=2+((Math.random()*2)|0);}else if(tt===4){item='copper';n=1+((Math.random()*3)|0);}else if(tt===3){item='gold';n=1+((Math.random()*2)|0);}else if(tt===5){item='zinc';n=1+((Math.random()*3)|0);}else if(tt===11){item='coal';n=1+((Math.random()*3)|0);}else if(tt===10){item='void_ore';n=1+((Math.random()*2)|0);}else if(tt>=6&&MODORE.t[tt]){const o=MODORE.t[tt];item=o.item;n=o.a+((Math.random()*(o.b-o.a+1))|0);}
+  if(tt===2){item='iron';n=2+((Math.random()*2)|0);}else if(tt===4){item='copper';n=1+((Math.random()*3)|0);}else if(tt===3){item='gold';n=1+((Math.random()*2)|0);}else if(tt===5){item='zinc';n=1+((Math.random()*3)|0);}else if(tt===11){item='coal';n=1;}else if(tt===10){item='void_ore';n=1+((Math.random()*2)|0);}else if(tt>=6&&MODORE.t[tt]){const o=MODORE.t[tt];item=o.item;n=o.a+((Math.random()*(o.b-o.a+1))|0);}
   if(!noDrop){
     for(let j=0;j<n;j++)items.push(item);
     if(bid===5&&Math.random()<0.7)for(let j=0,m=1+((Math.random()*2)|0);j<m;j++)items.push('clay');  // 메사: 점토
@@ -15284,7 +15284,7 @@ async function guestHandle(d){
   else if(d.t==='ach'){if(ACH.some(a=>a.id===d.id))achGrant(d.id);}
   else if(d.t==='ring'){const b=world.sgrid.get((d.gy|0)*GW+(d.gx|0));if(b&&b.id==='bell'){b.rg=time+2;chimeAt(b.x,b.y);}}
   else if(d.t==='sigsetd'){const b=world.sgrid.get((d.gy|0)*GW+(d.gx|0));if(b&&b.id==='rsd'){b.tg=String(d.tg||'').slice(0,8);b.to=String(d.to||'').slice(0,8);b.rp=Math.max(1,Math.min(9,(d.rp|0)||1));}else if(b&&b.id==='gauge'){b.th=Math.max(1,Math.min(9999,(d.th|0)||10));}else if(b&&b.id==='relay'){b.th=Math.max(1,Math.min(9999,(d.th|0)||1));}else if(b&&b.id==='tele'){b.fq=String(d.fq||'').slice(0,8);}}
-  else if(d.t==='fst'){for(const a of (d.list||[])){const b=world.sgrid.get((a[1]|0)*GW+(a[0]|0));if(b&&b.id==='furnace'){b.fi=a[2]&&ITEMS[a[2].id]?a[2]:null;b.fo=a[3]&&ITEMS[a[3].id]?a[3]:null;b.fp=+a[4]||0;b.fc=a[5]|0;b.fk=a[6]&&a[6].id==='coal'?a[6]:null;if(crafting&&craftMode==='smelt'&&smeltRef===b)renderInv();}}}
+  else if(d.t==='fst'){for(const a of (d.list||[])){const b=world.sgrid.get((a[1]|0)*GW+(a[0]|0));if(b&&b.id==='furnace'){b.fi=a[2]&&ITEMS[a[2].id]?a[2]:null;b.fo=a[3]&&ITEMS[a[3].id]?a[3]:null;b.fp=+a[4]||0;b.fc=a[5]|0;b.fk=a[6]&&a[6].id==='coal'?a[6]:null;b.fb=a[7]|0;if(crafting&&craftMode==='smelt'&&smeltRef===b)renderInv();}}}
   else if(d.t==='fgrant'&&ITEMS[d.id]){const n=Math.max(1,d.n|0);if(d.h&&!held)held={id:d.id,n};else if(roomFor(d.id,n))addStack(d.id,n);else spawnPlayerDrop(d.id,n);renderInv();}
   else if(d.t==='fspd'){const b=world.sgrid.get((d.gy|0)*GW+(d.gx|0));if(b&&b.id==='feller'){b.sp=d.sp?1:0;if(Math.hypot(P.x-b.x,P.y-(b.y-7))<=40)toast(b.sp?'묘목 다시 심기: 켜짐':'묘목 다시 심기: 꺼짐');}}
   else if(d.t==='sided'){const b=world.cgrid.get((d.gy|0)*CW+(d.gx|0));if(b&&b.id==='sorter')b.sr=d.sr&1;}
