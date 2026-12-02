@@ -3,7 +3,7 @@
 (function(){'use strict';
 var OLD='frenchfries777mc.github.io';
 if(location.hostname!==OLD||window.__ffRedir)return;window.__ffRedir=1;
-var SAME=['games','educations','tools','seumarena'],SUB={'chat.frenchfries777.com':'/hub/chat','apps.frenchfries777.com':'/app'};
+var SAME=(window.FF_NAV&&FF_NAV.repos)||['games','educations','tools','seumarena'],SUB={'chat.frenchfries777.com':'/hub/chat','apps.frenchfries777.com':'/app'};
 function map(href){try{var u=new URL(href,location.href),h=u.hostname.replace(/^www\./,''),p=u.pathname,s=p.split('/')[1],np=null;
 if(!/^https?:$/.test(u.protocol))return null;
 if(h==='frenchfries777.com'){if(/^\/log-in(\/|$)/.test(p))return null;np=SAME.indexOf(s)>-1?p:'/hub'+p}

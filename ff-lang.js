@@ -1,6 +1,24 @@
 (function(){try{var h=location.hash,i=h.indexOf('ffsync=');if(i<0||window.__ffSyncIn||location.hostname!=='frenchfries777mc.github.io')return;window.__ffSyncIn=1;var raw=h.slice(i+7),rest=h.slice(0,i).replace(/[#&]+$/,'');history.replaceState(null,'',location.pathname+location.search+rest);if(!/^https:\/\/frenchfries777\.com\//.test(document.referrer||''))return;var o=JSON.parse(decodeURIComponent(escape(atob(raw.replace(/-/g,'+').replace(/_/g,'/'))))),ok=function(k){return !/^(sb-|ffSso|ffSync|ffLoginLock)/.test(k)},k;for(k in (o.s||{}))if(Object.prototype.hasOwnProperty.call(o.s,k)&&ok(k)){try{localStorage.setItem(k,String(o.s[k]))}catch(e){}}(o.d||[]).forEach(function(k){if(ok(k))localStorage.removeItem(k)});localStorage.setItem('ffSyncBase',JSON.stringify(o.b||{}));}catch(e){}})();   /* github.io: frenchfries777.com 과 맞춘 기기 저장값을 받아요 (ff-auth.js 의 저장 맞추기) */
 try{if(!/^\/(hub\/)?log-in\//.test(location.pathname))addEventListener('pagehide',function(){try{if(!window.__ffPull)localStorage.setItem('ffSyncT',String(Date.now()))}catch(e){}})}catch(e){}   /* 이 주소를 마지막으로 쓴 때 (두 주소의 저장이 서로 다를 때 더 최근 것을 고르는 데 써요) */
 if(location.hostname==='frenchfries777mc.github.io'&&!window.__ffRedir){var s=document.createElement('script');s.src='https://frenchfries777.com/games/ff-redirect.js';(document.head||document.documentElement).appendChild(s);}
+/* ===== 사이트 이동 목록 (한 곳): 허브·게임·교육·툴과 위키·커뮤니티·라운지·프로토타입·설정 =====
+   위쪽 메뉴(ff-sidemenu.js), 게임 사이트 허브 버튼(ff-hubbar.js), 로그인 뒤 돌아가기(ff-auth.js), 접속 표시 사이트 칸(FF_SITES), 사이트 위쪽 Hub|Games|Educations|Tools 스위치가
+   모두 여기만 읽어요. 사이트가 늘면 여기 한 줄만 더하면 돼요. (Cloudflare Worker ff-domain-worker.js 는 따로 돌아가서 같은 주소 규칙을 그쪽 SUB 표에도 적어요.)
+   id 사이트 이름 / path 주소 / alias 서브도메인 별칭 / main 위쪽 스위치에 나오는 큰 사이트 / place 접속 표시에서 인원 칸으로 쓰는 사이트 / ic 메뉴 아이콘 이름 */
+window.FF_NAV=(function(){
+var B='https://frenchfries777.com/';
+var S=[{id:'hub',name:'Hub',path:'/',main:1,ic:'hub'},{id:'games',name:'Games',path:'/games/',main:1,ic:'games'},{id:'educations',name:'Educations',path:'/educations/',alias:['edu'],main:1,place:1,ic:'edu'},{id:'tools',name:'Tools',path:'/tools/',main:1,place:1,ic:'tools'},
+ {id:'wiki',name:'Wiki',path:'/wiki/',ic:'wiki'},{id:'community',name:'Community',path:'/community/',alias:['comm'],ic:'com'},{id:'lounge',name:'Lounge',path:'/lounge/',ic:'lounge'},{id:'prototypes',name:'Prototypes',path:'/prototypes/',alias:['proto'],ic:'proto'},{id:'settings',name:'Settings',path:'/settings/',alias:['setting'],ic:'set'}];
+var N={base:B,sites:S,repos:['games','educations','tools','seumarena'] /* 사이트마다 따로 저장소를 쓰는 곳(github.io 에서 주소를 그대로 둠) */};
+N.get=function(id){ for(var i=0;i<S.length;i++) if(S[i].id===id||(S[i].alias||[]).indexOf(id)>-1) return S[i]; return null; };
+N.url=function(id){ var s=N.get(id); return s?B+s.path.slice(1):B; };
+N.sub=function(id){ var s=N.get(id); return s&&s.id!=='hub'?'https://'+s.id+'.frenchfries777.com/':B; };
+N.main=function(){ return S.filter(function(s){ return s.main; }); };
+N.switchHtml=function(cur,keep){ return N.main().map(function(s){ var on=s.id===cur; return '<a'+(on?' class="on" aria-current="page"':'')+' href="'+((on&&keep)||N.url(s.id))+'">'+s.name+'</a>'; }).join(''); };
+function fill(){ try{ [].forEach.call(document.querySelectorAll('.sw[data-notr]'),function(el){ if(el.__ffnav) return; el.__ffnav=1; var on=el.querySelector('a.on'), cur=on?on.textContent.trim().toLowerCase():'';
+  el.innerHTML=N.switchHtml(N.get(cur)?N.get(cur).id:'',on&&on.getAttribute('href')); }); }catch(e){} }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fill); else fill();
+return N; })();
 /* 스크롤바 숨김: 스크롤은 되지만 막대는 안 보이게 (모든 사이트 공통) */
 (function(){ try{ if(document.getElementById('ff-noscrollbar')) return; var st=document.createElement('style'); st.id='ff-noscrollbar'; st.textContent='*{scrollbar-width:none!important;-ms-overflow-style:none!important}*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}'; (document.head||document.documentElement).appendChild(st); }catch(e){} })();
 /* Frenchfries777 공용 언어 설정 (허브 · 게임 사이트 · 게임)
@@ -218,7 +236,7 @@ function notes(e){
 }
 window.FF_REG=REG; window.FF_REG_NOTES=notes;
 /* 게임이 아닌 사이트: 접속 표시(ff_online)에서 인원 칸으로만 써요 */
-window.FF_SITES=[{id:'educations',name:'Educations'},{id:'tools',name:'Tools'}];
+window.FF_SITES=(window.FF_NAV?FF_NAV.sites.filter(function(s){ return s.place; }):[]).map(function(s){ return {id:s.id,name:s.name}; });
 /* 접속 장소 이름: 게임 사이트 / 사이트 / 그 안의 프로그램 */
 window.FF_PLACES={games:'Games',educations:'Educations',tools:'Tools',edu_planetsearch:'행성 탐사',edu_speedcode:'SpeedCode',edu_timeline:'Timeline Battle',edu_munjang:'문장 수리공',edu_balance:'평형 설계실',edu_proverb:'속담 탐정',edu_gravity:'중력',
   tools_python:'Fry Code',tools_code:'Fry Code',tools_blocks:'Fry Blocks',tools_sheet:'Fry Sheet',tools_docs:'Fry Docs',tools_slides:'Fry Slides',tools_lab:'Fry Lab',tools_draw:'Fry Draw',tools_score:'Fry Score',tools_video:'Fry Video',tools_aichat:'AI Chat',tools_claudekey:'Claude Key',tools_emoji:'Emoji',tools_teach:'Teach',tools_train:'Train',tools_mcp:'MCP',tools_server:'Server'};

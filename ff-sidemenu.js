@@ -63,7 +63,7 @@
   }
   /* 2026-11-26: the left menu is replaced by a top bar (logo + text menu, search / online count / login at the right). The page's own #ffTop (search, online bar, account)
      is MOVED into the bar, so everything that already hooks into those elements keeps working. */
-  var TOP=[['Hub','/'],['Games','/games/'],['Educations','/educations/'],['Tools','/tools/'],['Wiki','/wiki/'],['Community','/community/'],['Lounge','/lounge/'],['Prototypes','/prototypes/'],['Settings','/settings/']];
+  var TOP=window.FF_NAV?FF_NAV.sites.map(function(s){ return [s.name,s.path]; }):[];      /* 사이트 목록은 ff-lang.js 의 FF_NAV 한 곳 */
   var TCSS='.ffx-root>aside[style*="flex:0 0 232px"],nav.rail{display:none!important}'+
   '#ffnTop{display:flex;align-items:center;gap:20px;height:64px;padding:0 clamp(16px,3vw,40px);background:rgba(0,0,0,.92);border-bottom:1px solid rgba(255,213,74,.4);color:#fff;position:relative;z-index:60;box-sizing:border-box;width:100%;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}'+
   '#ffnTop *{box-sizing:border-box}'+
@@ -82,9 +82,9 @@
   '@media(max-width:760px){#ffnTop{gap:10px}#ffnTop #onlineBar{display:none!important}#ffnTop .fn-nav{gap:18px}}'+
   '@media(max-width:520px){#ffnTop .fn-logo span{display:none}}';
   function topBar(side){
-    if(document.getElementById('ffnTop'))return;
+    if(document.getElementById('ffnTop')||!window.FF_NAV)return;      /* 옛 ff-lang.js 가 캐시에 남아 FF_NAV 가 없으면 이번만 건너뛰어요 */
     var st=document.createElement('style'); st.id='ffnCss'; st.textContent=TCSS; document.head.appendChild(st);
-    var SUBH={games:'/games/',tools:'/tools/',educations:'/educations/',edu:'/educations/',prototypes:'/prototypes/',proto:'/prototypes/',wiki:'/wiki/',lounge:'/lounge/',community:'/community/',comm:'/community/',setting:'/settings/',settings:'/settings/'}, SUBTO={'/games/':'games','/tools/':'tools','/educations/':'educations','/prototypes/':'prototypes','/wiki/':'wiki','/lounge/':'lounge','/community/':'community','/settings/':'settings'};
+    var SUBH={}, SUBTO={}; FF_NAV.sites.forEach(function(s){ if(s.id==='hub') return; SUBH[s.id]=s.path; (s.alias||[]).forEach(function(a){ SUBH[a]=s.path; }); SUBTO[s.path]=s.id; });
     var hm=/^([a-z]+)\.frenchfries777\.com$/.exec(location.hostname||''), subWant=hm&&SUBH[hm[1]]||null;
     var want=subWant||(function(){ var p=(location.pathname||'/').replace(/^\/hub(?=\/)/,''); var m=/^\/(games|educations|tools|prototypes|lounge|community|wiki|settings)(\/|$)/.exec(p); if(m) return '/'+m[1]+'/'; if(/^\/(music|gallery)(\/|$)/.test(p)) return '/lounge/'; if(/^\/(patchnotes)?\/?$/.test(p)) return '/'; return null; })();
     var h=document.createElement('div'); h.id='ffnTop'; h.setAttribute('role','banner');      /* a div, not <header>: the new-style pages style every <header> of their own */
