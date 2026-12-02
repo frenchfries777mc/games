@@ -372,9 +372,7 @@ var WL={
      s3:'All set! 🎉',s3p:', welcome to Frenchfries777.',coin:'First check-in +10 Hub Coin',coin2:'Check in 7 days in a row for a +20 bonus!',start:'Start',
      g:['Browse the games','Learn while you play','Handy tools','Lounge, music, wiki'],fail:'Could not save.'}
 };
-function welcome(skipNick){
-  if(!user||!prof) return;
-  var W=WL[lang()]||WL.en, el=document.getElementById('ffaWelcome'); if(el) el.remove();
+function welcomeCss(){
   if(!document.getElementById('ffaWelcomeCss')){ var st=document.createElement('style'); st.id='ffaWelcomeCss'; st.textContent=
    '#ffaWelcome{position:fixed;inset:0;z-index:2147482600;background:rgba(5,6,10,.78);display:flex;align-items:center;justify-content:center;padding:14px;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;overflow-y:auto}'+
    '#ffaWelcome .w{position:relative;width:100%;max-width:760px;margin:auto;border-radius:30px;padding:40px 44px 34px;text-align:center;overflow:hidden;color:var(--ffw-tx,#ece6d8);border:1px solid var(--ffw-ln,#2e2b25);box-shadow:0 30px 80px var(--ffw-sh,rgba(0,0,0,.5));background:var(--ffw-bg,#171717)}'+
@@ -394,6 +392,11 @@ function welcome(skipNick){
    '#ffaWelcome .coin{margin:16px 0 4px;padding:14px;border-radius:16px;background:var(--ffw-in,#0e0e0e);border:1px solid rgba(217,180,95,.5);display:flex;align-items:center;justify-content:center;gap:12px}#ffaWelcome .coin img{width:52px;height:52px;border-radius:14px}#ffaWelcome .coin div{text-align:left}#ffaWelcome .coin b{display:block;font-size:17px}#ffaWelcome .coin span{font-size:12.5px;color:var(--ffw-dim,#a39c8c)}'+
    '#ffaWelcome .s{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}#ffaWelcome .s a{padding:12px 14px;border-radius:14px;background:var(--ffw-in,#0e0e0e);border:1px solid var(--ffw-ln,#2e2b25);text-align:left;text-decoration:none;color:var(--ffw-tx,#ece6d8)}#ffaWelcome .s i{font-style:normal;font-size:22px}#ffaWelcome .s b{display:block;margin:4px 0 1px;font-size:14.5px}#ffaWelcome .s span{font-size:12px;color:var(--ffw-dim,#a39c8c)}';
    document.head.appendChild(st); }
+}
+function welcome(skipNick){
+  if(!user||!prof) return;
+  var W=WL[lang()]||WL.en, el=document.getElementById('ffaWelcome'); if(el) el.remove();
+  welcomeCss();
   function cl(x,y,w,h){ return '<div class="cl" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><i style="left:'+(w*.16)+'px;top:'+(-h*.55)+'px;width:'+(h*1.25)+'px;height:'+(h*1.25)+'px"></i><i style="left:'+(w*.46)+'px;top:'+(-h*.8)+'px;width:'+(h*1.6)+'px;height:'+(h*1.6)+'px"></i></div>'; }
   el=document.createElement('div'); el.id='ffaWelcome'; el.setAttribute('data-notr','');
   el.innerHTML='<div class="w">'+cl(-30,60,150,44)+cl(330,20,150,40)+cl(-40,480,170,48)+cl(300,520,190,52)+'<button type="button" class="x" aria-label="×">×</button><div class="body"></div></div>';
@@ -540,44 +543,45 @@ function modal(){
 function fill(){ var el=modal(); el.querySelector('h3').textContent=mode==='in'?T.title:T.signup; el.querySelector('.go').textContent=mode==='in'?T.login:T.signup;
   el.querySelector('.sw span').textContent=mode==='in'?T.noAcc:T.hasAcc; el.querySelector('.sw a').textContent=mode==='in'?T.signup:T.login;
   el.querySelector('input[name=password]').setAttribute('autocomplete',mode==='in'?'current-password':'new-password'); el.querySelector('.m').textContent='';
-  var vf=el.querySelector('.ffv'); if(vf) vf.style.display='none'; el.querySelector('form:not(.ffv)').style.display='';
-  el.querySelector('form:not(.ffv)').classList.toggle('ffa-in',mode==='in'); }
+  el.querySelector('form').classList.toggle('ffa-in',mode==='in'); }
 /* ---- 새 가입자 Gmail 인증 (supabase-gmail-verify-2026-12-02.sql): 가입 뒤 Gmail 주소로 6자리 코드를 받아 한 번 확인해요.
    Gmail만, 1계정 1Gmail(점·+별칭도 같은 주소로 봐요). 이 SQL 을 실행하기 전이나 옛 계정은 아무것도 안 떠요. ---- */
 var EV_FROM=Date.UTC(2026,11,2);
 var EVT={
- ko:{t:'Gmail 인증',p:'가입을 마치려면 Gmail 주소를 한 번 인증해 주세요. 계정 하나에 Gmail 하나만 쓸 수 있고, 점(.)이나 +별칭을 바꿔도 같은 Gmail로 봐요.',ph:'이름@gmail.com',send:'인증 코드 받기',resend:'코드 다시 받기',sent:'코드를 보냈어요. 메일함을 확인해 주세요. 10분 안에 입력해 주세요.',code:'6자리 코드',ok:'인증하기',done:'Gmail 인증이 끝났어요.',bad:'코드가 맞지 않아요.',gmail:'Gmail 주소(@gmail.com)만 쓸 수 있어요.',taken:'이미 다른 계정에서 쓰는 Gmail이에요.',wait:'잠시 후 다시 눌러 주세요.',limit:'너무 많이 보냈어요. 한 시간 뒤에 다시 해 주세요.',exp:'코드가 만료됐거나 틀린 횟수가 많아요. 코드를 다시 받아 주세요.',err:'보내지 못했어요. 잠시 후 다시 해 주세요.',later:'나중에 하기'},
- en:{t:'Verify your Gmail',p:'To finish signing up, verify a Gmail address once. One Gmail can be used for one account only, and dots or +aliases count as the same Gmail.',ph:'name@gmail.com',send:'Send code',resend:'Send a new code',sent:'Code sent. Check your inbox and enter it within 10 minutes.',code:'6-digit code',ok:'Verify',done:'Gmail verified.',bad:'That code is not right.',gmail:'Only Gmail addresses (@gmail.com) are accepted.',taken:'That Gmail is already used by another account.',wait:'Please wait a moment and try again.',limit:'Too many codes. Try again in an hour.',exp:'The code expired or had too many wrong tries. Get a new code.',err:'Could not send. Try again in a moment.',later:'Later'}};
+ ko:{t:'Gmail 인증',p:'가입을 마치려면 Gmail 주소를 한 번 인증해 주세요. 계정 하나에 Gmail 하나만 쓸 수 있고, 점(.)이나 +별칭을 바꿔도 같은 Gmail로 봐요.',ph:'이름@gmail.com',send:'인증 코드 받기',resend:'코드 다시 받기',sent:'코드를 보냈어요. 메일함을 확인해 주세요. 10분 안에 입력해 주세요.',code:'6자리 코드',ok:'인증하기',done:'Gmail 인증이 끝났어요.',bad:'코드가 맞지 않아요.',gmail:'Gmail 주소(@gmail.com)만 쓸 수 있어요.',taken:'이미 다른 계정에서 쓰는 Gmail이에요.',wait:'잠시 후 다시 눌러 주세요.',limit:'너무 많이 보냈어요. 한 시간 뒤에 다시 해 주세요.',exp:'코드가 만료됐거나 틀린 횟수가 많아요. 코드를 다시 받아 주세요.',err:'보내지 못했어요. 잠시 후 다시 해 주세요.',back:'다시 받기'},
+ en:{t:'Verify your Gmail',p:'To finish signing up, verify a Gmail address once. One Gmail can be used for one account only, and dots or +aliases count as the same Gmail.',ph:'name@gmail.com',send:'Send code',resend:'Send a new code',sent:'Code sent. Check your inbox and enter it within 10 minutes.',code:'6-digit code',ok:'Verify',done:'Gmail verified.',bad:'That code is not right.',gmail:'Only Gmail addresses (@gmail.com) are accepted.',taken:'That Gmail is already used by another account.',wait:'Please wait a moment and try again.',limit:'Too many codes. Try again in an hour.',exp:'The code expired or had too many wrong tries. Get a new code.',err:'Could not send. Try again in a moment.',back:'Back'}};
 function EVL(){ return EVT[lang()]||EVT.en; }
 function verifyStep(done){ return (async function(){
-  var d=null; try{ var s=await sb.rpc('ff_email_status'); d=s&&s.data; }catch(e){}
+  var d=null; try{ var s0=await sb.rpc('ff_email_status'); d=s0&&s0.data; }catch(e){}
   if(!d||!d.required){ if(done) done(); return; }
-  var V=EVL(), el=modal(), fin=function(){ if(done) done(); else close(); }, lf=el.querySelector('form:not(.ffv)'), vf=el.querySelector('.ffv');
-  if(!vf){ el.insertAdjacentHTML('beforeend','<form class="b ffv" autocomplete="off" style="display:none"><button type="button" class="x" aria-label="'+esc(T.close)+'">×</button><h3></h3><p></p>'+
-    '<input name="gm" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254"><button type="button" class="ffa-btn snd"></button>'+
-    '<div class="cd" style="display:none;margin-top:12px"><input name="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><button type="submit" class="ffa-btn ok"></button></div>'+
-    '<div class="m"></div><div class="sw"><a class="lt"></a></div></form>'); vf=el.querySelector('.ffv'); }
-  var m=vf.querySelector('.m'), snd=vf.querySelector('.snd'), cdw=vf.querySelector('.cd'), gm=vf.elements.gm, cd=vf.elements.cd;
-  vf.querySelector('h3').textContent=V.t; vf.querySelector('p').textContent=V.p; gm.placeholder=V.ph; cd.placeholder=V.code; snd.textContent=V.send; vf.querySelector('.ok').textContent=V.ok; vf.querySelector('.lt').textContent=V.later;
-  m.textContent=''; m.style.color=''; cdw.style.display='none'; cd.value='';
-  lf.style.display='none'; vf.style.display=''; el.style.display='flex';
-  vf.querySelector('.x').onclick=fin; vf.querySelector('.lt').onclick=fin;
-  var say=function(t,good){ m.textContent=t; m.style.color=good?'var(--ffw-ok,#7fd18b)':''; };
-  snd.onclick=async function(){
-    var v=String(gm.value||'').trim(); if(!v) return; say(T.busy,true); snd.disabled=true;
-    try{ var ss=(await sb.auth.getSession()).data.session; if(!ss) throw 0;
-      var r=await fetch(SB_URL+'/functions/v1/ff-signup-mail',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+ss.access_token,apikey:SB_KEY},body:JSON.stringify({email:v})});
-      var j=await r.json().catch(function(){ return {}; });
-      if(r.ok&&j.ok){ say(V.sent,true); cdw.style.display=''; snd.textContent=V.resend; try{ cd.focus(); }catch(e){} }
-      else say(V[j.error]||V.err);
-    }catch(e){ say(V.err); }
-    snd.disabled=false; };
-  vf.onsubmit=async function(e){ e.preventDefault(); var c=String(cd.value||'').trim(); if(!/^[0-9]{6}$/.test(c)){ say(V.bad); return; } say(T.busy,true);
-    try{ var r=await sb.rpc('ff_email_confirm',{c:c});
-      if(r.error){ var msg=String(r.error.message||''); say(/ff:taken/.test(msg)?V.taken:/ff:(expired|locked)/.test(msg)?V.exp:V.err); return; }
-      if(r.data===true){ say(V.done,true); try{ localStorage.setItem('ffEmailOk:'+user.id,'1'); }catch(e2){} setTimeout(fin,900); } else say(V.bad);
-    }catch(e3){ say(V.err); } };
-  setTimeout(function(){ try{ gm.focus(); }catch(e){} },30);
+  var V=EVL(), old=document.getElementById('ffaWelcome'), m0=document.getElementById('ffaModal'); if(old) old.remove(); if(m0) m0.style.display='none';
+  welcomeCss();      /* 가입 뒤에 나오는 환영 창과 같은 크기·모양이에요 */
+  var el=document.createElement('div'); el.id='ffaWelcome'; el.setAttribute('data-notr','');
+  el.innerHTML='<div class="w"><div class="body"></div></div>';
+  document.body.appendChild(el);
+  var body=el.querySelector('.body'), fin=function(){ el.remove(); if(done) done(); }, mail='';
+  var say=function(t,good){ var mm=body.querySelector('.mm'); if(!mm) return; mm.textContent=t; mm.style.color=good?'var(--ffw-ok,#7fd18b)':''; };
+  function a1(note){ body.innerHTML='<div class="st">GMAIL</div><h2>'+esc(V.t)+'</h2><p>'+esc(V.p)+'</p><label>Gmail</label><input name="gm" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="'+esc(V.ph)+'" value="'+esc(mail)+'"><div class="mm"></div><div class="row"><button type="button" class="go">'+esc(V.send)+'</button></div>';
+    var gm=body.querySelector('input'), go=body.querySelector('.go'); if(note) say(note);
+    go.onclick=async function(){ var v=String(gm.value||'').trim(); if(!v) return; mail=v; say(T.busy,true); go.disabled=true;
+      try{ var ss=(await sb.auth.getSession()).data.session; if(!ss) throw 0;
+        var r=await fetch(SB_URL+'/functions/v1/ff-signup-mail',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+ss.access_token,apikey:SB_KEY},body:JSON.stringify({email:v})});
+        var j=await r.json().catch(function(){ return {}; });
+        if(r.ok&&j.ok){ a2(); } else say(V[j.error]||V.err);
+      }catch(e){ say(V.err); }
+      go.disabled=false; };
+    gm.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); go.click(); } }; setTimeout(function(){ try{ gm.focus(); }catch(e){} },30); }
+  function a2(){ body.innerHTML='<div class="st">GMAIL</div><h2>'+esc(V.t)+'</h2><p>'+esc(V.sent)+'</p><label>'+esc(V.code)+'</label><input name="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"><div class="mm"></div><div class="row"><button type="button" class="bk">'+esc(V.back)+'</button><button type="button" class="go">'+esc(V.ok)+'</button></div>';
+    var cd=body.querySelector('input'), go=body.querySelector('.go'); body.querySelector('.bk').onclick=function(){ a1(); };
+    go.onclick=async function(){ var c=String(cd.value||'').trim(); if(!/^[0-9]{6}$/.test(c)){ say(V.bad); return; } say(T.busy,true); go.disabled=true;
+      try{ var r=await sb.rpc('ff_email_confirm',{c:c});
+        if(r.error){ var msg=String(r.error.message||''); say(/ff:taken/.test(msg)?V.taken:/ff:(expired|locked)/.test(msg)?V.exp:V.err); }
+        else if(r.data===true){ say(V.done,true); try{ localStorage.setItem('ffEmailOk:'+user.id,'1'); }catch(e2){} setTimeout(fin,900); return; }
+        else say(V.bad);
+      }catch(e3){ say(V.err); }
+      go.disabled=false; };
+    cd.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); go.click(); } }; setTimeout(function(){ try{ cd.focus(); }catch(e){} },30); }
+  a1();
 })(); }
 /* 가입한 지 얼마 안 된 계정이 아직 인증 전이면 세션마다 한 번 안내해요 */
 function evCheck(){ try{ if(!user||!sb||onLP) return; var t=Date.parse(user.created_at||''); if(!(t>=EV_FROM)) return; var k='ffEmailOk:'+user.id; if(localStorage.getItem(k)==='1') return; var id=user.id;
