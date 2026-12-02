@@ -10452,7 +10452,7 @@ function tick12(dt){riverTick(dt);enclTick(dt);medalTick(dt);surrTick(dt);saveTi
 /* ===== part13: 온라인 — 방 코드로 들어와 각자 나라를 맡아요. 로그인 없이 되고 Supabase는 쓰지 않아요 ===== */
 const ON={mode:'off',peer:null,code:'',conns:[],hostConn:null,players:[],hostName:'',nat:null,msg:''};
 const isHuman=o=>o===R.me||(R.hum!=null&&R.hum.has(o));
-const guestName=()=>{try{let g=sessionStorage.getItem('ce_rt_gn');if(!g){g='게스트'+String(Math.floor(Math.random()*1e6)).padStart(6,'0');sessionStorage.setItem('ce_rt_gn',g);}return g;}catch(_){return '게스트'+String(Math.floor(Math.random()*1e6)).padStart(6,'0');}};
+const guestName=()=>{try{const sv=localStorage.getItem('ff.guestname');if(sv&&sv.trim())return sv.trim().slice(0,15);}catch(_){}try{let g=sessionStorage.getItem('ce_rt_gn');if(!g){g='게스트'+String(Math.floor(Math.random()*1e6)).padStart(6,'0');sessionStorage.setItem('ce_rt_gn',g);}return g;}catch(_){return '게스트'+String(Math.floor(Math.random()*1e6)).padStart(6,'0');}};
 function myNetName(){try{if(window.CEAuth&&CEAuth.user&&CEAuth.user()&&window.UI&&UI.myName){const n=UI.myName();if(n)return String(n).slice(0,15);}}catch(_){}return guestName();}
 const netBlock=why=>{if(ON.mode==='client'){toast(why||'온라인에서는 방 주인만 할 수 있어요',1);return true;}return false;};
 const genRoom=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<5;i++)s+=a[Math.floor(Math.random()*a.length)];return s;};

@@ -432,6 +432,7 @@ async function signOut(){ pwClear(); if(ssoSub){ try{ localStorage.setItem('ffSs
 /* 창 공용 색: 다크/라이트 두 테마 (html[data-ff-theme]) */
 if(!document.getElementById('ffwVars')){ var wv=document.createElement('style'); wv.id='ffwVars'; wv.textContent=':root{--ffw-bg:var(--bg,#0e0e0e);--ffw-in:var(--bg,#0e0e0e);--ffw-tx:var(--text,#ece6d8);--ffw-dim:var(--dim,#a39c8c);--ffw-ln:color-mix(in srgb,var(--fry,#d9b45f) 50%,transparent);--ffw-hv:color-mix(in srgb,var(--fry,#d9b45f) 16%,transparent);--ffw-ov:color-mix(in srgb,var(--bg,#0e0e0e) 55%,transparent);--ffw-err:#ff9b7a;--ffw-ok:#7ddc8a;--ffw-gold:var(--fry,#d9b45f);--ffw-gold2:var(--fry2,#b8923a);--ffw-gt:var(--bg,#0e0e0e);--ffw-sh:rgba(0,0,0,.5)}html[data-ff-theme=light]{--ffw-err:#b3261e;--ffw-ok:#1b6e2e;--ffw-sh:rgba(0,0,0,.18)}'; (document.head||document.documentElement).appendChild(wv); }
 var CSS='.ffa-btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--fry,#d9b45f),var(--fry2,#b8923a));color:#1a1206;border:0;border-radius:9px;padding:7px 13px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap}'+
+ '.ffa-gn{margin-left:4px;width:30px;height:30px;padding:0;border-radius:8px;border:1px solid var(--ffw-ln,#2e2b25);background:var(--ffw-bg,#171717);color:var(--ffw-dim,#9a9a9a);font:15px/1 system-ui,sans-serif;cursor:pointer;vertical-align:middle}.ffa-gn:hover{color:var(--ffw-tx,#ece6d8)}'+
  '[data-ff-account] .ffa-btn{width:124px;justify-content:center;box-sizing:border-box;padding-left:0;padding-right:0}.ffa-btn:hover{filter:brightness(1.06)}.ffa-wrap{position:relative;display:inline-flex;align-items:center;flex-wrap:nowrap;margin-left:16px}[data-ff-account]{display:inline-flex;align-items:center;flex:none;flex-wrap:nowrap;white-space:nowrap;vertical-align:middle}'+
  '.ffa-hub{display:inline-flex!important;align-items:center;gap:5px;margin-left:16px;background:var(--ffw-bg,#171717);color:var(--ffw-tx,#ece6d8);border:1px solid var(--ffw-ln,#2e2b25);border-radius:9px;padding:6px 11px;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;vertical-align:middle}'+
  '.ffa-hub:hover{border-color:var(--fry,#d9b45f);color:var(--fry,#d9b45f)}.ffa-hub+.ffa-wrap{margin-left:8px}'+
@@ -624,11 +625,34 @@ function loadAv(){ if(!sb||!user||avFor===user.id) return; var id=user.id; avFor
   Promise.resolve(sb.from('ff_avatar').select('pick').eq('user_id',id).limit(1)).then(function(r){ var p=r&&!r.error&&r.data&&r.data[0]&&r.data[0].pick||null; if(p&&/^stk_.+$/.test(p)){ Promise.resolve(sb.from('profiles').select('stats').eq('id',id).single()).then(function(q){ var st=q&&q.data&&q.data.stats||{}, c=p.slice(4); if(user&&user.id===id){ if(st.sk&&st.sk.indexOf(c)>=0){ avPick=p; paint(); } else loadAvGame(); } },function(){ loadAvGame(); }); } else if(p){ avPick=p; paint(); } else loadAvGame(); },function(){ loadAvGame(); }); }
 /* the profile card tells the account button the moment a photo is picked */
 window.addEventListener('ff-avatar',function(e){ if(!user) return; avPick=(e&&e.detail&&e.detail.pick)||null; avGame=null; paint(); if(!avPick) loadAvGame(); });
+/* 손님 이름: 로그인하지 않은 사람이 쓰는 이름이에요. 이 브라우저에 저장하고(ff.guestname), 로그인하면 계정 닉네임이 우선이에요 */
+var GNK='ff.guestname', gnMem='';
+function gnClean(v){ return String(v==null?'':v).replace(/[\u0000-\u001f\u007f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,15); }
+function gnGet(){ var v=''; try{ v=gnClean(localStorage.getItem(GNK)); }catch(e){} if(v) return v; if(gnMem) return gnMem;
+  v='게스트'+String(Math.floor(Math.random()*1000000)).padStart(6,'0'); gnMem=v; try{ localStorage.setItem(GNK,v); }catch(e){} return v; }
+function gnSet(v){ v=gnClean(v); if(!v) return false; gnMem=v; try{ localStorage.setItem(GNK,v); }catch(e){}
+  try{ window.dispatchEvent(new CustomEvent('ff-guestname',{detail:{name:v}})); }catch(e){} try{ paint(); }catch(e){} return true; }
+window.addEventListener('storage',function(e){ if(e.key===GNK){ gnMem=''; try{ paint(); }catch(x){} } });
+var GNT={ko:{t:'게스트 이름',p:'로그인하지 않고 할 때 쓰는 이름이에요. 이 브라우저에 저장돼요.',save:'저장',cancel:'닫기',tip:'게스트 이름 바꾸기',bad:'이름을 적어 주세요.'},
+  en:{t:'Guest name',p:'The name you use without logging in. It is saved in this browser.',save:'Save',cancel:'Close',tip:'Change guest name',bad:'Please enter a name.'}};
+function openGuestName(){ if(user) return; var old=document.getElementById('ffaGN'); if(old) old.remove(); var L=GNT[lang()]||GNT.en;
+  var el=document.createElement('div'); el.id='ffaGN'; el.setAttribute('data-notr','');
+  el.style.cssText='position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:20px;background:var(--ffw-ov,rgba(5,6,10,.72));backdrop-filter:blur(4px)';
+  el.innerHTML='<div style="width:100%;max-width:360px;box-sizing:border-box;background:var(--ffw-bg,#171717);color:var(--ffw-tx,#ece6d8);border:1px solid var(--ffw-ln,#2e2b25);border-radius:18px;padding:22px;font:15px/1.5 system-ui,sans-serif">'+
+    '<b style="font-size:18px">'+esc(L.t)+'</b><p style="margin:8px 0 12px;color:var(--ffw-dim,#9a9a9a);font-size:13px">'+esc(L.p)+'</p>'+
+    '<input maxlength="15" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:1px solid var(--ffw-ln,#2e2b25);background:var(--ffw-in,#0e0e0e);color:inherit;font:inherit">'+
+    '<div class="m" style="min-height:20px;margin:6px 0 0;font-size:13px;color:#ff8a80"></div>'+
+    '<div style="display:flex;gap:8px;margin-top:6px"><button type="button" class="c" style="flex:0 0 80px;padding:10px;border-radius:12px;border:1px solid var(--ffw-ln,#2e2b25);background:var(--ffw-in,#0e0e0e);color:inherit;font:700 14px inherit;cursor:pointer">'+esc(L.cancel)+'</button>'+
+    '<button type="button" class="g" style="flex:1;padding:10px;border-radius:12px;border:0;background:linear-gradient(90deg,#ffd54a,#b8923a);color:var(--ffw-gt,#1c1405);font:700 14px inherit;cursor:pointer">'+esc(L.save)+'</button></div></div>';
+  document.body.appendChild(el); var inp=el.querySelector('input'), m=el.querySelector('.m'); inp.value=gnGet();
+  var close=function(){ el.remove(); }, go=function(){ if(gnSet(inp.value)) close(); else m.textContent=L.bad; };
+  el.querySelector('.c').onclick=close; el.querySelector('.g').onclick=go; el.addEventListener('click',function(e){ if(e.target===el) close(); });
+  inp.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); go(); } else if(e.key==='Escape') close(); }; setTimeout(function(){ try{ inp.focus(); inp.select(); }catch(e){} },30); }
 function paint(){
   css(); loadAv(); var slots=document.querySelectorAll('[data-ff-account]');
   for(var i=0;i<slots.length;i++){
     var s=slots[i]; s.setAttribute('data-notr','');
-    if(!user){ s.innerHTML=hubLink(s)+'<span class="ffa-wrap"><button type="button" class="ffa-btn"><img class="ffa-ic" src="https://frenchfries777.com/games/hubicons/account.svg?v=20261103a" alt="" width="20" height="20" draggable="false"> '+esc(T.login)+'</button></span>'; s.querySelector('button').onclick=function(){ openLogin(); }; continue; }
+    if(!user){ s.innerHTML=hubLink(s)+'<span class="ffa-wrap"><button type="button" class="ffa-btn"><img class="ffa-ic" src="https://frenchfries777.com/games/hubicons/account.svg?v=20261103a" alt="" width="20" height="20" draggable="false"> '+esc(T.login)+'</button><button type="button" class="ffa-gn" aria-label="'+esc((GNT[lang()]||GNT.en).tip)+'" title="'+esc((GNT[lang()]||GNT.en).tip+': '+gnGet())+'">✎</button></span>'; s.querySelector('button').onclick=function(){ openLogin(); }; s.querySelector('.ffa-gn').onclick=function(e){ e.stopPropagation(); openGuestName(); }; continue; }
     s.innerHTML=hubLink(s)+'<span class="ffa-wrap"><button type="button" class="ffa-chip" aria-haspopup="true"><img class="ffa-ic ffa-av" src="'+esc(avSrc())+'" alt="" width="20" height="20" draggable="false"> <span>'+esc(fmt(T.hi,nick()))+'</span><i class="ffa-badge" style="display:none;font-style:normal"></i><i class="ffa-badge ffa-nb ffa-nbc" style="display:none;font-style:normal"></i> ▾</button>'+
       '<span class="ffa-menu" role="menu"><button type="button" data-a="friends">'+esc(F.friends)+'<span class="ffa-badge" style="display:none"></span></button><button type="button" data-a="card">'+esc(T.card)+'</button><button type="button" data-a="ach">'+esc(T.ach||ACHL[lang()]||'🏆 Achievements')+'</button><button type="button" data-a="acct">'+esc(AL().menu)+'</button><button type="button" data-a="notes" class="ffa-ph">🔔 '+esc(N.bell)+'<span class="ffa-badge ffa-nb" style="display:none"></span></button><button type="button" data-a="set" class="ffa-ph">'+esc('⚙️ '+S_.set)+'</button><button type="button" data-a="out">'+esc(T.logout)+'</button></span></span>';
     (function(s){ var menu=s.querySelector('.ffa-menu');
@@ -1271,7 +1295,7 @@ subs.push(function(){ pollCheck(); });
 setInterval(function(){ if(document.visibilityState!=='hidden') pollCheck(); }, 5*60*1000);
 document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='visible') pollCheck(); });
 
-window.FFAuth={ welcome:welcome, ready:ready, pollCheck:pollCheck, client:function(){ return sb; }, user:function(){ return user; }, profile:function(){ return prof; }, nickname:nick,
+window.FFAuth={ guestName:gnGet, setGuestName:gnSet, openGuestName:openGuestName, welcome:welcome, ready:ready, pollCheck:pollCheck, client:function(){ return sb; }, user:function(){ return user; }, profile:function(){ return prof; }, nickname:nick,
   canEditProfile:function(){ return editOk; }, hubUrl:HUBSITE,
   onChange:function(f){ if(typeof f==='function') subs.push(f); }, onNick:function(f){ if(typeof f!=='function') return; nickSubs.push(f); ready.then(function(){ if(user){ try{ f(nick(), user, prof); }catch(e){} } }); }, setNick:setNick, refreshNick:function(){ return nickRefresh(true); }, openLogin:openLogin, openProfile:openProfile, openFriends:openFriends, friends:function(){ return friends.slice(); }, signOut:signOut, refresh:paint, syncHub:syncHub,
   openDM:openDM, readChat:readChat, setRoom:setRoom, openReport:openReport, openAcct:openAcct, notePrefs:{get:npGet,set:npSet}, userKey:userKey, lang:lang, loadDevs:loadDevs, devRole:devRole, devBadge:devBadge, block:block, isBlocked:isBlocked, blocked:function(){ return Object.assign({},blocks); } };
