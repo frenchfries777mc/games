@@ -14561,16 +14561,20 @@ function trainDropList(T){   // 기차 아이템과 화물칸 물건을 바닥�
   one('train',1);for(const q of (T.it||[]))if(q)one(q.id,q.n,q.d);
   return ds;
 }
-function pickTrain(T){   // 세워 둔 기차를 치워요: 기차 아이템과 화물칸 물건을 가방으로 (가방이 가득 차면 못 넣은 것은 바닥에 떨어져요)
-  const L=world.trains||[],i=L.indexOf(T);if(i<0)return;
-  L.splice(i,1);
+function trainToBag(T){   // 기차 아이템과 화물칸 물건을 가방으로 (가방이 가득 차면 못 넣은 것은 그 자리 바닥에 떨어져요). 바닥에 떨어진 게 있으면 true
   const ds=[],ps=trainPos(T);
   const give=(id,n,dur)=>{if(!(n>0))return;if(roomFor(id,n)){addStack(id,n,dur);return;}
     ds.push({id:nextDropId++,item:id,n,dur,sx:ps.x,sy:ps.y+7,tx:Math.round((ps.x+(Math.random()-0.5)*14)*10)/10,ty:Math.round((ps.y+7+Math.random()*6)*10)/10,v:(Math.random()*3)|0});};
   give('train',1);for(const q of (T.it||[]))if(q)give(q.id,q.n,q.dur);
-  trainRef=null;closeCraft();
   if(ds.length)applySmashed(T.gx,T.gy,ds,true,'f');
-  saveWorld(true);toast(i18nTr(ds.length?'가방이 가득 차서 일부는 바닥에 떨어졌어요':'기차를 치웠어요'));
+  return ds.length>0;
+}
+function pickTrain(T){   // 세워 둔 기차를 치워요: 기차 아이템과 화물칸 물건을 가방으로
+  const L=world.trains||[],i=L.indexOf(T);if(i<0)return;
+  L.splice(i,1);
+  const full=trainToBag(T);
+  trainRef=null;closeCraft();
+  saveWorld(true);toast(i18nTr(full?'가방이 가득 차서 일부는 바닥에 떨어졌어요':'기차를 치웠어요'));
 }
 function trainPick(T){
   const opts=[[T.dx,T.dy],[T.dy,-T.dx],[-T.dy,T.dx]].filter(d=>railAt(T.gx+d[0],T.gy+d[1]));
@@ -14680,10 +14684,11 @@ function toggleTrain(){
 }
 function trainOff(){
   if(!P.train)return;
-  const T=P.train;P.train=null;T.rider=false;T.auto=true;T.run=false;
-  (world.trains=world.trains||[]).push(T);   // 내려도 선로 위에 서 있고, 정거장 옆 제어장치를 켜면 혼자 출발해요
+  const T=P.train;P.train=null;T.rider=false;T.run=false;
+  const full=trainToBag(T);   // 내리면 기차는 바로 사라지고 기차 아이템으로 가방에 돌아와요
   P.y+=1;
-  toast('기차에서 내렸어요');
+  saveWorld(true);
+  toast(i18nTr(full?'기차에서 내렸어요. 가방이 가득 차서 일부는 바닥에 떨어졌어요':'기차에서 내렸어요. 기차는 아이템으로 돌아왔어요'));
 }
 const drawPlayer=g=>{
   if(P.dead||(P.sleeping&&onBed(P.x,P.y)))return;
