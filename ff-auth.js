@@ -564,8 +564,7 @@ async function openProfile(uid, o){ if(!sb) return; if(!uid&&!user) return openL
 /* 게임 사이트(허브가 아닌 페이지)에는 계정 버튼 옆에 '← 허브' 버튼을 붙여요. 빼고 싶으면 자리에 data-ff-nohub */
 var HUB=BASE, HUBSITE='https://frenchfries777.com/', onHub=/\/hub\//.test(location.pathname||'') || location.href.indexOf(HUB)===0 && !/\/(stickseum|crownenvoy|beaconfall|isleport|vowkeep|dummyparty|tumblecrown|educations|tools)\//i.test(location.pathname||''), SETURL='https://frenchfries777.com/settings/';
 /* '← 허브' 버튼: 무조건 허브가 아니라, 이 창을 열기 전에 있던 사이트(games·educations·tools·hub)의 첫 화면으로 가요. 모르면 이 페이지가 속한 사이트로 가요. */
-var SITES={hub:1, games:1, educations:1, tools:1};
-function siteOf(u){ try{ var x=new URL(u, location.href); if(x.origin!==location.origin) return ''; var m=x.pathname.split('/')[1]; return SITES[m]?m:''; }catch(e){ return ''; } }
+function siteOf(u){ try{ var x=new URL(u, location.href); if(x.origin!==location.origin) return ''; var m=x.pathname.split('/')[1], s=window.FF_NAV&&FF_NAV.get(m); return s&&s.main?s.id:''; }catch(e){ return ''; } }      /* 사이트 목록은 ff-lang.js 의 FF_NAV */
 function backSite(){ var own=siteOf(location.href)||'games', from=siteOf(document.referrer); return from||own; }
 function hubLink(s){ if(onHub||s.hasAttribute('data-ff-nohub')) return ''; var k=backSite(); return '<a class="ffa-hub" href="'+esc('https://frenchfries777.com/'+k+'/')+'" title="'+esc(T.hubT)+'" aria-label="'+esc(T.hubT)+'">\u2190<span class="t">'+esc(T.hub)+'</span></a>'; }
 /* 계정 버튼 옆 사진: 허브에서 고른 프로필 사진(ff_avatar), 없으면 기본 "내 계정" 아이콘 */
