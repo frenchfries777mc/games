@@ -1808,8 +1808,9 @@ on kill slime by player:
 <!-- AUTO:HISTORY -->
 ## 버전별 변천사
 
-출처: git 기록: 커밋 제목에 BeaconScript 가 들어간 것(번역·Fry 도구 커밋 제외)와 Beaconfall 패치노트에서 BeaconScript 를 말하는 항목. BeaconScript 는 자기 패치노트나 빌드 번호를 쓰지 않는다. 80건, 2026-11-04 ~ 2026-11-09. 새 것이 위에 있다. 원문 그대로 옮겼고, 기록이 없는 시기는 비어 있다.
+출처: git 기록: 커밋 제목에 BeaconScript 가 들어간 것(번역·Fry 도구 커밋 제외)와 Beaconfall 패치노트에서 BeaconScript 를 말하는 항목. BeaconScript 는 자기 패치노트나 빌드 번호를 쓰지 않는다. 81건, 2026-11-04 ~ 2026-12-02. 새 것이 위에 있다. 원문 그대로 옮겼고, 기록이 없는 시기는 비어 있다.
 
+- **2026-12-02** 공략집 매일 점검: 비콘폴 b249, 탐 크라운 b324, BeaconScript 월드 생성 규칙
 - **2026-11-09** BeaconScript: 새 명령 12가지
 - **2026-11-07** Revert: BeaconScript player x|y|z 읽기 (#1675)
 - **2026-11-07** BeaconScript: 클릭·우클릭 감지, cancel event

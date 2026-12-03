@@ -3307,7 +3307,7 @@ function skyReefTick(dt){
 }
 /* ===== 패치20: 멀티플레이 — 가판대 · 우체통 · 파티 던전 · 공유 탐험 ===== */
 const myTitle=()=>{const a=ACH.find(q=>q.id===settings.title&&settings.ach[q.id]);return a?'['+a.name.slice(0,8)+'] ':'';};
-const guestName=()=>'게스트'+String((Math.random()*1e6)|0).padStart(6,'0');   // 손님 이름: 게스트 + 무작위 숫자 6개
+const guestName=()=>{try{const v=localStorage.getItem('ff.guestname');if(v&&v.trim())return v.trim().slice(0,15);}catch(e){}return '게스트'+String((Math.random()*1e6)|0).padStart(6,'0');};   // 손님 이름: 게스트 + 무작위 숫자 6개
 const myName=()=>{
   if(settings.pname&&!settings.pacct&&/^탐험가\d{4}$/.test(String(settings.pname))){   // 예전 손님 이름은 새 형식으로 바꾸고, 내가 설치한 것의 주인 이름도 같이 따라가요
     settings.palias=[settings.pname].concat((settings.palias||[]).filter(x=>x!==settings.pname)).slice(0,6);delete settings.pname;

@@ -73,7 +73,7 @@ function talHost(){ var h=location.hostname; return h==='taloric.frenchfries777.
 function loginUrl(){ return talHost()?TAL_AUTH:LOGIN_URL; }
 function lpNext(){ try{ var n=new URLSearchParams(location.search).get('next'), u=new URL(n,location.href); if(/^https:$/.test(u.protocol)&&(/(^|\.)frenchfries777\.com$/.test(u.hostname)||u.hostname==='frenchfries777mc.github.io')&&!/^\/(hub\/)?log-in\//.test(u.pathname)) return u.href; }catch(e){} return 'https://frenchfries777.com/'; }
 /* 서브도메인(chat.frenchfries777.com)은 저장소가 따로라서, 로그인 페이지가 한 번만 쓰는 표를 받아 넘겨주고 서브도메인이 그 표로 자기 세션을 만들어요 */
-var SSO_HOSTS=['chat.frenchfries777.com','frenchfries777mc.github.io'].concat(['games','tools','educations','wiki','prototypes','lounge','community','setting','edu','proto','dd','comm','dumbduck','settings','taloric','trlc'].map(function(x){ return x+'.frenchfries777.com'; })), ssoSub=SSO_HOSTS.indexOf(location.hostname)>=0, lpSso=onLP&&/[?&]sso=1(&|$)/.test(location.search), lpGoing=false;
+var SSO_HOSTS=['chat.frenchfries777.com','frenchfries777mc.github.io'].concat(['games','tools','educations','wiki','prototypes','lounge','community','setting','edu','proto','dd','comm','dumbduck','settings','taloric','trlc','patatas'].map(function(x){ return x+'.frenchfries777.com'; })), ssoSub=SSO_HOSTS.indexOf(location.hostname)>=0, lpSso=onLP&&/[?&]sso=1(&|$)/.test(location.search), lpGoing=false;
 /* 기기 저장 맞추기: github.io 와 frenchfries777.com 은 브라우저 저장소가 따로라서, github.io 가 로그인 페이지를 다녀올 때 두 쪽의 저장값을 주고받아 같게 만들어요.
    마지막으로 맞춘 뒤 한쪽만 바뀐 값은 그쪽 것을, 둘 다 바뀐 값은 더 최근에 쓴 주소의 것을 써요. 로그인 정보(sb-...)와 400KB 를 넘는 부분은 빼요. */
 var GH='frenchfries777mc.github.io', SYNC_MAX=400000;
@@ -164,7 +164,7 @@ async function setUser(u){
   nickEmit();
   if(onLP){ if((user||lpSso)&&!lpBusy) setTimeout(lpGo,0); return; }   // 로그인 페이지: 이미 로그인돼 있거나 GitHub/Google에서 돌아왔으면 바로 원래 사이트로
   if(user&&!prof&&!isIdAcct(user)) setTimeout(openSetup,0);
-  setTimeout(noticeAck,300);
+  setTimeout(noticeAck,300); setTimeout(evCheck,1500);
   try{ if(user&&prof&&localStorage.getItem('ff.welcomePending')==='1'){ localStorage.removeItem('ff.welcomePending'); setTimeout(welcome,500); } }catch(e){}   // log-in 페이지에서 새로 가입하고 돌아왔을 때
 }
 /* 확인 창: 지정한 사용자가 접속하면 체크해야 닫히는 창을 띄우고, 닫으면 ff_notice_ack 에 기록해요 */
@@ -372,9 +372,7 @@ var WL={
      s3:'All set! 🎉',s3p:', welcome to Frenchfries777.',coin:'First check-in +10 Hub Coin',coin2:'Check in 7 days in a row for a +20 bonus!',start:'Start',
      g:['Browse the games','Learn while you play','Handy tools','Lounge, music, wiki'],fail:'Could not save.'}
 };
-function welcome(skipNick){
-  if(!user||!prof) return;
-  var W=WL[lang()]||WL.en, el=document.getElementById('ffaWelcome'); if(el) el.remove();
+function welcomeCss(){
   if(!document.getElementById('ffaWelcomeCss')){ var st=document.createElement('style'); st.id='ffaWelcomeCss'; st.textContent=
    '#ffaWelcome{position:fixed;inset:0;z-index:2147482600;background:rgba(5,6,10,.78);display:flex;align-items:center;justify-content:center;padding:14px;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;overflow-y:auto}'+
    '#ffaWelcome .w{position:relative;width:100%;max-width:760px;margin:auto;border-radius:30px;padding:40px 44px 34px;text-align:center;overflow:hidden;color:var(--ffw-tx,#ece6d8);border:1px solid var(--ffw-ln,#2e2b25);box-shadow:0 30px 80px var(--ffw-sh,rgba(0,0,0,.5));background:var(--ffw-bg,#171717)}'+
@@ -394,6 +392,11 @@ function welcome(skipNick){
    '#ffaWelcome .coin{margin:16px 0 4px;padding:14px;border-radius:16px;background:var(--ffw-in,#0e0e0e);border:1px solid rgba(217,180,95,.5);display:flex;align-items:center;justify-content:center;gap:12px}#ffaWelcome .coin img{width:52px;height:52px;border-radius:14px}#ffaWelcome .coin div{text-align:left}#ffaWelcome .coin b{display:block;font-size:17px}#ffaWelcome .coin span{font-size:12.5px;color:var(--ffw-dim,#a39c8c)}'+
    '#ffaWelcome .s{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}#ffaWelcome .s a{padding:12px 14px;border-radius:14px;background:var(--ffw-in,#0e0e0e);border:1px solid var(--ffw-ln,#2e2b25);text-align:left;text-decoration:none;color:var(--ffw-tx,#ece6d8)}#ffaWelcome .s i{font-style:normal;font-size:22px}#ffaWelcome .s b{display:block;margin:4px 0 1px;font-size:14.5px}#ffaWelcome .s span{font-size:12px;color:var(--ffw-dim,#a39c8c)}';
    document.head.appendChild(st); }
+}
+function welcome(skipNick){
+  if(!user||!prof) return;
+  var W=WL[lang()]||WL.en, el=document.getElementById('ffaWelcome'); if(el) el.remove();
+  welcomeCss();
   function cl(x,y,w,h){ return '<div class="cl" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><i style="left:'+(w*.16)+'px;top:'+(-h*.55)+'px;width:'+(h*1.25)+'px;height:'+(h*1.25)+'px"></i><i style="left:'+(w*.46)+'px;top:'+(-h*.8)+'px;width:'+(h*1.6)+'px;height:'+(h*1.6)+'px"></i></div>'; }
   el=document.createElement('div'); el.id='ffaWelcome'; el.setAttribute('data-notr','');
   el.innerHTML='<div class="w">'+cl(-30,60,150,44)+cl(330,20,150,40)+cl(-40,480,170,48)+cl(300,520,190,52)+'<button type="button" class="x" aria-label="×">×</button><div class="body"></div></div>';
@@ -429,6 +432,7 @@ async function signOut(){ pwClear(); if(ssoSub){ try{ localStorage.setItem('ffSs
 /* 창 공용 색: 다크/라이트 두 테마 (html[data-ff-theme]) */
 if(!document.getElementById('ffwVars')){ var wv=document.createElement('style'); wv.id='ffwVars'; wv.textContent=':root{--ffw-bg:var(--bg,#0e0e0e);--ffw-in:var(--bg,#0e0e0e);--ffw-tx:var(--text,#ece6d8);--ffw-dim:var(--dim,#a39c8c);--ffw-ln:color-mix(in srgb,var(--fry,#d9b45f) 50%,transparent);--ffw-hv:color-mix(in srgb,var(--fry,#d9b45f) 16%,transparent);--ffw-ov:color-mix(in srgb,var(--bg,#0e0e0e) 55%,transparent);--ffw-err:#ff9b7a;--ffw-ok:#7ddc8a;--ffw-gold:var(--fry,#d9b45f);--ffw-gold2:var(--fry2,#b8923a);--ffw-gt:var(--bg,#0e0e0e);--ffw-sh:rgba(0,0,0,.5)}html[data-ff-theme=light]{--ffw-err:#b3261e;--ffw-ok:#1b6e2e;--ffw-sh:rgba(0,0,0,.18)}'; (document.head||document.documentElement).appendChild(wv); }
 var CSS='.ffa-btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--fry,#d9b45f),var(--fry2,#b8923a));color:#1a1206;border:0;border-radius:9px;padding:7px 13px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap}'+
+ '.ffa-gn{margin-left:4px;width:30px;height:30px;padding:0;border-radius:8px;border:1px solid var(--ffw-ln,#2e2b25);background:var(--ffw-bg,#171717);color:var(--ffw-dim,#9a9a9a);font:15px/1 system-ui,sans-serif;cursor:pointer;vertical-align:middle}.ffa-gn:hover{color:var(--ffw-tx,#ece6d8)}'+
  '[data-ff-account] .ffa-btn{width:124px;justify-content:center;box-sizing:border-box;padding-left:0;padding-right:0}.ffa-btn:hover{filter:brightness(1.06)}.ffa-wrap{position:relative;display:inline-flex;align-items:center;flex-wrap:nowrap;margin-left:16px}[data-ff-account]{display:inline-flex;align-items:center;flex:none;flex-wrap:nowrap;white-space:nowrap;vertical-align:middle}'+
  '.ffa-hub{display:inline-flex!important;align-items:center;gap:5px;margin-left:16px;background:var(--ffw-bg,#171717);color:var(--ffw-tx,#ece6d8);border:1px solid var(--ffw-ln,#2e2b25);border-radius:9px;padding:6px 11px;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;vertical-align:middle}'+
  '.ffa-hub:hover{border-color:var(--fry,#d9b45f);color:var(--fry,#d9b45f)}.ffa-hub+.ffa-wrap{margin-left:8px}'+
@@ -530,8 +534,10 @@ function modal(){
     go.disabled=false; lpBusy=false;
     if(r.error){ m.textContent=r.error; return; }
     f.password.value='';
-    if(onLP){ if(mode==='up'){ try{ localStorage.setItem('ff.welcomePending','1'); }catch(e){} } lpGo(); return; }   // 가입이면 돌아간 사이트에서 닉네임·프로필 창이 떠요
-    close(); if(mode==='up') setTimeout(welcome,400);
+    var up=mode==='up', next=function(){
+      if(onLP){ if(up){ try{ localStorage.setItem('ff.welcomePending','1'); }catch(e){} } lpGo(); return; }   // 가입이면 돌아간 사이트에서 닉네임·프로필 창이 떠요
+      close(); if(up) setTimeout(welcome,400); };
+    if(up){ lpBusy=true; verifyStep(function(){ lpBusy=false; next(); }); } else next();      // 새로 가입하면 Gmail 인증을 한 번 해요
   };
   return el;
 }
@@ -539,6 +545,49 @@ function fill(){ var el=modal(); el.querySelector('h3').textContent=mode==='in'?
   el.querySelector('.sw span').textContent=mode==='in'?T.noAcc:T.hasAcc; el.querySelector('.sw a').textContent=mode==='in'?T.signup:T.login;
   el.querySelector('input[name=password]').setAttribute('autocomplete',mode==='in'?'current-password':'new-password'); el.querySelector('.m').textContent='';
   el.querySelector('form').classList.toggle('ffa-in',mode==='in'); }
+/* ---- 새 가입자 Gmail 인증 (supabase-gmail-verify-2026-12-02.sql): 가입 뒤 Gmail 주소로 6자리 코드를 받아 한 번 확인해요.
+   Gmail만, 1계정 1Gmail(점·+별칭도 같은 주소로 봐요). 이 SQL 을 실행하기 전이나 옛 계정은 아무것도 안 떠요. ---- */
+var EV_FROM=Date.UTC(2026,11,2);
+var EVT={
+ ko:{t:'Gmail 인증',p:'가입을 마치려면 Gmail 주소를 한 번 인증해 주세요. 계정 하나에 Gmail 하나만 쓸 수 있고, 점(.)이나 +별칭을 바꿔도 같은 Gmail로 봐요.',ph:'이름@gmail.com',send:'인증 코드 받기',resend:'코드 다시 받기',sent:'코드를 보냈어요. 메일함을 확인해 주세요. 10분 안에 입력해 주세요.',code:'6자리 코드',ok:'인증하기',done:'Gmail 인증이 끝났어요.',bad:'코드가 맞지 않아요.',gmail:'Gmail 주소(@gmail.com)만 쓸 수 있어요.',taken:'이미 다른 계정에서 쓰는 Gmail이에요.',wait:'잠시 후 다시 눌러 주세요.',limit:'너무 많이 보냈어요. 한 시간 뒤에 다시 해 주세요.',exp:'코드가 만료됐거나 틀린 횟수가 많아요. 코드를 다시 받아 주세요.',err:'보내지 못했어요. 잠시 후 다시 해 주세요.',back:'다시 받기'},
+ en:{t:'Verify your Gmail',p:'To finish signing up, verify a Gmail address once. One Gmail can be used for one account only, and dots or +aliases count as the same Gmail.',ph:'name@gmail.com',send:'Send code',resend:'Send a new code',sent:'Code sent. Check your inbox and enter it within 10 minutes.',code:'6-digit code',ok:'Verify',done:'Gmail verified.',bad:'That code is not right.',gmail:'Only Gmail addresses (@gmail.com) are accepted.',taken:'That Gmail is already used by another account.',wait:'Please wait a moment and try again.',limit:'Too many codes. Try again in an hour.',exp:'The code expired or had too many wrong tries. Get a new code.',err:'Could not send. Try again in a moment.',back:'Back'}};
+function EVL(){ return EVT[lang()]||EVT.en; }
+function verifyStep(done){ return (async function(){
+  var d=null; try{ var s0=await sb.rpc('ff_email_status'); d=s0&&s0.data; }catch(e){}
+  if(!d||!d.required){ if(done) done(); return; }
+  var V=EVL(), old=document.getElementById('ffaWelcome'), m0=document.getElementById('ffaModal'); if(old) old.remove(); if(m0) m0.style.display='none';
+  welcomeCss();      /* 가입 뒤에 나오는 환영 창과 같은 크기·모양이에요 */
+  var el=document.createElement('div'); el.id='ffaWelcome'; el.setAttribute('data-notr','');
+  el.innerHTML='<div class="w"><div class="body"></div></div>';
+  document.body.appendChild(el);
+  var body=el.querySelector('.body'), fin=function(){ el.remove(); if(done) done(); }, mail='';
+  var say=function(t,good){ var mm=body.querySelector('.mm'); if(!mm) return; mm.textContent=t; mm.style.color=good?'var(--ffw-ok,#7fd18b)':''; };
+  function a1(note){ body.innerHTML='<div class="st">GMAIL</div><h2>'+esc(V.t)+'</h2><p>'+esc(V.p)+'</p><label>Gmail</label><input name="gm" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="'+esc(V.ph)+'" value="'+esc(mail)+'"><div class="mm"></div><div class="row"><button type="button" class="go">'+esc(V.send)+'</button></div>';
+    var gm=body.querySelector('input'), go=body.querySelector('.go'); if(note) say(note);
+    go.onclick=async function(){ var v=String(gm.value||'').trim(); if(!v) return; mail=v; say(T.busy,true); go.disabled=true;
+      try{ var ss=(await sb.auth.getSession()).data.session; if(!ss) throw 0;
+        var r=await fetch(SB_URL+'/functions/v1/ff-signup-mail',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+ss.access_token,apikey:SB_KEY},body:JSON.stringify({email:v})});
+        var j=await r.json().catch(function(){ return {}; });
+        if(r.ok&&j.ok){ a2(); } else say(V[j.error]||V.err);
+      }catch(e){ say(V.err); }
+      go.disabled=false; };
+    gm.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); go.click(); } }; setTimeout(function(){ try{ gm.focus(); }catch(e){} },30); }
+  function a2(){ body.innerHTML='<div class="st">GMAIL</div><h2>'+esc(V.t)+'</h2><p>'+esc(V.sent)+'</p><label>'+esc(V.code)+'</label><input name="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"><div class="mm"></div><div class="row"><button type="button" class="bk">'+esc(V.back)+'</button><button type="button" class="go">'+esc(V.ok)+'</button></div>';
+    var cd=body.querySelector('input'), go=body.querySelector('.go'); body.querySelector('.bk').onclick=function(){ a1(); };
+    go.onclick=async function(){ var c=String(cd.value||'').trim(); if(!/^[0-9]{6}$/.test(c)){ say(V.bad); return; } say(T.busy,true); go.disabled=true;
+      try{ var r=await sb.rpc('ff_email_confirm',{c:c});
+        if(r.error){ var msg=String(r.error.message||''); say(/ff:taken/.test(msg)?V.taken:/ff:(expired|locked)/.test(msg)?V.exp:V.err); }
+        else if(r.data===true){ say(V.done,true); try{ localStorage.setItem('ffEmailOk:'+user.id,'1'); }catch(e2){} setTimeout(fin,900); return; }
+        else say(V.bad);
+      }catch(e3){ say(V.err); }
+      go.disabled=false; };
+    cd.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); go.click(); } }; setTimeout(function(){ try{ cd.focus(); }catch(e){} },30); }
+  a1();
+})(); }
+/* 가입한 지 얼마 안 된 계정이 아직 인증 전이면 세션마다 한 번 안내해요 */
+function evCheck(){ try{ if(!user||!sb||onLP) return; var t=Date.parse(user.created_at||''); if(!(t>=EV_FROM)) return; var k='ffEmailOk:'+user.id; if(localStorage.getItem(k)==='1') return; var id=user.id;
+  Promise.resolve(sb.rpc('ff_email_status')).then(function(r){ var d=r&&r.data; if(!d||!user||user.id!==id) return;
+    if(d.required){ if(!sessionStorage.getItem('ffEmailAsk')){ sessionStorage.setItem('ffEmailAsk','1'); verifyStep(); } } else localStorage.setItem(k,'1'); }).catch(function(){}); }catch(e){} }
 function openLogin(m){ if(ffPull) return; if(lpMine()){ location.href=loginUrl()+'?next='+encodeURIComponent(location.href)+(m==='up'?'&m=up':'')+ssoSt(); return; }
   mode=m==='up'?'up':'in'; fill(); var el=modal(); el.style.display='flex'; setTimeout(function(){ try{ el.querySelector('input').focus(); }catch(e){} },30); }
 function close(){ if(onLP){ lpGo(); return; } var el=document.getElementById('ffaModal'); if(el) el.style.display='none'; }
@@ -576,11 +625,34 @@ function loadAv(){ if(!sb||!user||avFor===user.id) return; var id=user.id; avFor
   Promise.resolve(sb.from('ff_avatar').select('pick').eq('user_id',id).limit(1)).then(function(r){ var p=r&&!r.error&&r.data&&r.data[0]&&r.data[0].pick||null; if(p&&/^stk_.+$/.test(p)){ Promise.resolve(sb.from('profiles').select('stats').eq('id',id).single()).then(function(q){ var st=q&&q.data&&q.data.stats||{}, c=p.slice(4); if(user&&user.id===id){ if(st.sk&&st.sk.indexOf(c)>=0){ avPick=p; paint(); } else loadAvGame(); } },function(){ loadAvGame(); }); } else if(p){ avPick=p; paint(); } else loadAvGame(); },function(){ loadAvGame(); }); }
 /* the profile card tells the account button the moment a photo is picked */
 window.addEventListener('ff-avatar',function(e){ if(!user) return; avPick=(e&&e.detail&&e.detail.pick)||null; avGame=null; paint(); if(!avPick) loadAvGame(); });
+/* 손님 이름: 로그인하지 않은 사람이 쓰는 이름이에요. 이 브라우저에 저장하고(ff.guestname), 로그인하면 계정 닉네임이 우선이에요 */
+var GNK='ff.guestname', gnMem='';
+function gnClean(v){ return String(v==null?'':v).replace(/[\u0000-\u001f\u007f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,15); }
+function gnGet(){ var v=''; try{ v=gnClean(localStorage.getItem(GNK)); }catch(e){} if(v) return v; if(gnMem) return gnMem;
+  v='게스트'+String(Math.floor(Math.random()*1000000)).padStart(6,'0'); gnMem=v; try{ localStorage.setItem(GNK,v); }catch(e){} return v; }
+function gnSet(v){ v=gnClean(v); if(!v) return false; gnMem=v; try{ localStorage.setItem(GNK,v); }catch(e){}
+  try{ window.dispatchEvent(new CustomEvent('ff-guestname',{detail:{name:v}})); }catch(e){} try{ paint(); }catch(e){} return true; }
+window.addEventListener('storage',function(e){ if(e.key===GNK){ gnMem=''; try{ paint(); }catch(x){} } });
+var GNT={ko:{t:'게스트 이름',p:'로그인하지 않고 할 때 쓰는 이름이에요. 이 브라우저에 저장돼요.',save:'저장',cancel:'닫기',tip:'게스트 이름 바꾸기',bad:'이름을 적어 주세요.'},
+  en:{t:'Guest name',p:'The name you use without logging in. It is saved in this browser.',save:'Save',cancel:'Close',tip:'Change guest name',bad:'Please enter a name.'}};
+function openGuestName(){ if(user) return; var old=document.getElementById('ffaGN'); if(old) old.remove(); var L=GNT[lang()]||GNT.en;
+  var el=document.createElement('div'); el.id='ffaGN'; el.setAttribute('data-notr','');
+  el.style.cssText='position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:20px;background:var(--ffw-ov,rgba(5,6,10,.72));backdrop-filter:blur(4px)';
+  el.innerHTML='<div style="width:100%;max-width:360px;box-sizing:border-box;background:var(--ffw-bg,#171717);color:var(--ffw-tx,#ece6d8);border:1px solid var(--ffw-ln,#2e2b25);border-radius:18px;padding:22px;font:15px/1.5 system-ui,sans-serif">'+
+    '<b style="font-size:18px">'+esc(L.t)+'</b><p style="margin:8px 0 12px;color:var(--ffw-dim,#9a9a9a);font-size:13px">'+esc(L.p)+'</p>'+
+    '<input maxlength="15" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:1px solid var(--ffw-ln,#2e2b25);background:var(--ffw-in,#0e0e0e);color:inherit;font:inherit">'+
+    '<div class="m" style="min-height:20px;margin:6px 0 0;font-size:13px;color:#ff8a80"></div>'+
+    '<div style="display:flex;gap:8px;margin-top:6px"><button type="button" class="c" style="flex:0 0 80px;padding:10px;border-radius:12px;border:1px solid var(--ffw-ln,#2e2b25);background:var(--ffw-in,#0e0e0e);color:inherit;font:700 14px inherit;cursor:pointer">'+esc(L.cancel)+'</button>'+
+    '<button type="button" class="g" style="flex:1;padding:10px;border-radius:12px;border:0;background:linear-gradient(90deg,#ffd54a,#b8923a);color:var(--ffw-gt,#1c1405);font:700 14px inherit;cursor:pointer">'+esc(L.save)+'</button></div></div>';
+  document.body.appendChild(el); var inp=el.querySelector('input'), m=el.querySelector('.m'); inp.value=gnGet();
+  var close=function(){ el.remove(); }, go=function(){ if(gnSet(inp.value)) close(); else m.textContent=L.bad; };
+  el.querySelector('.c').onclick=close; el.querySelector('.g').onclick=go; el.addEventListener('click',function(e){ if(e.target===el) close(); });
+  inp.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); go(); } else if(e.key==='Escape') close(); }; setTimeout(function(){ try{ inp.focus(); inp.select(); }catch(e){} },30); }
 function paint(){
   css(); loadAv(); var slots=document.querySelectorAll('[data-ff-account]');
   for(var i=0;i<slots.length;i++){
     var s=slots[i]; s.setAttribute('data-notr','');
-    if(!user){ s.innerHTML=hubLink(s)+'<span class="ffa-wrap"><button type="button" class="ffa-btn"><img class="ffa-ic" src="https://frenchfries777.com/games/hubicons/account.svg?v=20261103a" alt="" width="20" height="20" draggable="false"> '+esc(T.login)+'</button></span>'; s.querySelector('button').onclick=function(){ openLogin(); }; continue; }
+    if(!user){ s.innerHTML=hubLink(s)+'<span class="ffa-wrap"><button type="button" class="ffa-btn"><img class="ffa-ic" src="https://frenchfries777.com/games/hubicons/account.svg?v=20261103a" alt="" width="20" height="20" draggable="false"> '+esc(T.login)+'</button><button type="button" class="ffa-gn" aria-label="'+esc((GNT[lang()]||GNT.en).tip)+'" title="'+esc((GNT[lang()]||GNT.en).tip+': '+gnGet())+'">✎</button></span>'; s.querySelector('button').onclick=function(){ openLogin(); }; s.querySelector('.ffa-gn').onclick=function(e){ e.stopPropagation(); openGuestName(); }; continue; }
     s.innerHTML=hubLink(s)+'<span class="ffa-wrap"><button type="button" class="ffa-chip" aria-haspopup="true"><img class="ffa-ic ffa-av" src="'+esc(avSrc())+'" alt="" width="20" height="20" draggable="false"> <span>'+esc(fmt(T.hi,nick()))+'</span><i class="ffa-badge" style="display:none;font-style:normal"></i><i class="ffa-badge ffa-nb ffa-nbc" style="display:none;font-style:normal"></i> ▾</button>'+
       '<span class="ffa-menu" role="menu"><button type="button" data-a="friends">'+esc(F.friends)+'<span class="ffa-badge" style="display:none"></span></button><button type="button" data-a="card">'+esc(T.card)+'</button><button type="button" data-a="ach">'+esc(T.ach||ACHL[lang()]||'🏆 Achievements')+'</button><button type="button" data-a="acct">'+esc(AL().menu)+'</button><button type="button" data-a="notes" class="ffa-ph">🔔 '+esc(N.bell)+'<span class="ffa-badge ffa-nb" style="display:none"></span></button><button type="button" data-a="set" class="ffa-ph">'+esc('⚙️ '+S_.set)+'</button><button type="button" data-a="out">'+esc(T.logout)+'</button></span></span>';
     (function(s){ var menu=s.querySelector('.ffa-menu');
@@ -1223,7 +1295,7 @@ subs.push(function(){ pollCheck(); });
 setInterval(function(){ if(document.visibilityState!=='hidden') pollCheck(); }, 5*60*1000);
 document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='visible') pollCheck(); });
 
-window.FFAuth={ welcome:welcome, ready:ready, pollCheck:pollCheck, client:function(){ return sb; }, user:function(){ return user; }, profile:function(){ return prof; }, nickname:nick,
+window.FFAuth={ guestName:gnGet, setGuestName:gnSet, openGuestName:openGuestName, welcome:welcome, ready:ready, pollCheck:pollCheck, client:function(){ return sb; }, user:function(){ return user; }, profile:function(){ return prof; }, nickname:nick,
   canEditProfile:function(){ return editOk; }, hubUrl:HUBSITE,
   onChange:function(f){ if(typeof f==='function') subs.push(f); }, onNick:function(f){ if(typeof f!=='function') return; nickSubs.push(f); ready.then(function(){ if(user){ try{ f(nick(), user, prof); }catch(e){} } }); }, setNick:setNick, refreshNick:function(){ return nickRefresh(true); }, openLogin:openLogin, openProfile:openProfile, openFriends:openFriends, friends:function(){ return friends.slice(); }, signOut:signOut, refresh:paint, syncHub:syncHub,
   openDM:openDM, readChat:readChat, setRoom:setRoom, openReport:openReport, openAcct:openAcct, notePrefs:{get:npGet,set:npSet}, userKey:userKey, lang:lang, loadDevs:loadDevs, devRole:devRole, devBadge:devBadge, block:block, isBlocked:isBlocked, blocked:function(){ return Object.assign({},blocks); } };
