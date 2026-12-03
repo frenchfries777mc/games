@@ -1,6 +1,6 @@
 /* Hub buttons for the game sites: the same top buttons the Games front page has (Hub | Games | Educations | Tools switch, search,
    wiki / community / lounge / settings, coin + account box), fixed at the very top of the page (same place on every page); the page's own login box moves into it.
-   Add to a game site page:  <script src="https://frenchfries777.com/games/ff-hubbar.js?v=1" defer></script>
+   Add to a game site page:  <script src="https://frenchfries777.com/games/ff-hubbar.js?v=20261203b" defer></script>
    The page needs the usual <span data-ff-account></span> in its top bar (the box is built around it). Styles: ff-hubbar.css. */
 (function(){
   /* a picture that fails to load is fetched again as plain data (not as an <img> request), then from the github mirror */
