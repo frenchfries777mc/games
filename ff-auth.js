@@ -153,6 +153,7 @@ var ready=(async function(){
   if(!sb){ paint(); return null; }
   try{ var r=await sb.auth.getSession(), u0=r&&r.data&&r.data.session&&r.data.session.user; if(ssoSub) u0=await ssoIn(u0); await setUser(u0); }catch(e){ await setUser(null); }
   sb.auth.onAuthStateChange(function(ev, session){ var u=session&&session.user; if((u&&u.id)!==(user&&user.id)) setTimeout(function(){ setUser(u); },0); });   // never await Supabase calls inside this callback (it can lock up)
+  try{ var sp=document.createElement('script'); sp.src='https://frenchfries777.com/games/ff-stock-ping.js?v=20261203a'; sp.onload=function(){ try{ FFStockPing.start(sb); }catch(e){} }; document.head.appendChild(sp); }catch(e){}      /* 주식: 머문 시간 */
   return sb;
 })();
 

@@ -8,7 +8,7 @@ if(location.hostname==='frenchfries777mc.github.io'&&!window.__ffRedir){var s=do
 window.FF_NAV=(function(){
 var B='https://frenchfries777.com/';
 var S=[{id:'hub',name:'Hub',path:'/',main:1,ic:'hub'},{id:'games',name:'Games',path:'/games/',main:1,ic:'games'},{id:'educations',name:'Educations',path:'/educations/',alias:['edu'],main:1,place:1,ic:'edu'},{id:'tools',name:'Tools',path:'/tools/',main:1,place:1,ic:'tools'},
- {id:'wiki',name:'Wiki',path:'/wiki/',ic:'wiki'},{id:'community',name:'Community',path:'/community/',alias:['comm'],ic:'com'},{id:'lounge',name:'Lounge',path:'/lounge/',ic:'lounge'},{id:'prototypes',name:'Prototypes',path:'/prototypes/',alias:['proto'],ic:'proto'},{id:'settings',name:'Settings',path:'/settings/',alias:['setting'],ic:'set'}];
+ {id:'wiki',name:'Wiki',path:'/wiki/',ic:'wiki'},{id:'community',name:'Community',path:'/community/',alias:['comm'],ic:'com'},{id:'lounge',name:'Lounge',path:'/lounge/',ic:'lounge'},{id:'prototypes',name:'Prototypes',path:'/prototypes/',alias:['proto'],ic:'proto'},{id:'settings',name:'Settings',path:'/settings/',alias:['setting'],ic:'set'},{id:'earn',name:'Earn Hub Coin',path:'/earn/',ic:'coin'}];
 var N={base:B,sites:S,repos:['games','educations','tools','seumarena'] /* 사이트마다 따로 저장소를 쓰는 곳(github.io 에서 주소를 그대로 둠) */};
 N.get=function(id){ for(var i=0;i<S.length;i++) if(S[i].id===id||(S[i].alias||[]).indexOf(id)>-1) return S[i]; return null; };
 N.url=function(id){ var s=N.get(id); return s?B+s.path.slice(1):B; };
