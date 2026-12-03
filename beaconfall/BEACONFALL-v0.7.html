@@ -191,6 +191,7 @@ html,body{ height:100%; margin:0; background:#1d3f73; overflow:hidden; color:var
 .winfo span{ font-family:'Press Start 2P',monospace; font-size:8px; color:var(--muted); white-space:nowrap; }
 .wbtn{ display:flex; gap:12px; flex-wrap:wrap; }
 .wbtn .btn.sm{ font-size:14px; padding:8px 10px 7px; }
+.wbtn.wmore{ margin-top:10px; }
 .err{ color:#ff9a8a; }
 .addrbox{ padding:14px; margin:0 0 14px; background:var(--field); font-size:22px; letter-spacing:1px; text-align:center; overflow-wrap:anywhere;
   box-shadow:0 -3px 0 0 var(--gold),0 3px 0 0 var(--gold),-3px 0 0 0 var(--gold),3px 0 0 0 var(--gold); }
@@ -14916,12 +14917,12 @@ const randSeedNum=()=>String(1+Math.floor(Math.random()*999999999));
 const randAddr=()=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let s='isle-';for(let i=0;i<4;i++)s+=a[(Math.random()*a.length)|0];return s;};
 
 /* ---------- 월드 목록 / 싱글 ---------- */
-let delArm='';
+let delArm='',wMore='';
 function showSingle(){
   delArm='';
   const rows=settings.worlds.filter(w=>!w.dim).map(w=>`<li class="wrow${w.id===settings.current?' on':''}">
     <div class="winfo"><b>${esc(w.name)}</b><span>SEED ${esc(w.seed)}${wOptText(w)}</span></div>
-    <div class="wbtn"><button class="btn sm" data-open="${esc(w.id)}"${w.over?' disabled':''}>열기</button><button class="btn sm ghost" data-share="${esc(w.id)}">주소 만들기</button><button class="btn sm" data-baknow2="${esc(w.id)}">백업 만들기</button><button class="btn sm ghost" data-bak="${esc(w.id)}">백업</button><button class="btn sm ghost" data-sbtog="${esc(w.id)}">샌드박스 ${w.sandbox?'끄기':'켜기'}</button><button class="btn sm ghost" data-pvptog="${esc(w.id)}">PvP ${w.pvp?'끄기':'켜기'}</button><button class="btn sm ghost" data-del="${esc(w.id)}">삭제</button></div></li>`).join('');
+    <div class="wbtn"><button class="btn sm" data-open="${esc(w.id)}"${w.over?' disabled':''}>열기</button><button class="btn sm" data-baknow2="${esc(w.id)}">백업 만들기</button><button class="btn sm ghost" data-bak="${esc(w.id)}">백업</button><button class="btn sm ghost" data-wmore="${esc(w.id)}">더보기 ${wMore===w.id?'▴':'▾'}</button></div>${wMore===w.id?`<div class="wbtn wmore"><button class="btn sm ghost" data-share="${esc(w.id)}">주소 만들기</button><button class="btn sm ghost" data-sbtog="${esc(w.id)}">샌드박스 ${w.sandbox?'끄기':'켜기'}</button><button class="btn sm ghost" data-pvptog="${esc(w.id)}">PvP ${w.pvp?'끄기':'켜기'}</button><button class="btn sm ghost" data-del="${esc(w.id)}">삭제</button></div>`:''}</div></li>`).join('');
   openModal(`<h2>싱글 플레이<small>SINGLE PLAY</small></h2>
     <ul class="wlist">${rows}</ul>
     <h3>새 월드 만들기</h3>
@@ -15615,6 +15616,7 @@ document.addEventListener('click',async e=>{
     BPS.arm='';settings.bp=bpList().filter(x=>x.id!==d.bpdel);saveSettings();bpMenu();return;
   }
   if(d.pvptog){const w=settings.worlds.find(q=>q.id===d.pvptog);if(w){w.pvp=!w.pvp;saveSettings();if(world&&world.id===w.id&&!isGuest()){WOPT.pvp=!!w.pvp;if(net.role==='host')bcastAll({t:'pvp',on:WOPT.pvp?1:0});toast('PvP '+(WOPT.pvp?'켜짐':'꺼짐'));}}showSingle();return;}
+  if(d.wmore){wMore=wMore===d.wmore?'':d.wmore;showSingle();return;}
   if(d.sbtog){const w=settings.worlds.find(q=>q.id===d.sbtog);if(w){w.sandbox=!w.sandbox;if(w.sandbox)w.sbEver=true;saveSettings();}showSingle();return;}
   if(d.baknow2){const ok=bakmPush(d.baknow2);t.textContent=ok?'백업했어요 ✓':'저장이 아직 없어요';setTimeout(()=>{try{t.textContent='백업 만들기';}catch(e){}},2500);return;}
   if(d.bak){showBackups(d.bak);return;}
