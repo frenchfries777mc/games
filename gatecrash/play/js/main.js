@@ -52,7 +52,8 @@ let GUEST = false; const GNAME = '게스트' + String(Math.floor(Math.random() *
 function loggedIn() { try { return !!(window.FFAuth && FFAuth.user()); } catch (e) { return false; } }
 function myAid() { try { const u = window.FFAuth && FFAuth.user(); return u && u.id ? String(u.id) : ''; } catch (e) { return ''; } }
 function openProf(aid) { try { if (aid && window.FFAuth && FFAuth.openProfile) FFAuth.openProfile(aid, { game: 'gatecrash' }); } catch (e) { } }
-function myName() { try { const n = window.FFAuth && FFAuth.user() && FFAuth.nickname(); if (n) return String(n).slice(0, 15); } catch (e) { } return GNAME; }
+function sharedGuest() { try { if (window.FFAuth && FFAuth.guestName) return FFAuth.guestName(); const v = localStorage.getItem('ff.guestname'); if (v && v.trim()) return v.trim().slice(0, 15); } catch (e) { } return null; }   // 로그인 없이 쓰는 이름: 이 브라우저에 저장된 공용 게스트 이름
+function myName() { try { const n = window.FFAuth && FFAuth.user() && FFAuth.nickname(); if (n) return String(n).slice(0, 15); } catch (e) { } return sharedGuest() || GNAME; }
 function paintWho() {
   const w = $('who'); w.innerHTML = '';
   const s = document.createElement('span'); s.textContent = loggedIn() ? myName() : (GUEST ? '게스트 모드' : '로그인 안 함'); w.appendChild(s);

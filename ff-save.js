@@ -146,7 +146,7 @@ function init(opt){
       if(mg!==null){ lset(k,applyView(k,Lraw,mg)); S.changed=(S.changed||0)+1; pushes.push({k:k,v:view(k,lget(k)),h:fnv(view(k,lget(k)))}); continue; }
       var lt=S.lt[k];
       if(M&&lt) pickServer=(Date.parse(sv.t)||0)>=lt;
-      else pickServer=!(L.length>=sv.v.length*1.25);
+      else pickServer=M?!(L.length>=sv.v.length*1.25):true;   /* 이 브라우저가 이 계정과 처음 맞추는 거면(게스트로 하던 기록) 계정에 있던 것을 지키고, 이 브라우저 것은 백업 줄로 남겨요 */
       if(pickServer){ if(L.length>2&&L.length<=MAXV) baks.push({k:'bak~'+k,v:L,h:fnv(L)}); pulls.push({k:k,val:sv.v,t:sv.t}); }
       else { if(sv.v.length>2&&sv.v.length<=MAXV) baks.push({k:'bak~'+k,v:sv.v,h:fnv(sv.v)}); pushes.push({k:k,v:L,h:lh}); }
     }

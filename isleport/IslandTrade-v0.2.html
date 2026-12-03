@@ -1545,6 +1545,8 @@ function announce(e){const P=tx(PORTS[e.p].n);toast(e.kind==='boom'?T('{0}에 {1
 function evText(e){const s=Math.max(0,Math.round((e.until-NOW())/1000)),P=tx(PORTS[e.p].n);return (e.kind==='boom'?T('{0} · {1} 수요 +60%','{0} · {1} demand +60%',P,GN(GOODS[e.g].id)):e.kind==='fest'?T('{0} · 축제 +20%','{0} · Festival +20%',P):e.kind==='sick'?T('{0} · 병 소문 (산 짐 검역)','{0} · Sickness (purchases quarantined)',P):T('{0} · 폭풍 항해 +50%','{0} · Storm voyage +50%',P))+' ('+s+'s)';}
 /* ---- 저장, 계정 ---- */
 const SAVEB='islandtrade.save.v2';const SAVEK=()=>UID?SAVEB+'.u.'+UID:SAVEB;
+/* 손님으로 하던 저장은 처음 로그인(가입)한 계정으로 옮겨요. 계정 칸에 이미 저장이 있으면 건드리지 않고, 옮긴 뒤 손님 칸은 비워요(다른 계정에 또 옮겨지지 않게) */
+function adoptGuest(){try{const k=SAVEB+'.u.'+UID;if(localStorage.getItem(k)!==null)return;const g=localStorage.getItem(SAVEB);if(!g)return;localStorage.setItem(k,g);localStorage.removeItem(SAVEB);}catch(e){}}
 function save(){if(!S||LOCKLOST)return;S.savedAt=Date.now();const b=MP.on&&MP.bak;try{localStorage.setItem(SAVEK(),JSON.stringify({S,DEM:b?b.DEM:DEM,EV:b?b.EV:EV,PROJ:b?b.PROJ:PROJ,CO:b?b.CO:CO}));}catch(e){}}
 function loadSave(){try{const t=JSON.parse(localStorage.getItem(SAVEK()));if(t&&t.S&&t.S.v===2){migrate(t.S);if(t.DEM)t.DEM.forEach(r=>{while(r.length<GOODS.length)r.push(1);});return t;}}catch(e){}return null;}
 function migrate(s){ensureBank(s);if(!s.deco)s.deco=[];if(!s.crew){s.crew=[];s.cwAcc=0;s.cwOK=true;}if(!s.store)s.store={stock:{},mult:1.2,till:0,rep:0,acc:0,fx:0};if(!s.found){s.maps=0;s.found=[];}if(!s.unl){s.unl={legacy:1};s.landed={};}if(!s.op)s.op={};if(!s.er)s.er={act:[],cd:{},done:0};if(!s.castle)s.castle={t:0,bank:0,t0:0};if(!s.act)s.act={acc:0,streak:0,total:0};s.ships.forEach(q=>{if(q.st==='helm')q.st='dock';});if(!s.seeds)s.seeds={wheat:4};s.slots=s.slots||[];s.stats=s.stats||{};if(s.wk==null){s.wk=0;s.wkAcc=0;s.lastCrop='wheat';}if(s.slots.length<16)while(s.slots.length<16)s.slots.push(null);const ss=s.stats;ss.visits=ss.visits||0;ss.guests=ss.guests||0;ss.live=ss.live||0;if(s.own)return;const old=s.plots,pu=s.pu||8;s.plots=Array(48).fill(null);s.own=Array(48).fill(0);for(let i=0;i<24;i++){const j=FORDER[i];if(i<pu){s.own[j]=1;s.plots[j]=old[i]||null;}}s.pu=ownedN2(s);s.pens=s.pens.concat(Array(12).fill(null)).slice(0,12);s.peu=Math.max(4,s.peu||4);}
@@ -1556,7 +1558,7 @@ const tabStore={getItem:k=>{try{return sessionStorage.getItem(k);}catch(e){retur
 async function initAuth(){try{if(!window.supabase)return;if(sessionStorage.getItem('it.guest'))return;
   try{if(!sessionStorage.getItem(TABK)&&!sessionStorage.getItem('it.guest')){const t=localStorage.getItem(SHK);if(t)sessionStorage.setItem(TABK,t);}}catch(e){}
   sb=window.supabase.createClient('https://kebsbuvuutilitwlvxzv.supabase.co','sb_publishable_4Egu0zm3p6cxWGvP_-GlIw_mlCpO1Nf',{auth:{storage:tabStore,storageKey:TABK,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
-  const {data}=await sb.auth.getSession();const u=data&&data.session&&data.session.user;if(!u){if(!DEV)window.__loginPending=1;else if(!S&&(!MOD||MOD.type!=='login'))openModal('login',{noclose:1,entry:1});return;}if(S){save();if(MP.on)mpLeave();S=null;}UID=u.id;
+  const {data}=await sb.auth.getSession();const u=data&&data.session&&data.session.user;if(!u){if(!DEV)window.__loginPending=1;else if(!S&&(!MOD||MOD.type!=='login'))openModal('login',{noclose:1,entry:1});return;}if(S){save();if(MP.on)mpLeave();S=null;}UID=u.id;adoptGuest();
   const q=await sb.from('profiles').select('display_name,username').eq('id',UID).maybeSingle();UNAME=q.data&&(q.data.display_name||q.data.username)||null;
   applyStatic();showTitle();}catch(e){}}
 let STALE=false;
@@ -1566,7 +1568,7 @@ const rid=()=>Math.random().toString(36).slice(2,8);
 /* 사이트·다른 게임에서 닉네임을 바꾸면 돌아왔을 때 바로 반영해요 */
 async function refreshUname(){try{if(!sb||!UID)return;const q=await sb.from('profiles').select('display_name,username').eq('id',UID).maybeSingle();const n=q.data&&(q.data.display_name||q.data.username)||null;if(n&&n!==UNAME){UNAME=n;applyStatic();}}catch(e){}}
 window.addEventListener('focus',refreshUname);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshUname();});window.addEventListener('ff-nick',refreshUname);
-let GNAME=null;const guestName=()=>{if(GNAME)return GNAME;try{GNAME=sessionStorage.getItem('it.gname');}catch(e){}if(!GNAME||!/^게스트\d{6}$/.test(GNAME)){GNAME='게스트'+String(Math.floor(Math.random()*1000000)).padStart(6,'0');try{sessionStorage.setItem('it.gname',GNAME);}catch(e){}}return GNAME;};
+let GNAME=null;const guestName=()=>{try{const v=localStorage.getItem('ff.guestname');if(v&&v.trim())return v.trim().slice(0,15);}catch(e){}if(GNAME)return GNAME;try{GNAME=sessionStorage.getItem('it.gname');}catch(e){}if(!GNAME||!/^게스트\d{6}$/.test(GNAME)){GNAME='게스트'+String(Math.floor(Math.random()*1000000)).padStart(6,'0');try{sessionStorage.setItem('it.gname',GNAME);}catch(e){}}return GNAME;};
 const myName=()=>UNAME||guestName();
 
 /* ---- 직접 교역 (배를 몰고 상륙했을 때) ---- */
@@ -3420,7 +3422,7 @@ ACT.guestgo=()=>{try{sessionStorage.setItem('it.guest','1');}catch(e){}closeModa
 ACT.dologin=async()=>{const u=($('lgId')||{}).value||'',p=($('lgPw')||{}).value||'',m=$('lgMsg');if(!u||!p){if(m)m.textContent=T('아이디와 비밀번호를 적어 주세요','Enter your ID and password');return;}
   try{if(!sb){try{sessionStorage.removeItem('it.guest');}catch(e){}await initAuth();}if(!sb){if(m)m.textContent=T('로그인 서버에 연결하지 못했어요','Could not reach the login server');return;}
     let r=await sb.auth.signInWithPassword({email:emailFor(u),password:p});if(r.error&&/invalid/i.test((r.error.code||'')+' '+(r.error.message||'')))r=await sb.auth.signInWithPassword({email:emailFor(u,EMAIL_DOM2),password:p});if(r.error||!r.data||!r.data.user){if(m)m.textContent=T('아이디나 비밀번호가 맞지 않아요','Wrong ID or password');return;}
-    try{sessionStorage.removeItem('it.guest');}catch(e){}if(S){save();if(MP.on)mpLeave();S=null;}UID=r.data.user.id;const q=await sb.from('profiles').select('display_name,username').eq('id',UID).maybeSingle();UNAME=q.data&&(q.data.display_name||q.data.username)||u;
+    try{sessionStorage.removeItem('it.guest');}catch(e){}if(S){save();if(MP.on)mpLeave();S=null;}UID=r.data.user.id;adoptGuest();const q=await sb.from('profiles').select('display_name,username').eq('id',UID).maybeSingle();UNAME=q.data&&(q.data.display_name||q.data.username)||u;
     closeModal();toast(T('<b>{0}</b>님, 어서 와요','Welcome, <b>{0}</b>',esc(UNAME)));applyStatic();showTitle();markOnce();}catch(e){if(m)m.textContent=T('로그인하지 못했어요','Login failed');}};
 ACT.prof=pid=>{const a=MP.players[pid]&&MP.players[pid].aid;if(!a||!sb||!window.FFProfile)return;try{FFProfile.open(sb,a,{game:'isleport',gameName:'Isleport'});}catch(e){}};
 ACT.myprof=()=>{if(!sb||!UID||!window.FFProfile)return;closeModal();try{FFProfile.open(sb,UID,{game:'isleport',gameName:'Isleport'});}catch(e){}};
