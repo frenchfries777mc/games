@@ -86,7 +86,7 @@
     var st=document.createElement('style'); st.id='ffnCss'; st.textContent=TCSS; document.head.appendChild(st);
     var SUBH={}, SUBTO={}; FF_NAV.sites.forEach(function(s){ if(s.id==='hub') return; SUBH[s.id]=s.path; (s.alias||[]).forEach(function(a){ SUBH[a]=s.path; }); SUBTO[s.path]=s.id; });
     var hm=/^([a-z]+)\.frenchfries777\.com$/.exec(location.hostname||''), subWant=hm&&SUBH[hm[1]]||null;
-    var want=subWant||(function(){ var p=(location.pathname||'/').replace(/^\/hub(?=\/)/,''); var m=/^\/(games|educations|tools|prototypes|lounge|community|wiki|settings)(\/|$)/.exec(p); if(m) return '/'+m[1]+'/'; if(/^\/(music|gallery)(\/|$)/.test(p)) return '/lounge/'; if(/^\/(patchnotes)?\/?$/.test(p)) return '/'; return null; })();
+    var want=subWant||(function(){ var p=(location.pathname||'/').replace(/^\/hub(?=\/)/,''); var m=/^\/(games|educations|tools|prototypes|lounge|community|wiki|settings|earn)(\/|$)/.exec(p); if(m) return '/'+m[1]+'/'; if(/^\/(music|gallery)(\/|$)/.test(p)) return '/lounge/'; if(/^\/(patchnotes)?\/?$/.test(p)) return '/'; return null; })();
     var h=document.createElement('div'); h.id='ffnTop'; h.setAttribute('role','banner');      /* a div, not <header>: the new-style pages style every <header> of their own */
     var links=TOP.map(function(i){ var href=i[1]; if(subWant){ if(href==='/') href='https://frenchfries777.com/'; else if(SUBTO[href]) href='https://'+SUBTO[href]+'.frenchfries777.com/'; }
       return '<a href="'+href+'"'+(i[1]===want?' class="on"':'')+'>'+i[0]+'</a>'; }).join('');
