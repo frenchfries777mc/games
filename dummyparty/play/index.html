@@ -9477,8 +9477,11 @@ function dpAsk(msg, okLabel, onOk) {
   window.autoJoin = autoJoin;
   function autoJoin() {
     var c = (qs.get('join') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
+    var viaChat = qs.get('via') === 'chat';   // 챗의 '이 방으로 들어가기' 링크: 허브 초대 확인 없이 바로 들어가요
+    if (viaChat && c.length === 5 && !G.role && !$('codeIn').value) $('codeIn').value = c;   // 로그인 전이어도 방 코드는 미리 채워 둬요
     if (window.INTRO_ON || autoDone || c.length !== 5 || G.role || !$('nameIn').value.trim()) return;
     autoDone = true; $('codeIn').value = c;
+    if (viaChat) { $('joinBtn').click(); return; }
     // 초대가 취소됐거나 30분이 지났으면 들어가지 않아요 (확인할 수 없으면 그냥 들어가요)
     var sb = walClient(); if (!sb) { $('joinBtn').click(); return; }
     try { sb.rpc('ff_invite_live', { p_code: c }).then(function (r) { if (r && !r.error && r.data === false) homeMsg('취소됐거나 30분이 지나 만료된 초대예요.'); else $('joinBtn').click(); }, function () { $('joinBtn').click(); }); } catch (e) { $('joinBtn').click(); }
