@@ -59,6 +59,7 @@ function gid(){ var g=null; try{ g=localStorage.getItem('ff_gid'); }catch(e){} v
   return g; }
 function rpc(name,body,tok,keep){ return fetch(URL_+'/rest/v1/rpc/'+name,{method:'POST',keepalive:!!keep,headers:{'apikey':KEY,'Authorization':'Bearer '+(tok||KEY),'Content-Type':'application/json'},body:JSON.stringify(body||{})}).catch(function(){}); }
 var last=0, wasGuest=false, busy=false, noSite=false;
+function gameTab(){ try{ var v=(localStorage.getItem('ff_pg')||'').split('|'); return v[0]&&Date.now()-(+v[0])<100000; }catch(e){ return false; } }
 function isBot(){ try{ if(navigator.webdriver) return true; }catch(e){} return /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternalhit|embedly/i.test(navigator.userAgent||''); }
 /* 로그인한 사람의 손님 신호(같은 브라우저 번호)는 지워서 한 사람이 두 명으로 세어지지 않게 해요 (supabase-presence-v7.sql 전에는 조용히 건너뜀) */
 var guestCleared=false;
@@ -68,7 +69,9 @@ function ping(force){
   freshToken().then(function(t){
     last=Date.now();
     if(t){ wasGuest=false; clearGuest(t);
-      if(game) return rpc('ff_ping',{p_game:game},t);
+      if(game){ try{ localStorage.setItem('ff_pg',Date.now()+'|'+game); }catch(e){} return rpc('ff_ping',{p_game:game},t); }
+      /* 같은 브라우저의 다른 탭에서 게임을 하는 중이면, 사이트 탭의 신호가 그 게임 표시를 덮어쓰지 않게 사이트 신호는 건너뛰어요 (허브 신호만) */
+      if(site&&gameTab()) return rpc('ff_hub_ping',{},t);
       if(site&&!noSite) return rpc('ff_site_ping',{p_site:site},t).then(function(r){
         if(r&&r.status===404){ noSite=true; return rpc('ff_hub_ping',{},t); }                                /* supabase-presence-v5.sql 전이면 옛 방식(허브로 합산) */
         if(r&&!r.ok&&coarse(site)!==site) return rpc('ff_site_ping',{p_site:coarse(site)},t).then(function(r2){ if(r2&&r2.status===404){ noSite=true; return rpc('ff_hub_ping',{},t); } });   /* v7 전이면 프로그램 이름 대신 사이트로 */
