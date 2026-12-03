@@ -185,7 +185,7 @@ function needLogin() { if (!window.FFAuth) return false; if (loggedIn() || isGue
 function hubRoom(on) { try { if (loggedIn() && window.FFAuth && FFAuth.setRoom) FFAuth.setRoom(on && S.code ? { game: 'vowkeep', code: S.code, path: 'vowkeep/play/index.html' } : null); } catch (e) { } }
 let autoDone = false;
 function autoJoin() { const c = (qs.get('join') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); if (autoDone || c.length !== 6 || S.net) return; if (!loggedIn() && !isGuest()) return; autoDone = true;
-  if (isGuest()) { startGuest(c); return; }
+  if (isGuest() || qs.get('via') === 'chat') { startGuest(c); return; }   // 챗의 '이 방으로 들어가기' 링크(via=chat)는 허브 초대 확인 없이 바로 들어가요
   // 초대 링크로 들어왔을 때: 취소됐거나 30분이 지난 초대면 들어가지 않아요 (확인 기능이 아직 없으면 그냥 들어가요)
   const sb = window.FFAuth && FFAuth.client && FFAuth.client();
   if (!sb) { startGuest(c); return; }
