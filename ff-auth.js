@@ -61,7 +61,7 @@ var L={
 /* 계정 메뉴의 도전과제 버튼 (나중에 들어온 문구) */
 (function(){ var A={es:'🏆 Logros',fr:'🏆 Succès',de:'🏆 Erfolge',ja:'🏆 実績',zh:'🏆 成就',pt:'🏆 Conquistas',ru:'🏆 Достижения',tr:'🏆 Başarımlar',it:'🏆 Obiettivi',pl:'🏆 Osiągnięcia',ar:'🏆 الإنجازات',nw:'🏆 Plusdoings',gk:'🏆 업적들'}; for(var l in A) if(L[l]&&!L[l].ach) L[l].ach=A[l]; })();
 function lang(){ var c=[]; try{ var s=localStorage.getItem('arenaClashLang'); if(s) c.push(s); }catch(e){} try{ c=c.concat(navigator.languages||[navigator.language||'']); }catch(e){}
-  for(var i=0;i<c.length;i++){ var b=String(c[i]||'').toLowerCase().split('-')[0]; if(L[b]) return b; } return 'en'; }
+  for(var i=0;i<c.length;i++){ var b=String(c[i]||'').toLowerCase().split('-')[0]; if(b!=='zh'&&L[b]) return b; } return 'en'; }
 var T=L[lang()];
 /* 로그인은 frenchfries777.com/log-in/ 한 곳에서 해요. 사이트의 로그인 버튼은 그 페이지로 보냈다가, 끝나면 원래 있던 곳으로 돌려보내요 */
 var LOGIN_URL='https://frenchfries777.com/log-in/', onLP=/^\/log-in\/?/.test(location.pathname||'')&&/(^|\.)frenchfries777\.com$/.test(location.hostname), lpBusy=false;
@@ -1050,7 +1050,7 @@ var S_=SL[lang()]||SL.en;
 /* fictional (joke) languages sit in their own group in every language picker */
 var VIRT={nw:1,gk:1,au:1,sg:1,em:1};
 function lgBtns(v){ return LANGS.filter(function(x){ return !VIRT[x[0]]===!v; }).map(function(x){ return '<button type="button" data-lg="'+x[0]+'">'+esc(x[1])+'</button>'; }).join(''); }
-var LANGS=[['ko','한국어'],['en','English'],['es','Español'],['fr','Français'],['de','Deutsch'],['ja','日本語'],['zh','简体中文'],['pt','Português (Brasil)'],['ru','Русский'],['tr','Türkçe'],['it','Italiano'],['pl','Polski'],['ar','العربية'],['nw','Newspeak'],['gk','번역기 한국어'],['au','Aurebesh'],['sg','Standard Galactic'],['em','😀💬']];
+var LANGS=[['ko','한국어'],['en','English'],['es','Español'],['fr','Français'],['de','Deutsch'],['ja','日本語'],['pt','Português (Brasil)'],['ru','Русский'],['tr','Türkçe'],['it','Italiano'],['pl','Polski'],['ar','العربية'],['nw','Newspeak'],['gk','번역기 한국어'],['au','Aurebesh'],['sg','Standard Galactic'],['em','😀💬']];
 var SCSS='.ffa-set{background:var(--ffw-bg,#171717);color:var(--ffw-tx,#ece6d8);border:1px solid var(--ffw-ln,#2e2b25);border-radius:9px;padding:6px 9px;font-size:15px;cursor:pointer;margin-right:6px;line-height:1.2;vertical-align:middle}.ffa-set:hover{border-color:var(--fry,#d9b45f)}'+
  '.ffa-setp{position:absolute;right:0;top:calc(100% + 6px);width:min(280px,calc(100vw - 24px));background:var(--ffw-bg,#171717);border:1px solid var(--ffw-ln,#2e2b25);border-radius:12px;padding:10px 12px;z-index:2147482000;box-shadow:0 12px 30px rgba(0,0,0,.45);display:none;text-align:left;color:var(--ffw-tx,#ece6d8);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;white-space:normal}'+
  '.ffa-setp b{display:block;font-size:13px;color:var(--ffw-dim,#a39c8c);margin:6px 0 6px}.ffa-setp .g{display:flex;flex-wrap:wrap;gap:6px}.ffa-setp .g button{flex:1;background:var(--ffw-hv,#262420);color:var(--ffw-tx,#ece6d8);border:1px solid var(--ffw-ln,#2e2b25);border-radius:8px;padding:7px 8px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}'+
