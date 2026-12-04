@@ -6,7 +6,6 @@ window.I18N = {
 "fr",
 "de",
 "ja",
-"zh",
 "pt",
 "ru",
 "tr",
