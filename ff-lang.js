@@ -38,7 +38,7 @@ var KEYS=[
   {k:'beaconfallSiteLang'},                     // Beaconfall 사이트
   {k:'stranded.lobby.v1', json:'lang'}          // Beaconfall 게임 (설정 묶음 안의 lang)
 ];
-function ok(l){ return typeof l==='string' && /^[a-z]{2}$/.test(l); }
+function ok(l){ return typeof l==='string' && l!=='zh' && /^[a-z]{2}$/.test(l); }
 function read(e){ try{ var v=localStorage.getItem(e.k); if(v==null) return null; if(e.json){ var o=JSON.parse(v); return o&&ok(o[e.json])?o[e.json]:null; } return ok(v)?v:null; }catch(x){ return null; } }
 function write(e, l){ try{ if(e.json){ var o={}; try{ o=JSON.parse(localStorage.getItem(e.k)||'{}')||{}; }catch(x){ o={}; } if(typeof o!=='object'||Array.isArray(o)) o={}; if(o[e.json]===l) return; o[e.json]=l; localStorage.setItem(e.k, JSON.stringify(o)); }
   else if(localStorage.getItem(e.k)!==l) localStorage.setItem(e.k, l); }catch(x){} }
