@@ -1,6 +1,82 @@
 {
  "notes": [
   {
+   "date": "2026-12-04",
+   "build": "v0.2 build 106",
+   "title": "언어 목록에서 중국어 제거",
+   "items": [
+    "언어 목록에서 중국어를 뺐어요. 중국어로 저장돼 있던 사람은 브라우저 언어(없으면 영어)로 돌아가요"
+   ],
+   "tr": {
+    "en": {
+     "title": "Chinese removed from languages",
+     "items": [
+      "Chinese was removed from the language list. If you had Chinese saved, the game now uses your browser language (English if none matches)"
+     ]
+    },
+    "ja": {
+     "title": "Chinese removed from languages",
+     "items": [
+      "Chinese was removed from the language list. If you had Chinese saved, the game now uses your browser language (English if none matches)"
+     ]
+    },
+    "es": {
+     "title": "Chinese removed from languages",
+     "items": [
+      "Chinese was removed from the language list. If you had Chinese saved, the game now uses your browser language (English if none matches)"
+     ]
+    },
+    "fr": {
+     "title": "Chinese removed from languages",
+     "items": [
+      "Chinese was removed from the language list. If you had Chinese saved, the game now uses your browser language (English if none matches)"
+     ]
+    },
+    "de": {
+     "title": "Chinese removed from languages",
+     "items": [
+      "Chinese was removed from the language list. If you had Chinese saved, the game now uses your browser language (English if none matches)"
+     ]
+    },
+    "pt": {
+     "title": "Chinese removed from languages",
+     "items": [
+      "Chinese was removed from the language list. If you had Chinese saved, the game now uses your browser language (English if none matches)"
+     ]
+    },
+    "ru": {
+     "title": "Chinese removed from languages",
+     "items": [
+      "Chinese was removed from the language list. If you had Chinese saved, the game now uses your browser language (English if none matches)"
+     ]
+    },
+    "tr": {
+     "title": "Chinese removed from languages",
+     "items": [
+      "Chinese was removed from the language list. If you had Chinese saved, the game now uses your browser language (English if none matches)"
+     ]
+    },
+    "it": {
+     "title": "Chinese removed from languages",
+     "items": [
+      "Chinese was removed from the language list. If you had Chinese saved, the game now uses your browser language (English if none matches)"
+     ]
+    },
+    "pl": {
+     "title": "Chinese removed from languages",
+     "items": [
+      "Chinese was removed from the language list. If you had Chinese saved, the game now uses your browser language (English if none matches)"
+     ]
+    },
+    "ar": {
+     "title": "Chinese removed from languages",
+     "items": [
+      "Chinese was removed from the language list. If you had Chinese saved, the game now uses your browser language (English if none matches)"
+     ]
+    }
+   }
+  },
+  {
    "date": "2026-11-28",
    "build": "v0.2 build 105",
    "title": "멈춤·멀티 값 오류 방지",
