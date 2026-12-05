@@ -117,7 +117,7 @@ footer{padding:40px 0 30px;color:var(--gold);font-size:12px;text-shadow:2px 2px 
  <h2 style="margin:0 40px 6px 0" id="uth">모드 · 리소스팩 올리기</h2>
  <label>폴더 (mode.bs가 있으면 모드, 없으면 리소스팩)</label>
  <input type="file" id="uf" webkitdirectory directory multiple>
- <div class="hint">폴더 안에 .bs 파일을 여러 개 넣을 수 있어요. 그림은 PNG로 넣고 파일 이름이 아이템 이름이에요 (예: iron.png).</div>
+ <div class="hint">폴더 안에 .bs 파일을 여러 개 넣을 수 있어요. 그림은 PNG로 넣고 파일 이름이 아이템 이름이에요 (예: iron.png). 3D 뷰 전용 블록 그림은 blocks3d 폴더에 넣어요: 이름.png(모든 면), 이름_top.png(윗면), 이름_side.png(옆면).</div>
  <label>로고 (PNG 그림, 고르지 않으면 폴더의 logo.png)</label><input type="file" id="ulg" accept="image/png"><div class="hint" id="ulgm"></div>
  <div id="ufields"><label>이름 (최대 40자)</label><input id="un" maxlength="40">
  <label>설명 (최대 120자)</label><input id="ud" maxlength="120">
@@ -778,7 +778,7 @@ if(nv===''||nv==='-')nv=0;fc.push([rel?1:0,+nv]);}
 }
 var TEX={},FD=null;
 function readPng(f,sz){sz=sz||12;return new Promise(function(res,rej){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var c=document.createElement('canvas');c.width=c.height=sz;var x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,0,0,sz,sz);URL.revokeObjectURL(u);res(c.toDataURL('image/png'));};im.onerror=function(){rej();};im.src=u;});}
-var PKC=['items','blocks','trees','rocks','mobs','animals','people','ui','sounds'];
+var PKC=['items','blocks','blocks3d','trees','rocks','mobs','animals','people','ui','sounds'];
 function readAud(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){var u=String(r.result),m=/\.ogg$/i.test(f.name)?'audio/ogg':/\.wav$/i.test(f.name)?'audio/wav':'audio/mpeg';var i=u.indexOf('base64,');if(i<0){rej();return;}res('data:'+m+';'+u.slice(i));};r.onerror=function(){rej();};r.readAsDataURL(f);});}
 function readPngN(f,mx){return new Promise(function(res,rej){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var w=im.naturalWidth,h=im.naturalHeight;URL.revokeObjectURL(u);if(!w||!h||w>mx||h>mx){rej();return;}var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,0,0);res(c.toDataURL('image/png'));};im.onerror=function(){rej();};im.src=u;});}
 function readTxt(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result));};r.onerror=function(){rej();};r.readAsText(f);});}
