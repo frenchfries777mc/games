@@ -139,6 +139,8 @@ var KOPT=[['all','전체'],['mod','모드'],['pack','리소스팩'],['on','적�
 function $(i){return document.getElementById(i);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function getOn(){try{var o=JSON.parse(localStorage.getItem(KEY)||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}}
+function getOff(){try{var o=JSON.parse(localStorage.getItem('bf.mods.off')||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}}
+function markOff(id){try{var f=getOff();f[id]=Date.now();localStorage.setItem('bf.mods.off',JSON.stringify(f));}catch(e){}}   // 해제 기록: 서버 저장과 합쳐져도 되살아나지 않게
 function setOn(o){try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
 function sb(){return window.FFAuth&&FFAuth.client&&FFAuth.client();}
 async function load(){
@@ -240,7 +242,7 @@ function menuAct(a,id){
       this.disabled=true;
       c.from('beaconfall_mods').delete().eq('id',m.id).then(function(r){
         if(r.error){mmsg('내리지 못했어요.',1);$('mgo').disabled=false;return;}
-        LIST=LIST.filter(function(x){return x.id!==m.id;});var o=getOn();delete o[m.id];setOn(o);$('mdl').classList.remove('on');draw();
+        LIST=LIST.filter(function(x){return x.id!==m.id;});var o=getOn();delete o[m.id];setOn(o);markOff(m.id);$('mdl').classList.remove('on');draw();
       });
     };
   }else if(a==='ver'){
@@ -298,8 +300,8 @@ document.addEventListener('click',function(e){
   if(t.dataset.ds){SORT=t.dataset.ds;closeDD();draw();return;}
   if(t.id==='ddkb'||t.id==='ddsb'){var dd=t.parentNode,was=dd.classList.contains('open');closeDD();if(!was)dd.classList.add('open');return;}
   if(t.dataset.c!==undefined&&t.parentNode.id==='cats'){CAT=t.dataset.c;draw();return;}
-  if(t.dataset.on){var m=find(t.dataset.on);if(!m)return;var doOn=function(){var o=getOn();o[m.id]={kind:m.kind,name:m.name,descr:m.descr||'',cat:m.cat||'',author_name:m.author_name||'',data:m.data};setOn(o);countApply(m.id);draw();};if(m.lite){needData(m).then(function(ok){if(ok)doOn();});return;}doOn();return;}
-  if(t.dataset.off){var o2=getOn();delete o2[t.dataset.off];setOn(o2);draw();return;}
+  if(t.dataset.on){var m=find(t.dataset.on);if(!m)return;var doOn=function(){var o=getOn();o[m.id]={kind:m.kind,name:m.name,descr:m.descr||'',cat:m.cat||'',author_name:m.author_name||'',data:m.data,at:Date.now()};setOn(o);countApply(m.id);draw();};if(m.lite){needData(m).then(function(ok){if(ok)doOn();});return;}doOn();return;}
+  if(t.dataset.off){var o2=getOn();delete o2[t.dataset.off];setOn(o2);markOff(t.dataset.off);draw();return;}
   if(t.dataset.mn){var dd=t.parentNode,was=dd.classList.contains('open');closeDD();if(!was)dd.classList.add('open');return;}
   if(t.dataset.ma){closeDD();menuAct(t.dataset.ma,t.dataset.id);return;}
 });
