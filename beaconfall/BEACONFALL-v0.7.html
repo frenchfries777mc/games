@@ -1779,6 +1779,7 @@ function tlShadowSpr(){
   const g2=g.createRadialGradient(16,8,2,16,8,15);return TL_SHD=c;
 }
 /* ---- 구조물(벽·집·상자·가구…): 진짜 상자로 세워요. 앞면은 원래 그림, 옆면은 어둡게, 윗면은 그림 윗부분 색 ---- */
+const TL_TREE_K=1.35;
 const TL_SKIP_ID=new Set(['tree','fence','flag','banner','bomb','trap','mirror','frame','sapling','crop','torch','lamp','vlantern','pot','chair','hammock','arch','tele']);
 const TL_RUIN_OK=new Set(['cave','house','barn','chapel','inn','mill','stall','well','laundry','wall','crate','barrel','hay','pillar','tent','lighthouse']);
 const TL_FULL=new Set(['bwall','rstone','sbrick','bwin','door','vglass','tgate']);
@@ -2548,14 +2549,14 @@ function tlSprites(){
     if(it.k===-1){   // 나무
       const id=it.o,t=Tr.t[id],x=it.x,y=it.y,s=treeSpr(t,0);
       sg.setTransform(1,0,0,1,0,0);
-      const e=tlTreeImg(s,m),w=s.w*m,h=s.h*m;
+      const mt=m*TL_TREE_K,e=tlTreeImg(s,mt),w=s.w*mt,h=s.h*mt;   // 3D에서는 나무를 1.35배 크게 그려요
       if(Y-h>Hd||Y<-30||X+w<-10||X-w>Wd+10)continue;
       const fa=TP.f<0.34?Math.max(0,(TP.f-0.12)/0.22):1;
       if(fa<1)sg.globalAlpha=fa;
       sg.imageSmoothingEnabled=true;
-      {const sh=tlShadowSpr(),sw=Math.max(3,s.w*0.55*m),shh=Math.max(1.5,sw*0.5*T.ca+1);sg.drawImage(sh,X-sw/2,Y-shh*0.55,sw,shh);}
+      {const sh=tlShadowSpr(),sw=Math.max(3,s.w*0.55*mt),shh=Math.max(1.5,sw*0.5*T.ca+1);sg.drawImage(sh,X-sw/2,Y-shh*0.55,sw,shh);}
       const ox=(t!==4&&P.chopping&&P.chopK===id)?((((time*16)|0)&1)?1:-1)*m:0;
-      sg.drawImage(e.c,X-w/2+ox,Y-(s.h-1)*m,w,h);
+      sg.drawImage(e.c,X-w/2+ox,Y-(s.h-1)*mt,w,h);
       sg.imageSmoothingEnabled=false;
       if(fa<1)sg.globalAlpha=1;drawn++;continue;
     }
