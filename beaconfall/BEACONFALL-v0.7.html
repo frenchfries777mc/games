@@ -905,10 +905,29 @@ function ensureBoulders(cx,cy){
       if(th<0.97&&treeNear(bx,by))continue;
       const rr=hr(x,y,4),o=ORE[b];
       let bt0=rr<o[0]?3:rr<o[0]+o[1]?4:rr<o[0]+o[1]+o[2]?2:(o[3]&&rr<o[0]+o[1]+o[2]+o[3])?5:(rr<o[0]+o[1]+o[2]+(o[3]||0)+o[2]*1.3)?11:(hr(x,y,5)<0.35?1:0);   // 석탄: 철보다 1.3배쯤 흔해요
+      if(WOG&&bt0>=2)bt0=(hr(x,y,5)<0.35?1:0);   // 격자 월드: 광물은 아래 격자 시도에서만
       if(bt0<2&&b===9&&hr(x,y,17)<0.3)bt0=10;   // Deep Void: 공허석
       if(bt0<2&&MODORE.bio[b])for(const mid of MODORE.bio[b])if(hr(x,y,7+mid)<MODORE.t[mid].p){bt0=mid;break;}   // define ore
       list.push([by,bx,bt0]);
       break;
+    }
+  }
+  if(WOG&&!skipNat){
+    for(let gy=Math.floor(Y0/GRID);gy<(Y0+CHK)/GRID;gy++)for(let gx=Math.floor(X0/GRID);gx<(X0+CHK)/GRID;gx++){
+      const bx=gx*GRID+8,by=gy*GRID+8;
+      if(bx<8||by<8||bx>=W-8||by>=H-8)continue;
+      ptShape(bx,by);
+      const hv=sV,bb=sB;
+      if(hv<=0.75||(bb&128)||rvPt(bx,by)>0)continue;
+      const b=bb&127;
+      if(b===0&&hv<=1.1)continue;
+      if(Math.hypot(bx-camp.x,by-camp.y)<40)continue;
+      if(hv<0.97&&treeNear(bx,by))continue;
+      const o=ORE[b],f=o[0]+o[1]+o[2]+(o[3]||0)+o[2]*1.3;
+      if(hr(bx*7+gx,by*3+gy,41)>=0.9*BROCK[b]*(256/49)*1.25*f)continue;
+      const rr=hr(bx*5+gy,by*11+gx,42)*f;
+      const bt=rr<o[0]?3:rr<o[0]+o[1]?4:rr<o[0]+o[1]+o[2]?2:(o[3]&&rr<o[0]+o[1]+o[2]+o[3])?5:11;
+      list.push([by,bx,bt]);
     }
   }
   if(TER.tf&&(TER.tf.nr||TER.tf.no))for(let k=list.length-1;k>=0;k--){const e=list[k];if(tfInLoad(e[1],e[0]))continue;if(TER.tf.nr||(TER.tf.no&&e[2]>=2))list.splice(k,1);}
@@ -2752,7 +2771,9 @@ function setWorldSize(w,h){   // 월드 크기에 따라 달라지는 값을 한
   const n=GW*GH;if(n<=1100000){SK_F=2000000;SK_R=4000000;SK_C=10000000;}else{SK_F=n;SK_R=2*n;SK_C=4*n;}   // 층마다 칸 번호가 겹치지 않게
   seaC=seaG=seaP=seaS=null;seaRoutes.clear();
 }
+let WOG=false;   // 새 월드: 광물은 블록 격자(16칸)마다 생성 시도
 async function loadWorld(seed,name,id,sz){
+  if(!isGuest())WOG=!!((settings.worlds.find(q=>q.id===id)||{}).og);
   try{await bfStoreReady;}catch(e){}   // IndexedDB의 월드 저장을 다 읽은 뒤에 열어요
   {const q=settings.worlds.find(x=>x.id===id),z=sz||(q&&q.sz)||0;const d=z===2?WS_TEST:z?WS_NEW:WS_OLD;if(d[0]!==W||d[1]!==H)setWorldSize(d[0],d[1]);}
   if(world)saveWorld(true);
@@ -16532,7 +16553,7 @@ async function guestHandle(d){
     {let ml=[];try{if(typeof d.mods==='string'&&d.mods)ml=JSON.parse(d.mods);}catch(e){ml=[];}if(!Array.isArray(ml))ml=[];ml=ml.slice(0,50).filter(m=>m&&m.data&&typeof m.data==='object');
       if(ml.length){const ok=await modAsk(ml);closeModal();if(!ok){netLeave('모드를 허용하지 않아서 방에서 나왔어요.');return;}}
       modApply(ml);}
-    if(/^\d{1,10}$/.test(String(d.seed))){net.wname=String(d.name||'').slice(0,16);WOPT.keep=!!d.keep;WOPT.pvp=!!d.pvp;WOPT.tilt=false;document.body.classList.remove('tilt3d');WOPT.hard=false;WOPT.dmg=WOPT.hp=1;netRefresh();PTF=cleanTF(d.tf);try{await loadWorld(String(d.seed),net.wname,null,d.sz?1:0);}finally{PTF=null;}}
+    if(/^\d{1,10}$/.test(String(d.seed))){net.wname=String(d.name||'').slice(0,16);WOPT.keep=!!d.keep;WOPT.pvp=!!d.pvp;WOG=!!d.og;WOPT.tilt=false;document.body.classList.remove('tilt3d');WOPT.hard=false;WOPT.dmg=WOPT.hp=1;netRefresh();PTF=cleanTF(d.tf);try{await loadWorld(String(d.seed),net.wname,null,d.sz?1:0);}finally{PTF=null;}}
   }else if(!world){return;}
   else if(d.t==='state'){
     applyState(d);closeModal();
@@ -16688,7 +16709,7 @@ async function hostRoom(addr,wid){
       c.on('open',()=>{
         if(!world||world.id!==w.id){try{c.close();}catch(e){}return;}
         net.conns.push(c);
-        try{let ms='';try{const l=MOD.on.map(m=>({id:m.id,kind:m.kind,name:m.name,author_name:m.author_name,data:m.data}));ms=JSON.stringify(l);if(ms.length>200000)ms='';if(ms==='[]')ms='';}catch(e){}c.send({t:'world',tf:(w.tf||null),name:w.name,seed:w.seed,sz:w.sz?1:0,keep:WOPT.keep?1:0,pvp:WOPT.pvp?1:0,ver:GAME_VER,mods:ms});}catch(e){}
+        try{let ms='';try{const l=MOD.on.map(m=>({id:m.id,kind:m.kind,name:m.name,author_name:m.author_name,data:m.data}));ms=JSON.stringify(l);if(ms.length>200000)ms='';if(ms==='[]')ms='';}catch(e){}c.send({t:'world',tf:(w.tf||null),name:w.name,seed:w.seed,sz:w.sz?1:0,keep:WOPT.keep?1:0,pvp:WOPT.pvp?1:0,og:WOG?1:0,ver:GAME_VER,mods:ms});}catch(e){}
         sendSnapshot(c);
         bcast();
       });
@@ -16782,7 +16803,7 @@ document.addEventListener('click',async e=>{
   if('newworld' in d){
     const seed=($('#nseed').value.replace(/\D/g,'')||randSeedNum()).replace(/^0+(?=\d)/,'');
     const name=($('#nname').value.trim()||`${seed}번 섬`).slice(0,16);
-    const w={id:'w'+Date.now().toString(36),name,seed,sz:1,created:Date.now(),sandbox:$('#nsand').getAttribute('aria-pressed')==='true'};if(w.sandbox)w.sbEver=true;
+    const w={id:'w'+Date.now().toString(36),name,seed,sz:1,og:true,created:Date.now(),sandbox:$('#nsand').getAttribute('aria-pressed')==='true'};if(w.sandbox)w.sbEver=true;
     {const df=document.querySelector('#ndiff [aria-pressed="true"]');if(df&&df.dataset.diff!=='normal')w.diff=df.dataset.diff;if($('#nkeep').getAttribute('aria-pressed')==='true')w.keep=true;if($('#nhard').getAttribute('aria-pressed')==='true')w.hard=true;if($('#npvp').getAttribute('aria-pressed')==='true')w.pvp=true;if($('#ntilt').getAttribute('aria-pressed')==='true')w.tilt=true;}
     settings.worlds.push(w);settings.current=w.id;saveSettings();closeModal();
     if(net.role)netLeave('');
