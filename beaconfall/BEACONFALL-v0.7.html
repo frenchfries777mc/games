@@ -1720,7 +1720,7 @@ function tlUpdate(dt){
   const touch=document.body.classList.contains('touch');
   if(!touch&&mouse.on&&$('#modal').hidden){
     const nx=(mouse.x-T.sW/2)/(T.sW/2),ny=(mouse.y-T.sH/2)/(T.sH/2);
-    const sn=Math.max(0.2,Math.min(2,+settings.tlSens||1));T.yawT-=Math.max(-1,Math.min(1,dz(nx)*sn))*2.4*dt;
+    const sn=Math.max(0.2,Math.min(2,+settings.tlSens||1));{const ax=Math.abs(nx),ev=ax>0.7?(ax-0.7)/0.3:0;T.yawT-=Math.sign(nx)*Math.min(1,ev*sn)*1.1*dt;}   /* 화면 가장자리 30%에서만, 느리게 */
     const q=Math.max(-1,Math.min(1,dz(ny)*sn));T.AT=q<0?62-q*(TL_AMAX-62):62-q*(62-TL_AMIN);
   }else if(touch){
     if(T.hold>0&&!T.cp)T.hold-=dt;else if(!T.cp){T.AT=62+(T.AT-62)*Math.exp(-dt*1.2);}
@@ -16142,7 +16142,7 @@ function showSingle(){
   delArm='';
   const rows=settings.worlds.filter(w=>!w.dim).map(w=>`<li class="wrow${w.id===settings.current?' on':''}">
     <div class="winfo"><b>${esc(w.name)}</b><span>SEED ${esc(w.seed)}${wOptText(w)}</span></div>
-    <div class="wbtn"><button class="btn sm" data-open="${esc(w.id)}"${w.over?' disabled':''}>열기</button><button class="btn sm" data-baknow2="${esc(w.id)}">백업 만들기</button><button class="btn sm ghost" data-bak="${esc(w.id)}">백업</button><button class="btn sm ghost" data-wmore="${esc(w.id)}">더보기 ${wMore===w.id?'▴':'▾'}</button></div>${wMore===w.id?`<div class="wbtn wmore"><button class="btn sm ghost" data-share="${esc(w.id)}">주소 만들기</button><button class="btn sm ghost" data-sbtog="${esc(w.id)}">샌드박스 ${w.sandbox?'끄기':'켜기'}</button><button class="btn sm ghost" data-pvptog="${esc(w.id)}">PvP ${w.pvp?'끄기':'켜기'}</button><button class="btn sm ghost" data-tilttog="${esc(w.id)}">3D 뷰 ${w.tilt?'끄기':'켜기'}</button><button class="btn sm ghost" data-del="${esc(w.id)}">삭제</button></div>`:''}</div></li>`).join('');
+    <div class="wbtn"><button class="btn sm" data-open="${esc(w.id)}"${w.over?' disabled':''}>열기</button><button class="btn sm" data-baknow2="${esc(w.id)}">백업 만들기</button><button class="btn sm ghost" data-bak="${esc(w.id)}">백업</button><button class="btn sm ghost" data-wmore="${esc(w.id)}">더보기 ${wMore===w.id?'▴':'▾'}</button></div>${wMore===w.id?`<div class="wbtn wmore"><button class="btn sm ghost" data-share="${esc(w.id)}">주소 만들기</button><button class="btn sm ghost" data-sbtog="${esc(w.id)}">샌드박스 ${w.sandbox?'끄기':'켜기'}</button><button class="btn sm ghost" data-pvptog="${esc(w.id)}">PvP ${w.pvp?'끄기':'켜기'}</button><button class="btn sm ghost" data-tilttog="${esc(w.id)}">3D 뷰 ${w.tilt?'끄기':'켜기'}</button><button class="btn sm ghost" data-del="${esc(w.id)}">삭제</button></div>`:''}</li>`).join('');
   openModal(`<h2>싱글 플레이<small>SINGLE PLAY</small></h2>
     <ul class="wlist">${rows}</ul>
     <h3>새 월드 만들기</h3>
