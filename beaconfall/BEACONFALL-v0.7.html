@@ -1532,9 +1532,10 @@ function tlInit(){
   TL.ng=TL.night.getContext('2d');
   TL.ndk=document.createElement('canvas');TL.ndk.width=TL.night.width;TL.ndk.height=TL.night.height;TL.ndkc=TL.ndk.getContext('2d');
   TL.ngp=new Proxy(TL.ng,{get(t,k){if(k==='drawImage')return (im,...a)=>{if(im===TL.ndk){t.save();t.setTransform(1,0,0,1,0,0);t.drawImage(im,0,0,t.canvas.width,t.canvas.height);t.restore();}else t.drawImage(im,...a);};const v=t[k];return typeof v==='function'?v.bind(t):v;},set(t,k,v){t[k]=v;return true;}});
+  TL.nf=mk('div','tlnf','tlc');TL.nf.style.width=TL_WW+'px';TL.nf.style.height=TL_WH+'px';
   TL.fog=mk('div','tlfog');
   TL.tmp=document.createElement('canvas');TL.tmp.width=TL.tmp.height=CHK;TL.tc=TL.tmp.getContext('2d');
-  TL.els=[TL.sky,...(TL.glOk?[TL.glc]:TL.gl),TL.dyn,TL.spr,TL.night,TL.fog];
+  TL.els=[TL.sky,...(TL.glOk?[TL.glc]:TL.gl),TL.dyn,TL.spr,TL.nf,TL.night,TL.fog];
   /* 터치: 오른쪽 화면 끌기 = 바라보는 방향·시점 */
   cv.addEventListener('pointerdown',e=>{if(!TL.on||e.pointerType==='mouse'||TL.cp||e.clientX<innerWidth*0.5)return;TL.cp={id:e.pointerId,x:e.clientX,y:e.clientY,d:0};});
   addEventListener('pointermove',e=>{const c=TL.cp;if(!c||e.pointerId!==c.id)return;
@@ -1542,11 +1543,11 @@ function tlInit(){
     const sn=Math.max(0.2,Math.min(2,+settings.tlSens||1));TL.AT=Math.max(TL_AMIN,Math.min(TL_AMAX,TL.AT-dy*0.3*sn));TL.yawT=TL.yawT-dx*0.008*sn;c.x=e.clientX;c.y=e.clientY;TL.hold=2;});
   const up=e=>{if(TL.cp&&e.pointerId===TL.cp.id){TL.cp=null;TL.hold=2;}};
   addEventListener('pointerup',up);addEventListener('pointercancel',up);
-  /* PC: 마우스 오른쪽 버튼을 누른 채 좌우로 끌 때만 좌우 시점이 돌아요 (놓으면 그 각도 그대로) */
+  /* PC: 마우스를 누른 채 좌우로 끌면(5px 넘게) 좌우 시점이 돌아요 (놓으면 그 각도 그대로) */
   {let rd=null;
-   cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==2||!TL.on)return;rd={x:e.clientX};});
-   addEventListener('pointermove',e=>{if(!rd||e.pointerType!=='mouse')return;const sn=Math.max(0.2,Math.min(2,+settings.tlSens||1));TL.yawT-=(e.clientX-rd.x)*0.006*sn;rd.x=e.clientX;});
-   addEventListener('pointerup',e=>{if(e.button===2)rd=null;});
+   cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||(e.button!==0&&e.button!==2)||!TL.on)return;rd={x:e.clientX,x0:e.clientX,on:false};});
+   addEventListener('pointermove',e=>{if(!rd||e.pointerType!=='mouse')return;if(!rd.on){if(Math.abs(e.clientX-rd.x0)<5)return;rd.on=true;rd.x=e.clientX;return;}const sn=Math.max(0.2,Math.min(2,+settings.tlSens||1));TL.yawT-=(e.clientX-rd.x)*0.006*sn;rd.x=e.clientX;});
+   addEventListener('pointerup',e=>{if(e.button===0||e.button===2)rd=null;});
    addEventListener('contextmenu',e=>{if(TL.on&&mode==='play')e.preventDefault();});}
   addEventListener('keydown',e=>{
     if((e.code==='ArrowLeft'||e.code==='ArrowRight')&&TL.on&&mode==='play'&&!e.ctrlKey&&!e.metaKey){
@@ -1568,7 +1569,7 @@ function tlInit(){
 function tlShow(on){
   if(!TL.ready)return;
   for(const e of TL.els)e.style.display=on?'block':'none';
-  if(on){TL.night.style.display='none';}
+  if(on){TL.night.style.display='none';TL.nf.style.display='none';}
   TL.on=on;if(on){TL.gDirty=1;TL.lDirty=1;TL.ax=-1e9;}
 }
 function tlWant(){
@@ -1718,6 +1719,7 @@ function tlApplyCss(){
   const zp=T.pel*T.K;
   T.dyn.style.transformOrigin=ox+'px '+oy+'px';T.dyn.style.transform=base+(zp>0.1?` translateZ(${zp}px)`:'');
   T.night.style.transformOrigin=ox+'px '+oy+'px';T.night.style.transform=base;
+  T.nf.style.transformOrigin=ox+'px '+oy+'px';T.nf.style.transform=base;
 }
 /* ---- 카메라·방향 갱신 ---- */
 function tlUpdate(dt){
@@ -2586,7 +2588,10 @@ function tlNight(dkn){
   const o={dk,dkc,VW,VH};dk=T.ndk;dkc=T.ndkc;VW=TL_WW;VH=TL_WH;
   try{drawNight(T.ngp,dkn,T.wx0,T.wy0);}finally{dk=o.dk;dkc=o.dkc;VW=o.VW;VH=o.VH;}
   T.night.style.display='block';
+  {const a=(bufOn('night')?dkn*0.4:dkn).toFixed(3);if(T.nfa!==a){T.nfa=a;T.nf.style.boxShadow='0 0 0 9000px rgba(10,18,52,'+a+')';}T.nf.style.display='block';}
 }
+/* 3D 보기에서 플레이어 주변 불빛: 평소엔 작게, 횃불을 들면 넓게 */
+function tlPlR(){const it=inv&&inv[P.sel];return it&&(it.id==='torch'||it.id==='lamp')?40:8;}
 function tlOff(){if(TL.on)tlShow(false);}
 /* ---- 한 프레임 ---- */
 function drawTilt(){
@@ -2615,7 +2620,7 @@ function drawTilt(){
   const g=vctx,ix=Math.floor(cam.x),iy=Math.floor(cam.y);
   const dkn=darknessAt(hourNow());
   if(Math.abs(dkn-T.ldn)>0.01){T.ldn=dkn;const f=`brightness(${(1-dkn*0.72).toFixed(3)})`;T.sky.style.filter=f;T.fog.style.filter=f;}
-  if(dkn>0.02)tlNight(dkn);else T.night.style.display='none';
+  if(dkn>0.02)tlNight(dkn);else{T.night.style.display='none';T.nf.style.display='none';}
   g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,VW,VH);cv.style.transform='none';
   if(!T.dun){const wt=world.weather?world.weather.t:'clear';if(wt!=='clear')drawWeather(g,wt);
   drawAmbient(g,ix,iy,dkn);drawSkyFx(g,dkn);drawIsleNight(g,dkn);}
@@ -15545,7 +15550,7 @@ function drawNight(g,a,ix,iy){
     for(const off of [0,Math.PI]){const a=time*0.8+b.gx*0.7+off;d.beginPath();d.moveTo(bx,by);d.arc(bx,by,230,a-0.13,a+0.13);d.closePath();d.fill();}
   }
   {const dk=DUN?dunFloorAt(P.x,P.y):0;
-    light(P.x,P.y-4,dk?(dk===6?62:46):24);
+    light(P.x,P.y-4,dk?(dk===6?62:46):(TL.on?tlPlR():24));
     if(dk){const G=dunGen(dk),r=dunFloorRect(dk);for(const [tx,ty] of G.torches){const x=r.x+tx*16+8,y=r.y+ty*16+8;if(Math.abs(x-P.x)<420&&Math.abs(y-P.y)<320)light(x,y+4,34);}}}
   for(const r of remotes.values())light(r.x,r.y-4,20);
   for(const f of FIRE.values())light(f.gx*GRID+8,f.gy*GRID+8,30);
