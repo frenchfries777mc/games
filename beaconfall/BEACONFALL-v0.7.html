@@ -685,6 +685,7 @@ function shape(x,y,hb,fb,L){
     else if(b===2&&v>SEA)v+=0.02*Math.sin((x+y*0.6)*0.035+hb*5);
     else if(b===7&&v>SEA&&v<0.85&&m>0.55)v-=0.16*clamp01((m-0.55)*6);
     else if(b===3&&bd<0.6){v+=0.2*(1-bd/0.6);if(bd<0.17+0.05*(hb-0.5)*2){v=0.99;bv|=128;}}
+    if(WOG&&(b===1||b===2||b===4||b===7||b===8)&&v>SEA+0.12)v+=MTN_H*clamp01((m-MTN_T)*3);   // 새 월드: 다른 섬에도 산
   }
   const tf=TER.tf;
   if(tf&&tf.r){   // 모드: fill 구역 (땅/해변/바다), load 는 원래 지형으로
@@ -897,7 +898,7 @@ function ensureBoulders(cx,cy){
     const hv=sV,bb=sB;
     if(hv<=0.75||(bb&128)||rvPt(bx,by)>0)continue;
     const b=bb&127;
-    if(b===0&&hv<=1.1)continue;   // 시작섬: 눈에 보이는 산이 아닌 곳에는 바위·광물이 없어요
+    if((b===0||(WOG&&b===1))&&hv<=1.1)continue;   // 시작섬: 눈에 보이는 산이 아닌 곳에는 바위·광물이 없어요
     if(Math.hypot(bx-camp.x,by-camp.y)<40)continue;
     for(const [th,pr] of BTH){
       if(hv<=th)continue;
@@ -920,7 +921,7 @@ function ensureBoulders(cx,cy){
       const hv=sV,bb=sB;
       if(hv<=0.75||(bb&128)||rvPt(bx,by)>0)continue;
       const b=bb&127;
-      if(b===0&&hv<=1.1)continue;
+      if((b===0||b===1)&&hv<=1.1)continue;
       if(Math.hypot(bx-camp.x,by-camp.y)<40)continue;
       if(hv<0.97&&treeNear(bx,by))continue;
       const o=ORE[b],f=o[0]+o[1]+o[2]+(o[3]||0)+o[2]*1.3;
@@ -2771,6 +2772,7 @@ function setWorldSize(w,h){   // 월드 크기에 따라 달라지는 값을 한
   const n=GW*GH;if(n<=1100000){SK_F=2000000;SK_R=4000000;SK_C=10000000;}else{SK_F=n;SK_R=2*n;SK_C=4*n;}   // 층마다 칸 번호가 겹치지 않게
   seaC=seaG=seaP=seaS=null;seaRoutes.clear();
 }
+const MTN_H=0.36,MTN_T=0.66;
 let WOG=false;   // 새 월드: 광물은 블록 격자(16칸)마다 생성 시도
 async function loadWorld(seed,name,id,sz){
   if(!isGuest())WOG=!!((settings.worlds.find(q=>q.id===id)||{}).og);
