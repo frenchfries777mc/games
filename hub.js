@@ -523,6 +523,7 @@ async function feed(){
 var rkGame='stickseum';
 async function ranking(){
   var box=$('#rankList'); if(!box||!sb) return; var g=rkGame;
+  if(g==='seumarena') return rankingSa(box);
   if(g==='stickseum'||g==='isleport'||g==='beaconfall') return rankingBy(g,box);
   var r=await sb.from('ff_rank').select('user_id,points,wins,games').eq('game',g).order('points',{ascending:false}).order('wins',{ascending:false}).limit(20);
   if(g!==rkGame) return;
@@ -561,6 +562,27 @@ async function rankingStk(box){
   var lh='<table class="rkt"><tr><th></th><th>닉네임</th><th>점수</th></tr>'+(lrows.length?lrows.map(function(x,i){ return '<tr class="'+(i<3?'t'+(i+1):'')+mine(x)+'"><td>'+medal(i)+'</td><td>'+who(x.user_id)+'</td><td class="pt" data-notr>'+n(x.rating)+'</td></tr>'; }).join(''):'<tr><td colspan="3" class="cm-e">이번 시즌 랭크전 기록이 아직 없어요.</td></tr>')+'</table><div class="rk-n">'+esc(F('{0} 시즌 · 매달 새로 시작해요',season))+'</div>';
   var rh='<table class="rkt"><tr><th></th><th>닉네임 · 캐릭터</th><th>마스터리 점수</th></tr>'+(mrows.length?mrows.map(function(x,i){ var c=rkChars[x.w]; return '<tr class="'+(i<3?'t'+(i+1):'')+mine(x)+'"><td>'+medal(i)+'</td><td>'+who(x.user_id)+' <span data-notr>'+esc(c?c[1]+' '+c[0]:x.w)+'</span></td><td class="pt" data-notr>'+n(x.pts)+'</td></tr>'; }).join(''):'<tr><td colspan="3" class="cm-e">아직 마스터리 기록이 없어요.</td></tr>')+'</table>';
   box.innerHTML='<style>.rk-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.rk-two h4{margin:0 0 6px;font-size:14px}.rk-two .rkt td:nth-child(2){max-width:none;white-space:normal}@media(max-width:760px){.rk-two{grid-template-columns:1fr}}</style><div class="rk-two"><div><h4>랭크 레이팅</h4>'+lh+'</div><div><h4>캐릭터 마스터리</h4>'+rh+'</div></div>';
+}
+
+/* SeumArena 랭킹도 둘로 나눠요: 왼쪽 = 이번 시즌 랭크 점수(seumarena_rank, 시즌 키 '1.0', 한 칸 100점), 오른쪽 = 캐릭터 마스터리 점수(seumarena_mastery_top 함수, supabase-seumarena-mastery-board.sql; 한 칸 800점). 캐릭터 이름은 seumarena/site/heroes.js */
+var rkSaNames=null;
+function saTier(pts,step,groups,last){ var i=Math.floor(Math.max(0,pts)/step), k=0, g; for(g=0;g<groups.length;g++){ if(i<k+groups[g][1]) return groups[g][0]+(groups[g][1]>1?' '+['I','II','III','IV','V'][i-k]:''); k+=groups[g][1]; } return last; }
+var SA_RK=[['브론즈',3],['실버',3],['골드',3],['플래티넘',3],['다이아',3],['마스터',5],['그랜드마스터',5]], SA_MS=[['브론즈',3],['실버',3],['골드',3],['플래티넘',3],['다이아',3],['아메시스트',3],['마스터',5],['그랜드마스터',5]];
+async function rankingSa(box){
+  var n=function(v){ try{ return window.FFFmt?FFFmt.num(v):Number(v).toLocaleString(); }catch(e){ return v; } };
+  var res=await Promise.all([
+    sb.from('seumarena_rank').select('user_id,rp,wins,games').eq('season','1.0').gt('games',0).order('rp',{ascending:false}).order('wins',{ascending:false}).limit(20),
+    sb.rpc('seumarena_mastery_top',{p_limit:20}),
+    rkSaNames?Promise.resolve(rkSaNames):fetch('https://frenchfries777.com/seumarena/site/heroes.js').then(function(r){ return r.text(); }).then(function(t){ var o={}, re=/"id":\s*"([a-z0-9_]+)",\s*"name":\s*"([^"]+)"/g, m; while((m=re.exec(t))) o[m[1]]=m[2]; return o; }).catch(function(){ return {}; })]);
+  if(rkGame!=='seumarena') return;
+  var L=res[0], M=res[1]; rkSaNames=res[2]||{};
+  var lrows=(L&&!L.error&&L.data)||[], mrows=(M&&!M.error&&Array.isArray(M.data)&&M.data)||[];
+  await loadNames(lrows.map(function(x){ return x.user_id; }).concat(mrows.map(function(x){ return x.u; })));
+  if(rkGame!=='seumarena') return;
+  var medal=function(i){ return i<3?['🥇','🥈','🥉'][i]:i+1; }, mine=function(u){ return me&&u===me.id?' me':''; };
+  var lh='<table class="rkt"><tr><th></th><th>닉네임</th><th>랭크 점수</th></tr>'+(L&&L.error?'<tr><td colspan="3" class="cm-e">랭크 순위는 서버 준비 중이에요.</td></tr>':lrows.length?lrows.map(function(x,i){ return '<tr class="'+(i<3?'t'+(i+1):'')+mine(x.user_id)+'"><td>'+medal(i)+'</td><td>'+who(x.user_id)+' <span data-notr>'+esc(saTier(x.rp,100,SA_RK,'챔피언'))+'</span></td><td class="pt" data-notr>'+n(x.rp)+'</td></tr>'; }).join(''):'<tr><td colspan="3" class="cm-e">이번 시즌 랭크전 기록이 아직 없어요.</td></tr>')+'</table>';
+  var rh='<table class="rkt"><tr><th></th><th>닉네임 · 캐릭터</th><th>마스터리 점수</th></tr>'+(M&&M.error?'<tr><td colspan="3" class="cm-e">마스터리 순위는 서버 준비 중이에요.</td></tr>':mrows.length?mrows.map(function(x,i){ return '<tr class="'+(i<3?'t'+(i+1):'')+mine(x.u)+'"><td>'+medal(i)+'</td><td>'+who(x.u)+' <span data-notr>'+esc((rkSaNames[x.h]||x.h)+' · '+saTier(x.mp,800,SA_MS,'챔피언'))+'</span></td><td class="pt" data-notr>'+n(x.mp)+'</td></tr>'; }).join(''):'<tr><td colspan="3" class="cm-e">아직 마스터리 기록이 없어요.</td></tr>')+'</table>';
+  box.innerHTML='<style>.rk-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.rk-two h4{margin:0 0 6px;font-size:14px}.rk-two .rkt td:nth-child(2){max-width:none;white-space:normal}@media(max-width:760px){.rk-two{grid-template-columns:1fr}}</style><div class="rk-two"><div><h4>랭크 점수</h4>'+lh+'</div><div><h4>캐릭터 마스터리</h4>'+rh+'</div></div>';
 }
 
 /* Beaconfall 랭킹도 둘로 나눠요: 왼쪽 = 최장 생존 일수(ff_survival), 오른쪽 = 신호기 엔딩까지 걸린 시간(ff_beacon_time, supabase-beaconfall-time-2026-11-03.sql) — 시간은 적을수록 위 */
