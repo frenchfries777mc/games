@@ -617,7 +617,7 @@ const BGM=(()=>{
 let W=21504, H=13312;const SEA=0.5;   // 옛 월드는 21504×13312, 새 월드는 25565×25565 (월드마다 setWorldSize 로 바꿔요)
 const WS_OLD=[21504,13312],WS_NEW=[25565,25565],WS_TEST=[6144,6144];   /* WS_TEST: Fry Code 「바로 적용」 전용 작은 월드 */   // 구역(256×256)별로 불러오는 아주 큰 월드
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-var MODBLK={},MODPKO=[],MODPPL={},MODUI={},MODPKQ=[],MODSND={},MODMUSP={};   // 리소스팩 그림
+var MODB3={},MODBLK={},MODPKO=[],MODPPL={},MODUI={},MODPKQ=[],MODSND={},MODMUSP={};   // 리소스팩 그림
 function hashStr(s){let h=2166136261;s=String(s);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 function hash2(x,y){let n=(Math.imul(x,374761393)+Math.imul(y,668265263))|0;n=Math.imul(n^(n>>>13),1274126177);return((n^(n>>>16))>>>0)/4294967296;}
 const rgb=(hex)=>{const n=parseInt(hex.slice(1),16);return((0xFF000000)|((n&255)<<16)|(n&0xFF00)|(n>>16))>>>0;};
@@ -2132,10 +2132,16 @@ function tlModel(sg,b,lift,dpr){
   {const a=[0,0],c2=[0,0],d2=[0,0],e2=[0,0];P(X0+mnx-1,Y0+mny-1,0,a);P(X0+mxx+1,Y0+mny-1,0,c2);P(X0+mxx+1,Y0+mxy+1,0,d2);P(X0+mnx-1,Y0+mxy+1,0,e2);
    sg.fillStyle='rgba(6,14,10,0.24)';sg.beginPath();sg.moveTo(a[0],a[1]);sg.lineTo(c2[0],c2[1]);sg.lineTo(d2[0],d2[1]);sg.lineTo(e2[0],e2[1]);sg.closePath();sg.fill();}
   const a0=[0,0],a1=[0,0],a2=[0,0],a3=[0,0];
+  const pk3=MODB3[b.id]||(MODBLK[b.id]?{all:MODBLK[b.id]}:null);
   const face=(cc,k,pat,du,dv,top)=>{
     const rgb=tlHex(cc),col=`rgb(${Math.min(255,Math.round(rgb[0]*k))},${Math.min(255,Math.round(rgb[1]*k))},${Math.min(255,Math.round(rgb[2]*k))})`;
     sg.fillStyle=sg.strokeStyle=col;sg.beginPath();sg.moveTo(a0[0],a0[1]);sg.lineTo(a1[0],a1[1]);sg.lineTo(a2[0],a2[1]);sg.lineTo(a3[0],a3[1]);sg.closePath();sg.fill();sg.stroke();
     if(du<1||dv<1)return;
+    {const im=pk3&&(top?(pk3.top||pk3.all):(pk3.side||pk3.all));   // 리소스팩·모드의 3D 블록 그림 (blocks3d, 없으면 2D blocks 그림)
+     if(im&&im.naturalWidth){const iw=im.naturalWidth,ih=im.naturalHeight,sw=Math.max(1,Math.round(Math.min(1,du/16)*iw)),sh=Math.max(1,Math.round(Math.min(1,dv/16)*ih));
+       sg.setTransform((a1[0]-a0[0])/sw,(a1[1]-a0[1])/sw,(a3[0]-a0[0])/sh,(a3[1]-a0[1])/sh,a0[0],a0[1]);sg.drawImage(im,0,0,sw,sh,0,0,sw,sh);sg.setTransform(1,0,0,1,0,0);
+       sg.fillStyle=k<1?`rgba(0,0,0,${(1-k).toFixed(2)})`:`rgba(255,255,255,${((k-1)*0.8).toFixed(2)})`;
+       sg.beginPath();sg.moveTo(a0[0],a0[1]);sg.lineTo(a1[0],a1[1]);sg.lineTo(a2[0],a2[1]);sg.lineTo(a3[0],a3[1]);sg.closePath();sg.fill();return;}}
     const tx=tlFaceTex(cc,pat,du,dv,k,top),w=tx.width,h=tx.height;
     sg.setTransform((a1[0]-a0[0])/w,(a1[1]-a0[1])/w,(a3[0]-a0[0])/h,(a3[1]-a0[1])/h,a0[0],a0[1]);
     sg.drawImage(tx,0,0);sg.setTransform(1,0,0,1,0,0);
@@ -12252,7 +12258,7 @@ function modOre(q){   // define ore "이름": 기존 광물(iron gold copper zin
 }
 const MODUISEL={slot:'.slot',hotbar:'#inv',equip_bar:'#equip',clock:'#clock',button_back:'#backbtn',button_stat:'#statbtn',craft_window:'#craft',recipe_list:'#recipes',bag_row:'#bagrow'};
 function modPackReset(){MODMUSP={};for(const k in MODSND)delete MODSND[k];try{BGM.setPack({});}catch(e){}
-  for(let i=MODPKO.length-1;i>=0;i--){try{MODPKO[i]();}catch(e){}}MODPKO.length=0;for(const k in MODBLK)delete MODBLK[k];for(const k in MODPPL)delete MODPPL[k];for(const k in MODUI)delete MODUI[k];const st=document.getElementById('modui');if(st)st.textContent='';}
+  for(let i=MODPKO.length-1;i>=0;i--){try{MODPKO[i]();}catch(e){}}MODPKO.length=0;for(const k in MODBLK)delete MODBLK[k];for(const k in MODB3)delete MODB3[k];for(const k in MODPPL)delete MODPPL[k];for(const k in MODUI)delete MODUI[k];const st=document.getElementById('modui');if(st)st.textContent='';}
 function modPackLoad(P){   // 리소스팩 폴더(blocks/trees/rocks/mobs/animals/people/ui)의 그림으로 게임 그림 바꾸기
   let n=0;const css=[];
   const ld=(v,cb)=>{if(typeof v!=='string'||!/^data:image\/png;base64,[A-Za-z0-9+\/=]{20,32000}$/.test(v)||n++>=900)return;const im=new Image();im.onload=()=>{try{cb(im);}catch(e){}};im.src=v;};
@@ -12265,6 +12271,7 @@ function modPackLoad(P){   // 리소스팩 폴더(blocks/trees/rocks/mobs/animal
   for(const k of Object.keys(sub('mobs')).slice(0,60)){const sp=MSPR[k];if(sp)ld(P.mobs[k],im=>swap(sp,im));}
   for(const k of Object.keys(sub('animals')).slice(0,80)){const m=/^(.+)_(left|right)$/.exec(k);if(!m||!ANIMSPR[m[1]])continue;const arr=ANIMSPR[m[1]],ix=m[2]==='right'?1:0;ld(P.animals[k],im=>{const o=arr[ix];MODPKO.push(()=>{arr[ix]=o;});arr[ix]=cv(im);});}
   for(const k of Object.keys(sub('blocks')).slice(0,200))ld(P.blocks[k],im=>{MODBLK[k]=im;});
+  for(const k of Object.keys(sub('blocks3d')).slice(0,300)){const m=/^([a-z0-9]+)(?:_(top|side))?$/.exec(k);if(m)ld(P.blocks3d[k],im=>{(MODB3[m[1]]=MODB3[m[1]]||{})[m[2]||'all']=im;});}   // 3D 뷰 전용 블록 그림: 이름.png(전체) 이름_top.png(윗면) 이름_side.png(옆면)
   for(const k of Object.keys(sub('people')).slice(0,60))ld(P.people[k],im=>{MODPPL[k]=im;});
   for(const k of Object.keys(sub('ui')).slice(0,40)){const v=P.ui[k];if(typeof v!=='string'||!/^data:image\/png;base64,[A-Za-z0-9+\/=]{20,32000}$/.test(v))continue;
     if(/^heart_(empty|half|full)$/.test(k)){ld(v,im=>{MODUI[k]=im;try{renderHp();}catch(e){}});}
