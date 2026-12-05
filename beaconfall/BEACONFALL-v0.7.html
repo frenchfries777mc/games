@@ -1542,6 +1542,12 @@ function tlInit(){
     const sn=Math.max(0.2,Math.min(2,+settings.tlSens||1));TL.AT=Math.max(TL_AMIN,Math.min(TL_AMAX,TL.AT-dy*0.3*sn));TL.yawT=TL.yawT-dx*0.008*sn;c.x=e.clientX;c.y=e.clientY;TL.hold=2;});
   const up=e=>{if(TL.cp&&e.pointerId===TL.cp.id){TL.cp=null;TL.hold=2;}};
   addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  /* PC: 마우스 오른쪽 버튼을 누른 채 좌우로 끌 때만 좌우 시점이 돌아요 (놓으면 그 각도 그대로) */
+  {let rd=null;
+   cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==2||!TL.on)return;rd={x:e.clientX};});
+   addEventListener('pointermove',e=>{if(!rd||e.pointerType!=='mouse')return;const sn=Math.max(0.2,Math.min(2,+settings.tlSens||1));TL.yawT-=(e.clientX-rd.x)*0.006*sn;rd.x=e.clientX;});
+   addEventListener('pointerup',e=>{if(e.button===2)rd=null;});
+   addEventListener('contextmenu',e=>{if(TL.on&&mode==='play')e.preventDefault();});}
   addEventListener('keydown',e=>{
     if((e.code==='ArrowLeft'||e.code==='ArrowRight')&&TL.on&&mode==='play'&&!e.ctrlKey&&!e.metaKey){
       const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
@@ -1720,7 +1726,7 @@ function tlUpdate(dt){
   const touch=document.body.classList.contains('touch');
   if(!touch&&mouse.on&&$('#modal').hidden){
     const nx=(mouse.x-T.sW/2)/(T.sW/2),ny=(mouse.y-T.sH/2)/(T.sH/2);
-    const sn=Math.max(0.2,Math.min(2,+settings.tlSens||1));{const ax=Math.abs(nx),ev=ax>0.7?(ax-0.7)/0.3:0;T.yawT-=Math.sign(nx)*Math.min(1,ev*sn)*1.1*dt;}   /* 화면 가장자리 30%에서만, 느리게 */
+    const sn=Math.max(0.2,Math.min(2,+settings.tlSens||1));/* 좌우 회전은 마우스 위치로 하지 않아요 (오른쪽 버튼 끌기로만) */
     const q=Math.max(-1,Math.min(1,dz(ny)*sn));T.AT=q<0?62-q*(TL_AMAX-62):62-q*(62-TL_AMIN);
   }else if(touch){
     if(T.hold>0&&!T.cp)T.hold-=dt;else if(!T.cp){T.AT=62+(T.AT-62)*Math.exp(-dt*1.2);}
