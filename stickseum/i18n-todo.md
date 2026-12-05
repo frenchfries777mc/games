@@ -11,6 +11,3 @@ Stickseum-v1.0.1.html | 1111킬 챌린지 배너 | 킬) · 내  | build 759 | 20
 Stickseum-v1.0.1.html | 1111킬 챌린지 배너 | 🔥 1111킬 챌린지 · 모두 합쳐  | build 759 | 2026-11-09
 Stickseum-v1.0.1.html | 1111킬 챌린지 배너 | 일 남음 | build 759 | 2026-11-09
 Stickseum-v1.0.1.html | 1111킬 챌린지 배너 | 🔥 1111킬 챌린지 · 11/15까지 · 불러오는 중 | build 762 | 2026-11-10
-patchnotes.json | v886 title | 언어 선택에서 중국어 제거 | build 886 | 2026-12-04
-patchnotes.json | v886 items[0] | 언어 선택에서 중국어를 뺐어요 | build 886 | 2026-12-04
-patchnotes.json | v886 items[1] | 중국어로 저장돼 있던 사람은 브라우저 언어나 영어로 바뀌어요 | build 886 | 2026-12-04
