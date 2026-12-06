@@ -15726,8 +15726,20 @@ const SKINS=[
   {id:'sage',name:'별빛 현자',price:1900,b:'#5b3d99',h:'#8a63d6',d:'#3a2466',acc:'wizhat'},
   {id:'skyguard',name:'하늘 수호자',price:2100,b:'#2f7a9a',h:'#5cb0cf',d:'#1b4a63',acc:'wings'},
   {id:'ruinking',name:'폐허의 왕',price:2200,b:'#8a2f4e',h:'#b84a6e',d:'#5a1a30',acc:'crown'},
-  {id:'voidling',name:'공허의 사도',price:2500,b:'#2a1450',h:'#5a2aa8',d:'#14082a',sk:'#cfc3e8',hr:'#8a4aff',lg:'#14082a',acc:'horns'}
-];
+  {id:'voidling',name:'공허의 사도',price:2500,b:'#2a1450',h:'#5a2aa8',d:'#14082a',sk:'#cfc3e8',hr:'#8a4aff',lg:'#14082a',acc:'horns'},
+  {id:'pirate',name:'해적 선장',price:1100,b:'#7a1f2a',h:'#a83a42',d:'#4a1018',lg:'#2a1a10',acc:'tricorn'},
+  {id:'ninja',name:'달밤 닌자',price:1500,b:'#1c1f2a',h:'#2f3445',d:'#0e1016',hr:'#14161c',lg:'#0e1016',acc:'ninja'},
+  {id:'miner',name:'광산 일꾼',price:700,b:'#c98a2a',h:'#e6aa44',d:'#8a5a14',lg:'#4a3a2a',acc:'hardhat'},
+  {id:'chef',name:'요리사',price:500,b:'#f4f4f4',h:'#ffffff',d:'#c9c9d0',lg:'#3a3a48',acc:'chef'},
+  {id:'gardener',name:'정원사',price:450,b:'#4f9a4f',h:'#7bc47b',d:'#2f6a2f',lg:'#6b4423',acc:'straw'},
+  {id:'frost',name:'서리 마법사',price:2000,b:'#8fc4e8',h:'#d8f0ff',d:'#4f87b0',lg:'#2f5a80',acc:'icecrown'},
+  {id:'flame',name:'불꽃 영혼',price:2300,b:'#d9531f',h:'#ff9a3a',d:'#7a2208',hr:'#ffd34d',lg:'#7a2208',acc:'flame'},
+  {id:'shaman',name:'정글 주술사',price:1250,b:'#7a4a2a',h:'#a86a3a',d:'#4a2a14',lg:'#3a2412',acc:'feather'},
+  {id:'pilot',name:'비행 조종사',price:1400,b:'#6a7a58',h:'#8a9a76',d:'#3f4a34',lg:'#3a3a2a',acc:'goggles'},
+  {id:'bear',name:'곰 인형옷',price:900,b:'#a87a4a',h:'#c89a68',d:'#7a5028',sk:'#e8c8a0',hr:'#7a5028',lg:'#7a5028',acc:'bearears'},
+  {id:'cat',name:'고양이 후드',price:900,b:'#e8e0d0',h:'#ffffff',d:'#b8b0a0',hr:'#d09a5a',lg:'#8a7a60',acc:'catears'},
+  {id:'beaconlord',name:'비콘의 군주',price:6000,b:'#f2c53a',h:'#fff0a0',d:'#b8841a',hr:'#fff6c8',lg:'#8a5a14',acc:'beaconlord'}
+].sort((a,b)=>a.price-b.price);   // 상점에는 싼 것부터
 const SKIN_BY={};for(const k of SKINS)SKIN_BY[k.id]=k;
 const bC=n=>(n|0)+'bC';
 const mySkin=()=>{const k=settings.skin;return k&&SKIN_BY[k]&&(settings.skinsOwn||[]).includes(k)?k:'';};
@@ -15780,6 +15792,24 @@ function drawSkinAcc(g,x,by,f,a){
   else if(a==='wizhat'){R(-2,-4,5,1,'#3a2466');R(-1,-5,3,1,'#5b3d99');R(0,-6,1,1,'#5b3d99');R(1,-6,1,1,'#ffe36a');}
   else if(a==='wings'){R(-3,-1,1,3,'#e8f4ff');R(3,-1,1,3,'#e8f4ff');R(-4,0,1,2,'#bcd8f0');R(4,0,1,2,'#bcd8f0');R(-1,-5,3,1,'#fff3a0');}
   else if(a==='crown'){R(-2,-4,5,1,'#ffd34d');R(-2,-5,1,1,'#ffd34d');R(0,-5,1,1,'#ffd34d');R(2,-5,1,1,'#ffd34d');R(0,-4,1,1,'#e0434f');R(-3,0,1,4,'#6a1f38');R(3,0,1,4,'#6a1f38');}
+  else if(a==='tricorn'){R(-2,-4,5,1,'#1a1a22');R(-1,-5,3,1,'#1a1a22');R(0,-5,1,1,'#f2ead6');R(-3,-4,1,1,'#1a1a22');R(3,-4,1,1,'#1a1a22');R(s>0?1:-1,-2,1,1,'#14161c');}
+  else if(a==='ninja'){R(-2,-4,5,1,'#c4363b');R(-1,-3,3,2,'#14161c');R(s>0?0:1,-2,1,1,'#ffffff');R(s>0?-3:3,-3,1,2,'#c4363b');R(s>0?-4:4,-2,1,1,'#c4363b');R(-1,0,3,1,'#c4363b');}
+  else if(a==='hardhat'){R(-2,-4,5,1,'#f2c43a');R(-1,-5,3,1,'#f2c43a');R(0,-5,1,1,'#fff6c0');R(s>0?2:-3,-4,1,1,'#c99a1a');}
+  else if(a==='chef'){R(-2,-4,5,1,'#ffffff');R(-2,-5,5,1,'#ffffff');R(-1,-6,3,1,'#ffffff');R(-2,-5,1,1,'#e4e4ec');R(2,-5,1,1,'#e4e4ec');R(-1,0,3,1,'#c4363b');}
+  else if(a==='straw'){R(-3,-4,7,1,'#e2c070');R(-1,-5,3,1,'#e2c070');R(-2,-4,5,1,'#c0392b');R(-3,-4,1,1,'#e2c070');R(3,-4,1,1,'#e2c070');R(-2,-4,1,1,'#c0392b');}
+  else if(a==='icecrown'){R(-2,-4,5,1,'#bfe8ff');R(-2,-5,1,1,'#e8f8ff');R(0,-6,1,2,'#e8f8ff');R(2,-5,1,1,'#e8f8ff');R(-3,0,1,3,'#d8f0ff');R(3,0,1,3,'#d8f0ff');}
+  else if(a==='flame'){const fl=((time*8)|0)%3;R(-1,-4,3,1,'#ff8a2a');R(-1,-5,1,1,'#ff8a2a');R(0,-6-(fl===1?1:0),1,2,'#ffd34d');R(1,-5,1,1,'#ff5a1a');R(-2,-3,1,1,'#ff8a2a');R(2,-3,1,1,'#ff8a2a');}
+  else if(a==='feather'){R(-2,-4,5,1,'#2f7a3a');R(-2,-5,1,2,'#d9423e');R(-1,-6,1,3,'#f2c43a');R(0,-6,1,3,'#3a8ad9');R(1,-5,1,2,'#f2c43a');R(2,-5,1,1,'#d9423e');R(-1,0,3,1,'#f2ead6');}
+  else if(a==='goggles'){R(-2,-4,5,1,'#8a6a3a');R(-1,-5,3,1,'#8a6a3a');R(-2,-3,5,1,'#5a4220');R(s>0?0:-1,-3,2,1,'#9fd4f0');R(-1,0,3,1,'#c9c2a0');}
+  else if(a==='bearears'){R(-2,-5,1,2,'#7a5028');R(2,-5,1,2,'#7a5028');R(-1,-4,3,1,'#a87a4a');R(-1,-2,3,1,'#e8c8a0');R(0,-2,1,1,'#2a1a10');}
+  else if(a==='catears'){R(-2,-5,1,2,'#d09a5a');R(2,-5,1,2,'#d09a5a');R(-1,-4,3,1,'#e8e0d0');R(-2,-4,1,1,'#f2b0b8');R(-1,0,3,1,'#f2b0b8');}
+  else if(a==='beaconlord'){   // 최상위: 황금 왕관 + 떠 있는 빛의 고리 + 보랏빛 망토 + 반짝임
+    const tw=((time*5)|0)%4;
+    R(-3,0,1,4,'#5a1a8a');R(3,0,1,4,'#5a1a8a');R(-3,3,1,1,'#ffd34d');R(3,3,1,1,'#ffd34d');R(-3,0,1,1,'#fff0a0');R(3,0,1,1,'#fff0a0');
+    R(-2,-4,5,1,'#ffd34d');R(-2,-5,1,1,'#ffe58a');R(0,-6,1,2,'#ffe58a');R(2,-5,1,1,'#ffe58a');R(0,-4,1,1,'#7ad8ff');
+    R(-2,-8,5,1,tw===0?'#ffffff':'#fff0a0');R(-3,-7,1,1,'#ffd34d');R(3,-7,1,1,'#ffd34d');
+    const sp=[[-4,-5],[4,-3],[-4,1],[4,-7]],q=sp[tw];R(q[0],q[1],1,1,'#ffffff');R(sp[(tw+2)&3][0],sp[(tw+2)&3][1],1,1,'#ffe58a');
+  }
   else if(a==='horns'){R(-2,-4,1,2,'#8a4aff');R(2,-4,1,2,'#8a4aff');R(-2,-5,1,1,'#d8a0ff');R(2,-5,1,1,'#d8a0ff');R(s>0?1:-1,-2,1,1,'#d8a0ff');}
 }
 let bcBusy=false,bcLast=0;
