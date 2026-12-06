@@ -5441,7 +5441,7 @@ function drawSlot(el,it){
     if(m&&cur<m){const f=cur/m;bar.style.display='block';bar.style.width=Math.max(8,Math.round(f*100))+'%';bar.style.background=f>0.5?'#5ec86e':f>0.2?'#f2c75a':'#e0434f';}
     else bar.style.display='none';
   }
-  el.title=it?ITEMS[it.id].name+(m?` (내구도 ${cur}/${m})`:''):'';
+  el.dataset.tip=it?ITEMS[it.id].name+(m?` (내구도 ${cur}/${m})`:''):'';el.removeAttribute('title');
 }
 function renderInv(){
   slotEls.forEach((el,i)=>{drawSlot(el,inv[i]);el.classList.toggle('sel',i===P.sel);});
@@ -7683,9 +7683,9 @@ function renderEquip(){
     if(eq[k]){
       ITEMS[eq[k]].icon(g);el.classList.remove('empty');
       const m=durMax(eq[k]),cur=eqd[k]===undefined?m:eqd[k],f=cur/m;
-      el.title=`${ITEMS[eq[k]].name} (방어 ${armorDef(eq[k]).toFixed(1)} · 내구도 ${cur}/${m})`;
+      el.dataset.tip=`${ITEMS[eq[k]].name} (방어 ${armorDef(eq[k]).toFixed(1)} · 내구도 ${cur}/${m})`;el.removeAttribute('title');
       if(cur<m){bar.style.display='block';bar.style.width=Math.max(8,Math.round(f*100))+'%';bar.style.background=f>0.5?'#5ec86e':f>0.2?'#f2c75a':'#e0434f';}else bar.style.display='none';
-    }else{ITEMS[`ar_${k}_iron_2`].icon(g);el.classList.add('empty');el.title=ARMOR_PIECES[k].name+' 칸';bar.style.display='none';}
+    }else{ITEMS[`ar_${k}_iron_2`].icon(g);el.classList.add('empty');el.dataset.tip=ARMOR_PIECES[k].name+' 칸';el.removeAttribute('title');bar.style.display='none';}
   }
   {const el=$('#eqbag'),g=el.firstChild.getContext('2d');g.clearRect(0,0,12,12);(ITEMS[bagSlot?bagId:'bag']||ITEMS.bag).icon(g);el.classList.toggle('empty',!bagSlot);}
   const d=defTotal();$('#eqdef').textContent=d>0?`방어 ${d.toFixed(1)} · 피해 -${Math.round(defRed()*100)}% · 화독 무효 ${dotResist().toFixed(2)}%${fullSet('leather')?' · 방한':''}`:'';
@@ -14954,12 +14954,43 @@ function drawMonster(g,m){
   else{g.imageSmoothingEnabled=false;g.drawImage(img,x-(w>>1),y-h+1-hop,w,h);}
   g.globalAlpha=1;
   if(m.elite&&!m.burn){g.fillStyle=(((time*6)|0)&1)?'#ffd34d':'#fff3b0';g.fillRect(x-1,y-h-8,3,1);g.fillRect(x,y-h-9,1,3);}
-  if(!m.burn&&m.hp<(m.mhp||T.hp)&&m.hp>0){
+  if(!m.burn&&!m.boss&&m.hp<(m.mhp||T.hp)&&m.hp>0){   // 보스는 머리 위 체력바 대신 화면 위쪽 긴 체력바
     const bw=m.boss?Math.max(24,w):13,fw=Math.max(1,Math.round((bw-2)*m.hp/(m.mhp||T.hp)));
     g.fillStyle='#1a0f24';g.fillRect(x-(bw>>1),y-h-(m.boss?6:4),bw,m.boss?4:4);
     g.fillStyle=m.boss?'#e0832e':'#e0434f';g.fillRect(x-(bw>>1)+1,y-h-(m.boss?5:3),fw,m.boss?2:2);
   }
   if(m.st===1&&!m.burn){g.fillStyle='#ff4d4d';g.fillRect(x,y-h-9,1,3);g.fillRect(x,y-h-5,1,1);}
+}
+/* ===== 보스 체력바(화면 위쪽, 가까이 가면 나타나요) + 아이템 이름 말풍선 ===== */
+{
+  const st=document.createElement('style');
+  st.textContent='#bossbar{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(560px,52vw);z-index:24;pointer-events:none;display:none;text-align:center;font-family:inherit}'+
+    '#bossbar .bsn{color:#ffe9c2;font-size:15px;font-weight:700;letter-spacing:1px;text-shadow:0 2px 0 #1a0f24,0 0 6px #000;margin-bottom:3px}'+
+    '#bossbar .bsb{position:relative;height:16px;background:#1a0f24;border:2px solid #4a3320;border-radius:3px;box-shadow:0 2px 0 rgba(0,0,0,.55);overflow:hidden}'+
+    '#bossbar .bsf{height:100%;width:100%;background:linear-gradient(180deg,#f0a24a,#d9622a 60%,#a83a1a);transition:width .12s linear}'+
+    '#bossbar .bst{position:absolute;left:0;right:0;top:0;line-height:16px;font-size:11px;color:#fff;text-shadow:0 1px 0 #000}'+
+    '@media (max-width:700px),(max-height:420px){#bossbar{top:calc(64px + env(safe-area-inset-top,0px));width:min(560px,78vw)}}'+
+    '#bftip{position:fixed;z-index:60;pointer-events:none;display:none;background:rgba(24,16,10,.96);border:2px solid #7a5a32;color:#ffe9c2;font-size:13px;padding:3px 8px;border-radius:3px;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.5)}';
+  document.head.appendChild(st);
+  const bar=document.createElement('div');bar.id='bossbar';bar.innerHTML='<div class="bsn"></div><div class="bsb"><div class="bsf"></div><div class="bst"></div></div>';document.body.appendChild(bar);
+  const bn=bar.querySelector('.bsn'),bf=bar.querySelector('.bsf'),bt=bar.querySelector('.bst');
+  let lastTxt='';
+  setInterval(()=>{try{
+    let best=null,bd=1e9;
+    if(mode==='play'&&!P.dead&&Array.isArray(monsters))for(const m of monsters){if(!m||!m.boss||m.burn||m.dead||m.hid||!(m.hp>0))continue;const d=Math.hypot(m.x-P.x,m.y-P.y);if(d<460&&d<bd){bd=d;best=m;}}
+    if(!best){bar.style.display='none';return;}
+    const T=MTYPES[best.ty]||{},mh=best.mhp||T.hp||1,f=Math.max(0,Math.min(1,best.hp/mh));
+    const nm=T.name||'보스',tx=Math.ceil(best.hp)+' / '+Math.ceil(mh);
+    if(lastTxt!==nm+tx){lastTxt=nm+tx;bn.textContent=nm;bt.textContent=tx;}
+    bf.style.width=(f*100).toFixed(1)+'%';bar.style.display='block';
+  }catch(e){}},100);
+  const tip=document.createElement('div');tip.id='bftip';document.body.appendChild(tip);
+  const hide=()=>{tip.style.display='none';};
+  document.addEventListener('mouseover',e=>{const el=e.target&&e.target.closest&&e.target.closest('.slot');const t=el&&el.dataset.tip;if(!t){hide();return;}tip.textContent=t;tip.style.display='block';mv(e);});
+  const mv=e=>{if(tip.style.display==='none')return;const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+18;if(x+w>innerWidth-4)x=e.clientX-w-10;if(y+h>innerHeight-4)y=e.clientY-h-10;tip.style.left=Math.max(2,x)+'px';tip.style.top=Math.max(2,y)+'px';};
+  document.addEventListener('mousemove',mv);
+  document.addEventListener('mouseout',e=>{if(!e.relatedTarget)hide();});
+  document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')hide();},true);
 }
 /* ===== 던전: 먼 바다 한구석에 층마다 따로 만든 지하 공간 (입구 동굴에서 들어가요) ===== */
 const DUN_N=40,DUN_FLOORS=5,DUN_PX=DUN_N*16,DUN_GAP=96;
