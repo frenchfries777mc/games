@@ -1,6 +1,6 @@
 @font-face{font-family:Galmuri;src:url(../isleport/Galmuri11.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Galmuri;src:url(../isleport/Galmuri11-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
-:root{--bg:#0c1018;--panel:#141b27;--panel2:#1b2433;--line:#2c3a52;--tx:#e8eef8;--mu:#9fb0c8;--gold:#f0c456;--gold2:#c49a3a}
+:root{--bg:#0c1018;--panel:#141b27;--panel2:#1b2433;--line:#2c3a52;--tx:#e8eef8;--mu:#9fb0c8;--gold:#ffd54a;--gold2:#c49a3a}
 html[data-ff-theme=light]{--bg:#eef2f8;--panel:#fff;--panel2:#f1f5fb;--line:#cdd8ea;--tx:#17202e;--mu:#56657d;--gold:#9a6a10;--gold2:#7a5208}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--bg)}
