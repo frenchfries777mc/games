@@ -56,7 +56,7 @@ function latestFile() {
   /* 제련, 연금, 작물 */
   rec += '\n### 제련 (용광로)\n\n' + Object.entries(D.SMELT_ORE).map(([o, i]) => '- **' + nm(i) + '** (' + code(i) + '): ' + nm(o) + ' 1개를 용광로에서 제련').join('\n') + '\n';
   if (D.ALCH) rec += '\n### 연금 (연금솥)\n\n' + D.ALCH.map(a => '- **' + nm(a.id) + '** (' + code(a.id) + '): ' + a.ing.map(nm).join(' + ')).join('\n') + '\n';
-  if (D.CROPS) rec += '\n### 작물 재배\n\n' + Object.entries(D.CROPS).map(([k, c]) => '- **' + nm(c.out) + '** (' + code(c.out) + '): 씨앗 ' + nm(c.seed) + ', 자라는 데 ' + c.grow[0] + '~' + c.grow[1] + ' (코드 값, 단위는 초로 추정)').join('\n') + '\n';
+  if (D.CROPS) rec += '\n### 작물 재배\n\n' + Object.entries(D.CROPS).map(([k, c]) => '- **' + nm(c.out) + '** (' + code(c.out) + '): 씨앗 ' + nm(c.seed) + ', 자라는 데 ' + c.grow[0] + '~' + c.grow[1] + '초').join('\n') + '\n';
   if (D.BOOKS) rec += '\n### 책으로 여는 레시피\n\n' + D.BOOKS.map(bk => '- **' + bk.name + '** (' + bk.price + '코인): ' + [].concat(bk.grp || [], bk.nm || []).join(', ')).join('\n') + '\n';
 
   /* ---------- 얻는 방법 ---------- */
@@ -87,7 +87,9 @@ function latestFile() {
   const cats = [['도구와 무기', []], ['방어구', []], ['룬이 붙은 무기·도구', []], ['음식과 요리', []], ['물약', []], ['설치물과 건축', []], ['재료와 자원', []], ['탈것', []]];
   const C = n => cats.find(c => c[0] === n)[1];
   const pre = /^(pickaxe|axe|sword|dagger|hoe|hammer|rod|bow|feller|miner)_/;
+  const XM = id => /^map_[sri]\d+$/.test(id);
   for (const [id, it] of Object.entries(I)) {
+    if (XM(id)) continue;
     const f = []; const mx = it.max != null ? '최대 소지 ' + it.max : '';
     let line;
     if (it.armor) {
@@ -106,18 +108,21 @@ function latestFile() {
       if (it.dur != null) L.push('내구 ' + it.dur); if (it.placeMat) L.push('설치형(' + it.place + ')');
       C('도구와 무기').push([id, it, L]); continue;
     }
-    if (D.POT[id]) { const pt = D.POT[id]; const L = []; if (pt.hp) L.push('체력 ' + pt.hp + ' 회복'); if (pt.buf) L.push('효과 ' + Object.entries(pt.buf).map(([k, v]) => k + ' ' + v).join(', ') + ' (지속, 단위는 초로 추정)'); C('물약').push([id, it, L]); continue; }
-    if (D.FOOD[id] != null) { const L = ['회복 ' + D.FOOD[id]]; const bf = D.FOODBUF[id]; if (bf) L.push('버프 ' + Object.entries(bf).map(([k, v]) => (BK[k] || k) + ' ' + v).join(', ') + ' (지속, 단위는 초로 추정)'); C('음식과 요리').push([id, it, L]); continue; }
+    if (D.POT[id]) { const pt = D.POT[id]; const L = []; if (pt.hp) L.push('체력 ' + pt.hp + ' 회복'); if (pt.buf) L.push('효과 ' + Object.entries(pt.buf).map(([k, v]) => (BK[k] || k) + ' ' + v + '초').join(', ') + ' 동안'); C('물약').push([id, it, L]); continue; }
+    if (D.FOOD[id] != null) { const L = ['회복 ' + D.FOOD[id]]; const bf = D.FOODBUF[id]; if (bf) L.push('효과 ' + Object.entries(bf).map(([k, v]) => (BK[k] || k) + ' ' + v + '초').join(', ') + ' 동안'); C('음식과 요리').push([id, it, L]); continue; }
     if (it.place) { C('설치물과 건축').push([id, it, [it.crop ? '씨앗/작물(' + it.crop + ')' : '설치 ' + it.place, mx]]); continue; }
     const L = [mx]; if (D.ARROW_MUL && D.ARROW_MUL[id] != null) L.push('화살 피해 배율 ' + D.ARROW_MUL[id]);
     if (D.SELLV && D.SELLV[id] != null) L.push('판매가 ' + D.SELLV[id]);
     C('재료와 자원').push([id, it, L]);
   }
-  let itm = '게임 코드의 아이템 표(ITEMS) ' + Object.keys(I).length + '개를 종류별로 모두 옮겼다. 형식: **이름** (아이디): 수치 / 얻는 방법. 수치는 코드의 표(WDMG, WCD, FOOD, ARMOR_*, MAT_DUR 등)에서 읽은 값이다. 단위를 코드에서 확인하지 못한 값은 (추정)이라고 적었다.\n\n종류별 개수: ' + cats.map(c => c[0] + ' ' + c[1].length).join(', ') + '.\n';
+  let itm = '게임 코드의 아이템 표(ITEMS) ' + Object.keys(I).length + '개를 종류별로 모두 옮겼다. 형식: **이름** (아이디): 수치 / 얻는 방법. 효과 지속 시간은 모두 초 단위이다.\n\n종류별 개수: ' + cats.map(c => c[0] + ' ' + c[1].length).join(', ') + '.\n';
   for (const [name, arr] of cats) {
     if (!arr.length) continue;
     itm += '\n### ' + name + ' (' + arr.length + '개)\n\n';
     for (const [id, it, L] of arr) itm += '- **' + it.name + '** (' + code(id) + '): ' + L.filter(Boolean).join(', ') + ' / 얻는 방법: ' + hw(id) + '\n';
+  }
+  { const nS = Object.keys(I).filter(k => /^map_s\d+$/.test(k)).length, nR = Object.keys(I).filter(k => /^map_r\d+$/.test(k)).length, nI = Object.keys(I).filter(k => /^map_i\d+$/.test(k)).length;
+    if (nS + nR + nI) itm += '\n### 탐험 지도 (' + (nS + nR + nI) + '개)\n\n- 지도 하나는 목적지 하나만 가리키고(아이디 끝 숫자가 목적지 번호), 최대 소지 1개이다. 월드마다 목적지가 달라 목적지 이름은 월드에서 정해진다. 들고 Ctrl로 연다.\n- **하늘 섬 탐험 지도** (map_s0~map_s' + (nS - 1) + '): 섬 지도 + 나침반 + 깃털 1개를 손으로 제작. 하늘 섬 하나와 그 주변을 보여 준다.\n- **소용돌이 탐험 지도** (map_r0~map_r' + (nR - 1) + '): 섬 지도 + 나침반 + 아무 물고기 1마리를 손으로 제작. 바다의 소용돌이 하나와 그 주변을 보여 준다.\n- **섬 탐험 지도** (map_i0~map_i' + (nI - 1) + '): 섬 지도 + 나침반 + 그 섬 몬스터가 떨어뜨리는 전리품 1개를 손으로 제작. 그 전리품을 떨어뜨리는 몬스터가 사는 섬과 그 주변을 보여 준다.\n';
   }
   const ver = D.ver, srcNote = '출처: ' + path.relative(GAMES, file) + ' (게임 코드). 이 구간은 guides/bf-gen.js 가 매일 다시 만든다.\n\n';
 
