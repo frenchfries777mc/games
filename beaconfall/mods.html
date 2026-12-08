@@ -117,7 +117,7 @@ footer{padding:40px 0 30px;color:var(--gold);font-size:12px;text-shadow:2px 2px 
  <h2 style="margin:0 40px 6px 0" id="uth">모드 · 리소스팩 올리기</h2>
  <label>폴더 (mode.bs가 있으면 모드, 없으면 리소스팩)</label>
  <input type="file" id="uf" webkitdirectory directory multiple>
- <div class="hint">폴더 안에 .bs 파일을 여러 개 넣을 수 있어요. 그림은 PNG로 넣고 파일 이름이 아이템 이름이에요 (예: iron.png).</div>
+ <div class="hint">폴더 안에 .bs 파일을 여러 개 넣을 수 있어요. 그림은 PNG로 넣고 파일 이름이 아이템 이름이에요 (예: iron.png). 3D 뷰 전용 블록 그림은 blocks3d 폴더에 넣어요: 이름.png(모든 면), 이름_top.png(윗면), 이름_side.png(옆면).</div>
  <label>로고 (PNG 그림, 고르지 않으면 폴더의 logo.png)</label><input type="file" id="ulg" accept="image/png"><div class="hint" id="ulgm"></div>
  <div id="ufields"><label>이름 (최대 40자)</label><input id="un" maxlength="40">
  <label>설명 (최대 120자)</label><input id="ud" maxlength="120">
@@ -139,6 +139,8 @@ var KOPT=[['all','전체'],['mod','모드'],['pack','리소스팩'],['on','적�
 function $(i){return document.getElementById(i);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function getOn(){try{var o=JSON.parse(localStorage.getItem(KEY)||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}}
+function getOff(){try{var o=JSON.parse(localStorage.getItem('bf.mods.off')||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}}
+function markOff(id){try{var f=getOff();f[id]=Date.now();localStorage.setItem('bf.mods.off',JSON.stringify(f));}catch(e){}}   // 해제 기록: 서버 저장과 합쳐져도 되살아나지 않게
 function setOn(o){try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
 function sb(){return window.FFAuth&&FFAuth.client&&FFAuth.client();}
 async function load(){
@@ -240,7 +242,7 @@ function menuAct(a,id){
       this.disabled=true;
       c.from('beaconfall_mods').delete().eq('id',m.id).then(function(r){
         if(r.error){mmsg('내리지 못했어요.',1);$('mgo').disabled=false;return;}
-        LIST=LIST.filter(function(x){return x.id!==m.id;});var o=getOn();delete o[m.id];setOn(o);$('mdl').classList.remove('on');draw();
+        LIST=LIST.filter(function(x){return x.id!==m.id;});var o=getOn();delete o[m.id];setOn(o);markOff(m.id);$('mdl').classList.remove('on');draw();
       });
     };
   }else if(a==='ver'){
@@ -298,8 +300,8 @@ document.addEventListener('click',function(e){
   if(t.dataset.ds){SORT=t.dataset.ds;closeDD();draw();return;}
   if(t.id==='ddkb'||t.id==='ddsb'){var dd=t.parentNode,was=dd.classList.contains('open');closeDD();if(!was)dd.classList.add('open');return;}
   if(t.dataset.c!==undefined&&t.parentNode.id==='cats'){CAT=t.dataset.c;draw();return;}
-  if(t.dataset.on){var m=find(t.dataset.on);if(!m)return;var doOn=function(){var o=getOn();o[m.id]={kind:m.kind,name:m.name,descr:m.descr||'',cat:m.cat||'',author_name:m.author_name||'',data:m.data};setOn(o);countApply(m.id);draw();};if(m.lite){needData(m).then(function(ok){if(ok)doOn();});return;}doOn();return;}
-  if(t.dataset.off){var o2=getOn();delete o2[t.dataset.off];setOn(o2);draw();return;}
+  if(t.dataset.on){var m=find(t.dataset.on);if(!m)return;var doOn=function(){var o=getOn();o[m.id]={kind:m.kind,name:m.name,descr:m.descr||'',cat:m.cat||'',author_name:m.author_name||'',data:m.data,at:Date.now()};setOn(o);countApply(m.id);draw();};if(m.lite){needData(m).then(function(ok){if(ok)doOn();});return;}doOn();return;}
+  if(t.dataset.off){var o2=getOn();delete o2[t.dataset.off];setOn(o2);markOff(t.dataset.off);draw();return;}
   if(t.dataset.mn){var dd=t.parentNode,was=dd.classList.contains('open');closeDD();if(!was)dd.classList.add('open');return;}
   if(t.dataset.ma){closeDD();menuAct(t.dataset.ma,t.dataset.id);return;}
 });
@@ -776,7 +778,7 @@ if(nv===''||nv==='-')nv=0;fc.push([rel?1:0,+nv]);}
 }
 var TEX={},FD=null;
 function readPng(f,sz){sz=sz||12;return new Promise(function(res,rej){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var c=document.createElement('canvas');c.width=c.height=sz;var x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,0,0,sz,sz);URL.revokeObjectURL(u);res(c.toDataURL('image/png'));};im.onerror=function(){rej();};im.src=u;});}
-var PKC=['items','blocks','trees','rocks','mobs','animals','people','ui','sounds'];
+var PKC=['items','blocks','blocks3d','trees','rocks','mobs','animals','people','ui','sounds'];
 function readAud(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){var u=String(r.result),m=/\.ogg$/i.test(f.name)?'audio/ogg':/\.wav$/i.test(f.name)?'audio/wav':'audio/mpeg';var i=u.indexOf('base64,');if(i<0){rej();return;}res('data:'+m+';'+u.slice(i));};r.onerror=function(){rej();};r.readAsDataURL(f);});}
 function readPngN(f,mx){return new Promise(function(res,rej){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var w=im.naturalWidth,h=im.naturalHeight;URL.revokeObjectURL(u);if(!w||!h||w>mx||h>mx){rej();return;}var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,0,0);res(c.toDataURL('image/png'));};im.onerror=function(){rej();};im.src=u;});}
 function readTxt(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result));};r.onerror=function(){rej();};r.readAsText(f);});}
