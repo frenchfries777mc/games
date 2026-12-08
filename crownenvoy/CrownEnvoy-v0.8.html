@@ -9618,7 +9618,15 @@ function checkEnd(){if(R.over)return;const me=R.me;const land=R.v.terr.filter(t=
   if(mine===0){endGame(false,'모든 영토를 잃었어요.');return;}
   const alive=R.nat.filter(n=>n.alive&&n.i!==me&&!allied(me,n.i)).length;
   if(mine>=land*.55||(alive===0&&R.t>20))endGame(true,mine>=land*.55?'전체 영토의 55%를 차지했어요.':'맞서는 나라가 모두 사라졌어요.');}
-function endGame(win,why){R.over=true;R.spd=0;const e=Q('#rtEnd');e.style.display='flex';Q('#rtEndT').textContent=win?'승리!':'패배…';Q('#rtEndS').textContent=why+' 걸린 시간 '+fmtT(R.t)+' · 계속 둘러볼 수 있어요.';}
+function endGame(win,why){R.over=true;R.won=!!win;R.spd=0;const e=Q('#rtEnd');e.style.display='flex';Q('#rtEndT').textContent=win?'승리!':'패배…';Q('#rtEndS').textContent=why+' 걸린 시간 '+fmtT(R.t)+' · 계속 둘러볼 수 있어요.';}
+/* 판 실시간 알림(ff-live.js): 「내 활동」을 켠 사람의 Taloric 에게만 내 영토 변화와 판 결과를 알려요. 꺼져 있으면 아래 읽기 함수는 불리지도 않아요. */
+(function(){ var n=0, lost=0, prevMine=-1; (function w(){ if(window.FFLive){ try{ FFLive.watch({game:'crownenvoy', read:function(){
+  if(typeof R==='undefined'||!R||!R.on||R.picking){ prevMine=-1; lost=0; return null; }
+  var me=R.me, mine=terrCount(me), land=R.v.terr.filter(function(t){return TDEF[t.id].kind!=='sea';}).length;
+  if(prevMine>=0&&mine<prevMine) lost+=prevMine-mine; prevMine=mine;
+  var r={state:{영토:mine+'/'+land, 잃은영토:lost}, ev:{level:mine, death:lost}, label:{level:'영토', death:'영토 잃음'}, over:null};
+  if(R.over) r.over=R.won?'win':'lose';
+  return r; } }); }catch(e){} } else if(++n<80) setTimeout(w,500); })(); })();
 const fmtT=t=>{t=Math.floor(t);return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');};
 
 /* ---------- AI ---------- */
