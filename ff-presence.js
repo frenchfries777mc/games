@@ -38,6 +38,8 @@ function siteOf(){
 function coarse(x){ return /^edu_/.test(x)?'educations':(/^tools_/.test(x)?'tools':x); }
 var game=which(), site=game?null:siteOf(), place=game||site||'hub';
 window.FFPresence={game:game};
+/* 게임 화면이면 판 실시간 알림(ff-live.js)도 불러요: 「내 활동」을 켠 사람만 쓰고, 꺼져 있으면 아무것도 보내지 않아요 */
+if(game&&!window.FFLive){ try{ var lv=document.createElement('script'); lv.src=(document.currentScript&&document.currentScript.src?document.currentScript.src.replace(/[^\/]*$/,''):'https://frenchfries777.com/games/')+'ff-live.js?v=20261208a'; lv.async=true; (document.head||document.documentElement).appendChild(lv); }catch(e){} }
 if(!window.fetch) return;
 /* 방 서버(ff-host)의 화면 없는 브라우저는 사람이 아니라서 접속 신호를 보내지 않아요 (주소의 dedicated=1, 자동화 브라우저 표시) */
 if(/[?&]dedicated=1(&|$)/.test(location.search||'')||navigator.webdriver) return;

@@ -13260,6 +13260,13 @@ const fightMul=()=>1+0.02*skLvId('fight');
 const wearSkip=()=>Math.random()<0.03*skLvId('craft');
 function stAdd(k,n){const o=stObj();o[k]=(+o[k]||0)+(n===undefined?1:n);{const me={tree:'chop',rock:'mine',craft:'craft',fish:'fish',place:'place',death:'die'}[k];if(me&&MODX.evDone===me)MODX.evDone='';else if(me)modEvent(me,me==='place'?(MODX.pid||''):me==='craft'?(MODX.cid||''):'');}   // place·craft 는 cancel event 때문에 일이 일어나기 전에 미리 알려요
   if((k==='tree'||k==='kill')&&typeof world!=='undefined'&&world){const w=(settings.wst=settings.wst&&typeof settings.wst==='object'?settings.wst:{}),wk=invKey();if(wk){const c=w[wk]=w[wk]||{};c[k]=(+c[k]||0)+(n===undefined?1:n);}const sc=world.stc=world.stc||{};sc[k]=(+sc[k]||0)+(n===undefined?1:n);}}   // 엔딩 대사용: 월드별 집계
+/* 판 실시간 알림(ff-live.js): 「내 활동」을 켠 사람의 Taloric 에게만 이번에 한 킬·죽음·지난 날 수를 알려요. 꺼져 있으면 아래 읽기 함수는 불리지도 않아요. */
+(function(){ var n=0, b0=null; (function w(){ if(window.FFLive){ try{ FFLive.watch({game:'beaconfall', read:function(){
+  if(mode!=='play'||!world||!P){ b0=null; return null; }
+  var o=stObj(), k=+o.kill||0, d=+o.death||0, day=dayNow();
+  if(!b0) b0={k:k,d:d,day:day};
+  var kk=k-b0.k, dd=d-b0.d, hp=P.maxhp>0?Math.max(0,Math.round(P.hp/P.maxhp*100)):0;
+  return {state:{날:day, 체력:hp+'%', 킬:kk, 죽음:dd}, ev:{kill:kk, death:dd, round:day}, label:{round:'날'}, over:null}; } }); }catch(e){} } else if(++n<80) setTimeout(w,500); })(); })();
 let ntT=0;
 function worldNotice(){   // 방식이 바뀐 장치가 있는 월드를 열면 한 번만 알려요
   if(world.nt===1||P.dead||!$('#modal').hidden||$('#ending').classList.contains('on')||isGuest())return;
