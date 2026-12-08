@@ -283,6 +283,13 @@ function openQuick(gen, k) {
 
 /* ---------- 경기 ---------- */
 let G = null, myId = UID, cam = { x: 0, y: 0 }, view = { x: 0, y: 0 }, baked = null, t0 = 0, fx = [], acc = 0, last = 0, sendT = 0, snapT = 0;
+/* 판 실시간 알림(ff-live.js): 「내 활동」을 켠 사람의 Taloric 에게만 내가 쓰러진 횟수와 경주 결과를 알려요. 꺼져 있으면 아래 읽기 함수는 불리지도 않아요. */
+(function () { let n = 0; (function w() { if (window.FFLive) { try { FFLive.watch({ game: 'gatecrash', read() {
+  const me = G && G.racers && G.racers.find(r => r.id === myId);
+  if (!me) return null;
+  const r = { state: { 쓰러짐: me.ko | 0, 체력: Math.max(0, me.hp | 0) }, ev: { death: me.ko | 0 }, label: { death: '쓰러짐' }, over: null };
+  if (G.phase === 'end') r.over = G.rank && G.rank[0] === myId ? 'win' : 'lose';
+  return r; } }); } catch (e) { /* 알림 실패가 게임을 막지 않게 */ } } else if (++n < 80) setTimeout(w, 500); })(); })();
 const keys = {}, mouse = { x: 0, y: 0, down: false }, pend = { jp: false, swap: false, emo: 0, spr: false };
 function beginGame() {
   clearTimeout(N.autoT); if (N.mode !== 'solo' && N.mode !== 'host') return;
