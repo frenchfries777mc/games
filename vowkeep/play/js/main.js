@@ -51,6 +51,16 @@ const S = {
   rin: {}, acc: 0, sendAcc: 0, evq: [], built: false, area: -2, seenA: {}, lastPh: '', nums: [], local: null, saved: false,
   wonT: 0, resultShown: false, everDown: false, lastBless: null, t0: performance.now(), chSel: 0
 };
+/* 판 실시간 알림(ff-live.js): 「내 활동」을 켠 사람의 Taloric 에게만 처치 수·쓰러진 횟수·층과 판 결과를 알려요. 꺼져 있으면 아래 읽기 함수는 불리지도 않아요. */
+(function () { let n = 0; (function w() { if (window.FFLive) { try { FFLive.watch({ game: 'vowkeep', read() {
+  const G = S.G, me = G && G.players && G.players.find(q => q.id === S.me);
+  if (!G || !me || (G.phase === 'intro' && !G.won)) return null;
+  const hp = me.maxhp > 0 ? Math.max(0, Math.round(me.hp / me.maxhp * 100)) : 0, fl = G.deep && G.deep.floor | 0, dn = G.stats ? G.stats.downs | 0 : 0;
+  const st = { 처치: G.stats ? G.stats.kills | 0 : 0, 쓰러짐: dn, 체력: hp + '%' }, ev = { death: dn };
+  if (fl) { st.층 = fl; ev.level = fl; }
+  const r = { state: st, ev, label: { level: '층', death: '쓰러짐' }, over: null };
+  if (G.won) r.over = 'win'; else if (G.phase === 'over') r.over = 'lose';
+  return r; } }); } catch (e) { /* 알림 실패가 게임을 막지 않게 */ } } else if (++n < 80) setTimeout(w, 500); })(); })();
 S.chSel = chOpen();
 const view = new View($('gl'));
 view.lobbyFlags = SAVE.flags; view.cos = SAVE.cos.on; view.setLow(!!SAVE.set.opt); view.setPixel(SAVE.set.px); view.setBloom(!!SAVE.set.bloom); view.shakeOn = !!SAVE.set.shake; SFX.setVol(SAVE.set.vol / 100); MUS.setVol(SAVE.set.vol / 100);
