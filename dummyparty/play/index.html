@@ -7883,6 +7883,14 @@ var G = {
   snapPrev: null, snapCur: null, snapAt: 0, snapGap: 33, meta: null
 };
 
+/* 판 실시간 알림(ff-live.js): 「내 활동」을 켠 사람의 Taloric 에게만 내 점수·라운드와 판 결과를 알려요. 꺼져 있으면 아래 읽기 함수는 불리지도 않아요. */
+(function () { var n = 0; (function w() { if (window.FFLive) { try { FFLive.watch({ game: 'dummyparty', read: function () {
+  if (G.phase === 'idle' || G.phase === 'lobby') return null;
+  var me = null, top = -1e9; G.players.forEach(function (p) { if (p.id === G.me) me = p; if ((p.score | 0) > top) top = p.score | 0; });
+  if (!me) return null;
+  var rd = (G.round | 0) + 1, r = { state: { 점수: me.score | 0, 라운드: rd, 우승: me.wins | 0 }, ev: { round: rd }, label: { round: '라운드' }, over: null };
+  if (G.phase === 'final') r.over = (me.score | 0) >= top ? 'win' : 'lose';
+  return r; } }); } catch (e) { /* 알림 실패가 게임을 막지 않게 */ } } else if (++n < 80) setTimeout(w, 500); })(); })();
 /* ---------- 연결 ---------- */
 function peerOpts() {
   var o = { debug: 0, config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:global.stun.twilio.com:3478' }] } };
