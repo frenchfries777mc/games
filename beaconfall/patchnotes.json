@@ -16,7 +16,97 @@
     "스킨 상점에 새 스킨 12종을 더했어요: 해적 선장, 달밤 닌자, 광산 일꾼, 요리사, 정원사, 서리 마법사, 불꽃 영혼, 정글 주술사, 비행 조종사, 곰 인형옷, 고양이 후드, 비콘의 군주",
     "최상위 스킨 '비콘의 군주'(6000bC): 황금 왕관, 떠 있는 빛의 고리, 보랏빛 망토, 반짝이는 빛 조각",
     "스킨 상점은 싼 스킨부터 보여요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b272",
+     "items": [
+      "Added 12 new skins to the skin shop: Pirate Captain, Moonlit Ninja, Mine Worker, Cook, Gardener, Frost Mage, Flame Spirit, Jungle Shaman, Flight Pilot, Bear Onesie, Cat Hood, Beacon Lord",
+      "Top skin 'Beacon Lord' (6000bC): golden crown, floating light ring, violet cape, sparkling light shards",
+      "The skin shop shows the cheapest skins first"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b272",
+     "items": [
+      "Añadidos 12 skins nuevos a la tienda de skins: Capitán pirata, Ninja de luz de luna, Minero, Cocinero, Jardinero, Mago de escarcha, Espíritu de llama, Chamán de la selva, Piloto de vuelo, Disfraz de oso, Capucha de gato, Señor de la Baliza",
+      "La skin superior «Señor de la Baliza» (6000bC): corona dorada, anillo de luz flotante, capa violeta, fragmentos de luz brillante",
+      "La tienda de skins muestra primero las skins más baratas"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b272",
+     "items": [
+      "Ajout de 12 nouveaux skins à la boutique : Capitaine pirate, Ninja du clair de lune, Ouvrier de mine, Cuisinier, Jardinier, Mage de givre, Esprit de flamme, Chaman de la jungle, Pilote de vol, Combinaison d'ours, Capuche de chat, Seigneur de la Balise",
+      "Skin le plus haut « Seigneur de la Balise » (6000bC) : couronne dorée, anneau de lumière flottant, cape violette, éclats de lumière scintillants",
+      "La boutique de skins affiche d'abord les skins les moins chers"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b272",
+     "items": [
+      "12 neue Skins im Skin-Shop hinzugefügt: Piratenkapitän, Mondnacht-Ninja, Minenarbeiter, Koch, Gärtner, Frostmagier, Flammengeist, Dschungelschamane, Flugpilot, Bären-Kostüm, Katzenkapuze, Herr des Leuchtfeuers",
+      "Oberster Skin „Herr des Leuchtfeuers“ (6000bC): goldene Krone, schwebender Lichtring, violetter Umhang, funkelnde Lichtsplitter",
+      "Der Skin-Shop zeigt die günstigsten Skins zuerst"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b272",
+     "items": [
+      "スキンショップに新しいスキンを12種追加: 海賊船長, 月夜の忍者, 鉱山作業員, 料理人, 庭師, 霜の魔法使い, 炎の精霊, ジャングルのシャーマン, フライトパイロット, クマの着ぐるみ, ネコフード, ビーコンの君主",
+      "最上位スキン「ビーコンの君主」(6000bC): 金の王冠、浮かぶ光の輪、紫のマント、きらめく光のかけら",
+      "スキンショップは安いスキンから表示します"
+     ]
+    },
+    "pt": {
+     "title": "Atualização 0.7 · b272",
+     "items": [
+      "Adicionadas 12 novas skins à loja de skins: Capitão pirata, Ninja do luar, Trabalhador de mina, Cozinheiro, Jardineiro, Mago do gelo, Espírito da chama, Xamã da selva, Piloto de voo, Macacão de urso, Capuz de gato, Senhor do Farol",
+      "Skin principal «Senhor do Farol» (6000bC): coroa dourada, anel de luz flutuante, capa roxa, fragmentos de luz brilhante",
+      "A loja de skins mostra primeiro as skins mais baratas"
+     ]
+    },
+    "ru": {
+     "title": "Обновление 0.7 · b272",
+     "items": [
+      "В магазин скинов добавлено 12 новых скинов: Капитан пиратов, Ниндзя в лунном свете, Шахтёр, Повар, Садовник, Ледяной маг, Пламенный дух, Шаман джунглей, Пилот, Медвежий комбинезон, Капюшон с кошкой, Владыка маяка",
+      "Высший скин «Владыка маяка» (6000bC): золотая корона, парящее кольцо света, фиолетовый плащ, искрящиеся осколки света",
+      "В магазине скинов сначала показываются самые дешёвые"
+     ]
+    },
+    "tr": {
+     "title": "Güncelleme 0.7 · b272",
+     "items": [
+      "Skin mağazasına 12 yeni skin eklendi: Korsan Kaptanı, Ay Işığı Ninjası, Maden İşçisi, Aşçı, Bahçıvan, Buz Büyücüsü, Alev Ruhu, Orman Şamanı, Uçuş Pilotu, Ayı Tulumu, Kedi Kapüşonu, Işık Lordu",
+      "En üst skin 'Işık Lordu' (6000bC): altın taç, yüzen ışık halkası, mor pelerin, parıldayan ışık parçaları",
+      "Skin mağazası en ucuz skinleri önce gösterir"
+     ]
+    },
+    "it": {
+     "title": "Aggiornamento 0.7 · b272",
+     "items": [
+      "Aggiunte 12 nuove skin al negozio: Capitano pirata, Ninja al chiaro di luna, Minatore, Cuoco, Giardiniere, Mago del gelo, Spirito di fiamma, Sciamano della giungla, Pilota di volo, Tuta da orso, Cappuccio da gatto, Signore del Faro",
+      "Skin al vertice «Signore del Faro» (6000bC): corona dorata, anello di luce fluttuante, mantello viola, frammenti di luce scintillanti",
+      "Il negozio di skin mostra prima le skin più economiche"
+     ]
+    },
+    "pl": {
+     "title": "Aktualizacja 0.7 · b272",
+     "items": [
+      "Dodano 12 nowych skórek do sklepu: Kapitan piratów, Ninja w świetle księżyca, Górnik, Kucharz, Ogrodnik, Mag mrozu, Duch ognia, Szaman dżungli, Pilot, Strój misia, Kaptur kota, Władca Latarni",
+      "Najwyższa skórka „Władca Latarni” (6000bC): złota korona, unoszący się pierścień światła, fioletowa peleryna, migoczące odłamki światła",
+      "Sklep ze skórkami pokazuje najpierw najtańsze"
+     ]
+    },
+    "ar": {
+     "title": "التحديث 0.7 · b272",
+     "items": [
+      "أضفنا 12 مظهراً جديداً إلى متجر المظاهر: قبطان القراصنة، نينجا ضوء القمر، عامل المنجم، الطباخ، البستاني، ساحر الصقيع، روح اللهب، شامان الغابة، طيار، زي الدب، غطاء القطة، سيد المنارة",
+      "المظهر الأعلى «سيد المنارة» (6000bC): تاج ذهبي، حلقة ضوء عائمة، عباءة بنفسجية، شظايا ضوء متلألئة",
+      "يعرض متجر المظاهر الأرخص أولاً"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-06",
