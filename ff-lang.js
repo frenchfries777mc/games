@@ -70,6 +70,8 @@ try{ var me=document.currentScript, base=(me&&me.src)?me.src.replace(/[^\/]*$/,'
   if(!window.FFPresence){ var ps=document.createElement('script'); ps.src=base+'ff-presence.js?v=20261208a'; ps.async=true; (document.head||document.documentElement).appendChild(ps); } }catch(e){}
 /* 공통 다듬기(ff-polish.js): 스크롤바 숨김, 뒤로가기로 팝업 닫기, 사진 크게 보기, 페이지 전환, 숫자 자리, 화면 꺼짐 방지 */
 try{ if(!window.__ffPolish){ var pp=document.createElement('script'); pp.src=base+'ff-polish.js?v=20261120c'; pp.async=true; (document.head||document.documentElement).appendChild(pp); } }catch(e){}
+/* 챗에서 "게임 화면 보내기"로 열린 게임(?cast=방id)만: 자기 화면을 챗 방에 보내는 ff-cast.js 를 불러요 */
+try{ if(!window.__ffCast&&/[?&]cast=[0-9a-f-]{36}/i.test(location.search)){ var cs=document.createElement('script'); cs.src=base+'ff-cast.js?v=20261212a'; cs.async=true; (document.head||document.documentElement).appendChild(cs); } }catch(e){}
 /* 설치 버튼(ff-install.js): frenchfries777.com 에서만 동작해요 */
 try{ if(!window.FFInstall){ var is=document.createElement('script'); is.src=base+'ff-install.js?v=20261115a'; is.async=true; (document.head||document.documentElement).appendChild(is); } }catch(e){}
 /* 테마(다크 · 라이트)와 글자 크기: 허브나 게임 사이트의 ⚙️ 에서 고르면 모두 같이 바뀌어요.
