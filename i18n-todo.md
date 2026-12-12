@@ -1025,3 +1025,5 @@ gatecrash/play/patchnotes.json | b46 items[0] | 로비 위쪽에 있던 로그�
 prototypes/tumblecrown/patchnotes.json | b325 title | 로그인 버튼을 설정으로 옮겼어요 | build b325 | 2026-12-12
 prototypes/tumblecrown/patchnotes.json | b325 items[0] | 로비 위쪽에 있던 로그인 버튼을 없애고, 설정 창의 계정 칸에서 로그인하게 했어요. 로그인한 뒤에는 위쪽에 이름이 그대로 보이고, 같은 칸에서 프로필을 열어요 | build b325 | 2026-12-12
 prototypes/tumblecrown/index.html | b325 settings 계정 | 계정 | build b325 | 2026-12-12
+dummyparty/index.html | b111 title | 시작할 때 게스트 모드 단추를 누르지 않아도 돼요 | build b111 | 2026-12-12
+dummyparty/index.html | b111 items[0] | 로그인하지 않고 열면 바로 게스트로 시작해요. 로그인은 메뉴의 로그인 단추에서 해요 | build b111 | 2026-12-12
