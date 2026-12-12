@@ -549,6 +549,16 @@
     "게스트 모드로 하기": ["Play as guest", "Jugar como invitado", "Jouer en invité", "Als Gast spielen", "ゲストで遊ぶ"],
     "로그인하거나 게스트 모드로 하기를 눌러 주세요.": ["Please log in or choose Play as guest.", "Inicia sesión o elige Jugar como invitado.", "Connecte-toi ou choisis Jouer en invité.", "Bitte melde dich an oder wähle Als Gast spielen.", "ログインするか「ゲストで遊ぶ」を押してください。"],
     "게스트 모드 · 저장은 안 돼요": ["Guest mode · nothing is saved", "Modo invitado · no se guarda nada", "Mode invité · rien n'est enregistré", "Gastmodus · nichts wird gespeichert", "ゲストモード・保存されません"],
+    /* 빌드 112 추가분 */
+    "한마디 (40자까지)": ["Say something (up to 40 characters)", "Di algo (hasta 40 caracteres)", "Dis un mot (40 caractères max)", "Sag was (bis zu 40 Zeichen)", "ひとこと（40文字まで）"],
+    "말하기": ["Say", "Decir", "Dire", "Sagen", "言う"],
+    "조금 천천히 말해 주세요.": ["Please slow down a little.", "Habla un poco más despacio.", "Doucement, un peu moins vite.", "Bitte etwas langsamer.", "もう少しゆっくり話してください。"],
+    "내보내기": ["Kick", "Expulsar", "Expulser", "Rauswerfen", "追い出す"],
+    "방장이 이 방에서 내보냈어요. 10분 동안은 이 방에 다시 들어갈 수 없어요.": ["The host kicked you from this room. You can't rejoin it for 10 minutes.", "El anfitrión te expulsó de esta sala. No puedes volver a entrar durante 10 minutos.", "L'hôte t'a expulsé de ce salon. Tu ne peux pas y revenir pendant 10 minutes.", "Der Host hat dich aus diesem Raum geworfen. Du kannst 10 Minuten lang nicht wieder beitreten.", "ホストにこの部屋から追い出されました。10分間はこの部屋に入れません。"],
+    "방장이 내보낸 방이라 지금은 들어갈 수 없어요.": ["The host kicked you from this room, so you can't join right now.", "El anfitrión te expulsó de esta sala, así que ahora no puedes entrar.", "L'hôte t'a expulsé de ce salon, tu ne peux pas y entrer pour l'instant.", "Der Host hat dich aus diesem Raum geworfen, du kannst gerade nicht beitreten.", "ホストに追い出された部屋なので、今は入れません。"],
+    "관전 중이에요 · 다음 판부터 같이 해요": ["Spectating · you'll join from the next round", "Viendo la partida · entras en la próxima ronda", "Spectateur · tu joues dès la prochaine manche", "Zuschauen · ab der nächsten Runde spielst du mit", "観戦中 · 次の試合から参加します"],
+    "탈락! 남은 마네킹들을 구경해요": ["Out! Watch the mannequins still in the game", "¡Eliminado! Mira a los maniquíes que siguen", "Éliminé ! Regarde les mannequins encore en jeu", "Raus! Schau den übrigen Puppen zu", "脱落！残ったマネキンを見物しよう"],
+    "이번 판부터 같이 해요!": ["You're in from this round!", "¡Juegas desde esta ronda!", "Tu joues dès cette manche !", "Ab dieser Runde bist du dabei!", "この試合から参加です！"],
     /* 빌드 99 추가분 */
     "마네킹 줄 서기": ["Mannequin Queue", "Fila de maniquíes", "File d'attente de mannequins", "Puppen-Schlange", "マネキン行列"],
     "번호표를 받고 바닥의 내 번호 자리에 서요. 새치기하는 마네킹은 밀쳐서 내보내요.": ["Take a ticket and stand on your number on the floor. Shove out any mannequin cutting in line.", "Toma un número y colócate en tu casilla del suelo. Empuja fuera a quien se cuele.", "Prends un ticket et place-toi sur ton numéro au sol. Pousse dehors les mannequins qui coupent la file.", "Zieh eine Nummer und stell dich auf dein Feld am Boden. Wer sich vordrängelt, wird weggeschubst.", "番号札をもらって、床の自分の番号の場所に立とう。割り込むマネキンは押し出そう。"],
@@ -1453,6 +1463,9 @@
     [/미니게임 고르기 \((\d+)\/(\d+)\)/, ["Choose minigames ($1/$2)", "Elegir minijuegos ($1/$2)", "Choisir les mini-jeux ($1/$2)", "Minispiele wählen ($1/$2)", "ミニゲームを選ぶ ($1/$2)"]],
     [/판마다 (\d+)개 미니게임 중 (\d+)개/, ['$2 of $1 minigames per match', '$2 de $1 minijuegos por partida', '$2 mini-jeux sur $1 par partie', '$2 von $1 Minispielen pro Match', '毎回$1種のミニゲームから$2種']],
     [/^내 카드 (\d+)장$/, ['My cards: $1', 'Mis cartas: $1', 'Mes cartes : $1', 'Meine Karten: $1', '自分のカード $1枚']],
+    [/^(.+)님을 방에서 내보낼까요\? 10분 동안 이 방에 다시 들어올 수 없어요\.$/, ['Kick $1 from the room? They can\'t rejoin it for 10 minutes.', '¿Expulsar a $1 de la sala? No podrá volver a entrar durante 10 minutos.', 'Expulser $1 du salon ? Il ne pourra pas revenir pendant 10 minutes.', '$1 aus dem Raum werfen? 10 Minuten lang ist kein Wiederbeitritt möglich.', '$1さんを部屋から追い出しますか？10分間はこの部屋に入れません。']],
+    [/^(.+)님을 내보냈어요\.$/, ['Kicked $1.', 'Expulsaste a $1.', '$1 a été expulsé.', '$1 wurde rausgeworfen.', '$1さんを追い出しました。']],
+    [/^(.+)님이 들어와서 관전 중이에요\. 다음 판부터 같이 해요\.$/, ['$1 joined and is spectating. They\'ll play from the next round.', '$1 entró y está mirando. Jugará desde la próxima ronda.', '$1 est arrivé et regarde. Il jouera dès la prochaine manche.', '$1 ist da und schaut zu. Ab der nächsten Runde spielt $1 mit.', '$1さんが入って観戦中です。次の試合から参加します。']],
     [/^봇 (\d+)$/, ['Bot $1', 'Bot $1', 'Bot $1', 'Bot $1', 'ボット $1']],
     [/(\d+)점/g, ['$1 pts', '$1 pts', '$1 pts', '$1 Pkt.', '$1点']],
     [/(\d+)장/g, ['$1 cards', '$1 cartas', '$1 cartes', '$1 Karten', '$1枚']],
@@ -1481,7 +1494,7 @@
   /* 캔버스 글자 */
   var P = CanvasRenderingContext2D.prototype;
   ['fillText', 'strokeText', 'measureText'].forEach(function (f) {
-    var o = P[f]; P[f] = function (s) { var a = Array.prototype.slice.call(arguments); a[0] = T(typeof s === 'string' ? s : String(s)); return o.apply(this, a); };
+    var o = P[f]; P['dpRaw_' + f] = o; P[f] = function (s) { var a = Array.prototype.slice.call(arguments); a[0] = T(typeof s === 'string' ? s : String(s)); return o.apply(this, a); };
   });
   /* 대화상자 */
   var oc = window.confirm, oa = window.alert;
@@ -1489,10 +1502,10 @@
   window.alert = function (m) { return oa.call(window, T(m)); };
   /* DOM 글자와 속성 */
   var last = new WeakMap(), ATTR = ['placeholder', 'title', 'aria-label', 'alt'];
-  function txtNode(n) { var v = n.nodeValue, pe = n.parentNode; if (pe && /^(SCRIPT|STYLE|TEXTAREA)$/.test(pe.nodeName)) return; if (last.get(n) === v || !HAN.test(v)) return; var t = T(v); last.set(n, t); if (t !== v) n.nodeValue = t; }
+  function txtNode(n) { var v = n.nodeValue, pe = n.parentNode; if (pe && /^(SCRIPT|STYLE|TEXTAREA)$/.test(pe.nodeName)) return; if (pe && pe.closest && pe.closest('[data-notr]')) return; if (last.get(n) === v || !HAN.test(v)) return; var t = T(v); last.set(n, t); if (t !== v) n.nodeValue = t; }
   function el(e) {
     if (e.nodeType === 3) { txtNode(e); return; }
-    if (e.nodeType !== 1 || e.tagName === 'SCRIPT' || e.tagName === 'STYLE') return;
+    if (e.nodeType !== 1 || e.tagName === 'SCRIPT' || e.tagName === 'STYLE' || e.hasAttribute('data-notr')) return;
     for (var i = 0; i < ATTR.length; i++) { var v = e.getAttribute(ATTR[i]); if (v && HAN.test(v)) { var tv = T(v); if (tv !== v) e.setAttribute(ATTR[i], tv); } }
     for (var c = e.firstChild; c; c = c.nextSibling) el(c);
   }
@@ -1591,6 +1604,13 @@ button{font:inherit;cursor:pointer}
 #lobList li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 #lobList em{font-style:normal;font-size:10px;background:var(--gold);border-radius:6px;padding:1px 5px;color:#3a2410;flex:none}
 #lobList em.bt{background:#ddd}
+#lobList .kick{margin-left:auto;flex:none;border:0;border-radius:8px;background:#f3d6c7;color:#8a2a14;font:inherit;font-size:11px;font-weight:800;padding:3px 7px;cursor:pointer;white-space:nowrap}
+#chatBox{background:#fff8ec;border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:5px;min-width:0}
+#chatLog{list-style:none;margin:0;padding:0 2px;max-height:96px;overflow:auto;font-size:12px;font-weight:700;color:var(--ink);display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+#chatLog:empty{display:none}#chatLog b{margin-right:4px}
+.chatRow{display:flex;gap:5px}
+#chatIn{flex:1;min-width:0;box-sizing:border-box;border:2px solid #cdbca4;border-radius:10px;padding:6px 8px;font:inherit;font-size:13px;background:#fff;color:#3a2410}
+#chatBtn{flex:none;padding:6px 10px;font-size:13px;white-space:nowrap}
 @media(max-aspect-ratio:1/1){
 .lobWrap{grid-template-columns:1fr;grid-template-rows:6fr 4fr}
 .lobSide{flex-direction:row;flex-wrap:wrap;align-content:flex-start}
@@ -1756,6 +1776,9 @@ body.onhome .exitHub{display:block}.exitHub:hover{background:rgba(40,28,16,.9)}
 .dk.lk{cursor:default}
 #emoBar{display:none;position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:7;gap:6px;pointer-events:auto}
 body.playing #emoBar{display:flex}
+body.spec #emoBar{display:none!important}
+#specTag{display:none;position:absolute;left:50%;bottom:62px;transform:translateX(-50%);z-index:6;background:rgba(0,0,0,.6);color:#fff;font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+#specTag.on{display:block}
 #emoBar button{width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.45);padding:0;touch-action:manipulation;opacity:.85}
 #emoBar button:active{transform:scale(.9);background:rgba(255,255,255,.35)}
 #emoBar canvas{width:100%;height:100%;display:block}
@@ -1801,7 +1824,9 @@ body.playing #emoBar{display:flex}
    <div class="row"><input id="codeIn" maxlength="5" placeholder="방 코드" autocomplete="off"><button class="pb dark" id="joinBtn" style="flex:0 0 auto">들어가기</button></div>
    <div class="msg" id="homeMsg"></div>
   </aside>
-  <template id="patchnotes"><details class="notes" open><summary>패치노트 · v0.1 (b111)</summary>
+  <template id="patchnotes"><details class="notes" open><summary>패치노트 · v0.1 (b112)</summary>
+   <b>2026-12-12 · v0.1 · b112 · 대기실 한마디, 내보내기, 관전</b>
+   <ul><li>대기실에서 한마디를 적어 보내면 내 마네킹 머리 위에 말풍선으로 떠요. 옆 목록에도 남아요. 40자까지 글자만 보낼 수 있고, 너무 빨리 여러 번은 못 보내요</li><li>방장은 대기실 목록의 「내보내기」로 사람을 내보낼 수 있어요. 한 번 더 물어본 뒤에 내보내고, 내보내진 사람은 첫 화면으로 돌아가 10분 동안 그 방에 다시 들어올 수 없어요</li><li>경기 중에 방에 들어오면 막히지 않고 지금 미니게임을 관전하다가, 다음 판부터 같이 해요</li><li>탈락하면 화면 아래에 알려 주고 끝날 때까지 남은 마네킹들을 구경해요. 장애물 달리기와 쇼윈도 얼음땡에서는 먼저 들어온 사람과 관전하는 사람의 화면이 아직 뛰는 마네킹을 따라가요</li></ul>
    <b>2026-12-12 · v0.1 · b111 · 시작할 때 게스트 모드 단추를 누르지 않아도 돼요</b>
    <ul><li>로그인하지 않고 열면 바로 게스트로 시작해요. 로그인은 메뉴의 로그인 단추에서 해요</li></ul>
    <b>2026-11-28 · v0.1 · b110 · 안정성 정리</b>
@@ -2036,6 +2061,7 @@ body.playing #emoBar{display:flex}
   <aside class="lobSide">
    <div id="lobCodeBox"><small id="lobCodeLab">방 코드</small><div id="lobCode"></div><button class="pb" id="copyBtn" style="margin-top:6px;font-size:13px;padding:7px 12px">초대 링크 복사</button><input id="titleLob" maxlength="20" placeholder="공개방 제목" autocomplete="off" style="display:none;margin-top:6px"><button class="pb" id="invBtn" type="button" style="margin-top:6px;font-size:13px;padding:7px 12px;display:none">친구 초대</button><button class="pb" id="pubTog" type="button" style="margin-top:6px;font-size:13px;padding:7px 12px"></button></div>
    <ul id="lobList"></ul>
+   <div id="chatBox"><ul id="chatLog" data-notr></ul><div class="chatRow"><input id="chatIn" maxlength="40" placeholder="한마디 (40자까지)" autocomplete="off" enterkeyhint="send"><button class="pb" id="chatBtn" type="button">말하기</button></div></div>
    <div class="lobSet" id="lobHost">
     <div id="botRow" style="display:none"><span>봇</span><button class="pb" id="botMinus" type="button">−</button><b id="botN"></b><button class="pb" id="botPlus" type="button">+</button></div>
     <div id="rulesRow"><span>판 수</span><button class="pb" id="rnMinus" type="button">−</button><b id="rnN"></b><button class="pb" id="rnPlus" type="button">+</button></div>
@@ -2054,6 +2080,7 @@ body.playing #emoBar{display:flex}
  <div class="hud"><button class="hb" id="quitBtn">나가기</button><span id="hudRound"></span><button class="hb" id="sfxBtn">소리</button><button class="hb" id="optBtn">최적화</button><button class="hb" id="devBtn">기기: 컴퓨터</button><span id="hudScore"></span></div>
  <div id="touch"><div id="joyZone"></div><div id="joyBase"><div id="joyKnob"></div></div><button class="tbtn" id="btnB">B</button><button class="tbtn" id="btnA">A</button></div>
  <div id="emoBar"></div>
+ <div id="specTag"></div>
  <div class="ov" id="ov"></div>
  <div id="rotHint"><div class="rhBox"><div class="rhIc">&#128241;</div><b>가로로 돌려 주세요</b><span>가로 화면에서 게임이 훨씬 크게 보여요</span><button id="rhOk">그냥 할래요</button></div></div>
 </section>
@@ -6770,11 +6797,17 @@ function snow(s, v) { if (s.t !== SNOW.st) { SNOW.st = s.t; SNOW.vt = v.t; } ret
 
 /* ===== 미니게임 그림(맵 꾸밈, 효과) — 글자 대신 화면으로 보여 주기 =====
    각 게임의 draw를 이쪽 것으로 바꿔 끼운다. 규칙/계산은 mg_a, mg_b, mg_c에 있다. */
+/* 관전하는 사람이나 먼저 끝난 사람의 화면: 아직 뛰는 마네킹 중 맨 앞을 따라가요 */
+function camFollow(s, v, done, ahead) {
+  var me = s.pl[v.me]; if (me && !done(me)) return me;
+  var best = null; s.ids.forEach(function (id) { var q = s.pl[id]; if (q && !done(q) && (!best || ahead(q, best))) best = q; });
+  return best || me || s.pl[s.ids[0]];
+}
 function hash(n) { var x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); }
 
 /* ---------- 1. 장애물 달리기: 육상 트랙 ---------- */
 DP.MG.hurdle.draw = function (ctx, s, v) {
-  var K = DP.K.hurdle, LEN = K.LEN, X0 = K.X0, me = s.pl[v.me] || s.pl[s.ids[0]];
+  var K = DP.K.hurdle, LEN = K.LEN, X0 = K.X0, me = camFollow(s, v, function (q) { return q.fin; }, function (a, b) { return a.x > b.x; });
   var cam = clamp(me.x - 330, 0, LEN + 120 - W); CAMX = cam;
   // 하늘과 관중석
   var g = ctx.createLinearGradient(0, 0, 0, 70); g.addColorStop(0, '#6ec3ff'); g.addColorStop(1, '#bfe6ff'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 70);
@@ -6933,7 +6966,7 @@ DP.MG.bomb.draw = function (ctx, s, v) {
 
 /* ---------- 8. 쇼윈도 얼음땡: 백화점 복도 ---------- */
 DP.MG.freeze.draw = function (ctx, s, v) {
-  var K = DP.K.freeze, GY = K.GY, SY = K.SY, me = s.pl[v.me] || s.pl[s.ids[0]], cam = clamp(me.y - 380, 0, SY - 300); CAMY = cam;
+  var K = DP.K.freeze, GY = K.GY, SY = K.SY, me = camFollow(s, v, function (q) { return q.fin; }, function (a, b) { return a.y < b.y; }), cam = clamp(me.y - 380, 0, SY - 300); CAMY = cam;
   var red = s.ph === 'r', warn = s.ph === 'w';
   ctx.fillStyle = '#2a2236'; ctx.fillRect(0, 0, W, H);
   ctx.save(); ctx.translate(0, -cam);
@@ -7871,7 +7904,7 @@ var PREFIX = 'ff-dummyparty-', CODE_CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', MAX
 var PTS = [5, 3, 2, 1];
 var T_INTRO = 6, T_COUNT = 3, T_END = 4.0, T_RESULT = 6;
 // 게임 버전(0.x)과 빌드. 버전이 다르면 같은 방에 못 들어와요 (빌드가 달라도 괜찮아요). dp_config 의 min_build 보다 낮은 빌드는 dC를 못 받아요
-var DP_VER = '0.1', DP_BUILD = 111;
+var DP_VER = '0.1', DP_BUILD = 112;
 function dpNotice(msg) { dpAsk(msg, '확인', function () { }); }
 var BOT_NAMES = ['방귀쟁이', '홀쭉이', '바보1', '멍청이', '10급 공무원', '교무실 단골', '벌점부자', '말썽이', '김개똥'];
 var qs = new URLSearchParams(location.search);
@@ -7917,7 +7950,7 @@ function hostPeerHooks(p) {
 function startHost(name, tries) {
   if (!window.Peer) { homeMsg('연결 도구를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침하세요.'); return; }
   tries = tries || 0; busy(true); homeMsg('방을 만드는 중...', true); destroyPeer();
-  G.role = 'host'; G.name = name; G.code = newCode(); G.gen = 0;
+  G.role = 'host'; G.name = name; G.code = newCode(); G.gen = 0; G.specs = {}; G.kicked = [];
   var p = new Peer(PREFIX + G.code, peerOpts()); G.peer = p;
   p.on('open', function () { busy(false); homeMsg(''); initLobby(); });
   hostPeerHooks(p);
@@ -7929,13 +7962,14 @@ function startHost(name, tries) {
 }
 function startGuest(name, code) {
   if (!window.Peer) { homeMsg('연결 도구를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침하세요.'); return; }
-  busy(true); homeMsg('방에 들어가는 중...', true); destroyPeer();
+  if (kickedHere(code)) { homeMsg('방장이 내보낸 방이라 지금은 들어갈 수 없어요.'); return; }
+  busy(true); homeMsg('방에 들어가는 중...', true); destroyPeer(); chatReset();
   G.role = 'guest'; G.name = name; G.code = code;
   var p = new Peer(peerOpts()); G.peer = p;
   var tm = setTimeout(function () { if (G.peer === p && G.phase === 'idle') { homeMsg('연결 시간이 초과됐어요. 코드를 확인하고 다시 해 보세요.'); busy(false); destroyPeer(); } }, 15000);
   p.on('open', function () {
     var c = p.connect(PREFIX + code, { reliable: true }); G.conn = c;
-    c.on('open', function () { G.lastRx = performance.now(); c.send({ t: 'hello', ver: DP_VER, name: name, h: myDeco().h, g: myDeco().g, f: myDeco().f, d: myDeco().d, ti: myDeco().t }); });
+    c.on('open', function () { G.lastRx = performance.now(); c.send({ t: 'hello', ver: DP_VER, name: name, k: devId(), h: myDeco().h, g: myDeco().g, f: myDeco().f, d: myDeco().d, ti: myDeco().t }); });
     c.on('data', function (d) { clearTimeout(tm); guestMsg(d); });
     c.on('close', function () { if (G.conn === c && G.role === 'guest' && G.phase !== 'idle') migStart(); });
   });
@@ -7955,11 +7989,20 @@ function hostMsg(conn, d) {
   }
   if (d.t === 'hello') {
     if (conn._pid) return;   // 한 연결이 여러 번 들어와 자리를 채우지 못하게
-    if (G.phase !== 'lobby') { conn.send({ t: 'deny', why: '이미 게임이 진행 중이에요. 다음 판에 들어와 주세요.' }); setTimeout(function () { conn.close(); }, 300); return; }
+    // 방장이 내보낸 사람은 잠시 이 방에 다시 못 들어와요 (기기 표시나 같은 이름으로 알아봐요)
+    var dev = typeof d.k === 'string' ? d.k.slice(0, 40) : ''; conn._dev = dev;
+    if (kickedHit(dev, cleanName(d.name))) { conn.send({ t: 'deny', why: '방장이 내보낸 방이라 지금은 들어갈 수 없어요.' }); setTimeout(function () { conn.close(); }, 300); return; }
     var humans = G.players.filter(function (p) { return !p.bot; });
-    if (humans.length >= MAXP) { conn.send({ t: 'deny', why: '방이 가득 찼어요 (최대 8명).' }); setTimeout(function () { conn.close(); }, 300); return; }
+    if (humans.length + Object.keys(G.specs || {}).length >= MAXP) { conn.send({ t: 'deny', why: '방이 가득 찼어요 (최대 8명).' }); setTimeout(function () { conn.close(); }, 300); return; }
     var id = 'p' + (Date.now() % 100000) + Math.floor(Math.random() * 100);
     var pl = { id: id, name: cleanName(d.name), color: freeColor(), bot: false, online: true, score: 0, wins: 0, h: decoOk(d.h, HAT_COUNT), g: decoOk(d.g, GL_COUNT), f: decoOk(d.f, FACE_COUNT), d: decoOk(d.d, DANCE_COUNT), t: decoOk(d.ti, TITLE_COUNT) };
+    // 경기 중에 들어오면 지금 미니게임은 관전하고, 다음 판부터 같이 해요
+    if (G.phase !== 'lobby') {
+      (G.specs || (G.specs = {}))[id] = pl; conn._pid = id; G.conns[id] = conn;
+      conn.send({ t: 'welcome', id: id, ver: DP_VER, spec: 1 }); conn.send({ t: 'm', m: G.meta || metaObj() });
+      toast(pl.name + '님이 들어와서 관전 중이에요. 다음 판부터 같이 해요.');
+      return;
+    }
     G.players.push(pl); conn._pid = id; G.conns[id] = conn;
     trimBots();
     conn.send({ t: 'welcome', id: id, ver: DP_VER });
@@ -7973,6 +8016,8 @@ function hostMsg(conn, d) {
     conn.send({ t: 'welcome', id: rp.id, ver: DP_VER }); sendMeta(); renderLobby(); return;
   }
   var pid = conn._pid; if (!pid) return;
+  if (G.specs && G.specs[pid]) return;   // 관전하는 사람의 입력은 다음 판부터 받아요
+  if (d.t === 'ch') { chatIn(pid, d.x); return; }
   if (d.t === 'e') { doEmote(pid, d.e | 0); return; }
   if (d.t === 'iv') { ivPick(d.k | 0, pid); return; }
   if (d.t === 'i') { var r = G.raw[pid] || (G.raw[pid] = { acts: [] }); r.mx = clamp(+d.mx || 0, -1, 1); r.my = clamp(+d.my || 0, -1, 1); r.a = !!d.a; r.b = !!d.b; r.ac = d.ac | 0; r.bc = d.bc | 0; }
@@ -7980,6 +8025,7 @@ function hostMsg(conn, d) {
 }
 function dropConn(conn) {
   var pid = conn._pid; if (!pid) return; delete G.conns[pid];
+  if (G.specs && G.specs[pid]) { delete G.specs[pid]; return; }
   var pl = getP(pid); if (!pl) return;
   if (G.phase === 'lobby') { G.players = G.players.filter(function (p) { return p.id !== pid; }); }
   else { pl.online = false; pl.bot = true; pl.name += ' (봇)'; toast(pl.name.replace(' (봇)', '') + '님이 나가서 봇이 대신해요.'); }
@@ -8033,7 +8079,7 @@ function migBecomeHost() {
   destroyPeer(); G.role = 'host'; G.gen = M.gen;
   var p = new Peer(newId, peerOpts()); G.peer = p;
   p.on('open', function () {
-    G.mig = null; G.conns = {}; G.raw = {}; G.lastC = {}; G.frame = 0; G._hr = G.code; G.pub = !!m.pub; setTimeout(function () { pubSync(true); }, 800);
+    G.mig = null; G.conns = {}; G.specs = {}; G.raw = {}; G.lastC = {}; G.frame = 0; G._hr = G.code; G.pub = !!m.pub; setTimeout(function () { pubSync(true); }, 800);
     G.players = m.players.filter(function (q) { return !(m.phase === 'lobby' && q.id === m.hostId); }).map(function (q) {
       var o = { id: q.id, name: q.name, color: q.color, bot: q.bot, online: true, score: q.score | 0, wins: q.wins | 0, h: q.h | 0, g: q.g | 0, f: q.f | 0, d: q.d | 0 };
       if (q.id !== G.me && !q.bot) { o.lost = true; o.rn = q.name; o.bot = true; if (m.phase !== 'lobby') o.name = q.name + ' (봇)'; }
@@ -8063,6 +8109,7 @@ setInterval(function () { if (G.role === 'guest' && G.phase !== 'idle' && !G.mig
 function guestMsg(d) {
   if (!d || typeof d !== 'object') return;
   if (d.t === 'deny') { var why = d.why; if (G.phase !== 'idle') goHome(); else { busy(false); destroyPeer(); G.role = null; } if (d.ver) dpNotice(why); else homeMsg(why); return; }
+  if (d.t === 'kick') { if (G.code) kickMark(G.code); goHome(); dpNotice('방장이 이 방에서 내보냈어요. 10분 동안은 이 방에 다시 들어갈 수 없어요.'); return; }
   G.lastRx = performance.now();
   if (d.t === 'welcome') {
     if ((d.ver || '0.1') !== DP_VER) { var hv = d.ver || '0.1'; if (G.phase !== 'idle') goHome(); else { busy(false); destroyPeer(); G.role = null; } dpNotice('게임 버전이 달라요. 이 방은 v' + hv + '이라서 v' + DP_VER + '로는 같이 할 수 없어요.'); return; }
@@ -8071,6 +8118,7 @@ function guestMsg(d) {
   if (d.t === 'ls') { if (d.d && typeof d.d === 'object') lobGuestSnap(d.d); return; }
   if (d.t === 'm') { applyMeta(d.m); return; }
   if (d.t === 'e') { showEmote(d.id, d.e | 0); return; }
+  if (d.t === 'ch') { chatRecv(d); return; }
   if (d.t === 's') {
     if (G.snapCur && d.mg === G.snapCur.mg) G.snapPrev = G.snapCur; else G.snapPrev = null;
     var now = performance.now();
@@ -8123,7 +8171,7 @@ function showEmote(pid, e) {
   EMO[COLORS[p.color]] = { e: e, t0: performance.now() }; SFX.play(['boing', 'squeak', 'fall', 'coin', 'pop'][e]);
 }
 function sendEmote(e) {
-  if (G.phase === 'idle' || G.phase === 'final') return;
+  if (G.phase === 'idle' || G.phase === 'final' || G._spec) return;
   achEmote();
   if (G.role === 'guest') { var now = performance.now(); if (now - G.emoAt < 1200) return; G.emoAt = now; showEmote(G.me, e); if (G.conn) try { G.conn.send({ t: 'e', e: e }); } catch (er) { } }
   else doEmote(G.me, e);
@@ -8147,7 +8195,7 @@ function noteMatchEnd(m) {
 
 /* ---------- 로비 ---------- */
 function initLobby() {
-  G.phase = 'lobby'; G.me = 'p0'; lobReset();
+  G.phase = 'lobby'; G.me = 'p0'; lobReset(); chatReset();
   G.players = [{ id: 'p0', name: G.name, color: 0, bot: false, online: true, score: 0, wins: 0, h: myDeco().h, g: myDeco().g, f: myDeco().f, d: myDeco().d, t: myDeco().t }];
   G.bots = G.role === 'solo' ? 3 : 0;
   trimBots(true);
@@ -8183,8 +8231,11 @@ function renderLobby() {
   var ps = host ? G.players : (G.meta ? G.meta.players : []);
   $('lobList').innerHTML = ps.map(function (p) {
     return '<li><canvas class="mini" data-c="' + p.color + '" width="44" height="56"></canvas><span style="color:' + COLORS[p.color] + '">' + nameH(p) + '</span>' +
-      (p.id === G.me ? ' <em>나</em>' : '') + (p.bot ? ' <em class="bt">봇</em>' : '') + '</li>';
+      (p.id === G.me ? ' <em>나</em>' : '') + (p.bot ? ' <em class="bt">봇</em>' : '') +
+      (G.role === 'host' && p.id !== G.me && !p.bot ? '<button class="kick" type="button" data-k="' + esc(p.id) + '">내보내기</button>' : '') + '</li>';
   }).join('');
+  document.querySelectorAll('#lobList button.kick').forEach(function (b) { b.onclick = function () { kickAsk(b.getAttribute('data-k')); }; });
+  $('chatBox').style.display = G.code ? '' : 'none';
   document.querySelectorAll('#lobList canvas.mini').forEach(function (cv) {
     var c = cv.getContext('2d'); c.clearRect(0, 0, 44, 56); drawDummy(c, 22, 54, { s: 0.85, color: COLORS[+cv.dataset.c] });
   });
@@ -8235,6 +8286,9 @@ function applyMeta(m) {
   m = metaClean(m); if (!m) return;
   var prev = G.meta ? G.meta.phase : null, prevMg = G.meta ? G.meta.mg + ':' + G.meta.round : '';
   G.meta = m; G.phase = m.phase; G.pub = !!m.pub; syncDeco(m);
+  // 경기 중에 들어와 아직 목록에 없으면 관전 중이에요. 목록에 들어가면 이번 판부터 같이 해요
+  var wasSpec = G._spec; G._spec = m.players.every(function (p) { return p.id !== G.me; });
+  if (wasSpec && !G._spec && m.phase !== 'lobby') toast('이번 판부터 같이 해요!');
   if (m.mg + ':' + m.round !== prevMg) { G.snapPrev = G.snapCur = null; }
   if (m.phase === 'lobby') { if (prev !== 'lobby') show('sLobby'); renderLobby(); }
   else { if (!$('sGame').classList.contains('on')) show('sGame'); }
@@ -8244,6 +8298,7 @@ function applyMeta(m) {
 /* ---------- 경기 진행(호스트) ---------- */
 function startMatch() {
   G._achK = '';
+  specJoin(true);
   if (G.players.length < 2) return;
   G.players.forEach(function (p) { p.score = 0; p.wins = 0; });
   var pool = rulesPool();
@@ -8252,6 +8307,7 @@ function startMatch() {
 }
 function mgPlayers() { return G.players.map(function (p) { return { id: p.id, name: p.name, color: p.color, bot: p.bot }; }); }
 function beginIntro() {
+  if (G.round > 0) specJoin(false);   // 관전하던 사람은 다음 판부터 같이 해요
   G.mgId = G.order[G.round]; G.ranking = null; G.gained = null;
   G.boost = {};
   if (G.round > 0 && G.players.length >= 3) { var mn = Math.min.apply(null, G.players.map(function (p) { return p.score; })), lows = G.players.filter(function (p) { return p.score === mn; }); if (lows.length <= Math.ceil(G.players.length / 3)) lows.forEach(function (p) { G.boost[p.id] = 1; }); }
@@ -8373,7 +8429,7 @@ function sendAct(a) {
 }
 /* 게스트 입력 보내기 */
 setInterval(function () {
-  if (G.role !== 'guest' || !G.conn || (G.phase !== 'play' && G.phase !== 'lobby')) return;
+  if (G.role !== 'guest' || !G.conn || G._spec || (G.phase !== 'play' && G.phase !== 'lobby')) return;
   var r = G.phase === 'lobby' ? lobRaw() : INPUT.raw(); var k = JSON.stringify(r);
   if (k !== G._lastSent || G.frame++ % 6 === 0) { G._lastSent = k; try { G.conn.send({ t: 'i', mx: r.mx, my: r.my, a: r.a, b: r.b, ac: r.ac, bc: r.bc }); } catch (e) { } }
 }, 33);
@@ -8429,7 +8485,7 @@ function onPhase(prev) {
       awardsHtml(m) + '<div class="iv" id="ivBox"></div><ol class="rl sm">' + ps.slice(3).map(function (p, i) { return '<li><b class="rk">' + (i + 4) + '</b><span style="color:' + COLORS[p.color] + '">' + nameH(p) + '</span><strong>' + p.score + '점</strong></li>'; }).join('') + '</ol>' +
       '<div class="fbtn"><button class="pb" id="photoBtn" type="button">' + emoHtml('camera') + ' ' + ((window.DP_T ? DP_T('📷 기념사진') : '📷 기념사진').replace(/^📷\s*/, '')) + '</button>' + (host ? '<button class="pb gold" id="againBtn">한 번 더</button><button class="pb" id="toLobbyBtn">로비로</button>' : '<p class="wait">방장이 다음 경기를 고르는 중이에요.</p>') + '<button class="pb dark" id="quitBtn2">나가기</button></div></div>';
     paintMinis(ov); ivRender(m);
-    if (host) { $('againBtn').onclick = function () { startMatch(); }; $('toLobbyBtn').onclick = function () { matchDoneSignal(); G.phase = 'lobby'; lobReset(); G.st = null; G.mgId = null; sendMeta(); show('sLobby'); trimBots(); renderLobby(); ov.className = 'ov'; }; }
+    if (host) { $('againBtn').onclick = function () { startMatch(); }; $('toLobbyBtn').onclick = function () { matchDoneSignal(); G.phase = 'lobby'; lobReset(); G.st = null; G.mgId = null; specJoin(true); sendMeta(); show('sLobby'); trimBots(); renderLobby(); ov.className = 'ov'; }; }
     $('quitBtn2').onclick = goHome; $('photoBtn').onclick = function () { dpPhoto(G.meta || m); };
   }
 }
@@ -8572,6 +8628,7 @@ function frame() {
   if (FPSCAP && performance.now() - lastFrame < 1000 / FPSCAP - 3) return;
   var now = performance.now(), gap = now - lastFrame, dt = Math.min(0.1, gap / 1000); lastFrame = now; lowHintTick(gap);
   var m = G.meta; if (!m) return;
+  specTagTick(m);
   CHM.home(m.phase === 'result' || m.phase === 'final');
   var def = DP.MG[m.mg];
   CX.setTransform(1, 0, 0, 1, 0, 0); CX.fillStyle = '#1b1712'; CX.fillRect(0, 0, CV.width, CV.height);
@@ -8617,7 +8674,7 @@ function frame() {
   }
   drawFlash(CX); drawCommentary(CX, now);
   if (m.phase === 'end' && now - (G.endAt || now) > 900) { var ee = $('ov').querySelector('.count.end'); if (ee) ee.style.display = 'none'; }
-  if (def) { var tw = def.touch === true || (def.touch === 'duel' && G.snapCur && G.snapCur.d.mode === 'duel'); var on = tw && (m.phase === 'play' || m.phase === 'count') && isTouch(); if ($('touch').classList.contains('on') !== on) $('touch').classList.toggle('on', on); }
+  if (def) { var tw = def.touch === true || (def.touch === 'duel' && G.snapCur && G.snapCur.d.mode === 'duel'); var on = tw && (m.phase === 'play' || m.phase === 'count') && isTouch() && !G._spec; if ($('touch').classList.contains('on') !== on) $('touch').classList.toggle('on', on); }
   if (m.phase === 'count') { var c = $('cnt'); if (c) { var n = Math.ceil(G.role === 'guest' ? (G.snapCur ? countLeft() : 3) : G.tl); n = clamp(n, 1, 3); if (c.textContent !== String(n)) { c.textContent = n; SFX.play('beep'); } } }
   // 점수 줄
   var me = m.players.filter(function (p) { return p.id === G.me; })[0];
@@ -8645,7 +8702,7 @@ function emoDraw(c, n, x, y, s) { var im = emoImg(n); if (im.complete && im.natu
 ['trophy', 'fire', 'coin', 'soccer', 'camera'].forEach(emoImg);
 function toast(t, ico) { var el = $('toast'); el.textContent = t; if (ico) el.insertAdjacentHTML('afterbegin', emoHtml(ico) + ' '); el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove('on'); }, 2600); }
 function exitHub() { destroyPeer(); location.href = 'https://frenchfries777.com/games/dummyparty/'; }
-function goHome() { G.practice = null; G._doneArm = 0; destroyPeer(); G.role = null; G.phase = 'idle'; G.st = null; G.meta = null; G.snapCur = G.snapPrev = null; busy(false); show('sHome'); }
+function goHome() { G.practice = null; G._doneArm = 0; G._spec = false; chatReset(); destroyPeer(); G.role = null; G.phase = 'idle'; G.st = null; G.meta = null; G.snapCur = G.snapPrev = null; busy(false); show('sHome'); }
 
 /* ===== 대기실 놀이터: 기다리는 동안 마네킹을 움직이고 이모트를 보내고 소품을 던져요 =====
    방장이 모두의 위치를 계산해서 15번/초 보내고, 참가자는 입력만 보내요. */
@@ -8794,6 +8851,7 @@ function lobTags(c, vis) {
     }
     placed.push(o); lobTag(c, o.v, o.y);
   });
+  placed.forEach(function (o) { lobSay(c, o.v, o.y); });
 }
 /* 시간대 테마: 내 컴퓨터 시계에 맞춰 낮 · 노을 · 밤으로 바뀌고, 어떤 날은 눈이 와요 (테스트: localStorage dpLobTheme = day/dusk/night/snow) */
 var LOB_TH = {
@@ -8934,6 +8992,135 @@ function lobDraw() {
   function loop() { requestAnimationFrame(loop); if (MOBX && (lbf = (lbf + 1) % 2)) return; if ($('sLobby').classList.contains('on') && G.phase === 'lobby') lobDraw(); }
   requestAnimationFrame(loop);
 })();
+
+/* ===== 대기실 한마디: 짧은 글을 보내면 내 마네킹 머리 위에 말풍선으로 떠요 =====
+   글자만 다뤄요(화면에 넣을 때도 글자로만 넣어요). 40자까지, 너무 빨리 여러 번은 못 보내요. 방장이 한 번 더 걸러서 모두에게 보내요 */
+var CHAT = { b: {}, rt: {}, max: 40 };
+function chatClean(x) {
+  if (typeof x !== 'string') return '';
+  var s = x.slice(0, 400).replace(/[\u0000-\u001f\u007f-\u009f­؜ᅟᅠ᠎​-‏‪-‮⁠-⁯ㅤ﻿ﾠ]/g, '').replace(/\s+/g, ' ').trim();
+  return Array.from(s).slice(0, CHAT.max).join('').trim();
+}
+function chatRate(id, gap, max) {
+  var now = Date.now(), a = (CHAT.rt[id] || []).filter(function (t) { return now - t < 10000; });
+  CHAT.rt[id] = a;
+  if (a.length >= max || (a.length && now - a[a.length - 1] < gap)) return false;
+  a.push(now); return true;
+}
+function chatReset() { CHAT.b = {}; CHAT.rt = {}; var l = $('chatLog'); if (l) l.innerHTML = ''; var i = $('chatIn'); if (i) i.value = ''; }
+function chatShow(id, t) {
+  var ps = G.role === 'guest' ? (G.meta ? G.meta.players : []) : G.players, p = null;
+  ps.forEach(function (q) { if (q.id === id) p = q; });
+  if (!p) return;
+  CHAT.b[id] = { x: t, t0: performance.now() };
+  var log = $('chatLog');
+  if (log) {
+    var li = document.createElement('li'), b = document.createElement('b');
+    b.textContent = p.name; b.style.color = COLORS[p.color] || '#2b2117';
+    li.appendChild(b); li.appendChild(document.createTextNode(t)); log.appendChild(li);
+    while (log.children.length > 30) log.removeChild(log.firstChild);
+    log.scrollTop = log.scrollHeight;
+  }
+  try { SFX.play('pop'); } catch (e) { }
+}
+/* 방장: 받은 한마디를 검사하고 모두에게 보내요 */
+function chatIn(pid, raw) {
+  if (G.phase !== 'lobby' || G.role === 'guest') return false;
+  var p = getP(pid); if (!p || p.bot) return false;
+  var t = chatClean(raw); if (!t) return false;
+  if (!chatRate(pid, 700, 6)) return false;
+  chatShow(pid, t);
+  for (var k in G.conns) try { G.conns[k].send({ t: 'ch', id: pid, x: t }); } catch (e) { }
+  return true;
+}
+function chatSend() {
+  var el = $('chatIn'), t = chatClean(el.value);
+  if (!t || G.phase !== 'lobby' || !G.code) return;
+  if (G.role === 'guest') {
+    if (!G.conn) return;
+    if (!chatRate(G.me, 1000, 5)) { toast('조금 천천히 말해 주세요.'); return; }
+    try { G.conn.send({ t: 'ch', x: t }); } catch (e) { return; }
+  } else if (!chatIn(G.me, t)) { toast('조금 천천히 말해 주세요.'); return; }
+  el.value = '';
+}
+/* 참가자: 방장이 보낸 한마디도 한 번 더 걸러요 */
+function chatRecv(d) {
+  if (G.phase !== 'lobby' || !G.meta) return;
+  var id = typeof d.id === 'string' ? d.id.slice(0, 24) : '', t = chatClean(d.x);
+  if (!t || !G.meta.players.some(function (p) { return p.id === id && !p.bot; })) return;
+  chatShow(id, t);
+}
+function chatWrap(c, m, s, maxW) {
+  var out = [], cur = '';
+  Array.from(s).forEach(function (ch) { var t = cur + ch; if (cur && m.call(c, t).width > maxW) { out.push(cur); cur = ch === ' ' ? '' : ch; } else cur = t; });
+  if (cur) out.push(cur);
+  return out.slice(0, 4);
+}
+/* 이름표 위에 말풍선 (5초 동안). 남이 쓴 글이라 번역하지 않고 그대로 그려요 */
+function lobSay(c, v, ty) {
+  var b = v && v.p && CHAT.b[v.p.id]; if (!b) return;
+  var age = (performance.now() - b.t0) / 1000; if (age > 5) { delete CHAT.b[v.p.id]; return; }
+  var raw = c.dpRaw_fillText || c.fillText, rawM = c.dpRaw_measureText || c.measureText;
+  c.save(); c.font = '700 15px ' + FONT; c.textBaseline = 'middle'; c.textAlign = 'left';
+  var lines = chatWrap(c, rawM, b.x, 230), lh = 19, w = 0;
+  lines.forEach(function (l) { w = Math.max(w, rawM.call(c, l).width); });
+  var bw = w + 20, bh = lines.length * lh + 12, bx = v.x - bw / 2, by = ty - 16 - bh;
+  c.globalAlpha = clamp(Math.min((5 - age) / 0.4, age / 0.12), 0, 1);
+  c.fillStyle = '#fff'; c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = 2;
+  rrect(c, bx, by, bw, bh, 10); c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(v.x - 7, by + bh - 1); c.lineTo(v.x, by + bh + 8); c.lineTo(v.x + 7, by + bh - 1); c.closePath(); c.fill();
+  c.fillStyle = '#2b2117';
+  lines.forEach(function (l, i) { raw.call(c, l, bx + 10, by + 6 + lh / 2 + i * lh); });
+  c.restore();
+}
+
+/* ===== 내보내기: 방장이 대기실에서 사람을 내보내요. 내보낸 사람은 10분 동안 이 방에 다시 못 들어와요 ===== */
+var KICK_MS = 600000;
+function devId() {
+  if (G._dev) return G._dev;
+  var k = lsGet('dpDev');
+  if (!k || !/^[a-z0-9]{8,24}$/.test(k)) { k = (Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10)).slice(0, 16); lsSet('dpDev', k); }
+  return (G._dev = k);
+}
+function kickedHit(dev, name) {
+  var now = Date.now(); G.kicked = (G.kicked || []).filter(function (e) { return e.until > now; });
+  return G.kicked.some(function (e) { return (dev && e.k === dev) || (name && name !== '마네킹' && e.n === name); });
+}
+function kickMark(code) { try { var o = JSON.parse(lsGet('dpKick') || '{}') || {}, now = Date.now(); for (var c in o) if (!(o[c] > now)) delete o[c]; o[code] = now + KICK_MS; lsSet('dpKick', JSON.stringify(o)); } catch (e) { } }
+function kickedHere(code) { try { var o = JSON.parse(lsGet('dpKick') || '{}') || {}; return o[code] > Date.now(); } catch (e) { return false; } }
+function kickAsk(pid) {
+  var p = getP(pid); if (!p || p.bot || pid === G.me || G.role !== 'host' || G.phase !== 'lobby') return;
+  dpAsk(p.name + '님을 방에서 내보낼까요? 10분 동안 이 방에 다시 들어올 수 없어요.', '내보내기', function () { kickDo(pid); });
+}
+function kickDo(pid) {
+  var p = getP(pid); if (!p || p.bot || pid === G.me || G.role !== 'host' || G.phase !== 'lobby') return;
+  var cn = G.conns[pid];
+  (G.kicked || (G.kicked = [])).push({ k: cn && cn._dev || '', n: p.name, until: Date.now() + KICK_MS });
+  delete G.conns[pid]; G.players = G.players.filter(function (q) { return q.id !== pid; });
+  if (cn) { cn._pid = null; try { cn.send({ t: 'kick' }); } catch (e) { } setTimeout(function () { try { cn.close(); } catch (e) { } }, 400); }
+  sendMeta(); renderLobby(); toast(p.name + '님을 내보냈어요.');
+}
+
+/* ===== 관전: 경기 중에 들어온 사람은 지금 미니게임을 보다가 다음 판부터 같이 해요 =====
+   full = 새 경기를 시작하거나 대기실로 돌아갈 때: 나간 사람 대신 뛰던 봇 자리를 비워서라도 넣어요 */
+function specJoin(full) {
+  if (G.role !== 'host' || !G.specs) return;
+  Object.keys(G.specs).forEach(function (id) {
+    var sp = G.specs[id]; if (!G.conns[id]) { delete G.specs[id]; return; }
+    if (G.players.length >= MAXP && full) { var gone = G.players.filter(function (q) { return q.bot && q.online === false; })[0]; if (gone) G.players.splice(G.players.indexOf(gone), 1); }
+    if (G.players.length >= MAXP) return;   // 자리가 날 때까지 계속 관전해요
+    sp.color = freeColor(); sp.score = 0; sp.wins = 0; sp.bot = false; sp.online = true;
+    G.players.push(sp); delete G.specs[id];
+  });
+}
+/* 관전 중이거나 탈락했을 때 화면 아래에 작게 알려요 */
+function specTagTick(m) {
+  var t = '';
+  if (G._spec) t = '관전 중이에요 · 다음 판부터 같이 해요';
+  else if (m.phase === 'play' && G.snapCur && G.snapCur.d && G.snapCur.d.pl) { var mp = G.snapCur.d.pl[G.me]; if (mp && mp.out) t = '탈락! 남은 마네킹들을 구경해요'; }
+  if (G._specT !== t) { G._specT = t; var el = $('specTag'); if (el) { el.textContent = t; el.classList.toggle('on', !!t); } }
+  if (document.body.classList.contains('spec') !== !!G._spec) document.body.classList.toggle('spec', !!G._spec);
+}
 
 /* ===== 공개방 / 비공개방: 공개방은 방 목록에 올라가고, 비공개방은 코드로만 들어와요 =====
    서버에는 방 코드·방장 이름·인원만 올려요 (supabase-dp-rooms.sql). 연결은 그대로 PeerJS 방 코드예요. */
@@ -9238,6 +9425,8 @@ function dpAsk(msg, okLabel, onOk) {
     st.addEventListener('pointerdown', function (e) { var r = st.getBoundingClientRect(), V = LOB.view, px = (e.clientX - r.left) / r.width * V.cw, py = (e.clientY - r.top) / r.height * V.ch; LOB.tgt = { x: clamp((px - V.ox) / V.s + V.cx, 28, LOB.w - 28), y: clamp((py - V.oy) / V.s + V.cy, LOB.y0, LOB.y1) }; });
     $('lobJump').addEventListener('pointerdown', function (e) { e.preventDefault(); LOB.a++; });
     $('lobThrow').addEventListener('pointerdown', function (e) { e.preventDefault(); LOB.b++; });
+    $('chatBtn').addEventListener('click', chatSend);
+    $('chatIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); chatSend(); } else if (e.key === 'Escape') this.blur(); });
     var bar = $('lobEmo');
     EMO_ICONS.forEach(function (n, i) { var b = document.createElement('button'), cv = document.createElement('canvas'); cv.width = cv.height = 84; icon(cv.getContext('2d'), n, 42, 42, 54); b.appendChild(cv); b.addEventListener('pointerdown', function (e) { e.preventDefault(); sendEmote(i); }); bar.appendChild(b); });
   })();
