@@ -122,7 +122,8 @@ const GAMES = path.resolve(arg('--games') || '.');
   }
   if (A.includes('--wiki')) {
     const f = path.join(path.resolve(arg('--hub')), 'wiki/pages.json'), P = JSON.parse(fs.readFileSync(f, 'utf8'));
-    const body = ':: 출처 = 게임 코드의 데이터 (매일 다시 만듦)\n\n' + md.split('\n').slice(2).join('\n').replace(/^### /gm, '## ');
+    const wl = md.split('\n').slice(2); wl[0] = '돈 단위는 코인이다. 지도(섬 위치)는 늘 같다.';   // 위키에는 출처 줄 대신 플레이어용 설명
+    const body = ':: 기준 = ' + vj.latest + '판\n\n' + wl.join('\n').replace(/^### /gm, '## ');
     let q = P.find(x => x.game === 'isleport' && x.slug === 'data-tables'), ch = 0; const now = new Date().toISOString().slice(0, 19) + 'Z';
     if (!q) { P.push({ game: 'isleport', slug: 'data-tables', title: '전체 자료표', sort: 25, body, updated_at: now }); ch = 1; }
     else if (q.body !== body) { q.body = body; q.updated_at = now; ch = 1; }

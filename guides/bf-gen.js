@@ -37,7 +37,7 @@ function latestFile() {
   /* ---------- 레시피 ---------- */
   const groups = new Map();
   for (const r of D.RECIPES) { const g = r.grp || '기타'; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(r); }
-  let rec = '게임 코드의 레시피 표(RECIPES) %d개를 제작 장소별로 모두 옮겼다. 형식: **결과** (아이디): 재료 / 설명. 재료 칸의 순서와 배치는 게임 화면의 제작 칸 순서이다.\n\n'.replace('%d', D.RECIPES.length);
+  let rec = '레시피 %d개를 제작 장소별로 모두 모았다. 형식: **결과** (아이디): 재료 / 설명. 재료 칸의 순서와 배치는 게임 화면의 제작 칸 순서이다.\n\n'.replace('%d', D.RECIPES.length);
   rec += '제작 장소 한눈에 보기: ' + [...groups].map(([g, a]) => g + ' ' + a.length + '개').join(', ') + '.\n';
   for (const [g, a] of groups) {
     rec += '\n### ' + g + ' (' + a.length + '개)\n\n';
@@ -78,10 +78,10 @@ function latestFile() {
     else if (id.includes('~')) add(id, '룬 제단에서 룬 1개(rune_' + id.split('~')[1] + ')를 써서 새김(칼·단검·도끼만 가능)');
     else if (/^(feller|miner)_/.test(id)) add(id, '제작(작업대 · 기계, 넣은 ' + (id[0] === 'f' ? '도끼' : '곡괭이') + '의 재질에 따라 결과가 정해짐)');
   }
-  const MAN = { coral: '산호초 보물상자(reefLoot 목록)', raw_meat: '덫의 기본 산출 / 일꾼 직업 사냥꾼의 산출', feather: '덫의 기본 산출 / 일꾼 직업 사냥꾼의 산출', gunpowder: '몬스터 처치 시 20% 확률로 1~2개', coal: '석탄 광석(바위 종류 11)을 캠', dino_bone: '섬 땅속에 묻힌 뼈를 파서 얻음(발굴 보상)', bucket_w: '양동이를 들고 물가에서 사용해 채움', void_fruit: '공허나무를 벨 때 35% 확률로 추가' };
+  const MAN = { coral: '산호초 보물상자', raw_meat: '덫의 기본 산출 / 일꾼 직업 사냥꾼의 산출', feather: '덫의 기본 산출 / 일꾼 직업 사냥꾼의 산출', gunpowder: '몬스터 처치 시 20% 확률로 1~2개', coal: '석탄 광석을 캠', dino_bone: '섬 땅속에 묻힌 뼈를 파서 얻음(발굴 보상)', bucket_w: '양동이를 들고 물가에서 사용해 채움', void_fruit: '공허나무를 벨 때 35% 확률로 추가' };
   for (const [k, v] of Object.entries(MAN)) if (I[k]) add(k, v);
   for (const id of Object.keys(I)) if (/^rl_b/.test(id)) add(id, '보스의 유물(업적 \'여덟 유물\' 설명 기준, 보스 처치 보상). 공허의 열쇠 제작 재료로 쓰임');
-  const hw = id => { const a = [...new Set(how[id] || [])]; return a.length ? a.join(' / ') : '코드에서 얻는 길을 못 찾았다'; };
+  const hw = id => { const a = [...new Set(how[id] || [])]; return a.length ? a.join(' / ') : '평소 플레이로는 얻지 않는다'; };
 
   /* ---------- 아이템 ---------- */
   const cats = [['도구와 무기', []], ['방어구', []], ['룬이 붙은 무기·도구', []], ['음식과 요리', []], ['물약', []], ['설치물과 건축', []], ['재료와 자원', []], ['탈것', []]];
@@ -115,7 +115,7 @@ function latestFile() {
     if (D.SELLV && D.SELLV[id] != null) L.push('판매가 ' + D.SELLV[id]);
     C('재료와 자원').push([id, it, L]);
   }
-  let itm = '게임 코드의 아이템 표(ITEMS) ' + Object.keys(I).length + '개를 종류별로 모두 옮겼다. 형식: **이름** (아이디): 수치 / 얻는 방법. 효과 지속 시간은 모두 초 단위이다.\n\n종류별 개수: ' + cats.map(c => c[0] + ' ' + c[1].length).join(', ') + '.\n';
+  let itm = '아이템 ' + Object.keys(I).length + '개를 종류별로 모두 모았다. 형식: **이름** (아이디): 수치 / 얻는 방법. 효과 지속 시간은 모두 초 단위이다.\n\n종류별 개수: ' + cats.map(c => c[0] + ' ' + c[1].length).join(', ') + '.\n';
   for (const [name, arr] of cats) {
     if (!arr.length) continue;
     itm += '\n### ' + name + ' (' + arr.length + '개)\n\n';
@@ -139,8 +139,8 @@ function latestFile() {
     const f = path.join(HUB, 'wiki', 'pages.json'); const P = JSON.parse(fs.readFileSync(f, 'utf8')); const now = new Date().toISOString().slice(0, 19) + 'Z';
     const mk = (slug, title, sort, head, body) => { const row = { game: 'beaconfall', slug, title, sort, body: head + '\n\n' + body.trim(), updated_at: now }; const i = P.findIndex(x => x.game === 'beaconfall' && x.slug === slug);
       if (i >= 0) { if (P[i].body === row.body) return false; P.splice(i, 1, row); } else P.push(row); return true; };
-    const h1 = ':: 레시피 수 = ' + D.RECIPES.length + '개 (제작 장소 ' + groups.size + '곳)\n:: 갑옷 = 부위 4 × 재질 ' + D.ARMOR_MATS.length + ' × 품질 3\n:: 출처 = 게임 코드의 레시피 표 (매일 다시 만듦)\n:: 같이 보기 = **모든 아이템**, **제작 장소별 레시피**';
-    const h2 = ':: 아이템 수 = ' + Object.keys(I).length + '개\n:: 출처 = 게임 코드의 아이템 표 (매일 다시 만듦)\n:: 같이 보기 = **모든 레시피**, **도구와 무기**';
+    const h1 = ':: 레시피 수 = ' + D.RECIPES.length + '개 (제작 장소 ' + groups.size + '곳)\n:: 갑옷 = 부위 4 × 재질 ' + D.ARMOR_MATS.length + ' × 품질 3\n:: 기준 = ' + (ver ? 'v' + ver : path.basename(file).replace(/^BEACONFALL-|\.html$/g, '')) + '\n:: 같이 보기 = **모든 아이템**, **제작 장소별 레시피**';
+    const h2 = ':: 아이템 수 = ' + Object.keys(I).length + '개\n:: 기준 = ' + (ver ? 'v' + ver : path.basename(file).replace(/^BEACONFALL-|\.html$/g, '')) + '\n:: 같이 보기 = **모든 레시피**, **도구와 무기**';
     const strip = s => s.replace(/^### /gm, '## ');
     const c1 = mk('all-recipes', '모든 레시피', 17.1, h1, strip(rec)), c2 = mk('all-items', '모든 아이템', 17.2, h2, strip(itm));
     if (c1 || c2) { fs.writeFileSync(f, JSON.stringify(P, null, 0)); } console.log('wiki', c1, c2);
