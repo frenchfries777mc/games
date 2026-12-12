@@ -341,7 +341,7 @@ function nearItem(G, r) {
   return null;
 }
 function addSpray(G, r) {
-  G.sprays.push({ x: r.x + 5 + (Math.random() - .5) * 18, y: r.y + 4 + (Math.random() - .5) * 12, e: r.lastEmo || r.emo || 1, t: 10 });
+  G.sprays.push({ x: r.x + 5 + (Math.random() - .5) * 18, y: r.y + 4 + (Math.random() - .5) * 12, e: r.graf || r.lastEmo || r.emo || 1, t: 10 });
   if (G.sprays.length > 40) G.sprays.shift();
 }
 function hurt(G, v, from, w, dx, dy, mul) {
@@ -414,6 +414,7 @@ function stepGame(G, dt, inputs) {
   for (const r of G.racers) {
     const inp = r.bot ? botInput(G, r, dt) : (inputs[r.id] || { d: 0 });
     r.emoT = Math.max(0, r.emoT - dt); r.emoCd = Math.max(0, r.emoCd - dt); if (inp.emo && !r.bot && r.emoCd <= 0) { r.emo = inp.emo; r.lastEmo = inp.emo; r.emoT = 2; r.emoCd = 0.8; }
+    if (!r.bot && inp.gf !== undefined) r.graf = inp.gf | 0;      // 낙서 고르기에서 고른 그림 (0이면 마지막 이모티콘)
     r.sprCd = Math.max(0, (r.sprCd || 0) - dt); if (inp.spr && !r.bot && r.sprCd <= 0 && G.phase === 'race' && !r.fin) { r.sprCd = 1; addSpray(G, r); G.ev.push({ t: 'spray', x: r.x + 5, y: r.y + 8 }); }
     r.cd = Math.max(0, r.cd - dt); r.inv = Math.max(0, r.inv - dt); r.swing = Math.max(0, r.swing - dt); r.flash = Math.max(0, r.flash - dt);
     if (r.fin || G.phase === 'end') { stepBody(G.W, r, { d: 0 }, dt); continue; }

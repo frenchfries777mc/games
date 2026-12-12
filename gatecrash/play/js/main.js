@@ -198,10 +198,11 @@ function hostHandlers(p) {
         const pl = { id: d.id, aid: /^[0-9a-f-]{36}$/i.test(String(d.aid || '')) ? String(d.aid) : '', name: String(d.name || '손님').slice(0, 15), col: pickCol(d.col), skin: SKINS[d.skin] ? d.skin : '' }; c.gid = d.id; N.players.push(pl); N.conns.push(c);
         send(c, { t: 'welcome', id: d.id, players: N.players }); pushRoom(); paintSlots();
       } else if (d.t === 'go') { if (N.pub && !N.G && N.mode === 'host') beginGame();
+      } else if (d.t === 'again') { if (N.pub && N.G && N.G.phase === 'end' && N.mode === 'host' && c.gid) rematch();      // 온라인 대전은 누구든 한 판 더를 눌러 다 같이 다시 시작해요
       } else if (d.t === 'i' && c.gid && d.i && typeof d.i === 'object') {
         // 받은 입력은 정해진 값만 써요 (속도를 부풀린 입력 같은 것을 막아요)
-        const q = d.i, o = N.inputs[c.gid] || {}, aim = +q.aim, emo = q.emo | 0;
-        N.inputs[c.gid] = { d: q.d > 0 ? 1 : q.d < 0 ? -1 : 0, j: !!q.j, atk: !!q.atk, aim: isFinite(aim) ? aim : 0, jp: !!(o.jp || q.jp), swap: !!(o.swap || q.swap), emo: (emo >= 1 && emo <= 4 ? emo : 0) || o.emo || 0, spr: !!(o.spr || q.spr) };
+        const q = d.i, o = N.inputs[c.gid] || {}, aim = +q.aim, emo = q.emo | 0, gf = q.gf | 0;
+        N.inputs[c.gid] = { d: q.d > 0 ? 1 : q.d < 0 ? -1 : 0, j: !!q.j, atk: !!q.atk, aim: isFinite(aim) ? aim : 0, jp: !!(o.jp || q.jp), swap: !!(o.swap || q.swap), emo: (emo >= 1 && emo <= 4 ? emo : 0) || o.emo || 0, spr: !!(o.spr || q.spr), gf: grafOk(gf) ? gf : 0 };
       }
     });
     const drop = () => { N.conns = N.conns.filter(x => x !== c); if (!N.G) { N.players = N.players.filter(p => p.id !== c.gid); pushRoom(); if (scr === 'sRoom') paintSlots(); } else { const r = N.G.racers.find(r => r.id === c.gid); if (r) { r.bot = true; r.ai = botAI(); } } };
@@ -241,7 +242,7 @@ function doJoin() {
 $('joinBtn').onclick = doJoin; $('joinCode').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') doJoin(); });
 /* 방을 연 사람이 나갔을 때: 경기가 끝난 뒤라면 결과 화면은 그대로 두고, 아니면 로비로 돌아가요 */
 function hostGone() {
-  if (N.G && N.G.phase === 'end') return;
+  if (N.G && N.G.phase === 'end') { paintAgain(); return; }
   loop.on = false; RP = null; $('res').classList.remove('on'); endToLobby(N.G ? '연결이 끊겼어요.' : '방이 닫혔어요.');
 }
 function endToLobby(msg) {
@@ -253,7 +254,7 @@ function guestMsg(d, fail, ok) {
   else if (d.t === 'welcome') { ok(); if (N.joined) return; N.joined = true; homeMsg(''); N.players = cleanPl(d.players); N.code = 'guest'; openRoom(); }
   else if (d.t === 'room') { N.players = cleanPl(d.players); if (scr === 'sRoom') openRoom(); }
   else if (d.t === 'start') { if (!MAPS[d.map] || (d.g && N.gid === d.g)) return; N.gid = d.g; playGame(d.map, cleanPl(d.pl)); }      // 시작 신호는 여러 번 와요 (한 번만 받아요)
-  else if (d.t === 's' && N.G) { try { applySnap(d); } catch (e) { } }      // 깨진 화면 정보가 와도 게임이 멈추지 않아요
+  else if (d.t === 's' && N.G && !(N.G.phase === 'end' && d.ph !== 'end')) { try { applySnap(d); } catch (e) { } }      // 깨진 화면 정보가 와도 게임이 멈추지 않아요 (끝난 판에는 한 판 더의 새 화면 정보를 덮어쓰지 않아요)
 }
 /* 온라인 대전: 열려 있는 빠른 방을 찾아 들어가고, 없으면 내가 방을 열어요 */
 function startMatch() {
@@ -292,6 +293,7 @@ let G = null, myId = UID, cam = { x: 0, y: 0 }, view = { x: 0, y: 0 }, baked = n
   if (G.phase === 'end') r.over = G.rank && G.rank[0] === myId ? 'win' : 'lose';
   return r; } }); } catch (e) { /* 알림 실패가 게임을 막지 않게 */ } } else if (++n < 80) setTimeout(w, 500); })(); })();
 const keys = {}, mouse = { x: 0, y: 0, down: false }, pend = { jp: false, swap: false, emo: 0, spr: false };
+const PAD = { on: false, d: 0, j: false, atk: false, aim: 0, aimOn: false, prev: [], nav: 0, navT: 0 };      // 게임패드 상태 (아래 padPoll 이 채워요)
 function beginGame() {
   clearTimeout(N.autoT); if (N.mode !== 'solo' && N.mode !== 'host') return;
   const map = N.mode === 'solo' && N.pick ? N.pick : MAP_IDS[(Math.random() * MAP_IDS.length) | 0], pl = N.players.map(p => ({ id: p.id, name: p.name, col: p.col, skin: p.skin || '', bot: false }));
@@ -302,17 +304,39 @@ function beginGame() {
   for (const ms of [300, 900]) setTimeout(() => { if (N.gen === gen && N.G && N.conns.length) bcast(st); }, ms);      // 시작 신호가 사라졌을 때를 대비해 두 번 더 보내요
 }
 function playGame(map, pl) {
+  if (G && G.phase === 'end' && loop.on) countDone();      // 끝난 판에서 바로 한 판 더로 넘어가도 지난 판을 끝까지 한 판으로 세요
   N.G = G = newGame(map, pl.map((p, i) => ({ id: p.id, name: p.name, col: p.col, skin: SKINS[p.skin] ? p.skin : '', bot: p.bot, own: p.id === UID })));
     baked = bakeWorld(G.W); fx = []; REC.length = 0; RP = null; recT = 0; N.inputs = {}; last = performance.now(); acc = 0; PHOTO.url = ''; PHOTO.tried = false; $('res').classList.remove('on'); const og = $('resGc'); if (og) og.remove();
   const me = G.racers.find(r => r.id === UID); cam.x = me ? me.x : 0; cam.y = me ? me.y : 0; snapT = 0;
-  $('hint').style.visibility = ''; $('hint').textContent = 'A D 이동 · W/Space 점프(길게 누르면 더 높이) · 클릭 무기 · F 바꾸기 · T 낙서';
-  show('game'); BGM.play('pixel-sprint'); loop.on = true; requestAnimationFrame(loop);
+  $('hint').style.visibility = ''; paintHint(); grafBox(false);
+  show('game'); BGM.play('pixel-sprint'); const tok = loop.tok = (loop.tok || 0) + 1; loop.on = true; requestAnimationFrame(n => loop(n, tok));      // 한 판 더로 이어서 시작해도 화면 그리기가 두 번 돌지 않게
 }
+function paintHint() { $('hint').textContent = PAD.on ? '게임패드: 왼쪽 스틱 이동 · A 점프(길게 누르면 더 높이) · 오른쪽 스틱 조준 · RT 무기 · X 바꾸기 · Y 낙서' : 'A D 이동 · W/Space 점프(길게 누르면 더 높이) · 클릭 무기 · F 바꾸기 · T 낙서'; }
+/* 한 판 더: 결과 화면에서 같은 설정으로 바로 다시 해요.
+   봇과 연습은 같은 맵(랜덤 맵을 골랐으면 다시 무작위), 친구와 대결은 방을 연 사람이, 온라인 대전은 누구든 눌러서 방에 남아 있는 사람이 다 같이 다시 시작해요 */
+function rematch() {
+  if (N.mode !== 'solo' && N.mode !== 'host') return;
+  if (N.mode === 'host') { N.players = N.players.filter(p => p.id === UID || N.conns.some(c => c.gid === p.id && c.open)); N.conns = N.conns.filter(c => c.open); }      // 나간 사람은 빼고, 빈자리는 봇이 채워요
+  beginGame();
+}
+function paintAgain() {
+  const b = $('resAgain'), m = $('resAgainNote'); b.style.display = ''; b.disabled = false; m.textContent = '';
+  if (N.mode === 'guest') {
+    if (!N.host || !N.host.open) { b.style.display = 'none'; m.textContent = '방이 닫혀서 한 판 더 할 수 없어요'; }
+    else if (!N.pub) { b.style.display = 'none'; m.textContent = '방을 연 친구가 한 판 더를 누르면 같이 시작해요'; }
+  }
+}
+$('resAgain').onclick = () => {
+  SFX.unlock(); if (!G || G.phase !== 'end') return;
+  if (N.mode === 'guest') { if (N.pub && N.host && N.host.open) { countDone(); send(N.host, { t: 'again' }); $('resAgain').disabled = true; $('resAgainNote').textContent = '곧 다 같이 다시 시작해요'; } else paintAgain(); return; }
+  rematch();
+};
 /* 한 판을 끝까지 마치고(결과 화면에서) 로비로 돌아올 때만 한 번 허브 퀘스트에 알려요 */
 async function ffMatchDone() {
   try { const sb = window.FFAuth && FFAuth.client && FFAuth.client(), u = window.FFAuth && FFAuth.user(); if (!sb || !u || !(await ffProfile())) return; FFProfile.matchDone(sb, 'gatecrash'); } catch (e) { }
 }
-$('resBack').onclick = () => { loop.on = false; ffMatchDone(); endToLobby(); };
+function countDone() { if (G && G.phase === 'end' && !G.counted) { G.counted = true; ffMatchDone(); } }
+$('resBack').onclick = () => { loop.on = false; countDone(); endToLobby(); };
 $('exitBtn').onclick = () => { loop.on = false; RP = null; $('res').classList.remove('on'); endToLobby(); };
 
 navPrewarm();
@@ -329,8 +353,8 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => { const k = e.key.toLowerCase(); if (k === 'a' || k === 'd') keys[k] = false; if (k === 'w' || k === ' ') keys.j = false; });
 addEventListener('blur', () => { keys.a = keys.d = keys.j = false; mouse.down = false; });
 const gl = $('gl');
-gl.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-gl.addEventListener('mousedown', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.down = true; });
+gl.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; PAD.aimOn = false; });
+gl.addEventListener('mousedown', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.down = true; PAD.aimOn = false; });
 addEventListener('mouseup', () => { mouse.down = false; });
 gl.addEventListener('contextmenu', e => e.preventDefault());
 /* 모바일: 화면을 누르면 그쪽으로 조준해 쏘고, 버튼으로 이동·점프·교체해요 */
@@ -338,7 +362,7 @@ const TOUCH = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (m
 if (TOUCH) {
   document.body.classList.add('touch');
   let aimId = null;
-  gl.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; e.preventDefault(); aimId = e.pointerId; mouse.x = e.clientX; mouse.y = e.clientY; mouse.down = true; });
+  gl.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; e.preventDefault(); PAD.aimOn = false; aimId = e.pointerId; mouse.x = e.clientX; mouse.y = e.clientY; mouse.down = true; });
   gl.addEventListener('pointermove', e => { if (e.pointerId === aimId) { mouse.x = e.clientX; mouse.y = e.clientY; } });
   const upA = e => { if (e.pointerId === aimId) { aimId = null; mouse.down = false; } };
   gl.addEventListener('pointerup', upA); gl.addEventListener('pointercancel', upA);
@@ -357,11 +381,97 @@ if (TOUCH) {
   for (let i = 1; i <= 4; i++) { const b = document.createElement('button'); b.className = 'eb'; const c = document.createElement('canvas'); c.width = 11; c.height = 11; b.appendChild(c); drawEmoPix(c.getContext('2d'), i); b.title = EMO_NAMES[i];
     b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); pend.emo = i; }); box.appendChild(b); }
 })();
+/* 낙서 고르기: 🎨 버튼을 누르면 낙서로 남길 그림을 골라요 (T 키, 폰의 낙서 버튼, 게임패드 Y).
+   고른 그림은 이 기기에 저장되고, 온라인에서도 다른 사람에게 보여요. 고르기 전에는 마지막으로 누른 이모티콘이 나와요 */
+SAVE.graf = grafOk(SAVE.graf | 0) ? SAVE.graf | 0 : 0;
+function grafFace(el, v) {
+  el.innerHTML = '';
+  if (v >= 1 && v <= 4) { const c = document.createElement('canvas'); c.width = 11; c.height = 11; drawEmoPix(c.getContext('2d'), v); el.appendChild(c); }
+  else { const sp = document.createElement('span'); sp.className = 'gf'; sp.textContent = v >= 10 ? GRAF[v - 10] : '🎨'; el.appendChild(sp); }
+}
+function grafBox(on) {
+  const box = $('grafBox'); if (!box) return;
+  if (on === undefined) on = !box.classList.contains('on');
+  if (on) box.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.v === (SAVE.graf | 0)));
+  box.classList.toggle('on', on);
+}
+(function () {
+  const row = $('emo'); if (!row) return;
+  const gb = document.createElement('button'); gb.className = 'eb'; gb.id = 'grafBtn'; gb.title = '낙서 고르기'; grafFace(gb, SAVE.graf);
+  gb.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); SFX.unlock(); grafBox(); }); row.appendChild(gb);
+  const box = document.createElement('div'); box.id = 'grafBox';
+  const head = document.createElement('div'); head.className = 'gh'; head.textContent = '낙서로 남길 그림을 골라요 (T 키)'; box.appendChild(head);
+  const grid = document.createElement('div'); grid.className = 'gg'; box.appendChild(grid);
+  const vals = [1, 2, 3, 4].concat(GRAF.map((g, i) => 10 + i));
+  for (const v of vals) {
+    const b = document.createElement('button'); b.dataset.v = v; grafFace(b, v); if (v <= 4) b.title = EMO_NAMES[v];
+    b.addEventListener('pointerdown', e => e.stopPropagation());
+    b.addEventListener('click', e => { e.preventDefault(); SAVE.graf = v; save(); grafFace(gb, v); grafBox(false); });
+    grid.appendChild(b);
+  }
+  $('hud').appendChild(box);
+})();
+/* 게임패드: 연결되면 저절로 써요 (표준 배치, 설정 없음).
+   경기 중: 왼쪽 스틱·십자키 이동, A 점프(길게 누르면 더 높이), 오른쪽 스틱 조준, RT/RB 무기, X 바닥 무기와 바꾸기, Y 낙서
+   메뉴와 결과 화면: 십자키·왼쪽 스틱으로 버튼을 고르고 A로 누르고, B로 뒤로 가요 */
+function padGet() { try { const l = navigator.getGamepads ? navigator.getGamepads() : []; for (const p of l) if (p && p.connected && p.buttons && p.buttons.length) return p; } catch (e) { } return null; }
+function padLayer() {
+  if ($('modal').classList.contains('on')) return $('modal');
+  const w = document.getElementById('gstWin') || document.getElementById('devWin'); if (w) return w;
+  if (scr === 'game') return $('res').classList.contains('on') ? $('res') : null;
+  return $(scr);
+}
+function padItems() { const L = padLayer(); if (!L) return []; return Array.from(L.querySelectorAll('button, input, a.btn')).filter(e => !e.disabled && e.offsetParent !== null && getComputedStyle(e).visibility !== 'hidden'); }
+function padMove(dir) {
+  const it = padItems(); if (!it.length) return; document.body.classList.add('pad');
+  let i = it.indexOf(document.activeElement); i = i < 0 ? (dir > 0 ? 0 : it.length - 1) : (i + dir + it.length) % it.length;
+  it[i].focus(); try { it[i].scrollIntoView({ block: 'nearest' }); } catch (e) { }
+}
+function padPress() {
+  const it = padItems(), a = document.activeElement; document.body.classList.add('pad');
+  if (a && it.includes(a)) { if (a.tagName === 'INPUT') { if (a.id === 'joinCode') doJoin(); } else a.click(); }
+  else if (it.length) it[0].focus();
+}
+function padBack() {
+  if ($('modal').classList.contains('on')) { $('modalOk').click(); return; }
+  const w = document.getElementById('gstWin'); if (w) { w.remove(); return; }
+  if (scr !== 'game' && scr !== 'sLobby') { const b = $(scr).querySelector('[data-back]'); if (b) b.click(); }
+}
+function padPoll(now) {
+  requestAnimationFrame(padPoll);
+  const p = padGet();
+  if (!p) { if (PAD.on) { PAD.on = false; PAD.d = 0; PAD.j = false; PAD.atk = false; PAD.aimOn = false; PAD.prev = []; if (scr === 'game') paintHint(); } return; }
+  if (!PAD.on) { PAD.on = true; if (scr === 'game') paintHint(); }
+  const ax = i => { const v = +p.axes[i] || 0; return Math.abs(v) < 0.3 ? 0 : v; }, B = [];
+  for (let i = 0; i < 16; i++) { const b = p.buttons[i]; B[i] = !!b && (b.pressed || b.value > 0.5); }
+  const hit = i => B[i] && !PAD.prev[i], lx = ax(0), ly = ax(1), rx = ax(2), ry = ax(3);
+  if (scr === 'game' && !$('res').classList.contains('on')) {
+    PAD.d = B[15] || lx > 0.4 ? 1 : B[14] || lx < -0.4 ? -1 : 0; PAD.j = B[0]; PAD.atk = B[7] || B[5];
+    if (hit(0)) pend.jp = true;
+    if (hit(2)) pend.swap = true;
+    if (hit(3)) pend.spr = true;
+    if (Math.hypot(rx, ry) > 0.45) PAD.aim = Math.atan2(ry, rx); else if (PAD.d) PAD.aim = PAD.d > 0 ? 0 : Math.PI;
+    if (PAD.d || B.some(Boolean) || rx || ry) PAD.aimOn = true;
+    PAD.nav = 0;
+  } else if (!document.getElementById('intro')) {
+    PAD.d = 0; PAD.j = false; PAD.atk = false;
+    const dir = B[12] || B[14] || ly < -0.5 || lx < -0.5 ? -1 : B[13] || B[15] || ly > 0.5 || lx > 0.5 ? 1 : 0;
+    if (dir && (dir !== PAD.nav || now - PAD.navT > 260)) { PAD.navT = now; padMove(dir); }      // 누르고 있으면 조금씩 넘어가요
+    PAD.nav = dir;
+    if (hit(0)) padPress();
+    if (hit(1)) padBack();
+  }
+  PAD.prev = B;
+}
+(function () { let on = false; const go = () => { if (on) return; on = true; requestAnimationFrame(padPoll); }; addEventListener('gamepadconnected', go); if (padGet()) go(); })();
+addEventListener('pointerdown', () => document.body.classList.remove('pad'), true);
 function myInput() {
   const sc = gl.clientHeight / VH, me = G.racers.find(r => r.id === UID), meG = me;
   const wx = view.x + mouse.x / sc, wy = view.y + mouse.y / sc;
-  const aim = me ? Math.atan2(wy - (me.y + 8), wx - (me.x + 5)) : 0;
-  const inp = { d: (keys.d ? 1 : 0) - (keys.a ? 1 : 0), jp: pend.jp || (!!keys.j && !!meG && meG.ground), j: !!keys.j, atk: mouse.down, aim, swap: pend.swap, emo: pend.emo | 0, spr: pend.spr };
+  const d = ((keys.d ? 1 : 0) - (keys.a ? 1 : 0)) || PAD.d, j = !!keys.j || PAD.j;
+  let aim = me ? Math.atan2(wy - (me.y + 8), wx - (me.x + 5)) : 0;
+  if (PAD.aimOn) aim = PAD.aim;      // 게임패드로 하는 중이면 오른쪽 스틱(없으면 가는 방향)으로 조준해요
+  const inp = { d, jp: pend.jp || (j && !!meG && meG.ground), j, atk: mouse.down || PAD.atk, aim, swap: pend.swap, emo: pend.emo | 0, spr: pend.spr, gf: SAVE.graf | 0 };
   return inp;
 }
 function snapshot() {
@@ -379,13 +489,13 @@ function applySnap(d) {
     if (r.id !== UID || G.phase !== 'race') { r.vx = a[3]; r.vy = a[4]; } r.hp = a[5]; r.wep = a[6] && WEAPONS[a[6]] ? { k: a[6], u: 1 } : null; r.face = a[7]; r.aim = a[8]; r.swing = a[9] ? .1 : 0; r.fin = !!a[10]; r.inv = a[11] ? 1 : 0; r.flash = a[12] ? .1 : 0; r.stun = a[13] ? .1 : 0; r.ground = !!a[14]; r.ko = a[15]; r.prog = +a[16]; r.emo = a[17] | 0; r.emoT = r.emo ? 1 : 0; r.boost = a[18] ? .3 : 0; r.slow = a[19] ? .3 : 0;
   }
   d.it.forEach((a, i) => { if (G.items[i]) { G.items[i].on = !!a[0]; G.items[i].k = a[1]; } });
-  G.traps = (d.tr || []).map(a => ({ x: a[0], y: a[1], t: 1, k: a[2] })); G.sprays = (d.sp || []).map(a => ({ x: a[0], y: a[1], e: a[2], t: a[3] }));
+  G.traps = (d.tr || []).map(a => ({ x: a[0], y: a[1], t: 1, k: a[2] })); G.sprays = (d.sp || []).map(a => ({ x: a[0], y: a[1], e: a[2] | 0, t: a[3] }));
   evUpdate(G.W, G.clock, G.phase); liftCap(G);
   G.shots = d.sh.map(a => ({ k: a[0], x: a[1], y: a[2], vx: a[3], vy: a[4], t: 1 }));
   G.ev.push(...d.ev);
 }
-function loop(now) {
-  if (!loop.on || !G) return; requestAnimationFrame(loop);
+function loop(now, tok) {
+  if (!loop.on || !G || tok !== loop.tok) return; requestAnimationFrame(n => loop(n, tok));
   if (FPSCAP && now - last < 1000 / FPSCAP - 3) return;      // 최적화: 프레임 제한 (게임 속도는 그대로)
   const raw = now - last, dt = Math.min(0.05, raw / 1000); last = now; acc += dt; lowHintTick(raw);
   const guest = N.mode === 'guest', inp = myInput();
@@ -539,7 +649,8 @@ function showResult() {
   if (me >= 0 && !G.paid) { G.paid = true; if (N.mode !== 'solo' && loggedIn()) { prize = GC_PRIZE[Math.min(me, GC_PRIZE.length - 1)]; SAVE.gc += prize; save(); } }
   if (prize) $('resL').insertAdjacentHTML('afterend', '<div class="note" id="resGc">+' + prize + ' gC (지금 ' + SAVE.gc + ' gC)</div>');
   if (PHOTO.url) $('resL').insertAdjacentHTML('beforebegin', '<div id="resPh"><img alt="결승선 사진" src="' + PHOTO.url + '" style="max-width:100%;border-radius:6px;display:block;margin-bottom:8px"><a class="btn" download="gatecrash-finish.jpg" href="' + PHOTO.url + '" style="display:inline-block;margin-bottom:10px">사진 저장</a></div>');
-  $('res').classList.add('on');
+  paintAgain(); $('res').classList.add('on');
+  if (PAD.on) { document.body.classList.add('pad'); const b = $('resAgain').style.display === 'none' ? $('resBack') : $('resAgain'); try { b.focus(); } catch (e) { } }
 }
 // 로비 배경: 인트로와 같은 공항 레이스 장면
 (function () {
