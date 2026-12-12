@@ -1017,3 +1017,6 @@ crownenvoy/CrownEnvoy-v0.8.html | b208 game items[1] | Frenchfries777 계정으�
 crownenvoy/CrownEnvoy-v0.8.html | b208 game items[2] | 계정 보기 | build b208 game | 2026-12-12
 isleport/patchnotes.json | v0.2 build 107 title | 시작 화면의 로그인 버튼을 설정으로 옮겼어요 | build v0.2 build 107 | 2026-12-12
 isleport/patchnotes.json | v0.2 build 107 items[0] | 처음 화면에서 로그인 버튼을 빼고 설정 버튼을 넣었어요. 로그인은 설정 창의 계정 칸에서 하고, 게임 안 설정에서도 똑같이 할 수 있어요 | build v0.2 build 107 | 2026-12-12
+vowkeep/patchnotes.json | b85 title | 시작할 때 로그인 창 없이 바로 시작해요 | build b85 | 2026-12-12
+vowkeep/patchnotes.json | b85 items[0] | 처음 열 때 나오던 로그인 창을 없애고 바로 게스트로 시작해요. 로그인은 설정의 계정 칸에서 해요. 로그인한 상태로 열면 그대로 이어져요 | build b85 | 2026-12-12
+vowkeep/play/index.html | b85 settings 계정 | 계정 | build b85 | 2026-12-12
