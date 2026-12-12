@@ -236,8 +236,9 @@ function renderNotes(d){
  if(!list.length){box.innerHTML=(raw.length&&window.FFPN)?FFPN.none():'<span style="text-shadow:2px 2px 0 #000">'+t('nt_none')+'</span>';more.style.display='none';return;}
  const all=box.dataset.all==='1'||!!(window.FFPN&&FFPN.q()),sh=all?list:list.slice(0,SHOWN);
  box.innerHTML=sh.map((n,ni)=>{const k='v'+String(n.build||'').replace(/^v/,''),e=I.N[k];
-  const title=(e&&e.title&&(e.title[LANG]||e.title.en||e.title.ko))||n.title;
-  const items=(n.items||[]).map((x,ix)=>{const it=e&&e.items&&e.items[ix];return (it&&(it[LANG]||it.en||it.ko))||x;});
+  const nl=LANG!=='ko'&&n.tr&&n.tr[LANG]||null,ne=LANG!=='ko'&&n.tr&&n.tr.en||null;
+  const title=(e&&e.title&&e.title[LANG])||(nl&&nl.title)||(e&&e.title&&(e.title.en||e.title.ko))||(ne&&ne.title)||n.title;
+  const items=(n.items||[]).map((x,ix)=>{const it=e&&e.items&&e.items[ix];return (it&&it[LANG])||(nl&&nl.items&&nl.items[ix])||(it&&(it.en||it.ko))||(ne&&ne.items&&ne.items[ix])||x;});
   return '<details'+(ni&&!(window.FFPN&&FFPN.q())?'':' open')+'><summary class="pb nlh">'+esc(title)+'<small>'+esc(n.date)+(n.build?' · '+esc(n.build):'')+'</small></summary><ul>'+items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul></details>';}).join('');
  more.style.display=(!all&&list.length>SHOWN)?'':'none';
  more.onclick=()=>{location.href='https://frenchfries777.com/patchnotes/#beaconfall';};
