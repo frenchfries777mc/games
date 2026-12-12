@@ -247,3 +247,22 @@ window.FFLang={ get:function(){ return now; }, script:function(){ return scr(); 
   if(/(^|\/)(log-in|oauth|itch-login|store|claude-key|play)(\/|$)/.test(location.pathname)||/\/[^\/]*(Stickseum|BEACONFALL|CrownEnvoy)-v?[\w.]+\.html$/i.test(location.pathname)) return;
   window.__ffTaloric=1; var s=document.createElement('script'); s.src='https://taloric.frenchfries777.com/embed/ask-taloric.js'; s.defer=true; (document.head||document.documentElement).appendChild(s);
 }catch(e){} })();
+
+/* Taloric 질문창(오른쪽 아래 「Taloric」 단추): 허브 계정이면 그 계정의 오늘 몫으로, 아니면 무료 답으로 답해요. 모든 frenchfries777.com 페이지 공통(로그인·결제·키 입력 화면, 액자 안, 비콘폴은 제외).
+   페이지가 아는 정보를 같이 보내려면 window.FF_TALORIC_CONTEXT=function(){ return {…}; } 를 정해요(질문을 보낼 때마다 새로 읽어요. 비밀번호·토큰·이메일은 넣지 않아요). 끄기: TaloricBox.setEnabled(false) */
+(function(){ try{
+  if(window.__ffTaloricBox||window.top!==window||!/^(.+\.)?frenchfries777\.com$/.test(location.hostname)||/^(apps|taloric|trlc)\./.test(location.hostname)) return;
+  if(/(^|\/)(log-in|oauth|itch-login|store|claude-key|beaconfall)(\/|$)/i.test(location.pathname)||/BEACONFALL/i.test(location.pathname)) return;
+  var NM={stickseum:'스틱세움',crownenvoy:'크라운 엔보이',isleport:'아일포트',vowkeep:'바우킵',gatecrash:'게이트크래시',dummyparty:'더미 파티',tumblecrown:'탐블 크라운',kitchendefense:'키친 디펜스',seumarena:'세움아레나'};
+  var m=location.pathname.match(/\/(stickseum|crownenvoy|isleport|vowkeep|gatecrash|dummyparty|tumblecrown|kitchendefense|seumarena)(\/|$)/i);
+  var tool=(m&&NM[m[1].toLowerCase()])||String(document.title||location.hostname).replace(/\s+/g,' ').trim().slice(0,60)||'Frenchfries777';
+  window.__ffTaloricBox=1; var s=document.createElement('script'); s.src='https://taloric.frenchfries777.com/embed/taloric-box.js'; s.defer=true; s.setAttribute('data-tool',tool);
+  s.onload=function(){ try{ if(window.TaloricBox&&TaloricBox.setContext) TaloricBox.setContext(function(){ try{ if(typeof window.FF_TALORIC_CONTEXT==='function') return window.FF_TALORIC_CONTEXT()||{}; if(!m) return {};
+      /* 게임 페이지 기본 정보: 지금 켜진 화면과, 화면 위에 보이는 표시줄 글만 보내요(이름·계정·입력칸 값은 안 보내요) */
+      var c={},ids=[],i,e,t,k; var on=document.querySelectorAll('.scr.on,.card.active,#title:not([hidden]),#modal:not([hidden])');
+      for(i=0;i<on.length&&ids.length<6;i++) if(on[i].id) ids.push(on[i].id); if(ids.length) c['켜진 화면']=ids.join(', ');
+      var H=['hud','topBar','roomTag','bigMsg','subMsg','prompt','skills','party','center'];
+      for(i=0;i<H.length;i++){ e=document.getElementById(H[i]); if(!e||!e.offsetWidth&&!e.offsetHeight) continue; t=String(e.innerText||'').replace(/\s+/g,' ').trim().slice(0,300); if(t) c['화면에 보이는 글 · '+H[i]]=t; }
+      return c; }catch(e){ return {}; } }); }catch(e){} };
+  (document.body||document.documentElement).appendChild(s);
+}catch(e){} })();
