@@ -1,12 +1,616 @@
 {
  "notes": [
   {
+   "date": "2026-12-12",
+   "build": "",
+   "title": "챗 AI가 Taloric으로 바뀌고 메시지 번역이 생겼어요",
+   "items": [
+    "AI를 부를 때 @Taloric 으로 불러요. 예전 이름(@프레무스·@렉투스·@타리우스)으로 불러도 Taloric이 답하고, 답 아래에 참고한 사이트 문서가 붙어요",
+    "메시지 메뉴에서 🌐 번역을 고르면 내 언어로 옮긴 글이 메시지 아래에 보여요",
+    "길게 쓴 메시지는 접혀 보이고 '더 보기'로 펼쳐요",
+    "대화 목록을 불러오지 못하면 빈 화면 대신 안내와 '다시 불러오기' 버튼이 보여요",
+    "왼쪽 위 🔐 보안 버튼으로 2단계 인증 화면에 바로 갈 수 있어요"
+   ],
+   "tr": {
+    "en": {
+     "title": "Chat AI is now Taloric, plus message translation",
+     "items": [
+      "Call the AI with @Taloric. Calling it by its old names (@프레무스 (@Premus), @렉투스 (@Lectus), @타리우스 (@Tarius)) still gets a reply from Taloric, with the site pages it used listed below the answer.",
+      "Choose 🌐 Translate in the message menu to see the message in your language below it.",
+      "Long messages are collapsed. Expand them with \"Show more\".",
+      "If the chat list fails to load, you see a notice and a \"Reload\" button instead of a blank screen.",
+      "The 🔐 Security button at the top left takes you straight to the two-step verification screen."
+     ]
+    },
+    "es": {
+     "title": "La IA del chat ahora es Taloric y llega la traducción de mensajes",
+     "items": [
+      "Llama a la IA con @Taloric. Si la llamas por sus nombres antiguos (@프레무스 (@Premus), @렉투스 (@Lectus), @타리우스 (@Tarius)), responde Taloric, con las páginas del sitio que consultó debajo de la respuesta.",
+      "Elige 🌐 Traducir en el menú del mensaje para ver el texto en tu idioma debajo del mensaje.",
+      "Los mensajes largos aparecen contraídos y se despliegan con «Ver más».",
+      "Si la lista de chats no carga, verás un aviso y un botón «Volver a cargar» en lugar de una pantalla vacía.",
+      "El botón 🔐 Seguridad arriba a la izquierda te lleva directamente a la pantalla de verificación en dos pasos."
+     ]
+    },
+    "fr": {
+     "title": "L'IA du chat devient Taloric, et la traduction des messages arrive",
+     "items": [
+      "Appelez l'IA avec @Taloric. Avec ses anciens noms (@프레무스 (@Premus), @렉투스 (@Lectus), @타리우스 (@Tarius)), c'est Taloric qui répond, avec les pages du site consultées sous la réponse.",
+      "Choisissez 🌐 Traduire dans le menu d'un message pour voir sa traduction dans votre langue en dessous.",
+      "Les longs messages sont repliés et se déplient avec « Voir plus ».",
+      "Si la liste des conversations ne se charge pas, un message et un bouton « Recharger » s'affichent au lieu d'un écran vide.",
+      "Le bouton 🔐 Sécurité en haut à gauche mène directement à l'écran de validation en deux étapes."
+     ]
+    },
+    "de": {
+     "title": "Die Chat-KI heißt jetzt Taloric, dazu Nachrichtenübersetzung",
+     "items": [
+      "Ruf die KI mit @Taloric. Auch mit den alten Namen (@프레무스 (@Premus), @렉투스 (@Lectus), @타리우스 (@Tarius)) antwortet Taloric, und unter der Antwort stehen die genutzten Seiten der Website.",
+      "Wähle im Nachrichtenmenü 🌐 Übersetzen, um die Nachricht in deiner Sprache darunter zu sehen.",
+      "Lange Nachrichten werden eingeklappt und lassen sich mit „Mehr anzeigen“ aufklappen.",
+      "Lässt sich die Chatliste nicht laden, siehst du statt eines leeren Bildschirms einen Hinweis und einen Button „Neu laden“.",
+      "Der Button 🔐 Sicherheit oben links führt direkt zur Zwei-Faktor-Authentifizierung."
+     ]
+    },
+    "ja": {
+     "title": "チャットAIが Taloric になり、メッセージ翻訳ができました",
+     "items": [
+      "AIを呼ぶときは @Taloric で呼びます。昔の名前（@프레무스 (@Premus)・@렉투스 (@Lectus)・@타리우스 (@Tarius)）で呼んでも Taloric が答え、回答の下に参考にしたサイトの記事が付きます。",
+      "メッセージメニューで 🌐 翻訳を選ぶと、自分の言語に訳した文がメッセージの下に表示されます。",
+      "長いメッセージは折りたたまれ、「もっと見る」で広げられます。",
+      "会話リストを読み込めないときは、空の画面の代わりに案内と「再読み込み」ボタンが表示されます。",
+      "左上の 🔐 セキュリティボタンから、2段階認証の画面にすぐ行けます。"
+     ]
+    },
+    "pt": {
+     "title": "A IA do chat agora é Taloric, e chegou a tradução de mensagens",
+     "items": [
+      "Chame a IA com @Taloric. Se chamar pelos nomes antigos (@프레무스 (@Premus), @렉투스 (@Lectus), @타리우스 (@Tarius)), quem responde é Taloric, com as páginas do site consultadas embaixo da resposta.",
+      "Escolha 🌐 Traduzir no menu da mensagem para ver o texto no seu idioma embaixo dela.",
+      "Mensagens longas aparecem recolhidas e abrem com \"Ver mais\".",
+      "Se a lista de conversas não carregar, aparece um aviso e um botão \"Recarregar\" em vez de uma tela vazia.",
+      "O botão 🔐 Segurança no canto superior esquerdo leva direto à tela de verificação em duas etapas."
+     ]
+    },
+    "ru": {
+     "title": "ИИ в чате теперь Taloric, появился перевод сообщений",
+     "items": [
+      "ИИ теперь зовут через @Taloric. Если позвать по старым именам (@프레무스 (@Premus), @렉투스 (@Rectus), @타리우스 (@Tarius)), тоже ответит Taloric, а под ответом будут статьи сайта, на которые он опирался.",
+      "Если выбрать 🌐 Перевести в меню сообщения, перевод на ваш язык появится под сообщением.",
+      "Длинные сообщения показываются свёрнутыми и раскрываются кнопкой «Ещё».",
+      "Если список чатов не загрузился, вместо пустого экрана появляются подсказка и кнопка «Загрузить снова».",
+      "Кнопка 🔐 Безопасность в левом верхнем углу сразу ведёт на экран двухэтапной проверки."
+     ]
+    },
+    "tr": {
+     "title": "Sohbet yapay zekâsı Taloric oldu, mesaj çevirisi geldi",
+     "items": [
+      "Yapay zekâyı @Taloric ile çağırırsın. Eski adlarla (@프레무스 (@Premus)·@렉투스 (@Rectus)·@타리우스 (@Tarius)) çağırsan da Taloric cevap verir ve cevabın altında yararlandığı site belgeleri yer alır.",
+      "Mesaj menüsünden 🌐 Çevir'i seçince kendi dilindeki çeviri mesajın altında görünür.",
+      "Uzun mesajlar katlanmış görünür ve 'Devamını gör' ile açılır.",
+      "Sohbet listesi yüklenemezse boş ekran yerine bir açıklama ve 'Yeniden yükle' düğmesi görünür.",
+      "Sol üstteki 🔐 Güvenlik düğmesiyle iki adımlı doğrulama ekranına doğrudan gidebilirsin."
+     ]
+    },
+    "it": {
+     "title": "L'IA della chat ora è Taloric e arriva la traduzione dei messaggi",
+     "items": [
+      "L'IA si chiama con @Taloric. Anche usando i vecchi nomi (@프레무스 (@Premus)·@렉투스 (@Rectus)·@타리우스 (@Tarius)) risponde Taloric, e sotto la risposta compaiono i documenti del sito consultati.",
+      "Scegliendo 🌐 Traduci nel menu del messaggio, la traduzione nella tua lingua appare sotto il messaggio.",
+      "I messaggi lunghi appaiono compressi e si espandono con 'Mostra altro'.",
+      "Se l'elenco delle conversazioni non si carica, al posto della schermata vuota compaiono un avviso e il pulsante 'Ricarica'.",
+      "Con il pulsante 🔐 Sicurezza in alto a sinistra vai direttamente alla schermata della verifica in due passaggi."
+     ]
+    },
+    "pl": {
+     "title": "AI czatu to teraz Taloric, doszło tłumaczenie wiadomości",
+     "items": [
+      "AI wołasz przez @Taloric. Nawet pod starymi nazwami (@프레무스 (@Premus)·@렉투스 (@Rectus)·@타리우스 (@Tarius)) odpowiada Taloric, a pod odpowiedzią widać artykuły strony, z których skorzystał.",
+      "Po wybraniu 🌐 Przetłumacz w menu wiadomości pod wiadomością pojawia się tłumaczenie na twój język.",
+      "Długie wiadomości są zwinięte i rozwijają się przyciskiem „Pokaż więcej”.",
+      "Jeśli lista rozmów się nie wczyta, zamiast pustego ekranu pojawia się komunikat i przycisk „Wczytaj ponownie”.",
+      "Przyciskiem 🔐 Bezpieczeństwo w lewym górnym rogu przejdziesz od razu do ekranu weryfikacji dwuetapowej."
+     ]
+    },
+    "ar": {
+     "title": "أصبح ذكاء الدردشة الاصطناعي Taloric ووصلت ترجمة الرسائل",
+     "items": [
+      "تنادي الذكاء الاصطناعي الآن بـ @Taloric. وحتى إن ناديته بالأسماء القديمة (@프레무스 (@Premus)·@렉투스 (@Rectus)·@타리우스 (@Tarius)) يجيب Taloric، وتظهر تحت الإجابة مستندات الموقع التي استند إليها.",
+      "عند اختيار 🌐 ترجمة من قائمة الرسالة تظهر ترجمتها بلغتك أسفل الرسالة.",
+      "تظهر الرسائل الطويلة مطويّة وتُفتح بزر «عرض المزيد».",
+      "إذا تعذّر تحميل قائمة المحادثات تظهر رسالة توضيحية وزر «إعادة التحميل» بدلًا من شاشة فارغة.",
+      "يمكنك الانتقال مباشرة إلى شاشة التحقق بخطوتين من زر 🔐 الأمان في أعلى اليسار."
+     ]
+    },
+    "nw": {
+     "title": "Chat AI now Taloric; message translating arrives",
+     "items": [
+      "Call the AI with @Taloric. Calling by oldnames (@프레무스 (@Premus)·@렉투스 (@Rectus)·@타리우스 (@Tarius)) still gets Taloric, with the site docs it consulted attached below the answer.",
+      "Choose 🌐 Translate in the message menu and a translation into your language shows below the message.",
+      "Doubleplus long messages show folded and unfold with 'Show more'.",
+      "If the chat list fails to load, a notice and 'Reload' button show instead of an ungood blank screen.",
+      "Top-left 🔐 Security button goes straight to the two-step verification screen."
+     ]
+    },
+    "gk": {
+     "title": "채팅 AI 가 Taloric 으로 바뀌다 고 메시지 번역 이 생기다 었어요",
+     "items": [
+      "AI 를 부르다 때 @Taloric 으로 부르다 어요. 예전 이름 (@프레무스 · @렉투스 · @타리우스) 으로 부르다 어도 Taloric 이 대답 하다 고, 대답 아래 에 참고 하다 사이트 문서 가 붙다 어요",
+      "메시지 메뉴 에서 🌐 번역 하다 를 고르다 면 내 언어 로 옮기다 글 이 메시지 아래 에 보이다 어요",
+      "길다 게 쓰다 메시지 는 접다 혀 보이다 고 '더 보이다' 로 펼치다 어요",
+      "대화 목록 을 불러오다 지 못하다 면 비다 화면 대신 안내 와 '다시 불러오다' 단추 가 보이다 어요",
+      "왼쪽 위 🔐 안전 단추 로 2 단계 인증 화면 에 바로 가다 수 있다 어요"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "build": "",
+   "title": "위키 문서를 최신 수치로 다듬고 번역을 모두 채웠어요",
+   "items": [
+    "게임 위키 145개 문서를 오늘 빌드 수치에 맞추고 문장을 읽기 쉽게 다듬었어요",
+    "텀블크라운 직업 문서에 배율 없이 실제 피해·체력과 직업마다 새 고유 능력이 나와요",
+    "번역이 비어 있거나 예전 문서였던 쪽을 영어·독일어·프랑스어·일본어·스페인어로 모두 새로 옮겼어요"
+   ],
+   "tr": {
+    "en": {
+     "title": "Wiki pages updated to current numbers, all translations filled in",
+     "items": [
+      "Updated 145 game wiki pages to today's build numbers and made the text easier to read.",
+      "Tumble Crown class pages now show actual damage and health without multipliers, plus a new unique ability for each class.",
+      "Pages with missing or outdated translations are now freshly translated into English, German, French, Japanese and Spanish."
+     ]
+    },
+    "es": {
+     "title": "Páginas de la wiki con los valores actuales y todas las traducciones completas",
+     "items": [
+      "Se ajustaron 145 páginas de la wiki de juegos a los valores de la build de hoy y se hizo el texto más fácil de leer.",
+      "Las páginas de clases de Tumble Crown ahora muestran el daño y la vida reales sin multiplicadores, además de una nueva habilidad única para cada clase.",
+      "Las páginas sin traducción o con traducciones antiguas se tradujeron de nuevo al inglés, alemán, francés, japonés y español."
+     ]
+    },
+    "fr": {
+     "title": "Pages du wiki mises à jour avec les valeurs actuelles, toutes les traductions complétées",
+     "items": [
+      "145 pages du wiki des jeux ont été ajustées aux valeurs de la build du jour, avec un texte plus facile à lire.",
+      "Les pages de classes de Tumble Crown affichent les dégâts et les PV réels sans multiplicateur, ainsi qu'une nouvelle capacité unique pour chaque classe.",
+      "Les pages sans traduction ou avec une ancienne version ont été entièrement retraduites en anglais, allemand, français, japonais et espagnol."
+     ]
+    },
+    "de": {
+     "title": "Wiki-Seiten auf aktuelle Werte gebracht, alle Übersetzungen ergänzt",
+     "items": [
+      "145 Spiel-Wikiseiten wurden an die Werte des heutigen Builds angepasst und leichter lesbar formuliert.",
+      "Die Klassenseiten von Tumble Crown zeigen jetzt echten Schaden und echte Lebenspunkte ohne Multiplikatoren sowie eine neue einzigartige Fähigkeit für jede Klasse.",
+      "Seiten mit fehlenden oder veralteten Übersetzungen wurden komplett neu ins Englische, Deutsche, Französische, Japanische und Spanische übersetzt."
+     ]
+    },
+    "ja": {
+     "title": "Wiki の記事を最新の数値に整え、翻訳をすべて埋めました",
+     "items": [
+      "ゲーム Wiki の145記事を今日のビルドの数値に合わせ、文章を読みやすく整えました。",
+      "Tumble Crown の職業記事に、倍率なしの実際のダメージ・体力と、職業ごとの新しい固有能力が載っています。",
+      "翻訳が空だった記事や古い記事だったものを、英語・ドイツ語・フランス語・日本語・スペイン語ですべて新しく訳しました。"
+     ]
+    },
+    "pt": {
+     "title": "Páginas da wiki com os valores atuais e todas as traduções completas",
+     "items": [
+      "145 páginas da wiki dos jogos foram ajustadas aos valores da build de hoje, com textos mais fáceis de ler.",
+      "As páginas de classes de Tumble Crown agora mostram o dano e a vida reais sem multiplicadores, além de uma nova habilidade única para cada classe.",
+      "As páginas sem tradução ou com traduções antigas foram todas traduzidas de novo para inglês, alemão, francês, japonês e espanhol."
+     ]
+    },
+    "ru": {
+     "title": "Статьи вики обновлены под свежие цифры, все переводы заполнены",
+     "items": [
+      "145 статей игровой вики приведены к цифрам сегодняшней сборки, а текст стал понятнее.",
+      "В статьях о классах Tumble Crown указаны реальные урон и здоровье без множителей, а также новые уникальные способности каждого класса.",
+      "Пустые или устаревшие переводы заново сделаны на английском, немецком, французском, японском и испанском."
+     ]
+    },
+    "tr": {
+     "title": "Wiki yazıları güncel değerlere göre düzenlendi, çevirilerin hepsi tamamlandı",
+     "items": [
+      "Oyun wikisindeki 145 yazı bugünkü sürümün değerlerine göre güncellendi ve daha kolay okunacak şekilde düzenlendi.",
+      "Tumble Crown sınıf yazılarında çarpan olmadan gerçek hasar ve can değerleri ile her sınıfın yeni özel yeteneği yer alıyor.",
+      "Çevirisi boş olan ya da eski kalan kısımlar İngilizce, Almanca, Fransızca, Japonca ve İspanyolcaya baştan çevrildi."
+     ]
+    },
+    "it": {
+     "title": "Articoli della wiki aggiornati ai valori attuali e traduzioni completate",
+     "items": [
+      "145 articoli della wiki dei giochi sono stati allineati ai valori della build di oggi e resi più facili da leggere.",
+      "Gli articoli sulle classi di Tumble Crown mostrano danni e punti vita reali senza moltiplicatori e le nuove abilità uniche di ogni classe.",
+      "Le parti con traduzione mancante o vecchia sono state ritradotte da capo in inglese, tedesco, francese, giapponese e spagnolo."
+     ]
+    },
+    "pl": {
+     "title": "Artykuły wiki z aktualnymi wartościami i komplet tłumaczeń",
+     "items": [
+      "145 artykułów wiki gier dopasowano do wartości z dzisiejszej wersji i napisano przystępniej.",
+      "Artykuły o klasach Tumble Crown pokazują rzeczywiste obrażenia i zdrowie bez mnożników oraz nowe unikalne zdolności każdej klasy.",
+      "Brakujące lub stare tłumaczenia przetłumaczono od nowa na angielski, niemiecki, francuski, japoński i hiszpański."
+     ]
+    },
+    "ar": {
+     "title": "تحديث مقالات الويكي بأحدث الأرقام واكتمال كل الترجمات",
+     "items": [
+      "حُدّثت 145 مقالة في ويكي الألعاب وفق أرقام إصدار اليوم وصارت أسهل قراءة.",
+      "تعرض مقالات فئات Tumble Crown الضرر والصحة الفعليين دون مضاعفات، مع قدرة فريدة جديدة لكل فئة.",
+      "أُعيدت ترجمة الأجزاء الفارغة أو القديمة بالكامل إلى الإنجليزية والألمانية والفرنسية واليابانية والإسبانية."
+     ]
+    },
+    "nw": {
+     "title": "Wiki pages corrected to newest numbers; all translations filled",
+     "items": [
+      "145 game wiki pages matched to today's build numbers and words made doubleplus readable.",
+      "Tumble Crown job pages show real damage and health without multipliers, plus each job's new unique ability.",
+      "Empty or oldthink translations newly translated into English, German, French, Japanese and Spanish."
+     ]
+    },
+    "gk": {
+     "title": "위키 문서 를 가장 새롭다 숫자 로 다듬다 고 번역 을 모두 채우다 었어요",
+     "items": [
+      "게임 위키 145 개 문서 를 오늘 짓다 숫자 에 맞추다 고 문장 을 읽다 기 쉽다 게 다듬다 었어요",
+      "Tumble Crown 직업 문서 에 배율 없이 실제 피해 · 체력 과 직업 마다 새롭다 고유 능력 이 나오다 아요",
+      "번역 이 비다 어 있다 거나 예전 문서 이다 던 쪽 을 영어 · 독일어 · 프랑스어 · 일본어 · 스페인어 로 모두 새로 옮기다 었어요"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-06",
+   "build": "",
+   "title": "챗 방 목록이 비어 보이던 문제 고침",
+   "items": [
+    "다른 사이트에 다녀오거나 뒤로 가기로 돌아왔을 때 대화방 목록이 비던 문제를 고쳤어요. 불러오기에 실패하면 보이던 목록을 지우지 않고 다시 불러와요"
+   ],
+   "tr": {
+    "en": {
+     "title": "Fixed the chat room list showing empty",
+     "items": [
+      "Fixed the chat room list going empty when you came back from another site or with the back button. If loading fails, the list you had stays and it loads again."
+     ]
+    },
+    "es": {
+     "title": "Arreglo de la lista de salas del chat que aparecía vacía",
+     "items": [
+      "Se corrigió que la lista de salas quedara vacía al volver de otro sitio o con el botón atrás. Si falla la carga, se mantiene la lista que había y se vuelve a cargar."
+     ]
+    },
+    "fr": {
+     "title": "Correction de la liste des salons du chat qui apparaissait vide",
+     "items": [
+      "Correction de la liste des salons qui se vidait au retour d'un autre site ou avec le bouton retour. Si le chargement échoue, la liste affichée reste et le chargement est relancé."
+     ]
+    },
+    "de": {
+     "title": "Leere Chatraumliste behoben",
+     "items": [
+      "Die Chatraumliste war leer, wenn man von einer anderen Seite oder mit dem Zurück-Button zurückkam. Behoben. Schlägt das Laden fehl, bleibt die bisherige Liste stehen und wird neu geladen."
+     ]
+    },
+    "ja": {
+     "title": "チャットのルーム一覧が空に見えていた問題を修正",
+     "items": [
+      "他のサイトに行ってきたときや「戻る」で戻ったときに、チャットルーム一覧が空になる問題を修正しました。読み込みに失敗しても、表示中の一覧を消さずに読み込み直します。"
+     ]
+    },
+    "pt": {
+     "title": "Corrigida a lista de salas do chat que aparecia vazia",
+     "items": [
+      "Corrigido o problema em que a lista de salas ficava vazia ao voltar de outro site ou pelo botão voltar. Se o carregamento falhar, a lista atual continua na tela e é carregada de novo."
+     ]
+    },
+    "ru": {
+     "title": "Исправлен пустой список комнат в чате",
+     "items": [
+      "Исправлено: список комнат чата становился пустым после перехода на другой сайт или возврата кнопкой «Назад». Если загрузка не удалась, показанный список не стирается, а загружается заново."
+     ]
+    },
+    "tr": {
+     "title": "Sohbet odası listesinin boş görünmesi düzeltildi",
+     "items": [
+      "Başka bir siteye gidip dönünce ya da geri tuşuyla dönünce sohbet odası listesinin boşalması düzeltildi. Yükleme başarısız olursa görünen liste silinmez, yeniden yüklenir."
+     ]
+    },
+    "it": {
+     "title": "Corretto l'elenco delle stanze della chat che appariva vuoto",
+     "items": [
+      "Corretto il problema per cui l'elenco delle stanze della chat si svuotava tornando da un altro sito o con il tasto indietro. Se il caricamento fallisce, l'elenco visibile non viene cancellato ma ricaricato."
+     ]
+    },
+    "pl": {
+     "title": "Naprawiono pustą listę pokojów czatu",
+     "items": [
+      "Naprawiono znikanie listy pokojów czatu po powrocie z innej strony lub przyciskiem wstecz. Gdy wczytywanie się nie uda, widoczna lista nie jest czyszczona, tylko wczytywana ponownie."
+     ]
+    },
+    "ar": {
+     "title": "إصلاح ظهور قائمة غرف الدردشة فارغة",
+     "items": [
+      "تم إصلاح مشكلة فراغ قائمة غرف الدردشة عند العودة من موقع آخر أو بزر الرجوع. وإذا فشل التحميل لا تُمسح القائمة المعروضة بل يُعاد تحميلها."
+     ]
+    },
+    "nw": {
+     "title": "Fixed ungood empty chat room list",
+     "items": [
+      "Fixed the chat room list going empty after visiting another site or coming back with Back. If loading fails, the shown list is not unpersoned but reloaded."
+     ]
+    },
+    "gk": {
+     "title": "채팅 방 목록 이 비다 어 보이다 던 문제 고치다",
+     "items": [
+      "다른 사이트 에 다녀오다 거나 뒤 로 가다 기 로 돌아오다 았을 때 대화 방 목록 이 비다 던 문제 를 고치다 었어요. 불러오다 기 에 실패 하다 면 보이다 던 목록 을 지우다 지 않다 고 다시 불러오다 아요"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "build": "",
+   "title": "언어 목록에서 중국어를 뺐어요",
+   "items": [
+    "허브(첫 화면, 설정, 커뮤니티, 프로필, 라운지, 패치노트, 위키)와 챗의 언어 고르기에서 중국어(简体中文)를 뺐어요"
+   ],
+   "tr": {
+    "en": {
+     "title": "Chinese removed from the language list",
+     "items": [
+      "Removed Chinese (简体中文) from the language picker in the Hub (home, Settings, Community, Profile, Lounge, Patch Notes, Wiki) and in Chat."
+     ]
+    },
+    "es": {
+     "title": "Se quitó el chino de la lista de idiomas",
+     "items": [
+      "Se quitó el chino (简体中文) del selector de idioma del Hub (inicio, Ajustes, Comunidad, Perfil, Sala, Notas del parche, Wiki) y del chat."
+     ]
+    },
+    "fr": {
+     "title": "Le chinois retiré de la liste des langues",
+     "items": [
+      "Le chinois (简体中文) a été retiré du choix de langue du Hub (accueil, Réglages, Communauté, Profil, Salon, Notes de patch, Wiki) et du chat."
+     ]
+    },
+    "de": {
+     "title": "Chinesisch aus der Sprachliste entfernt",
+     "items": [
+      "Chinesisch (简体中文) wurde aus der Sprachauswahl im Hub (Startseite, Einstellungen, Community, Profil, Lounge, Patchnotes, Wiki) und im Chat entfernt."
+     ]
+    },
+    "ja": {
+     "title": "言語リストから中国語を外しました",
+     "items": [
+      "ハブ（トップ画面、設定、コミュニティ、プロフィール、ラウンジ、パッチノート、Wiki）とチャットの言語選択から中国語（简体中文）を外しました。"
+     ]
+    },
+    "pt": {
+     "title": "Chinês removido da lista de idiomas",
+     "items": [
+      "O chinês (简体中文) foi removido da escolha de idioma do Hub (tela inicial, Configurações, Comunidade, Perfil, Lounge, Notas de atualização, Wiki) e do chat."
+     ]
+    },
+    "ru": {
+     "title": "Китайский убран из списка языков",
+     "items": [
+      "Китайский (简体中文) убран из выбора языка в хабе (главная, настройки, сообщество, профиль, лаунж, патчноуты, вики) и в чате."
+     ]
+    },
+    "tr": {
+     "title": "Dil listesinden Çince kaldırıldı",
+     "items": [
+      "Hub (ana sayfa, ayarlar, topluluk, profil, lounge, yama notları, wiki) ve sohbetin dil seçiminden Çince (简体中文) kaldırıldı."
+     ]
+    },
+    "it": {
+     "title": "Il cinese è stato tolto dall'elenco delle lingue",
+     "items": [
+      "Il cinese (简体中文) è stato tolto dalla scelta della lingua dell'hub (pagina iniziale, impostazioni, community, profilo, lounge, note di patch, wiki) e della chat."
+     ]
+    },
+    "pl": {
+     "title": "Usunięto chiński z listy języków",
+     "items": [
+      "Chiński (简体中文) usunięto z wyboru języka w hubie (strona główna, ustawienia, społeczność, profil, lounge, notatki z aktualizacji, wiki) i w czacie."
+     ]
+    },
+    "ar": {
+     "title": "إزالة الصينية من قائمة اللغات",
+     "items": [
+      "أُزيلت الصينية (简体中文) من اختيار اللغة في المركز (الصفحة الرئيسية، الإعدادات، المجتمع، الملف الشخصي، الصالة، ملاحظات التحديث، الويكي) وفي الدردشة."
+     ]
+    },
+    "nw": {
+     "title": "Chinese unpersoned from language list",
+     "items": [
+      "Chinese (简体中文) removed from language choice in the Hub (front page, Settings, Community, Profile, Lounge, Patch Notes, Wiki) and Chat."
+     ]
+    },
+    "gk": {
+     "title": "언어 목록 에서 중국어 를 빼다 었어요",
+     "items": [
+      "중심지 (첫 화면, 설정 들, 공동체, 프로필, 휴게실, 반창고 쪽지들, 위키) 와 채팅 의 언어 고르다 기 에서 중국어 (简体中文) 를 빼다 었어요"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "build": "",
+   "title": "챗에서 게임 방으로 바로 초대",
+   "items": [
+    "🔗 패널에 '🚪 방으로 초대'가 생겼어요. Beaconfall, Vowkeep, Dummy Party 비공개 방, Crown Envoy, Gatecrash, Boxtown 방 코드를 보내면 채팅에 '이 방으로 들어가기' 카드가 올라가요"
+   ],
+   "tr": {
+    "en": {
+     "title": "Invite to game rooms straight from chat",
+     "items": [
+      "The 🔗 panel has a new \"🚪 Invite to room\" option. Send a room code for Beaconfall, Vowkeep, Dummy Party private rooms, Crown Envoy, Gatecrash or Boxtown and a \"Join this room\" card appears in the chat."
+     ]
+    },
+    "es": {
+     "title": "Invita a salas de juego directamente desde el chat",
+     "items": [
+      "El panel 🔗 tiene la nueva opción «🚪 Invitar a la sala». Envía un código de sala de Beaconfall, Vowkeep, salas privadas de Dummy Party, Crown Envoy, Gatecrash o Boxtown y aparecerá una tarjeta «Entrar en esta sala» en el chat."
+     ]
+    },
+    "fr": {
+     "title": "Inviter dans un salon de jeu directement depuis le chat",
+     "items": [
+      "Le panneau 🔗 propose « 🚪 Inviter dans le salon ». Envoyez un code de salon de Beaconfall, Vowkeep, d'un salon privé Dummy Party, Crown Envoy, Gatecrash ou Boxtown et une carte « Rejoindre ce salon » apparaît dans le chat."
+     ]
+    },
+    "de": {
+     "title": "Direkt aus dem Chat in Spielräume einladen",
+     "items": [
+      "Im 🔗-Panel gibt es jetzt „🚪 In Raum einladen“. Schick einen Raumcode für Beaconfall, Vowkeep, private Räume in Dummy Party, Crown Envoy, Gatecrash oder Boxtown, und im Chat erscheint eine Karte „Diesem Raum beitreten“."
+     ]
+    },
+    "ja": {
+     "title": "チャットからゲームルームへ直接招待",
+     "items": [
+      "🔗 パネルに「🚪 ルームに招待」ができました。Beaconfall、Vowkeep、Dummy Party の非公開ルーム、Crown Envoy、Gatecrash、Boxtown のルームコードを送ると、チャットに「このルームに入る」カードが表示されます。"
+     ]
+    },
+    "pt": {
+     "title": "Convide para salas de jogo direto do chat",
+     "items": [
+      "O painel 🔗 ganhou a opção \"🚪 Convidar para a sala\". Envie um código de sala de Beaconfall, Vowkeep, salas privadas de Dummy Party, Crown Envoy, Gatecrash ou Boxtown e um card \"Entrar nesta sala\" aparece no chat."
+     ]
+    },
+    "ru": {
+     "title": "Приглашение в игровую комнату прямо из чата",
+     "items": [
+      "В панели 🔗 появилось «🚪 Пригласить в комнату». Если отправить код комнаты Beaconfall, Vowkeep, приватной комнаты Dummy Party, Crown Envoy, Gatecrash или Boxtown, в чате появится карточка «Войти в эту комнату»."
+     ]
+    },
+    "tr": {
+     "title": "Sohbetten oyun odasına doğrudan davet",
+     "items": [
+      "🔗 panelinde '🚪 Odaya davet et' eklendi. Beaconfall, Vowkeep, Dummy Party özel odası, Crown Envoy, Gatecrash, Boxtown oda kodunu gönderince sohbete 'Bu odaya gir' kartı düşer."
+     ]
+    },
+    "it": {
+     "title": "Invito diretto alla stanza di gioco dalla chat",
+     "items": [
+      "Nel pannello 🔗 c'è il nuovo '🚪 Invita nella stanza'. Inviando il codice di una stanza di Beaconfall, Vowkeep, stanza privata di Dummy Party, Crown Envoy, Gatecrash o Boxtown, in chat compare la scheda 'Entra in questa stanza'."
+     ]
+    },
+    "pl": {
+     "title": "Zaproszenie do pokoju gry prosto z czatu",
+     "items": [
+      "W panelu 🔗 pojawiło się „🚪 Zaproś do pokoju”. Po wysłaniu kodu pokoju Beaconfall, Vowkeep, prywatnego pokoju Dummy Party, Crown Envoy, Gatecrash lub Boxtown w czacie pojawia się karta „Wejdź do tego pokoju”."
+     ]
+    },
+    "ar": {
+     "title": "دعوة مباشرة إلى غرفة اللعب من الدردشة",
+     "items": [
+      "أُضيف «🚪 دعوة إلى الغرفة» في لوحة 🔗. عند إرسال رمز غرفة في Beaconfall أو Vowkeep أو غرفة Dummy Party الخاصة أو Crown Envoy أو Gatecrash أو Boxtown تظهر في الدردشة بطاقة «ادخل هذه الغرفة»."
+     ]
+    },
+    "nw": {
+     "title": "Invite into game rooms straight from chat",
+     "items": [
+      "The 🔗 panel has a new '🚪 Invite to room'. Send a Beaconfall, Vowkeep, Dummy Party private room, Crown Envoy, Gatecrash or Boxtown room code and a 'Join this room' card goes up in chat."
+     ]
+    },
+    "gk": {
+     "title": "채팅 에서 게임 방 으로 바로 초대 하다",
+     "items": [
+      "🔗 판 에 '🚪 방 으로 초대 하다' 가 생기다 었어요. Beaconfall, Vowkeep, Dummy Party 비공개 방, Crown Envoy, Gatecrash, Boxtown 방 코드 를 보내다 면 채팅 에 '이 방 으로 들어가다' 카드 가 올라가다 아요"
+     ]
+    }
+   }
+  },
+  {
    "date": "2026-11-14",
    "build": "",
    "title": "접속자 목록을 창으로 보기",
    "items": [
     "\"지금 N명 접속 중\"을 누르면 아래에 붙지 않고 가운데 창으로 접속자 목록이 뜸. 로그인한 사람은 닉네임으로 보이고 X, 바깥 클릭, Esc로 닫음"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "See the online list in a window",
+     "items": [
+      "Clicking \"N online now\" opens the online list in a centered window instead of below it. Signed-in users show by nickname. Close it with X, a click outside, or Esc."
+     ]
+    },
+    "es": {
+     "title": "Lista de conectados en una ventana",
+     "items": [
+      "Al pulsar «N conectados ahora», la lista de conectados se abre en una ventana centrada en lugar de debajo. Los usuarios con sesión iniciada aparecen con su apodo. Se cierra con X, un clic fuera o Esc."
+     ]
+    },
+    "fr": {
+     "title": "Liste des connectés dans une fenêtre",
+     "items": [
+      "Cliquer sur « N connectés en ce moment » ouvre la liste des connectés dans une fenêtre centrée au lieu d'en dessous. Les utilisateurs connectés à leur compte apparaissent sous leur pseudo. Fermez-la avec X, un clic à l'extérieur ou Échap."
+     ]
+    },
+    "de": {
+     "title": "Online-Liste im Fenster",
+     "items": [
+      "Ein Klick auf „Jetzt N online“ öffnet die Online-Liste in einem Fenster in der Mitte statt darunter. Angemeldete Nutzer erscheinen mit ihrem Nicknamen. Schließen mit X, Klick daneben oder Esc."
+     ]
+    },
+    "ja": {
+     "title": "接続者リストをウィンドウで表示",
+     "items": [
+      "「現在N人が接続中」を押すと、下に開く代わりに中央のウィンドウで接続者リストが表示されます。ログインしている人はニックネームで表示され、X、外側のクリック、Escで閉じます。"
+     ]
+    },
+    "pt": {
+     "title": "Lista de quem está online em uma janela",
+     "items": [
+      "Ao clicar em \"N online agora\", a lista de quem está online abre em uma janela no centro em vez de embaixo. Quem está logado aparece pelo apelido. Feche com X, clicando fora ou com Esc."
+     ]
+    },
+    "ru": {
+     "title": "Список онлайн-игроков в отдельном окне",
+     "items": [
+      "Если нажать «Сейчас онлайн: N», список тех, кто в сети, открывается в окне по центру, а не снизу. Вошедшие в аккаунт видны по никам, закрыть окно можно крестиком X, кликом снаружи или Esc."
+     ]
+    },
+    "tr": {
+     "title": "Çevrimiçi listesi pencerede açılıyor",
+     "items": [
+      "\"Şu an N kişi çevrimiçi\" yazısına basınca çevrimiçi olanların listesi altta değil, ortadaki bir pencerede açılır. Giriş yapmış kişiler takma adlarıyla görünür; X, dışarı tıklama veya Esc ile kapanır."
+     ]
+    },
+    "it": {
+     "title": "Elenco degli utenti online in una finestra",
+     "items": [
+      "Premendo \"N persone online ora\" l'elenco degli utenti connessi si apre in una finestra al centro invece che in basso. Chi ha effettuato l'accesso appare con il nickname; si chiude con X, clic fuori o Esc."
+     ]
+    },
+    "pl": {
+     "title": "Lista osób online w oknie",
+     "items": [
+      "Po kliknięciu „Teraz online: N” lista osób online otwiera się w oknie na środku, a nie na dole. Zalogowani są widoczni pod pseudonimami; okno zamyka X, kliknięcie obok lub Esc."
+     ]
+    },
+    "ar": {
+     "title": "عرض قائمة المتصلين في نافذة",
+     "items": [
+      "عند الضغط على «N متصلون الآن» تظهر قائمة المتصلين في نافذة في المنتصف بدلًا من الأسفل. يظهر من سجّل الدخول باسمه المستعار، وتُغلق النافذة بزر X أو بالنقر خارجها أو بمفتاح Esc."
+     ]
+    },
+    "nw": {
+     "title": "Onlinefolk list now windowed",
+     "items": [
+      "Pressing \"N comrades online now\" opens the online list in a center window, not stuck below. Logged-in comrades show by nickname; unwindow with X, outside click or Esc."
+     ]
+    },
+    "gk": {
+     "title": "접속 하다 자 목록 을 창문 으로 보다",
+     "items": [
+      "\"지금 N 명 접속 중\" 을 누르다 면 아래 에 붙다 지 않다 고 가운데 창문 으로 접속 자 목록 이 뜨다. 로그인 하다 사람 은 별명 으로 보이다 고 X, 바깥 클릭, Esc 로 닫다"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-13",
@@ -19,7 +623,152 @@
     "frenchfries777mc.github.io 주소에서는 github.io 안에서만 이동함 (frenchfries777.com 으로 자동 이동하지 않음). 로그인은 이어짐",
     "github.io 주소와 frenchfries777.com 의 기기 저장(게임 저장, 설정)이 서로 맞춰짐",
     "frenchfries777.com 에 들어오면 github.io 주소에 있던 기기 저장을 가져옴. 한쪽에만 있는 저장은 없는 쪽으로 가져옴"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "See who's online, new chat address",
+     "items": [
+      "Click \"N online now\" on the Hub, Games, Education and Tools home screens to see who is online.",
+      "Chat moved to chat.frenchfries777.com and you stay signed in.",
+      "Each game, education and tool program can be installed as its own app (install button at apps.frenchfries777.com).",
+      "On frenchfries777mc.github.io you now stay within github.io (no automatic move to frenchfries777.com). You stay signed in.",
+      "Device saves (game saves, settings) on the github.io address and frenchfries777.com are kept in sync.",
+      "Visiting frenchfries777.com brings over device saves from the github.io address. Saves that exist on only one side are copied to the other."
+     ]
+    },
+    "es": {
+     "title": "Ver quién está conectado, nueva dirección del chat",
+     "items": [
+      "Pulsa «N conectados ahora» en las pantallas de inicio del Hub, Juegos, Educación y Herramientas para ver quién está conectado.",
+      "El chat se mudó a chat.frenchfries777.com y la sesión se mantiene.",
+      "Cada programa de juegos, educación y herramientas se puede instalar como app independiente (botón de instalar en apps.frenchfries777.com).",
+      "En frenchfries777mc.github.io ahora te mueves solo dentro de github.io (sin ir automáticamente a frenchfries777.com). La sesión se mantiene.",
+      "Los datos guardados en el dispositivo (partidas, ajustes) de la dirección github.io y de frenchfries777.com se sincronizan entre sí.",
+      "Al entrar en frenchfries777.com se traen los datos guardados del dispositivo de la dirección github.io. Lo que solo existe en un lado se copia al otro."
+     ]
+    },
+    "fr": {
+     "title": "Voir qui est connecté, nouvelle adresse du chat",
+     "items": [
+      "Cliquez sur « N connectés en ce moment » sur les écrans d'accueil du Hub, des Jeux, de l'Éducation et des Outils pour voir qui est connecté.",
+      "Le chat a déménagé sur chat.frenchfries777.com et vous restez connecté.",
+      "Chaque programme de jeu, d'éducation et d'outil peut être installé comme une app à part (bouton d'installation sur apps.frenchfries777.com).",
+      "Sur frenchfries777mc.github.io, vous restez désormais dans github.io (pas de redirection automatique vers frenchfries777.com). Vous restez connecté.",
+      "Les sauvegardes de l'appareil (sauvegardes de jeu, réglages) de l'adresse github.io et de frenchfries777.com sont synchronisées.",
+      "En ouvrant frenchfries777.com, les sauvegardes de l'appareil de l'adresse github.io sont récupérées. Une sauvegarde présente d'un seul côté est copiée de l'autre."
+     ]
+    },
+    "de": {
+     "title": "Sehen, wer online ist, neue Chat-Adresse",
+     "items": [
+      "Klicke auf den Startseiten von Hub, Spiele, Bildung und Tools auf „Jetzt N online“, um zu sehen, wer online ist.",
+      "Der Chat ist nach chat.frenchfries777.com umgezogen, und du bleibst angemeldet.",
+      "Jedes Spiel-, Bildungs- und Tool-Programm lässt sich einzeln als eigene App installieren (Installieren-Button auf apps.frenchfries777.com).",
+      "Auf frenchfries777mc.github.io bleibst du jetzt innerhalb von github.io (keine automatische Weiterleitung zu frenchfries777.com). Du bleibst angemeldet.",
+      "Gerätespeicher (Spielstände, Einstellungen) der github.io-Adresse und von frenchfries777.com werden abgeglichen.",
+      "Beim Öffnen von frenchfries777.com wird der Gerätespeicher der github.io-Adresse übernommen. Was nur auf einer Seite gespeichert ist, wird auf die andere kopiert."
+     ]
+    },
+    "ja": {
+     "title": "接続者の表示、チャットの新しいアドレス",
+     "items": [
+      "ハブ、ゲーム、教育、ツールのトップ画面で「現在N人が接続中」を押すと、接続している人が見られます。",
+      "チャットが chat.frenchfries777.com に移り、ログインはそのまま引き継がれます。",
+      "ゲーム、教育、ツールのプログラムを1つずつ個別のアプリとしてインストールできます（apps.frenchfries777.com のインストールボタン）。",
+      "frenchfries777mc.github.io のアドレスでは github.io の中だけで移動します（frenchfries777.com へ自動で移動しません）。ログインは引き継がれます。",
+      "github.io のアドレスと frenchfries777.com の端末保存データ（ゲームのセーブ、設定）が同期されます。",
+      "frenchfries777.com に入ると、github.io のアドレスにあった端末保存データを取り込みます。片方にしかない保存データは、ない方へコピーされます。"
+     ]
+    },
+    "pt": {
+     "title": "Veja quem está online, novo endereço do chat",
+     "items": [
+      "Clique em \"N online agora\" nas telas iniciais do Hub, Jogos, Educação e Ferramentas para ver quem está online.",
+      "O chat mudou para chat.frenchfries777.com e o login continua ativo.",
+      "Cada programa de jogos, educação e ferramentas pode ser instalado como um app separado (botão de instalar em apps.frenchfries777.com).",
+      "No endereço frenchfries777mc.github.io, a navegação agora fica dentro do github.io (sem ir automaticamente para frenchfries777.com). O login continua ativo.",
+      "Os dados salvos no aparelho (saves de jogos, configurações) do endereço github.io e do frenchfries777.com são sincronizados.",
+      "Ao entrar no frenchfries777.com, os dados salvos no aparelho do endereço github.io são trazidos. O que só existe de um lado é copiado para o outro."
+     ]
+    },
+    "ru": {
+     "title": "Просмотр онлайн-игроков, новый адрес чата",
+     "items": [
+      "На главных страницах хаба, игр, обучения и инструментов можно нажать «Сейчас онлайн: N» и увидеть, кто в сети.",
+      "Чат переехал на chat.frenchfries777.com, вход в аккаунт сохраняется.",
+      "Каждую программу из игр, обучения и инструментов можно установить как отдельное приложение (кнопка установки на apps.frenchfries777.com).",
+      "На адресе frenchfries777mc.github.io переходы остаются внутри github.io (без автоматического перехода на frenchfries777.com). Вход сохраняется.",
+      "Сохранения на устройстве (игровые сохранения, настройки) на github.io и frenchfries777.com теперь синхронизируются.",
+      "При заходе на frenchfries777.com подтягиваются сохранения с адреса github.io. Сохранение, которое есть только с одной стороны, переносится туда, где его нет."
+     ]
+    },
+    "tr": {
+     "title": "Çevrimiçi kişileri görme, chat'in yeni adresi",
+     "items": [
+      "Hub, oyunlar, eğitim ve araçlar ana sayfalarında \"Şu an N kişi çevrimiçi\" yazısına basınca bağlı olanlar görünür.",
+      "Sohbet chat.frenchfries777.com adresine taşındı, giriş olduğu gibi devam eder.",
+      "Oyun, eğitim ve araç programlarının her biri ayrı uygulama olarak yüklenebilir (apps.frenchfries777.com'daki yükle düğmesi).",
+      "frenchfries777mc.github.io adresinde yalnızca github.io içinde gezinilir (frenchfries777.com'a otomatik geçilmez). Giriş devam eder.",
+      "github.io adresi ile frenchfries777.com'daki cihaz kayıtları (oyun kayıtları, ayarlar) birbiriyle eşitlenir.",
+      "frenchfries777.com'a girince github.io adresindeki cihaz kayıtları alınır. Yalnızca bir tarafta olan kayıt, olmayan tarafa aktarılır."
+     ]
+    },
+    "it": {
+     "title": "Vedere chi è online, nuovo indirizzo della chat",
+     "items": [
+      "Nelle pagine iniziali di hub, giochi, istruzione e strumenti, premendo \"N persone online ora\" vedi chi è connesso.",
+      "La chat si è spostata su chat.frenchfries777.com e l'accesso resta attivo.",
+      "Ogni programma di giochi, istruzione e strumenti si può installare come app separata (pulsante di installazione su apps.frenchfries777.com).",
+      "All'indirizzo frenchfries777mc.github.io si naviga solo dentro github.io (nessun passaggio automatico a frenchfries777.com). L'accesso resta attivo.",
+      "I salvataggi sul dispositivo (salvataggi di gioco, impostazioni) di github.io e frenchfries777.com ora si sincronizzano.",
+      "Entrando su frenchfries777.com vengono importati i salvataggi sul dispositivo dell'indirizzo github.io. Un salvataggio presente solo da una parte viene copiato dove manca."
+     ]
+    },
+    "pl": {
+     "title": "Podgląd osób online, nowy adres czatu",
+     "items": [
+      "Na stronach głównych huba, gier, edukacji i narzędzi kliknięcie „Teraz online: N” pokazuje, kto jest online.",
+      "Czat przeniósł się na chat.frenchfries777.com, a logowanie zostaje zachowane.",
+      "Każdy program z gier, edukacji i narzędzi można zainstalować jako osobną aplikację (przycisk instalacji na apps.frenchfries777.com).",
+      "Na adresie frenchfries777mc.github.io nawigacja odbywa się tylko w obrębie github.io (bez automatycznego przejścia na frenchfries777.com). Logowanie zostaje zachowane.",
+      "Zapisy na urządzeniu (zapisy gier, ustawienia) na github.io i frenchfries777.com są teraz synchronizowane.",
+      "Po wejściu na frenchfries777.com pobierane są zapisy na urządzeniu z adresu github.io. Zapis, który jest tylko po jednej stronie, trafia tam, gdzie go brakuje."
+     ]
+    },
+    "ar": {
+     "title": "رؤية المتصلين وعنوان جديد للدردشة",
+     "items": [
+      "في الصفحات الرئيسية للمركز والألعاب والتعليم والأدوات، اضغط على «N متصلون الآن» لترى من هو متصل.",
+      "انتقلت الدردشة إلى chat.frenchfries777.com ويبقى تسجيل الدخول كما هو.",
+      "يمكن تثبيت كل برنامج من الألعاب والتعليم والأدوات كتطبيق مستقل (زر التثبيت في apps.frenchfries777.com).",
+      "على عنوان frenchfries777mc.github.io يبقى التنقل داخل github.io فقط (دون انتقال تلقائي إلى frenchfries777.com). ويبقى تسجيل الدخول.",
+      "أصبحت بيانات الحفظ على الجهاز (حفظ الألعاب والإعدادات) متزامنة بين عنوان github.io وfrenchfries777.com.",
+      "عند الدخول إلى frenchfries777.com تُجلب بيانات الحفظ على الجهاز من عنوان github.io. والحفظ الموجود في جهة واحدة فقط يُنقل إلى الجهة التي ينقصها."
+     ]
+    },
+    "nw": {
+     "title": "Onlinefolk viewing, chat new placename",
+     "items": [
+      "Pressing \"N comrades online now\" on Hub, Games, Education and Tools front pages shows who is online.",
+      "Chat relocated to chat.frenchfries777.com; login continues unbroken.",
+      "Each Games, Education and Tools program can be installed as its own app (install button at apps.frenchfries777.com).",
+      "At frenchfries777mc.github.io, movement stays inside github.io only (no automove to frenchfries777.com). Login continues.",
+      "Device saves (game saves, settings) at github.io and frenchfries777.com are now samethinked.",
+      "Entering frenchfries777.com takes in the device saves from the github.io placename. A save existing on one side only goes to the unhaving side."
+     ]
+    },
+    "gk": {
+     "title": "접속 자 보다, 채팅 새로운 주소",
+     "items": [
+      "중심지, 게임, 교육, 도구 첫 화면 의 \"지금 N 명 접속 중\" 을 누르다 면 접속 하다 사람 이 보이다",
+      "채팅 이 chat.frenchfries777.com 으로 옮기다 어지다 고 로그인 이 그대로 이어지다",
+      "게임, 교육, 도구 프로그램 을 하나 씩 따로 앱 으로 설치 하다 수 있다 (apps.frenchfries777.com 의 설치 단추)",
+      "frenchfries777mc.github.io 주소 에서 는 github.io 안 에서 만 이동 하다 (frenchfries777.com 으로 자동 이동 하다 지 않다). 로그인 은 이어지다",
+      "github.io 주소 와 frenchfries777.com 의 장치 저장 (게임 저장, 설정 들) 이 서로 맞추다 어지다",
+      "frenchfries777.com 에 들어오다 면 github.io 주소 에 있다 던 장치 저장 을 가져오다. 한 쪽 에 만 있다 저장 은 없다 쪽 으로 가져오다"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-12",
@@ -28,7 +777,100 @@
    "items": [
     "5분 안에 로그인을 5번 틀리면 5분 동안 로그인이 막힘",
     "입력칸에서 글자를 드래그하다가 창 바깥에서 마우스를 떼면 창이 닫히던 문제를 고침"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Sign-in security and text field drag fix",
+     "items": [
+      "Failing to sign in 5 times within 5 minutes blocks sign-in for 5 minutes.",
+      "Fixed windows closing when you dragged text in a field and released the mouse outside the window."
+     ]
+    },
+    "es": {
+     "title": "Seguridad del inicio de sesión y arreglo al arrastrar en campos de texto",
+     "items": [
+      "Si fallas el inicio de sesión 5 veces en 5 minutos, se bloquea durante 5 minutos.",
+      "Se corrigió que una ventana se cerrara al arrastrar texto en un campo y soltar el ratón fuera de ella."
+     ]
+    },
+    "fr": {
+     "title": "Sécurité de connexion et correctif du glisser dans les champs",
+     "items": [
+      "5 échecs de connexion en 5 minutes bloquent la connexion pendant 5 minutes.",
+      "Correction d'une fenêtre qui se fermait quand on faisait glisser du texte dans un champ et relâchait la souris en dehors."
+     ]
+    },
+    "de": {
+     "title": "Anmeldesicherheit und Fix beim Ziehen in Eingabefeldern",
+     "items": [
+      "Wer sich innerhalb von 5 Minuten 5-mal falsch anmeldet, wird für 5 Minuten gesperrt.",
+      "Fenster schlossen sich, wenn man Text in einem Feld markierte und die Maus außerhalb losließ. Behoben."
+     ]
+    },
+    "ja": {
+     "title": "ログインのセキュリティと入力欄のドラッグを修正",
+     "items": [
+      "5分以内にログインを5回間違えると、5分間ログインできなくなります。",
+      "入力欄で文字をドラッグしてウィンドウの外でマウスを離すと、ウィンドウが閉じてしまう問題を修正しました。"
+     ]
+    },
+    "pt": {
+     "title": "Segurança do login e correção ao arrastar em campos de texto",
+     "items": [
+      "Errar o login 5 vezes em 5 minutos bloqueia o login por 5 minutos.",
+      "Corrigido o problema em que a janela fechava ao arrastar texto em um campo e soltar o mouse fora da janela."
+     ]
+    },
+    "ru": {
+     "title": "Защита входа и исправление выделения в полях ввода",
+     "items": [
+      "После 5 неудачных попыток входа за 5 минут вход блокируется на 5 минут.",
+      "Исправлено: окно закрывалось, если выделять текст в поле ввода и отпустить мышь за пределами окна."
+     ]
+    },
+    "tr": {
+     "title": "Giriş güvenliği ve giriş kutusunda sürükleme düzeltmesi",
+     "items": [
+      "5 dakika içinde 5 kez yanlış giriş yapılırsa giriş 5 dakika boyunca engellenir.",
+      "Giriş kutusunda metin sürüklerken fareyi pencere dışında bırakınca pencerenin kapanması sorunu düzeltildi."
+     ]
+    },
+    "it": {
+     "title": "Sicurezza dell'accesso e correzione del trascinamento nei campi di testo",
+     "items": [
+      "Sbagliando l'accesso 5 volte in 5 minuti, l'accesso viene bloccato per 5 minuti.",
+      "Corretto il problema per cui la finestra si chiudeva se trascinavi del testo in un campo e rilasciavi il mouse fuori dalla finestra."
+     ]
+    },
+    "pl": {
+     "title": "Bezpieczeństwo logowania i poprawka przeciągania w polach tekstowych",
+     "items": [
+      "Po 5 nieudanych logowaniach w ciągu 5 minut logowanie jest blokowane na 5 minut.",
+      "Naprawiono zamykanie się okna, gdy podczas zaznaczania tekstu w polu puściło się mysz poza oknem."
+     ]
+    },
+    "ar": {
+     "title": "أمان تسجيل الدخول وإصلاح السحب في حقول الإدخال",
+     "items": [
+      "إذا أخطأت في تسجيل الدخول 5 مرات خلال 5 دقائق يُحظر تسجيل الدخول لمدة 5 دقائق.",
+      "تم إصلاح مشكلة إغلاق النافذة عند سحب نص في حقل إدخال وإفلات الفأرة خارج النافذة."
+     ]
+    },
+    "nw": {
+     "title": "Login doublesecure and inputbox drag fix",
+     "items": [
+      "5 ungood logins within 5 minutes and login is unallowed for 5 minutes.",
+      "Fixed ungood: dragging text in an inputbox and unpressing the mouse outside the window unopened the window."
+     ]
+    },
+    "gk": {
+     "title": "로그인 보안 과 입력 상자 끌다 고치다",
+     "items": [
+      "5 분 안 에 로그인 을 5 번 틀리다 면 5 분 동안 로그인 이 막다 어지다",
+      "입력 상자 에서 글자 를 끌다 다가 창문 바깥 에서 쥐 를 떼다 면 창문 이 닫다 히다 던 문제 를 고치다"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-11",
@@ -36,7 +878,87 @@
    "title": "게임 페이지에서 Hub Coin 창 등 팝업 배경이 비치던 문제 수정",
    "items": [
     "Stickseum, Beaconfall 등 게임 페이지에서 Hub Coin 교환 창, 코인 메뉴, 계정·프로필 창의 배경이 투명하게 보여 뒤 글씨가 겹치던 문제를 고침"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Fixed see-through popups like the Hub Coin window on game pages",
+     "items": [
+      "On game pages like Stickseum and Beaconfall, the Hub Coin exchange window, coin menu and account/profile windows had see-through backgrounds, so text behind them overlapped. Fixed."
+     ]
+    },
+    "es": {
+     "title": "Arreglo de ventanas transparentes como la de Hub Coin en las páginas de juegos",
+     "items": [
+      "En páginas de juegos como Stickseum y Beaconfall, la ventana de cambio de Hub Coin, el menú de monedas y las ventanas de cuenta/perfil tenían el fondo transparente y el texto de detrás se superponía. Ya está corregido."
+     ]
+    },
+    "fr": {
+     "title": "Correction des fenêtres transparentes comme celle des Hub Coin sur les pages de jeu",
+     "items": [
+      "Sur les pages de jeu comme Stickseum et Beaconfall, la fenêtre d'échange de Hub Coin, le menu des pièces et les fenêtres de compte/profil avaient un fond transparent et le texte derrière se superposait. C'est corrigé."
+     ]
+    },
+    "de": {
+     "title": "Durchsichtige Pop-ups wie das Hub-Coin-Fenster auf Spielseiten behoben",
+     "items": [
+      "Auf Spielseiten wie Stickseum und Beaconfall hatten das Hub-Coin-Tauschfenster, das Münzmenü und die Konto-/Profilfenster einen durchsichtigen Hintergrund, sodass sich Text dahinter überlagerte. Behoben."
+     ]
+    },
+    "ja": {
+     "title": "ゲームページで Hub Coin ウィンドウなどのポップアップの背景が透けていた問題を修正",
+     "items": [
+      "Stickseum、Beaconfall などのゲームページで、Hub Coin 交換ウィンドウ、コインメニュー、アカウント・プロフィールウィンドウの背景が透明になり、後ろの文字が重なって見えていた問題を修正しました。"
+     ]
+    },
+    "pt": {
+     "title": "Corrigidos pop-ups transparentes como a janela de Hub Coin nas páginas de jogos",
+     "items": [
+      "Em páginas de jogos como Stickseum e Beaconfall, a janela de troca de Hub Coin, o menu de moedas e as janelas de conta/perfil tinham fundo transparente, e o texto de trás ficava sobreposto. Corrigido."
+     ]
+    },
+    "ru": {
+     "title": "Исправлено просвечивание фона всплывающих окон, например окна Hub Coin, на страницах игр",
+     "items": [
+      "На страницах игр вроде Stickseum и Beaconfall фон окна обмена Hub Coin, меню монет и окон аккаунта/профиля был прозрачным, и текст позади накладывался. Исправлено."
+     ]
+    },
+    "tr": {
+     "title": "Oyun sayfalarında Hub Coin penceresi gibi açılır pencerelerin arka planının saydam görünmesi düzeltildi",
+     "items": [
+      "Stickseum, Beaconfall gibi oyun sayfalarında Hub Coin takas penceresi, coin menüsü ve hesap/profil pencerelerinin arka planı saydam görünüp arkadaki yazılarla üst üste biniyordu. Düzeltildi."
+     ]
+    },
+    "it": {
+     "title": "Corretto lo sfondo trasparente dei popup, come la finestra Hub Coin, nelle pagine dei giochi",
+     "items": [
+      "Nelle pagine dei giochi come Stickseum e Beaconfall lo sfondo della finestra di cambio Hub Coin, del menu monete e delle finestre account/profilo era trasparente e il testo dietro si sovrapponeva. Corretto."
+     ]
+    },
+    "pl": {
+     "title": "Naprawiono prześwitujące tło okienek, np. okna Hub Coin, na stronach gier",
+     "items": [
+      "Na stronach gier takich jak Stickseum czy Beaconfall tło okna wymiany Hub Coin, menu monet i okien konta/profilu było przezroczyste, przez co nakładał się tekst z tyłu. Naprawione."
+     ]
+    },
+    "ar": {
+     "title": "إصلاح شفافية خلفية النوافذ المنبثقة مثل نافذة Hub Coin في صفحات الألعاب",
+     "items": [
+      "في صفحات ألعاب مثل Stickseum وBeaconfall كانت خلفية نافذة تبديل Hub Coin وقائمة العملات ونوافذ الحساب والملف الشخصي شفافة فتتداخل مع النص خلفها. تم الإصلاح."
+     ]
+    },
+    "nw": {
+     "title": "Fixed ungood see-through popup backgrounds, like the Hub Coin window, on game pages",
+     "items": [
+      "On game pages like Stickseum and Beaconfall, the Hub Coin exchange window, coin menu and account/profile windows had see-through backgrounds and back-words overlapped. Now fixed."
+     ]
+    },
+    "gk": {
+     "title": "게임 페이지 에서 Hub Coin 창문 등 튀어나오다 배경 이 비치다 던 문제 고치다",
+     "items": [
+      "Stickseum, Beaconfall 등 게임 페이지 에서 Hub Coin 교환 창문, 동전 메뉴, 계정 · 프로필 창문 의 배경 이 투명하다 게 보이다 어 뒤 글씨 가 겹치다 던 문제 를 고치다"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-06",
@@ -48,7 +970,139 @@
     "라이트에서는 글자와 로고가 검정, 포인트는 황금색",
     "교육과 도구 프로그램도 라이트에서는 흰 테마로 바뀜",
     "도움말을 왼쪽 질문 목록과 오른쪽 답변으로 다시 쓰고 계정 기능 창을 도움말 안에 합침"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "New design: light and dark with gold accents",
+     "items": [
+      "The Hub, Games home, Education, Tools, Settings, Wiki, Community, Lounge, Music Room, Patch Notes and sign-in window have a new design.",
+      "Settings now offers only two themes: Light (white background) and Dark (black background). Yellow, red and blue are gone.",
+      "In Light, text and logos are black and accents are gold.",
+      "Education and Tools programs also switch to a white theme in Light.",
+      "Help was rewritten with a question list on the left and answers on the right, and the account features window is now part of Help."
+     ]
+    },
+    "es": {
+     "title": "Nuevo diseño: claro y oscuro con detalles dorados",
+     "items": [
+      "El Hub, el inicio de Juegos, Educación, Herramientas, Ajustes, Wiki, Comunidad, Sala, Sala de música, Notas del parche y la ventana de inicio de sesión tienen un nuevo diseño.",
+      "En Ajustes solo se puede elegir entre dos temas: Claro (fondo blanco) y Oscuro (fondo negro). Amarillo, rojo y azul desaparecen.",
+      "En el tema Claro, el texto y el logo son negros y los detalles, dorados.",
+      "Los programas de Educación y Herramientas también pasan a un tema blanco en Claro.",
+      "La Ayuda se reescribió con una lista de preguntas a la izquierda y las respuestas a la derecha, y la ventana de funciones de cuenta ahora está dentro de la Ayuda."
+     ]
+    },
+    "fr": {
+     "title": "Nouveau design : clair et sombre avec touches dorées",
+     "items": [
+      "Le Hub, l'accueil des Jeux, l'Éducation, les Outils, les Réglages, le Wiki, la Communauté, le Salon, la Salle de musique, les Notes de patch et la fenêtre de connexion ont un nouveau design.",
+      "Les Réglages ne proposent plus que deux thèmes : Clair (fond blanc) et Sombre (fond noir). Jaune, rouge et bleu disparaissent.",
+      "En Clair, le texte et le logo sont noirs et les touches de couleur dorées.",
+      "Les programmes d'Éducation et d'Outils passent aussi en thème blanc en Clair.",
+      "L'Aide a été réécrite avec la liste des questions à gauche et les réponses à droite, et la fenêtre des fonctions du compte est intégrée à l'Aide."
+     ]
+    },
+    "de": {
+     "title": "Neues Design: Hell und Dunkel mit Goldakzenten",
+     "items": [
+      "Hub, Spiele-Startseite, Bildung, Tools, Einstellungen, Wiki, Community, Lounge, Musikraum, Patchnotes und das Anmeldefenster haben ein neues Design.",
+      "In den Einstellungen gibt es nur noch zwei Themes: Hell (weißer Hintergrund) und Dunkel (schwarzer Hintergrund). Gelb, Rot und Blau entfallen.",
+      "In Hell sind Text und Logo schwarz, die Akzente golden.",
+      "Bildungs- und Tool-Programme wechseln in Hell ebenfalls zu einem weißen Theme.",
+      "Die Hilfe wurde neu geschrieben, mit Fragenliste links und Antworten rechts, und das Fenster mit den Kontofunktionen ist jetzt Teil der Hilfe."
+     ]
+    },
+    "ja": {
+     "title": "新デザイン：ライト・ダークとゴールドのアクセント",
+     "items": [
+      "ハブ、ゲームのトップ画面、教育、ツール、設定、Wiki、コミュニティ、ラウンジ、音楽鑑賞室、パッチノート、ログインウィンドウが新しいデザインになりました。",
+      "設定ではライト（白背景）とダーク（黒背景）の2つだけを選べます（黄・赤・青はなくなりました）。",
+      "ライトでは文字とロゴが黒、アクセントがゴールドになります。",
+      "教育とツールのプログラムも、ライトでは白いテーマになります。",
+      "ヘルプを左に質問リスト、右に回答の形で書き直し、アカウント機能のウィンドウをヘルプの中にまとめました。"
+     ]
+    },
+    "pt": {
+     "title": "Novo visual: claro e escuro com detalhes dourados",
+     "items": [
+      "Hub, tela inicial de Jogos, Educação, Ferramentas, Configurações, Wiki, Comunidade, Lounge, Sala de música, Notas de atualização e a janela de login ganharam um novo visual.",
+      "Nas Configurações agora só dá para escolher dois temas: Claro (fundo branco) e Escuro (fundo preto). Amarelo, vermelho e azul saíram.",
+      "No Claro, o texto e o logo ficam pretos e os detalhes, dourados.",
+      "Os programas de Educação e Ferramentas também mudam para um tema branco no Claro.",
+      "A Ajuda foi reescrita com a lista de perguntas à esquerda e as respostas à direita, e a janela de recursos da conta agora fica dentro da Ajuda."
+     ]
+    },
+    "ru": {
+     "title": "Новый дизайн: светлая и тёмная темы с золотыми акцентами",
+     "items": [
+      "Хаб, главная страница игр, обучение, инструменты, настройки, вики, сообщество, лаунж, музыкальная комната, патчноуты и окно входа получили новый дизайн.",
+      "В настройках можно выбрать только светлую (белый фон) или тёмную (чёрный фон) тему (жёлтая, красная и синяя убраны).",
+      "В светлой теме текст и логотип чёрные, акценты золотые.",
+      "Программы обучения и инструментов в светлой теме тоже становятся белыми.",
+      "Справка переписана: слева список вопросов, справа ответы, а окно функций аккаунта встроено в справку."
+     ]
+    },
+    "tr": {
+     "title": "Yeni tasarım: açık, koyu ve altın vurgular",
+     "items": [
+      "Hub, oyunlar ana sayfası, eğitim, araçlar, ayarlar, wiki, topluluk, lounge, müzik odası, yama notları ve giriş penceresi yeni tasarıma geçti.",
+      "Ayarlarda yalnızca açık (beyaz zemin) ve koyu (siyah zemin) seçilebilir (sarı, kırmızı ve mavi kaldırıldı).",
+      "Açık temada yazılar ve logo siyah, vurgular altın rengi.",
+      "Eğitim ve araç programları da açık temada beyaz temaya geçer.",
+      "Yardım, solda soru listesi ve sağda cevaplarla yeniden yazıldı; hesap özellikleri penceresi yardımın içine alındı."
+     ]
+    },
+    "it": {
+     "title": "Nuovo design: chiaro, scuro e dettagli dorati",
+     "items": [
+      "Hub, pagina iniziale dei giochi, istruzione, strumenti, impostazioni, wiki, community, lounge, sala musica, note di patch e finestra di accesso hanno il nuovo design.",
+      "Nelle impostazioni si può scegliere solo tra chiaro (sfondo bianco) e scuro (sfondo nero) (giallo, rosso e blu sono stati rimossi).",
+      "Nel tema chiaro testi e logo sono neri, i dettagli dorati.",
+      "Anche i programmi di istruzione e strumenti diventano bianchi nel tema chiaro.",
+      "La guida è stata riscritta con l'elenco delle domande a sinistra e le risposte a destra, e la finestra delle funzioni account è stata inclusa nella guida."
+     ]
+    },
+    "pl": {
+     "title": "Nowy wygląd: jasny, ciemny i złote akcenty",
+     "items": [
+      "Hub, strona główna gier, edukacja, narzędzia, ustawienia, wiki, społeczność, lounge, pokój muzyczny, notatki z aktualizacji i okno logowania mają nowy wygląd.",
+      "W ustawieniach można wybrać tylko motyw jasny (białe tło) lub ciemny (czarne tło) (żółty, czerwony i niebieski usunięto).",
+      "W jasnym motywie tekst i logo są czarne, a akcenty złote.",
+      "Programy edukacji i narzędzi w jasnym motywie też przechodzą na biały motyw.",
+      "Pomoc napisano od nowa: po lewej lista pytań, po prawej odpowiedzi, a okno funkcji konta włączono do pomocy."
+     ]
+    },
+    "ar": {
+     "title": "تصميم جديد: فاتح وداكن ولمسات ذهبية",
+     "items": [
+      "حصل المركز والصفحة الرئيسية للألعاب والتعليم والأدوات والإعدادات والويكي والمجتمع والصالة وغرفة الموسيقى وملاحظات التحديث ونافذة تسجيل الدخول على تصميم جديد.",
+      "يمكن الاختيار في الإعدادات بين الفاتح (خلفية بيضاء) والداكن (خلفية سوداء) فقط (أُزيلت الألوان الأصفر والأحمر والأزرق).",
+      "في الوضع الفاتح يكون النص والشعار باللون الأسود، واللمسات باللون الذهبي.",
+      "تتحول برامج التعليم والأدوات أيضًا إلى سمة بيضاء في الوضع الفاتح.",
+      "أُعيدت كتابة المساعدة بقائمة أسئلة على اليسار وإجابات على اليمين، ودُمجت نافذة ميزات الحساب داخل المساعدة."
+     ]
+    },
+    "nw": {
+     "title": "New design: light, dark and gold accents",
+     "items": [
+      "Hub, Games front page, Education, Tools, Settings, Wiki, Community, Lounge, Music Room, Patch Notes and the login window take the new design.",
+      "Settings now allow only light (white ground) and dark (black ground) (yellow, red and blue are unpersoned).",
+      "In light, words and logo are black, accents gold.",
+      "Education and Tools programs also go white in light.",
+      "Help is rewritten with questions left and answers right; the account features window is merged into Help."
+     ]
+    },
+    "gk": {
+     "title": "새로운 디자인: 빛 · 어둠 과 황금 점",
+     "items": [
+      "중심지, 게임 첫 화면, 교육, 도구, 설정 들, 위키, 공동체, 휴게실, 음악 감상 방, 반창고 쪽지들, 로그인 창문 이 새로운 디자인 으로 바뀌다",
+      "설정 들 에서 빛 (흰 바탕) 과 어둠 (검다 바탕) 두 가지 만 고르다 수 있다 (노랑 · 빨강 · 파랑 은 없다 어지다)",
+      "빛 에서 는 글자 와 로고 가 검정, 점 은 황금 색",
+      "교육 과 도구 프로그램 도 빛 에서 는 흰 주제 로 바뀌다",
+      "도움 을 왼쪽 질문 목록 과 오른쪽 대답 으로 다시 쓰다 고 계정 기능 창문 을 도움 안 에 합치다"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-06",
@@ -56,7 +1110,87 @@
    "title": "게시물에 사진 끌어다 놓기",
    "items": [
     "게시판 글을 쓸 때 컴퓨터에 받아 둔 PNG 같은 사진 파일을 글쓰기 칸으로 끌어다 놓아도 추가돼요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Drag photos into posts",
+     "items": [
+      "When writing a board post, you can also drag photo files like PNGs from your computer into the editor to add them."
+     ]
+    },
+    "es": {
+     "title": "Arrastrar fotos a las publicaciones",
+     "items": [
+      "Al escribir en el tablón, también puedes arrastrar archivos de fotos como PNG desde tu ordenador al área de escritura para añadirlos."
+     ]
+    },
+    "fr": {
+     "title": "Glisser des photos dans les messages",
+     "items": [
+      "En écrivant un message sur le tableau, vous pouvez aussi glisser des fichiers photo comme des PNG depuis votre ordinateur dans la zone de saisie pour les ajouter."
+     ]
+    },
+    "de": {
+     "title": "Fotos in Beiträge ziehen",
+     "items": [
+      "Beim Schreiben eines Beitrags kannst du Fotodateien wie PNGs von deinem Computer auch einfach ins Eingabefeld ziehen, um sie hinzuzufügen."
+     ]
+    },
+    "ja": {
+     "title": "投稿に写真をドラッグ＆ドロップ",
+     "items": [
+      "掲示板に書き込むとき、パソコンに保存した PNG などの写真ファイルを入力欄にドラッグ＆ドロップしても追加できます。"
+     ]
+    },
+    "pt": {
+     "title": "Arraste fotos para os posts",
+     "items": [
+      "Ao escrever um post no mural, você também pode arrastar arquivos de foto como PNG do seu computador para a área de texto para adicioná-los."
+     ]
+    },
+    "ru": {
+     "title": "Перетаскивание фото в посты",
+     "items": [
+      "При написании поста на доске можно перетащить в поле ввода сохранённый на компьютере файл изображения, например PNG, и он добавится."
+     ]
+    },
+    "tr": {
+     "title": "Gönderilere fotoğraf sürükleyip bırakma",
+     "items": [
+      "Panoya yazı yazarken bilgisayarına indirdiğin PNG gibi fotoğraf dosyalarını yazı alanına sürükleyip bırakarak da ekleyebilirsin."
+     ]
+    },
+    "it": {
+     "title": "Trascina le foto nei post",
+     "items": [
+      "Quando scrivi un post nella bacheca puoi aggiungere file immagine salvati sul computer, come PNG, anche trascinandoli nel campo di scrittura."
+     ]
+    },
+    "pl": {
+     "title": "Przeciąganie zdjęć do wpisów",
+     "items": [
+      "Pisząc wpis na tablicy, możesz dodać pobrane na komputer pliki zdjęć, np. PNG, także przeciągając je do pola tekstu."
+     ]
+    },
+    "ar": {
+     "title": "سحب الصور وإفلاتها في المنشورات",
+     "items": [
+      "عند كتابة منشور على اللوحة يمكنك أيضًا إضافة ملفات صور محفوظة على جهازك مثل PNG بسحبها إلى خانة الكتابة."
+     ]
+    },
+    "nw": {
+     "title": "Drag-drop photos into posts",
+     "items": [
+      "When writing a Board post, PNG and other photo files saved on your computer can also be dragged into the writing box to add them."
+     ]
+    },
+    "gk": {
+     "title": "게시물 에 사진 끌다 어다 놓다",
+     "items": [
+      "게시판 글 을 쓰다 때 컴퓨터 에 받다 아 두다 PNG 같다 사진 파일 을 글쓰기 칸 으로 끌다 어다 놓다 아도 더하다 어지다 어요"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-05",
@@ -64,7 +1198,87 @@
    "title": "게시판 사진 미리보기 크기",
    "items": [
     "게시판 글 목록의 사진 미리보기가 글 카드 밖으로 삐져나오던 것을 고쳤어요. 사진이 여러 장이거나 아주 긴 사진이어도 카드 안에 비율대로 맞아요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Board photo preview size",
+     "items": [
+      "Fixed photo previews in the board post list spilling outside the post card. Multiple photos or very tall photos now fit inside the card at their own proportions."
+     ]
+    },
+    "es": {
+     "title": "Tamaño de la vista previa de fotos del tablón",
+     "items": [
+      "Se corrigió que las vistas previas de fotos de la lista del tablón se salieran de la tarjeta. Aunque haya varias fotos o una muy alargada, ahora caben en la tarjeta con su proporción."
+     ]
+    },
+    "fr": {
+     "title": "Taille des aperçus photo du tableau",
+     "items": [
+      "Correction des aperçus photo de la liste du tableau qui dépassaient de la carte du message. Même avec plusieurs photos ou une photo très allongée, ils tiennent dans la carte en gardant leurs proportions."
+     ]
+    },
+    "de": {
+     "title": "Größe der Fotovorschau im Forum",
+     "items": [
+      "Fotovorschauen in der Beitragsliste ragten über die Beitragskarte hinaus. Behoben. Auch mehrere Fotos oder sehr lange Fotos passen jetzt im richtigen Seitenverhältnis in die Karte."
+     ]
+    },
+    "ja": {
+     "title": "掲示板の写真プレビューのサイズ",
+     "items": [
+      "掲示板の投稿一覧で、写真プレビューが投稿カードからはみ出していた問題を修正しました。写真が複数枚でも、とても縦長の写真でも、カードの中に比率どおり収まります。"
+     ]
+    },
+    "pt": {
+     "title": "Tamanho da prévia de fotos do mural",
+     "items": [
+      "Corrigidas as prévias de fotos na lista do mural que saíam do card do post. Mesmo com várias fotos ou uma foto bem comprida, elas agora cabem no card na proporção certa."
+     ]
+    },
+    "ru": {
+     "title": "Размер превью фото на доске",
+     "items": [
+      "Исправлено: превью фото в списке постов вылезало за пределы карточки. Даже несколько фото или очень длинное фото теперь вписываются в карточку с сохранением пропорций."
+     ]
+    },
+    "tr": {
+     "title": "Pano fotoğraf önizleme boyutu",
+     "items": [
+      "Pano gönderi listesindeki fotoğraf önizlemelerinin gönderi kartının dışına taşması düzeltildi. Birden fazla fotoğraf ya da çok uzun bir fotoğraf olsa da kartın içine oranını koruyarak sığar."
+     ]
+    },
+    "it": {
+     "title": "Dimensione delle anteprime foto nella bacheca",
+     "items": [
+      "Corretto il problema per cui le anteprime foto nell'elenco dei post uscivano dalla scheda. Anche con più foto o una foto molto lunga ora stanno nella scheda rispettando le proporzioni."
+     ]
+    },
+    "pl": {
+     "title": "Rozmiar podglądu zdjęć na tablicy",
+     "items": [
+      "Naprawiono podgląd zdjęć na liście wpisów, który wychodził poza kartę wpisu. Nawet kilka zdjęć lub bardzo długie zdjęcie mieści się teraz w karcie z zachowaniem proporcji."
+     ]
+    },
+    "ar": {
+     "title": "حجم معاينة الصور في اللوحة",
+     "items": [
+      "تم إصلاح خروج معاينات الصور في قائمة المنشورات عن بطاقة المنشور. حتى مع عدة صور أو صورة طويلة جدًا تتسع الآن داخل البطاقة مع الحفاظ على نسبتها."
+     ]
+    },
+    "nw": {
+     "title": "Board photo preview size",
+     "items": [
+      "Fixed ungood photo previews in the post list spilling outside the post card. Many photos or doubleplus long photos now fit inside the card in correct proportion."
+     ]
+    },
+    "gk": {
+     "title": "게시판 사진 미리보기 크기",
+     "items": [
+      "게시판 글 목록 의 사진 미리보기 가 글 카드 밖 으로 삐지다 어 나오다 던 것 을 고치다 었어요. 사진 이 여러 장 이다 거나 아주 길다 사진 이다 어도 카드 안 에 비율 대로 맞다 아요"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-05",
@@ -72,7 +1286,87 @@
    "title": "위키를 코드에서 바로 읽어요",
    "items": [
     "위키 글을 DB 대신 사이트 파일에서 읽도록 바꿨어요. 이제 위키 글을 고칠 때 SQL을 돌리지 않아도 돼요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "The wiki now reads straight from code",
+     "items": [
+      "Wiki pages are now read from site files instead of the database. Editing a wiki page no longer requires running SQL."
+     ]
+    },
+    "es": {
+     "title": "La wiki se lee directamente del código",
+     "items": [
+      "Las páginas de la wiki ahora se leen de los archivos del sitio en lugar de la base de datos. Ya no hace falta ejecutar SQL para editarlas."
+     ]
+    },
+    "fr": {
+     "title": "Le wiki est lu directement depuis le code",
+     "items": [
+      "Les pages du wiki sont désormais lues depuis les fichiers du site au lieu de la base de données. Plus besoin d'exécuter du SQL pour les modifier."
+     ]
+    },
+    "de": {
+     "title": "Das Wiki wird direkt aus dem Code gelesen",
+     "items": [
+      "Wiki-Seiten werden jetzt aus den Dateien der Seite statt aus der Datenbank gelesen. Zum Bearbeiten einer Wiki-Seite muss kein SQL mehr ausgeführt werden."
+     ]
+    },
+    "ja": {
+     "title": "Wiki をコードから直接読み込み",
+     "items": [
+      "Wiki の記事を DB ではなくサイトのファイルから読み込むようにしました。Wiki の記事を直すときに SQL を実行する必要がなくなりました。"
+     ]
+    },
+    "pt": {
+     "title": "A wiki agora é lida direto do código",
+     "items": [
+      "As páginas da wiki agora são lidas dos arquivos do site em vez do banco de dados. Não é mais preciso rodar SQL para editar uma página da wiki."
+     ]
+    },
+    "ru": {
+     "title": "Вики читается прямо из кода",
+     "items": [
+      "Статьи вики теперь читаются из файлов сайта, а не из базы данных. Чтобы править статьи, больше не нужно запускать SQL."
+     ]
+    },
+    "tr": {
+     "title": "Wiki doğrudan koddan okunuyor",
+     "items": [
+      "Wiki yazıları artık veritabanı yerine site dosyalarından okunuyor. Wiki yazılarını düzenlerken artık SQL çalıştırmak gerekmiyor."
+     ]
+    },
+    "it": {
+     "title": "La wiki si legge direttamente dal codice",
+     "items": [
+      "Gli articoli della wiki ora si leggono dai file del sito invece che dal database. Per modificarli non serve più eseguire SQL."
+     ]
+    },
+    "pl": {
+     "title": "Wiki czytana prosto z kodu",
+     "items": [
+      "Artykuły wiki są teraz czytane z plików strony zamiast z bazy danych. Przy poprawianiu artykułów nie trzeba już uruchamiać SQL."
+     ]
+    },
+    "ar": {
+     "title": "الويكي يُقرأ من الكود مباشرة",
+     "items": [
+      "أصبحت مقالات الويكي تُقرأ من ملفات الموقع بدلًا من قاعدة البيانات. ولم يعد تعديلها يتطلب تشغيل SQL."
+     ]
+    },
+    "nw": {
+     "title": "Wiki now read straight from code",
+     "items": [
+      "Wiki pages are read from site files instead of the DB. Fixing wiki pages no longer needs SQL to be run."
+     ]
+    },
+    "gk": {
+     "title": "위키 를 코드 에서 바로 읽다 어요",
+     "items": [
+      "위키 글 을 DB 대신 사이트 파일 에서 읽다 도록 바꾸다 었어요. 이제 위키 글 을 고치다 때 SQL 을 달리다 지 않다 아도 되다 어요"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-04",
@@ -82,7 +1376,113 @@
     "Tumblecrown 위키가 3개에서 15개 문서로 늘었어요 (모드, 깃발과 중립 괴물, 조작, 방과 봇, 직업 한눈에 보기, 마스터리, 치장과 tC, 도전과제, 팀 전략, 용어 풀이, FAQ, 패치 기록)",
     "Tumblecrown 직업 문서를 게임 데이터(build 304) 기준 18직업으로 다시 썼어요",
     "Stickseum 위키의 '패치 내역'과 '패치 기록 2'를 없애고 내용을 v0.6~v0.8 문서로 옮겼어요. v0.1~v0.9 문서는 같은 형식으로 맞췄어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Wiki: Tumblecrown expanded, Stickseum version pages cleaned up",
+     "items": [
+      "The Tumblecrown wiki grew from 3 to 15 pages (Modes, Flags and Neutral Monsters, Controls, Rooms and Bots, Classes at a Glance, Mastery, Cosmetics and tC, Achievements, Team Strategy, Glossary, FAQ, Patch History).",
+      "Rewrote the Tumblecrown class page with 18 classes based on game data (build 304).",
+      "Removed \"Patch History\" and \"Patch Log 2\" from the Stickseum wiki and moved their content into the v0.6–v0.8 pages. The v0.1–v0.9 pages now share the same format."
+     ]
+    },
+    "es": {
+     "title": "Wiki: Tumblecrown ampliada, páginas de versiones de Stickseum ordenadas",
+     "items": [
+      "La wiki de Tumblecrown pasó de 3 a 15 páginas (Modos, Banderas y monstruos neutrales, Controles, Salas y bots, Clases de un vistazo, Maestría, Cosméticos y tC, Logros, Estrategia de equipo, Glosario, FAQ, Historial de parches).",
+      "Se reescribió la página de clases de Tumblecrown con 18 clases según los datos del juego (build 304).",
+      "Se quitaron «Historial de parches» y «Registro de parches 2» de la wiki de Stickseum y su contenido pasó a las páginas v0.6–v0.8. Las páginas v0.1–v0.9 ahora tienen el mismo formato."
+     ]
+    },
+    "fr": {
+     "title": "Wiki : Tumblecrown étoffé, pages de versions de Stickseum réorganisées",
+     "items": [
+      "Le wiki de Tumblecrown passe de 3 à 15 pages (Modes, Drapeaux et monstres neutres, Commandes, Salons et bots, Classes en un coup d'œil, Maîtrise, Cosmétiques et tC, Succès, Stratégie d'équipe, Glossaire, FAQ, Historique des patchs).",
+      "La page des classes de Tumblecrown a été réécrite avec 18 classes d'après les données du jeu (build 304).",
+      "« Historique des patchs » et « Journal des patchs 2 » ont été retirés du wiki de Stickseum et leur contenu déplacé dans les pages v0.6–v0.8. Les pages v0.1–v0.9 ont maintenant le même format."
+     ]
+    },
+    "de": {
+     "title": "Wiki: Tumblecrown erweitert, Stickseum-Versionsseiten aufgeräumt",
+     "items": [
+      "Das Tumblecrown-Wiki wuchs von 3 auf 15 Seiten (Modi, Flaggen und neutrale Monster, Steuerung, Räume und Bots, Klassen im Überblick, Meisterschaft, Kosmetik und tC, Erfolge, Teamstrategie, Glossar, FAQ, Patch-Verlauf).",
+      "Die Tumblecrown-Klassenseite wurde auf Basis der Spieldaten (Build 304) mit 18 Klassen neu geschrieben.",
+      "„Patch-Verlauf“ und „Patch-Log 2“ wurden aus dem Stickseum-Wiki entfernt und ihr Inhalt in die Seiten v0.6–v0.8 verschoben. Die Seiten v0.1–v0.9 haben jetzt dasselbe Format."
+     ]
+    },
+    "ja": {
+     "title": "Wiki：Tumblecrown を拡張、Stickseum のバージョン記事を整理",
+     "items": [
+      "Tumblecrown の Wiki が3記事から15記事に増えました（モード、旗と中立モンスター、操作、ルームとボット、職業一覧、マスタリー、装飾と tC、実績、チーム戦略、用語集、FAQ、パッチ履歴）。",
+      "Tumblecrown の職業記事を、ゲームデータ（build 304）をもとに18職業で書き直しました。",
+      "Stickseum の Wiki の「パッチ履歴」と「パッチ記録 2」をなくし、内容を v0.6～v0.8 の記事に移しました。v0.1～v0.9 の記事は同じ形式にそろえました。"
+     ]
+    },
+    "pt": {
+     "title": "Wiki: Tumblecrown ampliada, páginas de versões do Stickseum organizadas",
+     "items": [
+      "A wiki de Tumblecrown passou de 3 para 15 páginas (Modos, Bandeiras e monstros neutros, Controles, Salas e bots, Classes em resumo, Maestria, Cosméticos e tC, Conquistas, Estratégia de equipe, Glossário, FAQ, Histórico de atualizações).",
+      "A página de classes de Tumblecrown foi reescrita com 18 classes com base nos dados do jogo (build 304).",
+      "\"Histórico de atualizações\" e \"Registro de atualizações 2\" saíram da wiki do Stickseum e o conteúdo foi para as páginas v0.6–v0.8. As páginas v0.1–v0.9 agora seguem o mesmo formato."
+     ]
+    },
+    "ru": {
+     "title": "Вики: расширение Tumblecrown, порядок в статьях о версиях Stickseum",
+     "items": [
+      "Вики Tumblecrown выросла с 3 до 15 статей (режимы, флаги и нейтральные монстры, управление, комнаты и боты, классы вкратце, мастерство, косметика и tC, достижения, командная тактика, словарь терминов, FAQ, история патчей).",
+      "Статья о классах Tumblecrown переписана по игровым данным (build 304): теперь в ней 18 классов.",
+      "В вики Stickseum удалены «История патчей» и «Журнал патчей 2», их содержимое перенесено в статьи v0.6~v0.8. Статьи v0.1~v0.9 приведены к одному формату."
+     ]
+    },
+    "tr": {
+     "title": "Wiki: Tumblecrown genişledi, Stickseum sürüm yazıları düzenlendi",
+     "items": [
+      "Tumblecrown wikisi 3 yazıdan 15 yazıya çıktı (modlar, bayraklar ve tarafsız canavarlar, kontroller, odalar ve botlar, sınıflara genel bakış, ustalık, kozmetik ve tC, başarımlar, takım stratejisi, terimler sözlüğü, SSS, yama geçmişi).",
+      "Tumblecrown sınıf yazısı oyun verilerine (build 304) göre 18 sınıf olarak yeniden yazıldı.",
+      "Stickseum wikisindeki 'Yama geçmişi' ve 'Yama kaydı 2' kaldırıldı, içerikleri v0.6~v0.8 yazılarına taşındı. v0.1~v0.9 yazıları aynı biçime getirildi."
+     ]
+    },
+    "it": {
+     "title": "Wiki: Tumblecrown ampliata, articoli sulle versioni di Stickseum riordinati",
+     "items": [
+      "La wiki di Tumblecrown è passata da 3 a 15 articoli (modalità, bandiere e mostri neutrali, controlli, stanze e bot, classi in breve, maestria, cosmetici e tC, obiettivi, strategia di squadra, glossario, FAQ, cronologia patch).",
+      "L'articolo sulle classi di Tumblecrown è stato riscritto in base ai dati di gioco (build 304) con 18 classi.",
+      "Nella wiki di Stickseum sono stati rimossi 'Cronologia patch' e 'Registro patch 2' e il contenuto è stato spostato negli articoli v0.6~v0.8. Gli articoli v0.1~v0.9 hanno ora lo stesso formato."
+     ]
+    },
+    "pl": {
+     "title": "Wiki: rozbudowa Tumblecrown, porządki w artykułach o wersjach Stickseum",
+     "items": [
+      "Wiki Tumblecrown urosła z 3 do 15 artykułów (tryby, flagi i neutralne potwory, sterowanie, pokoje i boty, klasy w skrócie, mistrzostwo, kosmetyki i tC, osiągnięcia, strategia drużynowa, słowniczek, FAQ, historia aktualizacji).",
+      "Artykuł o klasach Tumblecrown napisano od nowa na podstawie danych gry (build 304) – teraz jest w nim 18 klas.",
+      "Z wiki Stickseum usunięto „Historię aktualizacji” i „Dziennik aktualizacji 2”, a ich treść przeniesiono do artykułów v0.6~v0.8. Artykuły v0.1~v0.9 mają teraz jeden format."
+     ]
+    },
+    "ar": {
+     "title": "الويكي: توسيع Tumblecrown وترتيب مقالات إصدارات Stickseum",
+     "items": [
+      "زادت مقالات ويكي Tumblecrown من 3 إلى 15 مقالة (الأوضاع، الأعلام والوحوش المحايدة، التحكم، الغرف والبوتات، نظرة سريعة على الفئات، الإتقان، الزينة وtC، الإنجازات، استراتيجية الفريق، شرح المصطلحات، الأسئلة الشائعة، سجل التحديثات).",
+      "أُعيدت كتابة مقالة فئات Tumblecrown وفق بيانات اللعبة (build 304) لتضم 18 فئة.",
+      "حُذفت «تاريخ التحديثات» و«سجل التحديثات 2» من ويكي Stickseum ونُقل محتواهما إلى مقالات v0.6~v0.8. ووُحّد تنسيق مقالات v0.1~v0.9."
+     ]
+    },
+    "nw": {
+     "title": "Wiki: Tumblecrown enlarged, Stickseum version pages ordered",
+     "items": [
+      "Tumblecrown wiki grew from 3 to 15 pages (modes, flags and neutral monsters, controls, rooms and bots, jobs at a glance, mastery, cosmetics and tC, achievements, team strategy, word list, FAQ, patch history).",
+      "Tumblecrown job page rewritten to 18 jobs per game data (build 304).",
+      "Stickseum wiki 'Patch History' and 'Patch Log 2' are unpersoned; their content moved to v0.6~v0.8 pages. v0.1~v0.9 pages made sameformat."
+     ]
+    },
+    "gk": {
+     "title": "위키: Tumblecrown 넓히다, Stickseum 버전 문서 정리 하다",
+     "items": [
+      "Tumblecrown 위키 가 3 개 에서 15 개 문서 로 늘다 었어요 (모드, 깃발 과 중립 괴물, 조작, 방 과 봇, 직업 한 눈 에 보다, 숙달, 치장 과 tC, 도전 과제, 팀 전략, 용어 풀다, FAQ, 반창고 기록)",
+      "Tumblecrown 직업 문서 를 게임 자료 (build 304) 기준 18 직업 으로 다시 쓰다 었어요",
+      "Stickseum 위키 의 '반창고 내역' 과 '반창고 기록 2' 를 없다 애다 고 내용 을 v0.6~v0.8 문서 로 옮기다 었어요. v0.1~v0.9 문서 는 같다 형식 으로 맞추다 었어요"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-04",
@@ -91,7 +1491,100 @@
    "items": [
     "모든 사이트 페이지 맨 아래에 'Created by Frenchfries777'을 넣었어요",
     "위키는 frenchfries777.com/wiki/ 에서 독립 사이트로 열려요 (아래쪽 주소 표시도 맞췄어요)"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Created by at the bottom of the site",
+     "items": [
+      "Added \"Created by Frenchfries777\" at the very bottom of every site page.",
+      "The wiki opens as its own site at frenchfries777.com/wiki/ (the address shown at the bottom matches too)."
+     ]
+    },
+    "es": {
+     "title": "Created by al pie del sitio",
+     "items": [
+      "Se añadió «Created by Frenchfries777» al final de todas las páginas del sitio.",
+      "La wiki se abre como sitio propio en frenchfries777.com/wiki/ (la dirección mostrada abajo también coincide)."
+     ]
+    },
+    "fr": {
+     "title": "Created by en bas du site",
+     "items": [
+      "Ajout de « Created by Frenchfries777 » tout en bas de chaque page du site.",
+      "Le wiki s'ouvre comme un site à part sur frenchfries777.com/wiki/ (l'adresse affichée en bas correspond aussi)."
+     ]
+    },
+    "de": {
+     "title": "Created by unten auf der Seite",
+     "items": [
+      "„Created by Frenchfries777“ steht jetzt ganz unten auf jeder Seite.",
+      "Das Wiki öffnet sich als eigene Seite unter frenchfries777.com/wiki/ (die Adresse unten passt jetzt auch)."
+     ]
+    },
+    "ja": {
+     "title": "サイト下部に Created by",
+     "items": [
+      "すべてのサイトページの一番下に「Created by Frenchfries777」を入れました。",
+      "Wiki は frenchfries777.com/wiki/ で独立したサイトとして開きます（下部のアドレス表示も合わせました）。"
+     ]
+    },
+    "pt": {
+     "title": "Created by no rodapé do site",
+     "items": [
+      "Adicionado \"Created by Frenchfries777\" no final de todas as páginas do site.",
+      "A wiki abre como site próprio em frenchfries777.com/wiki/ (o endereço mostrado embaixo também foi ajustado)."
+     ]
+    },
+    "ru": {
+     "title": "Created by внизу сайта",
+     "items": [
+      "Внизу каждой страницы сайта теперь есть «Created by Frenchfries777».",
+      "Вики открывается как отдельный сайт на frenchfries777.com/wiki/ (адрес внизу тоже исправлен)."
+     ]
+    },
+    "tr": {
+     "title": "Site altında Created by",
+     "items": [
+      "Tüm site sayfalarının en altına 'Created by Frenchfries777' eklendi.",
+      "Wiki, frenchfries777.com/wiki/ adresinde ayrı bir site olarak açılır (alttaki adres gösterimi de düzeltildi)."
+     ]
+    },
+    "it": {
+     "title": "Created by in fondo al sito",
+     "items": [
+      "In fondo a tutte le pagine del sito è stato aggiunto 'Created by Frenchfries777'.",
+      "La wiki si apre come sito a sé su frenchfries777.com/wiki/ (anche l'indirizzo mostrato in basso è stato sistemato)."
+     ]
+    },
+    "pl": {
+     "title": "Created by na dole strony",
+     "items": [
+      "Na samym dole wszystkich stron dodano „Created by Frenchfries777”.",
+      "Wiki otwiera się jako osobna strona pod frenchfries777.com/wiki/ (adres na dole też poprawiono)."
+     ]
+    },
+    "ar": {
+     "title": "Created by أسفل الموقع",
+     "items": [
+      "أُضيفت عبارة «Created by Frenchfries777» في أسفل كل صفحات الموقع.",
+      "يُفتح الويكي كموقع مستقل على frenchfries777.com/wiki/ (وضُبط العنوان الظاهر في الأسفل أيضًا)."
+     ]
+    },
+    "nw": {
+     "title": "Created by at site bottom",
+     "items": [
+      "'Created by Frenchfries777' now stands at the very bottom of every site page.",
+      "Wiki opens as its own site at frenchfries777.com/wiki/ (bottom placename display corrected too)."
+     ]
+    },
+    "gk": {
+     "title": "사이트 아래 Created by",
+     "items": [
+      "모든 사이트 페이지 맨 아래 에 'Created by Frenchfries777' 을 넣다 었어요",
+      "위키 는 frenchfries777.com/wiki/ 에서 독립 하다 사이트 로 열다 려요 (아래 쪽 주소 표시 도 맞추다 었어요)"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-04",
@@ -100,7 +1593,100 @@
    "items": [
     "위키의 Tumblecrown '지도와 규칙'에 지도 13곳의 미니맵 사진과 요령을 넣고 글을 늘렸어요",
     "위키의 Stickseum '맵 가이드' 끝에 맵 25장의 게임 화면 사진을 넣었어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Wiki map images",
+     "items": [
+      "Added minimap images and tips for 13 maps to the Tumblecrown \"Maps and Rules\" wiki page and expanded the text.",
+      "Added in-game screenshots of 25 maps at the end of the Stickseum \"Map Guide\" wiki page."
+     ]
+    },
+    "es": {
+     "title": "Imágenes de mapas en la wiki",
+     "items": [
+      "Se añadieron imágenes del minimapa y consejos para 13 mapas en la página «Mapas y reglas» de Tumblecrown, y se amplió el texto.",
+      "Se añadieron capturas del juego de 25 mapas al final de la página «Guía de mapas» de Stickseum."
+     ]
+    },
+    "fr": {
+     "title": "Images de cartes dans le wiki",
+     "items": [
+      "Ajout d'images de minicarte et de conseils pour 13 cartes sur la page « Cartes et règles » de Tumblecrown, avec un texte plus complet.",
+      "Ajout de captures en jeu de 25 cartes à la fin de la page « Guide des cartes » de Stickseum."
+     ]
+    },
+    "de": {
+     "title": "Kartenbilder im Wiki",
+     "items": [
+      "Auf der Tumblecrown-Wikiseite „Karten und Regeln“ gibt es jetzt Minimap-Bilder und Tipps für 13 Karten und mehr Text.",
+      "Am Ende der Stickseum-Wikiseite „Kartenguide“ gibt es jetzt Spielbilder von 25 Karten."
+     ]
+    },
+    "ja": {
+     "title": "Wiki のマップ画像",
+     "items": [
+      "Wiki の Tumblecrown「マップとルール」に、13か所のマップのミニマップ画像とコツを入れ、文章を増やしました。",
+      "Wiki の Stickseum「マップガイド」の最後に、25枚のマップのゲーム画面画像を入れました。"
+     ]
+    },
+    "pt": {
+     "title": "Imagens de mapas na wiki",
+     "items": [
+      "Adicionadas imagens do minimapa e dicas de 13 mapas na página \"Mapas e regras\" de Tumblecrown, com mais texto.",
+      "Adicionadas capturas de tela do jogo de 25 mapas no final da página \"Guia de mapas\" do Stickseum."
+     ]
+    },
+    "ru": {
+     "title": "Фото карт в вики",
+     "items": [
+      "В статью Tumblecrown «Карты и правила» в вики добавлены миникарты и советы по 13 картам, текст расширен.",
+      "В конец статьи Stickseum «Гид по картам» в вики добавлены игровые скриншоты 25 карт."
+     ]
+    },
+    "tr": {
+     "title": "Wiki harita fotoğrafları",
+     "items": [
+      "Wikideki Tumblecrown 'Haritalar ve kurallar' yazısına 13 haritanın mini harita görselleri ve ipuçları eklendi, metin genişletildi.",
+      "Wikideki Stickseum 'Harita rehberi' yazısının sonuna 25 haritanın oyun içi ekran görüntüleri eklendi."
+     ]
+    },
+    "it": {
+     "title": "Foto delle mappe nella wiki",
+     "items": [
+      "Nell'articolo 'Mappe e regole' di Tumblecrown nella wiki sono state aggiunte minimappe e consigli per 13 mappe, e il testo è stato ampliato.",
+      "Alla fine della 'Guida alle mappe' di Stickseum nella wiki sono stati aggiunti screenshot di gioco di 25 mappe."
+     ]
+    },
+    "pl": {
+     "title": "Zdjęcia map w wiki",
+     "items": [
+      "Do artykułu Tumblecrown „Mapy i zasady” w wiki dodano minimapy i porady dla 13 map oraz rozszerzono tekst.",
+      "Na końcu „Przewodnika po mapach” Stickseum w wiki dodano zrzuty ekranu z gry dla 25 map."
+     ]
+    },
+    "ar": {
+     "title": "صور الخرائط في الويكي",
+     "items": [
+      "أُضيفت إلى مقالة «الخرائط والقواعد» الخاصة بـ Tumblecrown في الويكي صور خرائط مصغرة ونصائح لـ 13 خريطة، وتوسّع النص.",
+      "أُضيفت لقطات شاشة من اللعبة لـ 25 خريطة في نهاية «دليل الخرائط» الخاص بـ Stickseum في الويكي."
+     ]
+    },
+    "nw": {
+     "title": "Wiki map photos",
+     "items": [
+      "Tumblecrown 'Maps and Rules' in the Wiki got minimap photos and tips for 13 maps, words enlarged.",
+      "Game screen photos of 25 maps added at the end of the Stickseum 'Map Guide' in the Wiki."
+     ]
+    },
+    "gk": {
+     "title": "위키 지도 사진",
+     "items": [
+      "위키 의 Tumblecrown '지도 와 규칙' 에 지도 13 곳 의 작다 지도 사진 과 요령 을 넣다 고 글 을 늘리다 었어요",
+      "위키 의 Stickseum '지도 안내' 끝 에 지도 25 장 의 게임 화면 사진 을 넣다 었어요"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-04",
@@ -109,7 +1695,100 @@
    "items": [
     "허브 코인 1개로 바꾸는 양이 바뀌었어요: Dummy Party 7dC, Vowkeep 15vC, Tumble Crown 35tC, Gatecrash 10gC",
     "Dummy Party 상점의 스킨 값이 14배로 올랐어요 (칭호는 그대로)"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Hub Coin exchange rates",
+     "items": [
+      "The amount you trade for 1 Hub Coin changed: Dummy Party 7dC, Vowkeep 15vC, Tumble Crown 35tC, Gatecrash 10gC.",
+      "Skin prices in the Dummy Party shop are now 14 times higher (titles unchanged)."
+     ]
+    },
+    "es": {
+     "title": "Tasas de cambio de Hub Coin",
+     "items": [
+      "Cambió la cantidad que se cambia por 1 Hub Coin: Dummy Party 7dC, Vowkeep 15vC, Tumble Crown 35tC, Gatecrash 10gC.",
+      "Los precios de las skins en la tienda de Dummy Party ahora son 14 veces más altos (los títulos no cambian)."
+     ]
+    },
+    "fr": {
+     "title": "Taux de change des Hub Coin",
+     "items": [
+      "La quantité échangée contre 1 Hub Coin change : Dummy Party 7dC, Vowkeep 15vC, Tumble Crown 35tC, Gatecrash 10gC.",
+      "Le prix des skins dans la boutique de Dummy Party est multiplié par 14 (les titres ne changent pas)."
+     ]
+    },
+    "de": {
+     "title": "Hub-Coin-Wechselkurse",
+     "items": [
+      "Die Menge, die du für 1 Hub Coin tauschst, hat sich geändert: Dummy Party 7dC, Vowkeep 15vC, Tumble Crown 35tC, Gatecrash 10gC.",
+      "Skins im Dummy-Party-Shop kosten jetzt das 14-Fache (Titel bleiben gleich)."
+     ]
+    },
+    "ja": {
+     "title": "Hub Coin の交換レート",
+     "items": [
+      "Hub Coin 1枚に交換する量が変わりました：Dummy Party 7dC、Vowkeep 15vC、Tumble Crown 35tC、Gatecrash 10gC。",
+      "Dummy Party のショップのスキン価格が14倍になりました（称号はそのまま）。"
+     ]
+    },
+    "pt": {
+     "title": "Taxas de troca de Hub Coin",
+     "items": [
+      "Mudou a quantidade trocada por 1 Hub Coin: Dummy Party 7dC, Vowkeep 15vC, Tumble Crown 35tC, Gatecrash 10gC.",
+      "Os preços das skins na loja de Dummy Party ficaram 14 vezes maiores (títulos sem mudança)."
+     ]
+    },
+    "ru": {
+     "title": "Курс обмена Hub Coin",
+     "items": [
+      "Изменилось, сколько нужно для обмена на 1 Hub Coin: Dummy Party 7dC, Vowkeep 15vC, Tumble Crown 35tC, Gatecrash 10gC.",
+      "Цены скинов в магазине Dummy Party выросли в 14 раз (титулы без изменений)."
+     ]
+    },
+    "tr": {
+     "title": "Hub Coin takas oranı",
+     "items": [
+      "1 Hub Coin almak için gereken miktar değişti: Dummy Party 7dC, Vowkeep 15vC, Tumble Crown 35tC, Gatecrash 10gC.",
+      "Dummy Party mağazasındaki kostüm fiyatları 14 katına çıktı (unvanlar aynı)."
+     ]
+    },
+    "it": {
+     "title": "Tasso di cambio Hub Coin",
+     "items": [
+      "È cambiata la quantità necessaria per 1 Hub Coin: Dummy Party 7dC, Vowkeep 15vC, Tumble Crown 35tC, Gatecrash 10gC.",
+      "I prezzi delle skin nel negozio di Dummy Party sono aumentati di 14 volte (titoli invariati)."
+     ]
+    },
+    "pl": {
+     "title": "Kurs wymiany Hub Coin",
+     "items": [
+      "Zmieniła się ilość potrzebna na 1 Hub Coin: Dummy Party 7dC, Vowkeep 15vC, Tumble Crown 35tC, Gatecrash 10gC.",
+      "Ceny skórek w sklepie Dummy Party wzrosły 14-krotnie (tytuły bez zmian)."
+     ]
+    },
+    "ar": {
+     "title": "سعر صرف Hub Coin",
+     "items": [
+      "تغيّرت الكمية المطلوبة مقابل 1 Hub Coin: Dummy Party 7dC، Vowkeep 15vC، Tumble Crown 35tC، Gatecrash 10gC.",
+      "ارتفعت أسعار الأزياء في متجر Dummy Party إلى 14 ضعفًا (الألقاب كما هي)."
+     ]
+    },
+    "nw": {
+     "title": "Hub Coin exchange ratio",
+     "items": [
+      "Amount for 1 Hub Coin changed: Dummy Party 7dC, Vowkeep 15vC, Tumble Crown 35tC, Gatecrash 10gC.",
+      "Dummy Party shop skin prices up 14 times (titles unchanged)."
+     ]
+    },
+    "gk": {
+     "title": "Hub Coin 바꾸다 비율",
+     "items": [
+      "Hub Coin 1 개 로 바꾸다 양 이 바뀌다 었어요: Dummy Party 7dC, Vowkeep 15vC, Tumble Crown 35tC, Gatecrash 10gC",
+      "Dummy Party 가게 의 피부 값 이 14 배 로 오르다 었어요 (칭호 는 그대로)"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-04",
@@ -120,7 +1799,126 @@
     "갤러리에 Tumble Crown과 Gatecrash 장면을 추가했어요",
     "라운지·커뮤니티·설정·음악·패치노트는 frenchfries777.com/lounge/ 처럼 각자 주소로 독립했어요 (옛 주소도 그대로 열려요)",
     "갤러리에서 Dummy Party, Vowkeep, Tumble Crown, Gatecrash의 '프로토타입' 표시를 없앴어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "More patch notes, gallery",
+     "items": [
+      "Clicking \"More patch notes\" for a game now takes you to a patch notes page for just that game (frenchfries777.com/patchnotes/).",
+      "Added Tumble Crown and Gatecrash scenes to the gallery.",
+      "Lounge, Community, Settings, Music and Patch Notes now each have their own address, like frenchfries777.com/lounge/ (old addresses still work).",
+      "Removed the \"Prototype\" label from Dummy Party, Vowkeep, Tumble Crown and Gatecrash in the gallery."
+     ]
+    },
+    "es": {
+     "title": "Más notas del parche, galería",
+     "items": [
+      "Al pulsar «Más notas del parche» en un juego, ahora vas a una página de notas solo de ese juego (frenchfries777.com/patchnotes/).",
+      "Se añadieron escenas de Tumble Crown y Gatecrash a la galería.",
+      "Sala, Comunidad, Ajustes, Música y Notas del parche ahora tienen cada uno su propia dirección, como frenchfries777.com/lounge/ (las direcciones antiguas siguen funcionando).",
+      "Se quitó la etiqueta «Prototipo» de Dummy Party, Vowkeep, Tumble Crown y Gatecrash en la galería."
+     ]
+    },
+    "fr": {
+     "title": "Plus de notes de patch, galerie",
+     "items": [
+      "Cliquer sur « Plus de notes de patch » d'un jeu mène maintenant à une page de notes consacrée à ce seul jeu (frenchfries777.com/patchnotes/).",
+      "Ajout de scènes de Tumble Crown et Gatecrash à la galerie.",
+      "Le Salon, la Communauté, les Réglages, la Musique et les Notes de patch ont chacun leur propre adresse, comme frenchfries777.com/lounge/ (les anciennes adresses fonctionnent toujours).",
+      "Retrait de l'étiquette « Prototype » de Dummy Party, Vowkeep, Tumble Crown et Gatecrash dans la galerie."
+     ]
+    },
+    "de": {
+     "title": "Mehr Patchnotes, Galerie",
+     "items": [
+      "„Mehr Patchnotes“ bei einem Spiel führt jetzt zu einer Patchnotes-Seite nur für dieses Spiel (frenchfries777.com/patchnotes/).",
+      "Szenen aus Tumble Crown und Gatecrash wurden zur Galerie hinzugefügt.",
+      "Lounge, Community, Einstellungen, Musik und Patchnotes haben jetzt jeweils eine eigene Adresse, z. B. frenchfries777.com/lounge/ (alte Adressen funktionieren weiter).",
+      "Die Markierung „Prototyp“ bei Dummy Party, Vowkeep, Tumble Crown und Gatecrash in der Galerie wurde entfernt."
+     ]
+    },
+    "ja": {
+     "title": "パッチノートをもっと見る、ギャラリー",
+     "items": [
+      "各ゲームの「パッチノートをもっと見る」を押すと、そのゲームだけをまとめたパッチノートページ（frenchfries777.com/patchnotes/）に移動するようになりました。",
+      "ギャラリーに Tumble Crown と Gatecrash のシーンを追加しました。",
+      "ラウンジ・コミュニティ・設定・音楽・パッチノートは、frenchfries777.com/lounge/ のようにそれぞれ独自のアドレスになりました（古いアドレスもそのまま開けます）。",
+      "ギャラリーで Dummy Party、Vowkeep、Tumble Crown、Gatecrash の「プロトタイプ」表示をなくしました。"
+     ]
+    },
+    "pt": {
+     "title": "Mais notas de atualização, galeria",
+     "items": [
+      "Clicar em \"Mais notas de atualização\" de um jogo agora leva a uma página de notas só desse jogo (frenchfries777.com/patchnotes/).",
+      "Adicionadas cenas de Tumble Crown e Gatecrash à galeria.",
+      "Lounge, Comunidade, Configurações, Música e Notas de atualização agora têm cada um seu próprio endereço, como frenchfries777.com/lounge/ (os endereços antigos continuam abrindo).",
+      "Removida a etiqueta \"Protótipo\" de Dummy Party, Vowkeep, Tumble Crown e Gatecrash na galeria."
+     ]
+    },
+    "ru": {
+     "title": "Больше патчноутов, галерея",
+     "items": [
+      "Кнопка «Больше патчноутов» у каждой игры теперь ведёт на страницу с патчноутами только этой игры (frenchfries777.com/patchnotes/).",
+      "В галерею добавлены сцены из Tumble Crown и Gatecrash.",
+      "Лаунж, сообщество, настройки, музыка и патчноуты получили свои адреса, например frenchfries777.com/lounge/ (старые адреса тоже открываются).",
+      "В галерее у Dummy Party, Vowkeep, Tumble Crown и Gatecrash убрана пометка «Прототип»."
+     ]
+    },
+    "tr": {
+     "title": "Daha fazla yama notu, galeri",
+     "items": [
+      "Her oyundaki 'Daha fazla yama notu' düğmesine basınca artık yalnızca o oyunun yama notlarının toplandığı sayfaya (frenchfries777.com/patchnotes/) gidilir.",
+      "Galeriye Tumble Crown ve Gatecrash sahneleri eklendi.",
+      "Lounge, topluluk, ayarlar, müzik ve yama notları frenchfries777.com/lounge/ gibi kendi adreslerine taşındı (eski adresler de açılır).",
+      "Galeride Dummy Party, Vowkeep, Tumble Crown ve Gatecrash'teki 'Prototip' etiketi kaldırıldı."
+     ]
+    },
+    "it": {
+     "title": "Altre note di patch, galleria",
+     "items": [
+      "Premendo 'Altre note di patch' di ogni gioco ora si va alla pagina con le note di patch solo di quel gioco (frenchfries777.com/patchnotes/).",
+      "Nella galleria sono state aggiunte scene di Tumble Crown e Gatecrash.",
+      "Lounge, community, impostazioni, musica e note di patch hanno ora indirizzi propri, come frenchfries777.com/lounge/ (anche i vecchi indirizzi si aprono).",
+      "Nella galleria è stata tolta l'etichetta 'Prototipo' da Dummy Party, Vowkeep, Tumble Crown e Gatecrash."
+     ]
+    },
+    "pl": {
+     "title": "Więcej notatek z aktualizacji, galeria",
+     "items": [
+      "Przycisk „Więcej notatek z aktualizacji” przy każdej grze prowadzi teraz na stronę z notatkami tylko tej gry (frenchfries777.com/patchnotes/).",
+      "Do galerii dodano sceny z Tumble Crown i Gatecrash.",
+      "Lounge, społeczność, ustawienia, muzyka i notatki z aktualizacji mają teraz własne adresy, np. frenchfries777.com/lounge/ (stare adresy też działają).",
+      "W galerii usunięto oznaczenie „Prototyp” przy Dummy Party, Vowkeep, Tumble Crown i Gatecrash."
+     ]
+    },
+    "ar": {
+     "title": "المزيد من ملاحظات التحديث، المعرض",
+     "items": [
+      "الضغط على «المزيد من ملاحظات التحديث» في كل لعبة ينقلك الآن إلى صفحة تجمع ملاحظات تحديث تلك اللعبة فقط (frenchfries777.com/patchnotes/).",
+      "أُضيفت مشاهد من Tumble Crown وGatecrash إلى المعرض.",
+      "أصبح للصالة والمجتمع والإعدادات والموسيقى وملاحظات التحديث عناوين مستقلة مثل frenchfries777.com/lounge/ (وما زالت العناوين القديمة تعمل).",
+      "أُزيلت علامة «نموذج أولي» من Dummy Party وVowkeep وTumble Crown وGatecrash في المعرض."
+     ]
+    },
+    "nw": {
+     "title": "More patch notes, Gallery",
+     "items": [
+      "Pressing a game's 'More patch notes' now goes to a patch notes page for that game only (frenchfries777.com/patchnotes/).",
+      "Tumble Crown and Gatecrash scenes added to the Gallery.",
+      "Lounge, Community, Settings, Music and Patch Notes now have own placenames like frenchfries777.com/lounge/ (old placenames still open).",
+      "'Prototype' mark unpersoned from Dummy Party, Vowkeep, Tumble Crown and Gatecrash in the Gallery."
+     ]
+    },
+    "gk": {
+     "title": "반창고 쪽지들 더 보다, 화랑",
+     "items": [
+      "각 게임 의 '반창고 쪽지들 더 보다' 를 누르다 면 이제 그 게임 만 모으다 아 놓다 반창고 쪽지들 페이지 (frenchfries777.com/patchnotes/) 로 가다 아요",
+      "화랑 에 Tumble Crown 과 Gatecrash 장면 을 더하다 었어요",
+      "휴게실 · 공동체 · 설정 들 · 음악 · 반창고 쪽지들 은 frenchfries777.com/lounge/ 처럼 각자 주소 로 독립 하다 었어요 (옛 주소 도 그대로 열다 려요)",
+      "화랑 에서 Dummy Party, Vowkeep, Tumble Crown, Gatecrash 의 '원형' 표시 를 없다 애다 었어요"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-04",
@@ -128,7 +1926,87 @@
    "title": "첫 로그인 닉네임",
    "items": [
     "Google/GitHub로 처음 로그인하면 아이디 대신 닉네임을 정하는 창이 나와요 (로그인 아이디는 자동으로 만들어져요)"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Nickname on first sign-in",
+     "items": [
+      "When you sign in with Google/GitHub for the first time, a window asks you to choose a nickname instead of an ID (your sign-in ID is created automatically)."
+     ]
+    },
+    "es": {
+     "title": "Apodo en el primer inicio de sesión",
+     "items": [
+      "La primera vez que inicias sesión con Google/GitHub, aparece una ventana para elegir un apodo en lugar de un ID (el ID de inicio de sesión se crea automáticamente)."
+     ]
+    },
+    "fr": {
+     "title": "Pseudo à la première connexion",
+     "items": [
+      "À la première connexion avec Google/GitHub, une fenêtre vous demande de choisir un pseudo au lieu d'un identifiant (l'identifiant de connexion est créé automatiquement)."
+     ]
+    },
+    "de": {
+     "title": "Nickname bei der ersten Anmeldung",
+     "items": [
+      "Bei der ersten Anmeldung mit Google/GitHub erscheint ein Fenster, in dem du statt einer ID einen Nicknamen wählst (die Login-ID wird automatisch erstellt)."
+     ]
+    },
+    "ja": {
+     "title": "初回ログイン時のニックネーム",
+     "items": [
+      "Google/GitHub で初めてログインすると、ID の代わりにニックネームを決めるウィンドウが出ます（ログイン ID は自動で作られます）。"
+     ]
+    },
+    "pt": {
+     "title": "Apelido no primeiro login",
+     "items": [
+      "No primeiro login com Google/GitHub, aparece uma janela para escolher um apelido em vez de um ID (o ID de login é criado automaticamente)."
+     ]
+    },
+    "ru": {
+     "title": "Ник при первом входе",
+     "items": [
+      "При первом входе через Google/GitHub появляется окно выбора ника вместо ID (ID для входа создаётся автоматически)."
+     ]
+    },
+    "tr": {
+     "title": "İlk girişte takma ad",
+     "items": [
+      "Google/GitHub ile ilk kez giriş yapınca kullanıcı adı yerine takma ad belirleme penceresi çıkar (giriş kimliği otomatik oluşturulur)."
+     ]
+    },
+    "it": {
+     "title": "Nickname al primo accesso",
+     "items": [
+      "Al primo accesso con Google/GitHub appare una finestra per scegliere un nickname invece di un ID (l'ID di accesso viene creato automaticamente)."
+     ]
+    },
+    "pl": {
+     "title": "Pseudonim przy pierwszym logowaniu",
+     "items": [
+      "Przy pierwszym logowaniu przez Google/GitHub pojawia się okno wyboru pseudonimu zamiast ID (ID do logowania tworzy się automatycznie)."
+     ]
+    },
+    "ar": {
+     "title": "الاسم المستعار عند أول تسجيل دخول",
+     "items": [
+      "عند تسجيل الدخول لأول مرة عبر Google/GitHub تظهر نافذة لاختيار اسم مستعار بدلًا من المعرّف (يُنشأ معرّف الدخول تلقائيًا)."
+     ]
+    },
+    "nw": {
+     "title": "First login nickname",
+     "items": [
+      "First login with Google/GitHub shows a nickname-choosing window instead of an ID (login ID made automatically)."
+     ]
+    },
+    "gk": {
+     "title": "첫 로그인 별명",
+     "items": [
+      "Google/GitHub 로 처음 로그인 하다 면 아이디 대신 별명 을 정하다 창문 이 나오다 아요 (로그인 아이디 는 자동 으로 만들다 어지다 어요)"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-04",
@@ -137,7 +2015,100 @@
    "items": [
     "로그인 창의 계정 소개 문구를 바꾸고 '자세히 알아보기' 링크를 넣었어요",
     "https://frenchfries777.com/help/ 도움말(FAQ와 검색)이 생겼어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Account info text",
+     "items": [
+      "Changed the account intro text in the sign-in window and added a \"Learn more\" link.",
+      "Added Help (FAQ and search) at https://frenchfries777.com/help/."
+     ]
+    },
+    "es": {
+     "title": "Texto informativo de la cuenta",
+     "items": [
+      "Se cambió el texto de presentación de la cuenta en la ventana de inicio de sesión y se añadió un enlace «Más información».",
+      "Se añadió la Ayuda (FAQ y búsqueda) en https://frenchfries777.com/help/."
+     ]
+    },
+    "fr": {
+     "title": "Texte de présentation du compte",
+     "items": [
+      "Le texte de présentation du compte dans la fenêtre de connexion a changé et un lien « En savoir plus » a été ajouté.",
+      "Ajout de l'Aide (FAQ et recherche) sur https://frenchfries777.com/help/."
+     ]
+    },
+    "de": {
+     "title": "Kontoinfotext",
+     "items": [
+      "Der Kontoinfotext im Anmeldefenster wurde geändert und ein Link „Mehr erfahren“ hinzugefügt.",
+      "Unter https://frenchfries777.com/help/ gibt es jetzt eine Hilfe (FAQ und Suche)."
+     ]
+    },
+    "ja": {
+     "title": "アカウント案内の文言",
+     "items": [
+      "ログインウィンドウのアカウント紹介文を変え、「詳しく見る」リンクを入れました。",
+      "https://frenchfries777.com/help/ にヘルプ（FAQと検索）ができました。"
+     ]
+    },
+    "pt": {
+     "title": "Texto de apresentação da conta",
+     "items": [
+      "O texto de apresentação da conta na janela de login mudou e ganhou um link \"Saiba mais\".",
+      "Agora existe a Ajuda (FAQ e busca) em https://frenchfries777.com/help/."
+     ]
+    },
+    "ru": {
+     "title": "Тексты об аккаунте",
+     "items": [
+      "В окне входа изменён текст об аккаунте и добавлена ссылка «Узнать больше».",
+      "Появилась справка https://frenchfries777.com/help/ (FAQ и поиск)."
+     ]
+    },
+    "tr": {
+     "title": "Hesap tanıtım metni",
+     "items": [
+      "Giriş penceresindeki hesap tanıtım metni değişti ve 'Daha fazla bilgi' bağlantısı eklendi.",
+      "https://frenchfries777.com/help/ yardım sayfası (SSS ve arama) açıldı."
+     ]
+    },
+    "it": {
+     "title": "Testi informativi sull'account",
+     "items": [
+      "È cambiato il testo di presentazione dell'account nella finestra di accesso ed è stato aggiunto il link 'Scopri di più'.",
+      "È arrivata la guida https://frenchfries777.com/help/ (FAQ e ricerca)."
+     ]
+    },
+    "pl": {
+     "title": "Teksty o koncie",
+     "items": [
+      "Zmieniono opis konta w oknie logowania i dodano link „Dowiedz się więcej”.",
+      "Powstała pomoc https://frenchfries777.com/help/ (FAQ i wyszukiwarka)."
+     ]
+    },
+    "ar": {
+     "title": "نصوص التعريف بالحساب",
+     "items": [
+      "تغيّر نص التعريف بالحساب في نافذة تسجيل الدخول وأُضيف رابط «اعرف المزيد».",
+      "أُطلقت صفحة المساعدة https://frenchfries777.com/help/ (الأسئلة الشائعة والبحث)."
+     ]
+    },
+    "nw": {
+     "title": "Account info words",
+     "items": [
+      "Account intro words in the login window changed and a 'Learn more' link added.",
+      "Help (FAQ and search) now at https://frenchfries777.com/help/."
+     ]
+    },
+    "gk": {
+     "title": "계정 안내 문구",
+     "items": [
+      "로그인 창문 의 계정 소개 문구 를 바꾸다 고 '더 배우다' 링크 를 넣다 었어요",
+      "https://frenchfries777.com/help/ 도움 (FAQ 와 찾다) 이 생기다 었어요"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-04",
@@ -145,7 +2116,87 @@
    "title": "음악 감상실 다운로드",
    "items": [
     "음악 감상실에서 곡마다 재생 버튼 오른쪽의 다운로드 버튼으로 mp3를 받을 수 있어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Music Room downloads",
+     "items": [
+      "In the Music Room, you can download each track as an mp3 with the download button to the right of the play button."
+     ]
+    },
+    "es": {
+     "title": "Descargas en la Sala de música",
+     "items": [
+      "En la Sala de música puedes descargar cada canción en mp3 con el botón de descarga a la derecha del botón de reproducir."
+     ]
+    },
+    "fr": {
+     "title": "Téléchargements dans la Salle de musique",
+     "items": [
+      "Dans la Salle de musique, vous pouvez télécharger chaque morceau en mp3 avec le bouton de téléchargement à droite du bouton de lecture."
+     ]
+    },
+    "de": {
+     "title": "Downloads im Musikraum",
+     "items": [
+      "Im Musikraum kannst du jeden Titel über den Download-Button rechts neben dem Play-Button als mp3 herunterladen."
+     ]
+    },
+    "ja": {
+     "title": "音楽鑑賞室のダウンロード",
+     "items": [
+      "音楽鑑賞室では、曲ごとに再生ボタンの右にあるダウンロードボタンで mp3 をダウンロードできます。"
+     ]
+    },
+    "pt": {
+     "title": "Downloads na Sala de música",
+     "items": [
+      "Na Sala de música, você pode baixar cada música em mp3 pelo botão de download à direita do botão de tocar."
+     ]
+    },
+    "ru": {
+     "title": "Скачивание в музыкальной комнате",
+     "items": [
+      "В музыкальной комнате у каждого трека можно скачать mp3 кнопкой загрузки справа от кнопки воспроизведения."
+     ]
+    },
+    "tr": {
+     "title": "Müzik odasından indirme",
+     "items": [
+      "Müzik odasında her şarkının oynat düğmesinin sağındaki indirme düğmesiyle mp3 indirebilirsin."
+     ]
+    },
+    "it": {
+     "title": "Download nella sala musica",
+     "items": [
+      "Nella sala musica puoi scaricare l'mp3 di ogni brano con il pulsante di download a destra del pulsante play."
+     ]
+    },
+    "pl": {
+     "title": "Pobieranie w pokoju muzycznym",
+     "items": [
+      "W pokoju muzycznym przy każdym utworze możesz pobrać mp3 przyciskiem pobierania na prawo od przycisku odtwarzania."
+     ]
+    },
+    "ar": {
+     "title": "التنزيل من غرفة الموسيقى",
+     "items": [
+      "في غرفة الموسيقى يمكنك تنزيل ملف mp3 لكل مقطوعة بزر التنزيل على يمين زر التشغيل."
+     ]
+    },
+    "nw": {
+     "title": "Music Room download",
+     "items": [
+      "In the Music Room, each song's download button right of the play button gives you the mp3."
+     ]
+    },
+    "gk": {
+     "title": "음악 감상 방 내려받다",
+     "items": [
+      "음악 감상 방 에서 곡 마다 놀다 단추 오른쪽 의 내려받다 단추 로 mp3 를 받다 을 수 있다 어요"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-04",
@@ -154,7 +2205,100 @@
    "items": [
     "친구 목록의 접속 표시가 허브 접속 인원과 같은 기준으로 나와요 (허브·Tools·Educations·모든 게임, 2분 30초)",
     "친구가 허브나 다른 사이트에 있을 때도 '접속 중'으로 보이고, 게임 이름이 빠짐없이 한글/영문 이름으로 나와요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Friend online status now matches",
+     "items": [
+      "Online status in the friend list now uses the same rule as the Hub online count (Hub, Tools, Educations and all games, 2 min 30 s).",
+      "Friends on the Hub or other sites also show as \"Online\", and every game name shows in full in Korean/English."
+     ]
+    },
+    "es": {
+     "title": "Estado de conexión de amigos unificado",
+     "items": [
+      "El estado de conexión de la lista de amigos usa el mismo criterio que el contador de conectados del Hub (Hub, Tools, Educations y todos los juegos, 2 min 30 s).",
+      "Los amigos que están en el Hub u otros sitios también aparecen como «Conectado», y los nombres de los juegos siempre se muestran completos en coreano/inglés."
+     ]
+    },
+    "fr": {
+     "title": "Statut en ligne des amis harmonisé",
+     "items": [
+      "Le statut en ligne de la liste d'amis suit la même règle que le compteur de connectés du Hub (Hub, Tools, Educations et tous les jeux, 2 min 30 s).",
+      "Les amis présents sur le Hub ou d'autres sites apparaissent aussi « En ligne », et les noms des jeux s'affichent toujours en entier en coréen/anglais."
+     ]
+    },
+    "de": {
+     "title": "Online-Status von Freunden vereinheitlicht",
+     "items": [
+      "Der Online-Status in der Freundesliste folgt jetzt derselben Regel wie die Online-Zahl im Hub (Hub, Tools, Educations und alle Spiele, 2 Min. 30 Sek.).",
+      "Freunde im Hub oder auf anderen Seiten erscheinen ebenfalls als „Online“, und Spielnamen werden immer vollständig auf Koreanisch/Englisch angezeigt."
+     ]
+    },
+    "ja": {
+     "title": "フレンドの接続表示をそろえました",
+     "items": [
+      "フレンドリストの接続表示が、ハブの接続人数と同じ基準で表示されます（ハブ・Tools・Educations・すべてのゲーム、2分30秒）。",
+      "フレンドがハブや他のサイトにいるときも「接続中」と表示され、ゲーム名も漏れなく韓国語/英語の名前で表示されます。"
+     ]
+    },
+    "pt": {
+     "title": "Status online dos amigos unificado",
+     "items": [
+      "O status online da lista de amigos agora usa o mesmo critério da contagem de online do Hub (Hub, Tools, Educations e todos os jogos, 2 min 30 s).",
+      "Amigos no Hub ou em outros sites também aparecem como \"Online\", e os nomes dos jogos sempre aparecem completos em coreano/inglês."
+     ]
+    },
+    "ru": {
+     "title": "Единый статус онлайн у друзей",
+     "items": [
+      "Статус онлайн в списке друзей считается так же, как число онлайн в хабе (хаб, Tools, Educations, все игры, 2 минуты 30 секунд).",
+      "Друг, который находится в хабе или на другом сайте, тоже отображается как «В сети», а названия игр показываются полностью на корейском/английском."
+     ]
+    },
+    "tr": {
+     "title": "Arkadaş çevrimiçi göstergesi eşitlendi",
+     "items": [
+      "Arkadaş listesindeki çevrimiçi göstergesi, hub çevrimiçi sayısıyla aynı ölçüte göre gösterilir (hub, Tools, Educations, tüm oyunlar, 2 dakika 30 saniye).",
+      "Arkadaşın hub'da ya da başka bir sitedeyken de 'Çevrimiçi' görünür ve oyun adları eksiksiz Korece/İngilizce adlarıyla gösterilir."
+     ]
+    },
+    "it": {
+     "title": "Stato online degli amici allineato",
+     "items": [
+      "Lo stato online nell'elenco amici segue lo stesso criterio del numero di utenti online dell'hub (hub, Tools, Educations, tutti i giochi, 2 minuti e 30 secondi).",
+      "Anche quando un amico è nell'hub o in un altro sito appare 'Online', e i nomi dei giochi compaiono sempre per intero in coreano/inglese."
+     ]
+    },
+    "pl": {
+     "title": "Ujednolicony status online znajomych",
+     "items": [
+      "Status online na liście znajomych liczy się tak samo jak liczba osób online w hubie (hub, Tools, Educations, wszystkie gry, 2 minuty 30 sekund).",
+      "Znajomy w hubie lub na innej stronie też jest widoczny jako „Online”, a nazwy gier wyświetlają się w całości po koreańsku/angielsku."
+     ]
+    },
+    "ar": {
+     "title": "توحيد حالة اتصال الأصدقاء",
+     "items": [
+      "تُحسب حالة الاتصال في قائمة الأصدقاء بالمعيار نفسه لعدد المتصلين في المركز (المركز وTools وEducations وكل الألعاب، دقيقتان و30 ثانية).",
+      "يظهر الصديق «متصلًا» حتى وهو في المركز أو في موقع آخر، وتظهر أسماء الألعاب كاملة بالكورية/الإنجليزية."
+     ]
+    },
+    "nw": {
+     "title": "Friend online mark samethinked",
+     "items": [
+      "Friend list online mark now uses the same rule as the Hub online count (Hub, Tools, Educations, all games, 2 minutes 30 seconds).",
+      "A comrade in the Hub or another site also shows 'Online', and game names show fully in Korean/English, none missing."
+     ]
+    },
+    "gk": {
+     "title": "친구 접속 표시 맞추다",
+     "items": [
+      "친구 목록 의 접속 표시 가 중심지 접속 인원 과 같다 기준 으로 나오다 아요 (중심지 · Tools · Educations · 모든 게임, 2 분 30 초)",
+      "친구 가 중심지 나 다른 사이트 에 있다 때 도 '접속 중' 으로 보이다 고, 게임 이름 이 빠지다 없이 한글/영문 이름 으로 나오다 아요"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-04",
@@ -163,7 +2307,100 @@
    "items": [
     "프로필 페이지에 '프로필 사진' 탭이 생겼어요. 사진을 누르면 바로 바뀌어요",
     "프로필 왼쪽 카드에 고른 사진이 테두리와 함께 보여요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Choose a profile picture",
+     "items": [
+      "The profile page has a new \"Profile picture\" tab. Click a picture to switch to it right away.",
+      "Your chosen picture shows with a frame on the left card of your profile."
+     ]
+    },
+    "es": {
+     "title": "Elegir foto de perfil",
+     "items": [
+      "La página de perfil tiene una nueva pestaña «Foto de perfil». Pulsa una foto para cambiarla al instante.",
+      "La foto elegida aparece con un marco en la tarjeta izquierda del perfil."
+     ]
+    },
+    "fr": {
+     "title": "Choisir une photo de profil",
+     "items": [
+      "La page de profil a un nouvel onglet « Photo de profil ». Cliquez sur une photo pour la changer aussitôt.",
+      "La photo choisie s'affiche avec un cadre sur la carte de gauche du profil."
+     ]
+    },
+    "de": {
+     "title": "Profilbild auswählen",
+     "items": [
+      "Auf der Profilseite gibt es einen neuen Tab „Profilbild“. Ein Klick auf ein Bild wechselt es sofort.",
+      "Das gewählte Bild erscheint mit Rahmen auf der linken Karte deines Profils."
+     ]
+    },
+    "ja": {
+     "title": "プロフィール画像の選択",
+     "items": [
+      "プロフィールページに「プロフィール画像」タブができました。画像を押すとすぐに変わります。",
+      "プロフィール左側のカードに、選んだ画像が枠付きで表示されます。"
+     ]
+    },
+    "pt": {
+     "title": "Escolha uma foto de perfil",
+     "items": [
+      "A página de perfil ganhou a aba \"Foto de perfil\". Clique em uma foto para trocar na hora.",
+      "A foto escolhida aparece com moldura no card da esquerda do perfil."
+     ]
+    },
+    "ru": {
+     "title": "Выбор фото профиля",
+     "items": [
+      "На странице профиля появилась вкладка «Фото профиля». Нажмите на фото, и оно сразу сменится.",
+      "Выбранное фото показывается в рамке на левой карточке профиля."
+     ]
+    },
+    "tr": {
+     "title": "Profil fotoğrafı seçme",
+     "items": [
+      "Profil sayfasına 'Profil fotoğrafı' sekmesi eklendi. Fotoğrafa basınca hemen değişir.",
+      "Seçtiğin fotoğraf profilin soldaki kartında çerçeveyle görünür."
+     ]
+    },
+    "it": {
+     "title": "Scelta della foto profilo",
+     "items": [
+      "Nella pagina del profilo c'è la nuova scheda 'Foto profilo'. Premi una foto e cambia subito.",
+      "La foto scelta appare con una cornice nella scheda a sinistra del profilo."
+     ]
+    },
+    "pl": {
+     "title": "Wybór zdjęcia profilowego",
+     "items": [
+      "Na stronie profilu pojawiła się karta „Zdjęcie profilowe”. Kliknij zdjęcie, a od razu się zmieni.",
+      "Wybrane zdjęcie widać w ramce na lewej karcie profilu."
+     ]
+    },
+    "ar": {
+     "title": "اختيار صورة الملف الشخصي",
+     "items": [
+      "أُضيف تبويب «صورة الملف الشخصي» إلى صفحة الملف الشخصي. اضغط على صورة لتتغير فورًا.",
+      "تظهر الصورة المختارة مع إطار في البطاقة اليسرى للملف الشخصي."
+     ]
+    },
+    "nw": {
+     "title": "Profile photo choosing",
+     "items": [
+      "Profile page has a new 'Profile photo' tab. Press a photo and it changes at once.",
+      "Chosen photo shows with a frame on the profile's left card."
+     ]
+    },
+    "gk": {
+     "title": "프로필 사진 고르다",
+     "items": [
+      "프로필 페이지 에 '프로필 사진' 탭 이 생기다 었어요. 사진 을 누르다 면 바로 바뀌다 어요",
+      "프로필 왼쪽 카드 에 고르다 사진 이 테두리 와 함께 보이다 어요"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-04",
@@ -173,7 +2410,113 @@
     "사진 미리보기를 작게 줄이고 글 카드 밖으로 나가지 않게 했어요",
     "사진이 두 장 이상이면 미리보기가 나란히 두 개 보여요 (세 장 이상이면 오른쪽에 +개수)",
     "내가 쓴 글을 열면 '글 수정' 버튼으로 제목과 내용을 고칠 수 있어요 (수정됨 표시)"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Board photo previews and post editing",
+     "items": [
+      "Photo previews are smaller and no longer go outside the post card.",
+      "With two or more photos, two previews show side by side (with three or more, +count on the right).",
+      "Open your own post to change its title and content with the \"Edit post\" button (it shows as edited)."
+     ]
+    },
+    "es": {
+     "title": "Vista previa de fotos del tablón y edición de publicaciones",
+     "items": [
+      "Las vistas previas de fotos son más pequeñas y ya no se salen de la tarjeta.",
+      "Con dos o más fotos, se ven dos vistas previas una al lado de la otra (con tres o más, +número a la derecha).",
+      "Al abrir una publicación tuya, puedes cambiar el título y el contenido con el botón «Editar publicación» (aparece como editada)."
+     ]
+    },
+    "fr": {
+     "title": "Aperçus photo du tableau et modification des messages",
+     "items": [
+      "Les aperçus photo sont plus petits et ne dépassent plus de la carte du message.",
+      "Avec deux photos ou plus, deux aperçus s'affichent côte à côte (à partir de trois, +nombre à droite).",
+      "En ouvrant votre propre message, vous pouvez modifier le titre et le contenu avec le bouton « Modifier le message » (mention modifié)."
+     ]
+    },
+    "de": {
+     "title": "Fotovorschau im Forum und Beiträge bearbeiten",
+     "items": [
+      "Fotovorschauen sind kleiner und ragen nicht mehr über die Beitragskarte hinaus.",
+      "Bei zwei oder mehr Fotos erscheinen zwei Vorschauen nebeneinander (ab drei Fotos rechts +Anzahl).",
+      "Öffnest du deinen eigenen Beitrag, kannst du Titel und Inhalt über den Button „Beitrag bearbeiten“ ändern (mit Hinweis „bearbeitet“)."
+     ]
+    },
+    "ja": {
+     "title": "掲示板の写真プレビューと投稿の編集",
+     "items": [
+      "写真プレビューを小さくし、投稿カードの外にはみ出さないようにしました。",
+      "写真が2枚以上あると、プレビューが2つ並んで表示されます（3枚以上なら右に +枚数）。",
+      "自分の投稿を開くと、「投稿を編集」ボタンでタイトルと内容を直せます（編集済み表示）。"
+     ]
+    },
+    "pt": {
+     "title": "Prévia de fotos do mural e edição de posts",
+     "items": [
+      "As prévias de fotos ficaram menores e não saem mais do card do post.",
+      "Com duas fotos ou mais, aparecem duas prévias lado a lado (com três ou mais, +quantidade à direita).",
+      "Ao abrir um post seu, você pode mudar o título e o conteúdo com o botão \"Editar post\" (aparece como editado)."
+     ]
+    },
+    "ru": {
+     "title": "Превью фото на доске и редактирование постов",
+     "items": [
+      "Превью фото уменьшены и больше не выходят за пределы карточки поста.",
+      "Если фото два и больше, рядом показываются два превью (при трёх и более справа +число).",
+      "Открыв свой пост, можно изменить заголовок и текст кнопкой «Изменить пост» (появится пометка «изменено»)."
+     ]
+    },
+    "tr": {
+     "title": "Pano fotoğraf önizlemesi ve gönderi düzenleme",
+     "items": [
+      "Fotoğraf önizlemeleri küçültüldü ve artık gönderi kartının dışına taşmıyor.",
+      "İki veya daha fazla fotoğraf varsa iki önizleme yan yana görünür (üç ve üzeri olursa sağda +sayı).",
+      "Kendi gönderini açınca 'Gönderiyi düzenle' düğmesiyle başlığı ve içeriği düzeltebilirsin (düzenlendi işareti çıkar)."
+     ]
+    },
+    "it": {
+     "title": "Anteprime foto e modifica dei post nella bacheca",
+     "items": [
+      "Le anteprime foto sono più piccole e non escono più dalla scheda del post.",
+      "Con due o più foto si vedono due anteprime affiancate (con tre o più, a destra compare +numero).",
+      "Aprendo un tuo post puoi correggere titolo e testo con il pulsante 'Modifica post' (compare l'indicazione modificato)."
+     ]
+    },
+    "pl": {
+     "title": "Podgląd zdjęć i edycja wpisów na tablicy",
+     "items": [
+      "Podglądy zdjęć są mniejsze i nie wychodzą poza kartę wpisu.",
+      "Przy dwóch lub więcej zdjęciach widać dwa podglądy obok siebie (przy trzech i więcej po prawej +liczba).",
+      "Po otwarciu własnego wpisu możesz poprawić tytuł i treść przyciskiem „Edytuj wpis” (pojawia się oznaczenie „edytowano”)."
+     ]
+    },
+    "ar": {
+     "title": "معاينة الصور وتعديل المنشورات في اللوحة",
+     "items": [
+      "صُغّرت معاينات الصور ولم تعد تخرج عن بطاقة المنشور.",
+      "إذا كانت هناك صورتان أو أكثر تظهر معاينتان جنبًا إلى جنب (ومع ثلاث صور أو أكثر يظهر +العدد على اليمين).",
+      "عند فتح منشورك يمكنك تعديل العنوان والمحتوى بزر «تعديل المنشور» (تظهر علامة «معدَّل»)."
+     ]
+    },
+    "nw": {
+     "title": "Board photo preview and post editing",
+     "items": [
+      "Photo previews made smaller and no longer go outside the post card.",
+      "Two or more photos show two previews side by side (three or more: +count on the right).",
+      "Open your own post and fix title and content with the 'Edit post' button (edited mark shown)."
+     ]
+    },
+    "gk": {
+     "title": "게시판 사진 미리보기 와 글 고치다",
+     "items": [
+      "사진 미리보기 를 작다 게 줄이다 고 글 카드 밖 으로 나가다 지 않다 게 하다 었어요",
+      "사진 이 두 장 이상 이다 면 미리보기 가 나란히 두 개 보이다 어요 (세 장 이상 이다 면 오른쪽 에 +개수)",
+      "내 가 쓰다 글 을 열다 면 '글 고치다' 단추 로 제목 과 내용 을 고치다 을 수 있다 어요 (고치다 어지다 표시)"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-04",
@@ -181,7 +2524,87 @@
    "title": "지난 버전 선택 목록 확대",
    "items": [
     "텀블크라운·아일포트·보우킵 사이트도 지난 버전을 '이전 버전 고르기' 버튼 하나로 묶었어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Older version picker expanded",
+     "items": [
+      "The Tumble Crown, Isleport and Vowkeep sites also group older versions under one \"Choose older version\" button."
+     ]
+    },
+    "es": {
+     "title": "Más sitios con selector de versiones anteriores",
+     "items": [
+      "Los sitios de Tumble Crown, Isleport y Vowkeep también agrupan las versiones anteriores en un solo botón «Elegir versión anterior»."
+     ]
+    },
+    "fr": {
+     "title": "Sélecteur d'anciennes versions étendu",
+     "items": [
+      "Les sites de Tumble Crown, Isleport et Vowkeep regroupent aussi leurs anciennes versions sous un seul bouton « Choisir une ancienne version »."
+     ]
+    },
+    "de": {
+     "title": "Auswahl älterer Versionen erweitert",
+     "items": [
+      "Auch die Seiten von Tumble Crown, Isleport und Vowkeep fassen ältere Versionen unter einem Button „Ältere Version wählen“ zusammen."
+     ]
+    },
+    "ja": {
+     "title": "過去バージョン選択リストを拡大",
+     "items": [
+      "Tumble Crown・Isleport・Vowkeep のサイトも、過去バージョンを「過去のバージョンを選ぶ」ボタン1つにまとめました。"
+     ]
+    },
+    "pt": {
+     "title": "Seletor de versões anteriores ampliado",
+     "items": [
+      "Os sites de Tumble Crown, Isleport e Vowkeep também agrupam as versões anteriores em um único botão \"Escolher versão anterior\"."
+     ]
+    },
+    "ru": {
+     "title": "Список прошлых версий на других сайтах",
+     "items": [
+      "На сайтах Tumble Crown, Isleport и Vowkeep прошлые версии тоже собраны под одну кнопку «Выбрать прошлую версию»."
+     ]
+    },
+    "tr": {
+     "title": "Eski sürüm seçme listesi genişledi",
+     "items": [
+      "Tumble Crown, Isleport ve Vowkeep sitelerinde de eski sürümler tek bir 'Eski sürüm seç' düğmesinde toplandı."
+     ]
+    },
+    "it": {
+     "title": "Elenco delle versioni precedenti esteso",
+     "items": [
+      "Anche nei siti di Tumble Crown, Isleport e Vowkeep le versioni precedenti sono raccolte in un solo pulsante 'Scegli versione precedente'."
+     ]
+    },
+    "pl": {
+     "title": "Lista poprzednich wersji na kolejnych stronach",
+     "items": [
+      "Na stronach Tumble Crown, Isleport i Vowkeep poprzednie wersje też zebrano pod jednym przyciskiem „Wybierz poprzednią wersję”."
+     ]
+    },
+    "ar": {
+     "title": "توسيع قائمة اختيار الإصدارات السابقة",
+     "items": [
+      "جُمعت الإصدارات السابقة في مواقع Tumble Crown وIsleport وVowkeep أيضًا تحت زر واحد «اختر إصدارًا سابقًا»."
+     ]
+    },
+    "nw": {
+     "title": "Past version list enlarged",
+     "items": [
+      "Tumble Crown, Isleport and Vowkeep sites also bundle past versions into one 'Choose past version' button."
+     ]
+    },
+    "gk": {
+     "title": "지나다 버전 고르다 목록 크게 하다",
+     "items": [
+      "Tumble Crown · Isleport · Vowkeep 사이트 도 지나다 버전 을 '이전 버전 고르다' 단추 하나 로 묶다 었어요"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-03",
@@ -189,7 +2612,87 @@
    "title": "지난 버전 목록을 하나로",
    "items": [
     "스틱세움·크라운 엔보이·비콘폴 사이트의 지난 버전을 버튼 하나로 묶었어요. 누르면 아래로 펼쳐져서 보고 싶은 버전을 고를 수 있어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Older versions in one list",
+     "items": [
+      "Older versions on the Stickseum, Crown Envoy and Beaconfall sites are grouped under one button. Click it to expand the list and pick the version you want."
+     ]
+    },
+    "es": {
+     "title": "Versiones anteriores en una sola lista",
+     "items": [
+      "Las versiones anteriores de los sitios de Stickseum, Crown Envoy y Beaconfall se agrupan en un solo botón. Al pulsarlo se despliega la lista para elegir la versión que quieras."
+     ]
+    },
+    "fr": {
+     "title": "Anciennes versions dans une seule liste",
+     "items": [
+      "Les anciennes versions des sites de Stickseum, Crown Envoy et Beaconfall sont regroupées sous un seul bouton. Cliquez dessus pour dérouler la liste et choisir la version voulue."
+     ]
+    },
+    "de": {
+     "title": "Ältere Versionen in einer Liste",
+     "items": [
+      "Ältere Versionen auf den Seiten von Stickseum, Crown Envoy und Beaconfall sind jetzt unter einem Button zusammengefasst. Ein Klick klappt die Liste auf, und du wählst die gewünschte Version."
+     ]
+    },
+    "ja": {
+     "title": "過去バージョンのリストを1つに",
+     "items": [
+      "Stickseum・Crown Envoy・Beaconfall のサイトの過去バージョンをボタン1つにまとめました。押すと下に広がり、見たいバージョンを選べます。"
+     ]
+    },
+    "pt": {
+     "title": "Versões anteriores em uma só lista",
+     "items": [
+      "As versões anteriores dos sites de Stickseum, Crown Envoy e Beaconfall foram agrupadas em um único botão. Clique para abrir a lista e escolher a versão que quiser."
+     ]
+    },
+    "ru": {
+     "title": "Прошлые версии в одном списке",
+     "items": [
+      "Прошлые версии на сайтах Stickseum, Crown Envoy и Beaconfall собраны под одну кнопку. Нажмите, и откроется список, где можно выбрать нужную версию."
+     ]
+    },
+    "tr": {
+     "title": "Eski sürümler tek listede",
+     "items": [
+      "Stickseum, Crown Envoy ve Beaconfall sitelerindeki eski sürümler tek düğmede toplandı. Basınca aşağı doğru açılır ve istediğin sürümü seçebilirsin."
+     ]
+    },
+    "it": {
+     "title": "Versioni precedenti in un unico elenco",
+     "items": [
+      "Le versioni precedenti dei siti di Stickseum, Crown Envoy e Beaconfall sono raccolte in un solo pulsante. Premendolo si apre un elenco verso il basso dove scegli la versione che vuoi."
+     ]
+    },
+    "pl": {
+     "title": "Poprzednie wersje na jednej liście",
+     "items": [
+      "Poprzednie wersje na stronach Stickseum, Crown Envoy i Beaconfall zebrano pod jednym przyciskiem. Po kliknięciu rozwija się lista, z której wybierasz wersję."
+     ]
+    },
+    "ar": {
+     "title": "الإصدارات السابقة في قائمة واحدة",
+     "items": [
+      "جُمعت الإصدارات السابقة في مواقع Stickseum وCrown Envoy وBeaconfall تحت زر واحد. اضغط عليه لتنفتح قائمة للأسفل تختار منها الإصدار الذي تريده."
+     ]
+    },
+    "nw": {
+     "title": "Past versions in one list",
+     "items": [
+      "Stickseum, Crown Envoy and Beaconfall sites bundle past versions into one button. Press it to unfold downward and choose the version you want."
+     ]
+    },
+    "gk": {
+     "title": "지나다 버전 목록 을 하나 로",
+     "items": [
+      "Stickseum · Crown Envoy · Beaconfall 사이트 의 지나다 버전 을 단추 하나 로 묶다 었어요. 누르다 면 아래 로 펼치다 어지다 서 보다 고 싶다 버전 을 고르다 수 있다 어요"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-03",
@@ -1693,7 +4196,87 @@
    "title": "프로필 게임 순서",
    "items": [
     "프로필 카드의 플레이한 게임 목록에서 Tumble Crown이 Vowkeep과 Dummy Party 사이로 옮겨졌어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Profile game order",
+     "items": [
+      "In the played games list on the profile card, Tumble Crown moved between Vowkeep and Dummy Party."
+     ]
+    },
+    "es": {
+     "title": "Orden de juegos en el perfil",
+     "items": [
+      "En la lista de juegos jugados de la tarjeta de perfil, Tumble Crown se movió entre Vowkeep y Dummy Party."
+     ]
+    },
+    "fr": {
+     "title": "Ordre des jeux du profil",
+     "items": [
+      "Dans la liste des jeux joués de la carte de profil, Tumble Crown a été placé entre Vowkeep et Dummy Party."
+     ]
+    },
+    "de": {
+     "title": "Spielreihenfolge im Profil",
+     "items": [
+      "In der Liste gespielter Spiele auf der Profilkarte steht Tumble Crown jetzt zwischen Vowkeep und Dummy Party."
+     ]
+    },
+    "ja": {
+     "title": "プロフィールのゲームの順番",
+     "items": [
+      "プロフィールカードのプレイしたゲーム一覧で、Tumble Crown が Vowkeep と Dummy Party の間に移りました。"
+     ]
+    },
+    "pt": {
+     "title": "Ordem dos jogos no perfil",
+     "items": [
+      "Na lista de jogos jogados do card de perfil, Tumble Crown passou para entre Vowkeep e Dummy Party."
+     ]
+    },
+    "ru": {
+     "title": "Порядок игр в профиле",
+     "items": [
+      "В списке сыгранных игр на карточке профиля Tumble Crown теперь стоит между Vowkeep и Dummy Party."
+     ]
+    },
+    "tr": {
+     "title": "Profildeki oyun sırası",
+     "items": [
+      "Profil kartındaki oynanan oyunlar listesinde Tumble Crown, Vowkeep ile Dummy Party arasına taşındı."
+     ]
+    },
+    "it": {
+     "title": "Ordine dei giochi nel profilo",
+     "items": [
+      "Nell'elenco dei giochi giocati della scheda profilo, Tumble Crown è stato spostato tra Vowkeep e Dummy Party."
+     ]
+    },
+    "pl": {
+     "title": "Kolejność gier w profilu",
+     "items": [
+      "Na liście granych gier na karcie profilu Tumble Crown przeniesiono między Vowkeep a Dummy Party."
+     ]
+    },
+    "ar": {
+     "title": "ترتيب الألعاب في الملف الشخصي",
+     "items": [
+      "في قائمة الألعاب التي لعبتها في بطاقة الملف الشخصي نُقلت Tumble Crown إلى ما بين Vowkeep وDummy Party."
+     ]
+    },
+    "nw": {
+     "title": "Profile game order",
+     "items": [
+      "In the profile card played-games list, Tumble Crown moved between Vowkeep and Dummy Party."
+     ]
+    },
+    "gk": {
+     "title": "프로필 게임 순서",
+     "items": [
+      "프로필 카드 의 놀다 하다 게임 목록 에서 Tumble Crown 이 Vowkeep 과 Dummy Party 사이 로 옮기다 어지다 었어요"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-02",
