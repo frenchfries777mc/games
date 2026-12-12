@@ -57,7 +57,7 @@ function myName() { try { const n = window.FFAuth && FFAuth.user() && FFAuth.nic
 function paintWho() {
   const w = $('who'); w.innerHTML = '';
   const s = document.createElement('span'); s.textContent = loggedIn() ? myName() : (GUEST ? '게스트 모드' : '로그인 안 함'); w.appendChild(s);
-  if (!loggedIn() && window.FFAuth) { const b = document.createElement('button'); b.textContent = '로그인'; b.onclick = () => { try { FFAuth.openLogin(); } catch (e) { } }; w.appendChild(b); }
+  const lb = $('loginBtn'); if (lb) lb.style.display = (!loggedIn() && window.FFAuth) ? '' : 'none';
 }
 let ffMarked = '';
 function ffProfile() {
@@ -101,6 +101,7 @@ function menu(go) {
   SFX.unlock();
   if (go === 'more') { const on = $('moreBox').classList.toggle('on'); $('moreBtn').textContent = on ? '더보기 ▴' : '더보기 ▾'; return; }
   homeMsg('');
+  if (go === 'login') { try { FFAuth.openLogin(); } catch (e) { } return; }
   if (go === 'solo') { leaveNet(); N.mode = 'solo'; N.players = [{ id: UID, name: myName(), col: COLORS[SAVE.col % COLORS.length], skin: skinOf() }]; pickMap(id => { N.pick = id; beginGame(); }); }
   else if (go === 'match') { if (needLogin(startMatch)) return; startMatch(); }
   else if (go === 'shop') { paintShop(); show('sShop'); }
