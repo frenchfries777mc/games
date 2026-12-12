@@ -367,11 +367,13 @@ var WL={
  ko:{s1:'닉네임을 정해요',s1p:'다른 사람에게 보이는 이름이에요.<br>나중에 프로필 페이지에서 바꿀 수 있어요.',nick:'닉네임',later:'나중에',next:'다음',prev:'이전',
      s2:'프로필 사진을 골라요',s2p:'내 프로필에 보이는 얼굴이에요. 나중에 언제든 바꿀 수 있어요.',scroll:'아래로 스크롤해서 더 보기',free:'처음부터 모두 무료예요',game:'게임 캐릭터',
      s3:'준비 끝! 🎉',s3p:'님, Frenchfries777에 온 걸 환영해요.',coin:'첫 출석 +10 Hub Coin',coin2:'7일 연속 출석하면 보너스 +20!',start:'시작하기',
-     g:['게임 모아 보기','배우면서 놀기','쓸모 있는 도구들','라운지·음악·위키'],fail:'저장하지 못했어요.'},
+     g:['게임 모아 보기','배우면서 놀기','쓸모 있는 도구들','라운지·음악·위키'],fail:'저장하지 못했어요.',
+     nl:'새 게임·업데이트 소식 메일 받기 (선택)',nlD:'새 게임과 큰 업데이트가 나오면 가끔 {0}(으)로 알려 드려요. 설정에서 언제든 끌 수 있어요.'},
  en:{s1:'Pick a nickname',s1p:'This is the name other people see.<br>You can change it later on your profile page.',nick:'Nickname',later:'Later',next:'Next',prev:'Back',
      s2:'Pick a profile picture',s2p:'This is the face on your profile. You can change it any time.',scroll:'Scroll down for more',free:'Everything is free from the start',game:'Game characters',
      s3:'All set! 🎉',s3p:', welcome to Frenchfries777.',coin:'First check-in +10 Hub Coin',coin2:'Check in 7 days in a row for a +20 bonus!',start:'Start',
-     g:['Browse the games','Learn while you play','Handy tools','Lounge, music, wiki'],fail:'Could not save.'}
+     g:['Browse the games','Learn while you play','Handy tools','Lounge, music, wiki'],fail:'Could not save.',
+     nl:'Email me about new games and updates (optional)',nlD:'Now and then we send news about new games and big updates to {0}. You can turn it off any time in Settings.'}
 };
 function welcomeCss(){
   if(!document.getElementById('ffaWelcomeCss')){ var st=document.createElement('style'); st.id='ffaWelcomeCss'; st.textContent=
@@ -391,7 +393,8 @@ function welcomeCss(){
    '#ffaWelcome .fd{position:absolute;left:0;right:0;bottom:0;height:44px;background:linear-gradient(180deg,transparent,var(--ffw-in,#0e0e0e));display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;pointer-events:none;font-size:12px;font-weight:800;color:var(--ffw-dim,#a39c8c)}'+
    '#ffaWelcome .more{margin-top:10px;font-size:12.5px;font-weight:700;color:var(--ffw-dim,#a39c8c)}'+
    '#ffaWelcome .coin{margin:16px 0 4px;padding:14px;border-radius:16px;background:var(--ffw-in,#0e0e0e);border:1px solid rgba(217,180,95,.5);display:flex;align-items:center;justify-content:center;gap:12px}#ffaWelcome .coin img{width:52px;height:52px;border-radius:14px}#ffaWelcome .coin div{text-align:left}#ffaWelcome .coin b{display:block;font-size:17px}#ffaWelcome .coin span{font-size:12.5px;color:var(--ffw-dim,#a39c8c)}'+
-   '#ffaWelcome .s{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}#ffaWelcome .s a{padding:12px 14px;border-radius:14px;background:var(--ffw-in,#0e0e0e);border:1px solid var(--ffw-ln,#2e2b25);text-align:left;text-decoration:none;color:var(--ffw-tx,#ece6d8)}#ffaWelcome .s i{font-style:normal;font-size:22px}#ffaWelcome .s b{display:block;margin:4px 0 1px;font-size:14.5px}#ffaWelcome .s span{font-size:12px;color:var(--ffw-dim,#a39c8c)}';
+   '#ffaWelcome .s{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}#ffaWelcome .s a{padding:12px 14px;border-radius:14px;background:var(--ffw-in,#0e0e0e);border:1px solid var(--ffw-ln,#2e2b25);text-align:left;text-decoration:none;color:var(--ffw-tx,#ece6d8)}#ffaWelcome .s i{font-style:normal;font-size:22px}#ffaWelcome .s b{display:block;margin:4px 0 1px;font-size:14.5px}#ffaWelcome .s span{font-size:12px;color:var(--ffw-dim,#a39c8c)}'+
+   '#ffaWelcome .nl{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--ffw-in,#0e0e0e);border:1px solid var(--ffw-ln,#2e2b25);text-align:left;cursor:pointer}#ffaWelcome .nl input{width:18px;height:18px;flex:0 0 18px;margin:2px 0 0;padding:0;border:0;accent-color:#d9b45f}#ffaWelcome .nl b{display:block;font-size:14px;color:var(--ffw-tx,#ece6d8)}#ffaWelcome .nl span span{display:block;margin-top:2px;font-size:12.5px;line-height:1.5;color:var(--ffw-dim,#a39c8c)}';
    document.head.appendChild(st); }
 }
 function welcome(skipNick){
@@ -422,8 +425,13 @@ function welcome(skipNick){
       if(sel){ try{ var r=await sb.rpc('ff_avatar_set',{p_id:sel}); if(!(r&&r.error)){ try{ window.dispatchEvent(new CustomEvent('ff-avatar',{detail:{pick:sel}})); }catch(e){} } }catch(e){} }
       b.disabled=false; s3(); }; }
   function s3(){ step=3; var H='https://frenchfries777.com/', L=[['🎮','Games',H+'games/'],['📚','Educations',H+'educations/'],['🛠️','Tools',H+'tools/'],['🏠','Hub',H]];
-    body.innerHTML=dots(3)+'<h2>'+W.s3+'</h2><p><b style="color:var(--ffw-gold,#d9b45f)">'+esc(nm)+'</b>'+W.s3p+'</p><div class="coin"><img src="'+BASE+'hubicons/coin.svg" alt=""><div><b>'+W.coin+'</b><span>'+W.coin2+'</span></div></div><div class="s">'+L.map(function(x,i){ return '<a href="'+x[2]+'"><i>'+x[0]+'</i><b>'+x[1]+'</b><span>'+W.g[i]+'</span></a>'; }).join('')+'</div><div class="row"><button type="button" class="bk">'+W.prev+'</button><button type="button" class="go">'+W.start+'</button></div>';
-    body.querySelector('.bk').onclick=s2; body.querySelector('.go').onclick=done; }
+    body.innerHTML=dots(3)+'<h2>'+W.s3+'</h2><p><b style="color:var(--ffw-gold,#d9b45f)">'+esc(nm)+'</b>'+W.s3p+'</p><div class="coin"><img src="'+BASE+'hubicons/coin.svg" alt=""><div><b>'+W.coin+'</b><span>'+W.coin2+'</span></div></div><div class="s">'+L.map(function(x,i){ return '<a href="'+x[2]+'"><i>'+x[0]+'</i><b>'+x[1]+'</b><span>'+W.g[i]+'</span></a>'; }).join('')+'</div><div class="nlw"></div><div class="row"><button type="button" class="bk">'+W.prev+'</button><button type="button" class="go">'+W.start+'</button></div>';
+    body.querySelector('.bk').onclick=s2; body.querySelector('.go').onclick=function(){ var cb=body.querySelector('.nl input'); if(cb&&cb.checked&&sb){ try{ Promise.resolve(sb.rpc('ff_nl_set',{on_:true,src:'signup'})).catch(function(){}); }catch(e){} } done(); };
+    newsletterOptIn(body.querySelector('.nlw'), W); }
+  /* Newsletter opt-in (unchecked by default). Only shown when the account has an address we can mail. */
+  function newsletterOptIn(box, W){ if(!box||!sb||!user) return; var nl=W.nl||WL.en.nl, nlD=W.nlD||WL.en.nlD;
+    Promise.resolve(sb.rpc('ff_nl_status')).then(function(r){ var d=r&&r.data; if(!d||!d.can||d.subscribed||!box.isConnected) return;
+      box.innerHTML='<label class="nl"><input type="checkbox" name="ffNewsletter"><span><b>'+esc(nl)+'</b><span>'+esc(fmt(nlD,d.email||''))+'</span></span></label>'; }).catch(function(){}); }
   if(skipNick) s2(); else s1();
 }
 async function signOut(){ pwClear(); if(ssoSub){ try{ localStorage.setItem('ffSsoOff','1'); }catch(e){} } try{ if(sb&&user) await Promise.race([sb.rpc('ff_leave'),new Promise(function(r){ setTimeout(r,1500); })]); }catch(e){}   /* 로그아웃하면 '지금 접속 중'에서 바로 빠져요 */
