@@ -829,6 +829,7 @@ export default {
 "로그인 안 함": "Sin iniciar sesión",
 "vC {0}": "vC {0}",
 "로그인": "Iniciar sesión",
+"계정": "Cuenta",
 "친구와 원정은 Frenchfries777 계정으로 로그인해야 해요.": "Para ir de expedición con amigos tienes que iniciar sesión con una cuenta de Frenchfries777.",
 "취소됐거나 30분이 지나 만료된 초대예요.": "Esta invitación se canceló o caducó tras 30 minutos.",
 "지금 vC {0}": "vC actual: {0}",
