@@ -1018,13 +1018,6 @@ crownenvoy/CrownEnvoy-v0.8.html | b208 game title | 설정 창 계정 항목 | b
 crownenvoy/CrownEnvoy-v0.8.html | b208 game items[0] | 계정 | build b208 game | 2026-12-12
 crownenvoy/CrownEnvoy-v0.8.html | b208 game items[1] | Frenchfries777 계정으로 로그인하면 닉네임과 저장이 계정에 이어져요. | build b208 game | 2026-12-12
 crownenvoy/CrownEnvoy-v0.8.html | b208 game items[2] | 계정 보기 | build b208 game | 2026-12-12
-isleport/patchnotes.json | v0.2 build 107 title | 시작 화면의 로그인 버튼을 설정으로 옮겼어요 | build v0.2 build 107 | 2026-12-12
-isleport/patchnotes.json | v0.2 build 107 items[0] | 처음 화면에서 로그인 버튼을 빼고 설정 버튼을 넣었어요. 로그인은 설정 창의 계정 칸에서 하고, 게임 안 설정에서도 똑같이 할 수 있어요 | build v0.2 build 107 | 2026-12-12
-vowkeep/patchnotes.json | b85 title | 시작할 때 로그인 창 없이 바로 시작해요 | build b85 | 2026-12-12
-vowkeep/patchnotes.json | b85 items[0] | 처음 열 때 나오던 로그인 창을 없애고 바로 게스트로 시작해요. 로그인은 설정의 계정 칸에서 해요. 로그인한 상태로 열면 그대로 이어져요 | build b85 | 2026-12-12
-vowkeep/play/index.html | b85 settings 계정 | 계정 | build b85 | 2026-12-12
-gatecrash/play/patchnotes.json | b46 title | 로그인 버튼을 더보기 메뉴로 옮겼어요 | build b46 | 2026-12-12
-gatecrash/play/patchnotes.json | b46 items[0] | 로비 위쪽에 있던 로그인 버튼을 더보기 메뉴로 옮겼어요. 로그인한 뒤에는 위쪽에 이름이 그대로 보여요 | build b46 | 2026-12-12
 prototypes/tumblecrown/patchnotes.json | b325 title | 로그인 버튼을 설정으로 옮겼어요 | build b325 | 2026-12-12
 prototypes/tumblecrown/patchnotes.json | b325 items[0] | 로비 위쪽에 있던 로그인 버튼을 없애고, 설정 창의 계정 칸에서 로그인하게 했어요. 로그인한 뒤에는 위쪽에 이름이 그대로 보이고, 같은 칸에서 프로필을 열어요 | build b325 | 2026-12-12
 prototypes/tumblecrown/index.html | b325 settings 계정 | 계정 | build b325 | 2026-12-12
@@ -1041,10 +1034,6 @@ gatecrash/play/js/main.js | resAgain 누른 뒤 | 곧 다 같이 다시 시작�
 gatecrash/play/js/main.js | #grafBtn title | 낙서 고르기 | build b47 | 2026-12-12
 gatecrash/play/js/main.js | #grafBox 안내 | 낙서로 남길 그림을 골라요 (T 키) | build b47 | 2026-12-12
 gatecrash/index.html | 조작 표 게임패드 | 게임패드 / 왼쪽 스틱 이동, A 점프, 오른쪽 스틱 조준, RT 무기, X 바꾸기, Y 낙서 | build b47 | 2026-12-12
-gatecrash/play/patchnotes.json | b47 title | 한 판 더, 게임패드, 낙서 그림 고르기 | build b47 | 2026-12-12
-gatecrash/play/patchnotes.json | b47 items[0] | 결과 화면에 '한 판 더' 버튼이 생겼어요. 봇과 연습은 같은 설정으로 바로 다시 하고, 친구와 대결은 방을 연 사람이, 온라인 대전은 누구든 누르면 방에 남아 있는 사람이 다 같이 다시 시작해요 (나간 자리는 봇이 채워요) | build b47 | 2026-12-12
-gatecrash/play/patchnotes.json | b47 items[1] | 게임패드를 연결하면 바로 쓸 수 있어요. 왼쪽 스틱·십자키로 이동, A 점프(길게 누르면 더 높이), 오른쪽 스틱 조준, RT/RB 무기, X 바꾸기, Y 낙서예요. 메뉴에서는 십자키로 고르고 A로 누르고, B로 뒤로 가요 | build b47 | 2026-12-12
-gatecrash/play/patchnotes.json | b47 items[2] | 이모티콘 버튼 옆 🎨 버튼에서 낙서로 남길 그림을 52가지 중에 골라요. T 키와 폰의 낙서 버튼, 게임패드 Y에 모두 쓰이고, 온라인에서 다른 사람에게도 보여요 | build b47 | 2026-12-12
 dummyparty/index.html | b112 title | 대기실 한마디, 내보내기, 관전 | build b112 | 2026-12-12
 dummyparty/index.html | b112 items[0] | 대기실에서 한마디를 적어 보내면 내 마네킹 머리 위에 말풍선으로 떠요. 옆 목록에도 남아요. 40자까지 글자만 보낼 수 있고, 너무 빨리 여러 번은 못 보내요 | build b112 | 2026-12-12
 dummyparty/index.html | b112 items[1] | 방장은 대기실 목록의 「내보내기」로 사람을 내보낼 수 있어요. 한 번 더 물어본 뒤에 내보내고, 내보내진 사람은 첫 화면으로 돌아가 10분 동안 그 방에 다시 들어올 수 없어요 | build b112 | 2026-12-12

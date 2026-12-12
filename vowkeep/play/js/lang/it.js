@@ -829,6 +829,7 @@ export default {
 "로그인 안 함": "Accesso non effettuato",
 "vC {0}": "vC {0}",
 "로그인": "Accedi",
+"계정": "Account",
 "친구와 원정은 Frenchfries777 계정으로 로그인해야 해요.": "Per una spedizione con gli amici devi accedere con un account Frenchfries777.",
 "취소됐거나 30분이 지나 만료된 초대예요.": "Questo invito è stato annullato o è scaduto dopo 30 minuti.",
 "지금 vC {0}": "vC attuali: {0}",
