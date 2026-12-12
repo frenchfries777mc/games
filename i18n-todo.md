@@ -1015,3 +1015,5 @@ crownenvoy/CrownEnvoy-v0.8.html | b208 game title | 설정 창 계정 항목 | b
 crownenvoy/CrownEnvoy-v0.8.html | b208 game items[0] | 계정 | build b208 game | 2026-12-12
 crownenvoy/CrownEnvoy-v0.8.html | b208 game items[1] | Frenchfries777 계정으로 로그인하면 닉네임과 저장이 계정에 이어져요. | build b208 game | 2026-12-12
 crownenvoy/CrownEnvoy-v0.8.html | b208 game items[2] | 계정 보기 | build b208 game | 2026-12-12
+isleport/patchnotes.json | v0.2 build 107 title | 시작 화면의 로그인 버튼을 설정으로 옮겼어요 | build v0.2 build 107 | 2026-12-12
+isleport/patchnotes.json | v0.2 build 107 items[0] | 처음 화면에서 로그인 버튼을 빼고 설정 버튼을 넣었어요. 로그인은 설정 창의 계정 칸에서 하고, 게임 안 설정에서도 똑같이 할 수 있어요 | build v0.2 build 107 | 2026-12-12
