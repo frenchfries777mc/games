@@ -3,7 +3,7 @@
 
 import { T } from './tr.js';
 
-export const VERSION = 'v0.2', BUILD = 84;
+export const VERSION = 'v0.2', BUILD = 86;
 
 export const ROLES = {
   knight: {
@@ -664,6 +664,24 @@ export function makeDeep(d) {
   };
 }
 export const DEEP_I = 8;
+// 보스 연속전: 깬 장의 보스와 1장부터 차례로 싸워요. 한 판 = 숨 고르는 방 + 그 장의 보스 방이고, 보스를 쓰러뜨리면 다음 보스로 넘어가요
+// stage = 지금 보스(0부터), n = 이번 연속전의 보스 수, tt = 싸운 시간(이야기 화면 빼고, 판을 넘어가며 이어져요)
+export const RUSH = { stage: 0, n: 8, seed: 1, tt: 0 };
+export const RUSH_I = 9;
+const RUSH_ST = { cols: 2, cw: 4, sc: 1 };
+export function makeRush(r) {
+  Object.assign(RUSH, r); const k = Math.max(0, Math.min(CHAPTERS.length - 1, RUSH.stage | 0)), n = Math.max(1, Math.min(CHAPTERS.length, RUSH.n | 0)), C = CHAPTERS[k], N = CHAPTERS[k + 1], BA = C.map.areas.find(a => a.boss) || {};
+  const map = genMap(RUSH.seed * 31 + k * 977, [
+    { name: T('숨 고르는 방'), line: T('숨을 고르고 보스의 방으로 들어가요.'), t: 'rush', w: 12, h: 11 },
+    { name: BA.name || C.place, line: BA.line || '', boss: 1 }
+  ], { noSecret: 1, noMimic: 1, st: RUSH_ST });
+  return {
+    id: 10, rush: 1, src: k, title: T('보스 연속전 {0}/{1}', k + 1, n), place: C.place, diff: C.diff, introT: 6,
+    intro: [k ? T('체력을 절반 회복했어요. 축복을 하나 골라요.') : T('보스 {0}명이 차례로 기다려요. 모두 쓰러지면 끝나요.', n), C.boss.name + ' · ' + C.place],
+    outro: k + 1 < n && N ? [T('{0} 처치', C.boss.name), T('다음 보스: {0}', N.boss.name)] : [T('{0} 처치', C.boss.name), T('모든 보스를 쓰러뜨렸어요.')],
+    boss: C.boss, theme: C.theme, map
+  };
+}
 // 주간 원정: 이번 주(한국 시간 기준 월요일 시작) 모두 같은 장, 같은 저주 둘로 달려요. 끝까지 걸린 시간을 겨뤄요
 export const WEEKLY = { on: false, id: '', curses: [] };
 export function cursesObj(ids) { const n = c => ids.filter(x => x === c).length; return { hp: 1 + 0.2 * n('hp'), dmg: 1 + 0.15 * n('dmg'), spd: 1 + 0.1 * n('spd'), heal: Math.pow(0.75, n('heal')), cd: 1 + 0.15 * n('cd') }; }
@@ -681,6 +699,7 @@ export const MAP = {};
 export let CH = CHAPTERS[0];
 export function setChapterData(i) {
   if (i === DEEP_I) { CH = makeDeep({}); FOES[DEEP_I] = FOES[CH.src]; TALK[DEEP_I] = {}; }
+  else if (i === RUSH_I) { CH = makeRush({}); FOES[RUSH_I] = FOES[CH.src]; TALK[RUSH_I] = { boss: (TALK[CH.src] || {}).boss }; }
   else if (WEEKLY.on) { const C0 = CHAPTERS[i] || CHAPTERS[0]; CH = Object.assign({}, C0, { title: T('주간 원정 · {0}', C0.title), curse: cursesObj(WEEKLY.curses) }); }
   else CH = CHAPTERS[i] || CHAPTERS[0];
   for (const k of Object.keys(MAP)) delete MAP[k];
@@ -692,7 +711,7 @@ export function setChapterData(i) {
   // 기사단 깃발 (심연에는 없어요). 장마다 숨은 곳이 달라요: 금 간 벽 뒤 비밀 방 / 수수께끼를 풀면 솟는 벽감 / 어둠의 방 구석 벽감
   // [x, y, 종류, 번호] 종류 's' = 비밀 방 번호, 'p' = 수수께끼 번호, 'd' = 어둠의 방 (늘 열려 있어요)
   const fq = !CH.deep && MAP.secrets.length > 1 && MAP.secrets[MAP.secrets.length - 1], NI = MAP.niches || {}, fk = ['s', 'p', 'd'][i % 3];
-  MAP.flag = CH.deep ? null : fk === 'p' && NI.p && NI.p[2] >= 0 ? [NI.p[0], NI.p[1], 'p', NI.p[2]] : fk === 'd' && NI.d ? [NI.d[0], NI.d[1], 'd', 0] : fq && fq.flag ? [fq.flag[0], fq.flag[1], 's', MAP.secrets.length - 1] : null;
+  MAP.flag = CH.deep || CH.rush ? null : fk === 'p' && NI.p && NI.p[2] >= 0 ? [NI.p[0], NI.p[1], 'p', NI.p[2]] : fk === 'd' && NI.d ? [NI.d[0], NI.d[1], 'd', 0] : fq && fq.flag ? [fq.flag[0], fq.flag[1], 's', MAP.secrets.length - 1] : null;
   return CH;
 }
 setChapterData(0);

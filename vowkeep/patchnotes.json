@@ -1,6 +1,122 @@
 {
  "notes": [
  {
+  "date": "2026-12-12",
+  "build": "b86",
+  "title": "보스 연속전 모드",
+  "items": [
+   "방 준비 화면에 「보스 연속전」이 생겼어요. 1장을 깨면 열리고, 깬 장의 보스들과 1장부터 차례로 싸워요",
+   "보스를 쓰러뜨릴 때마다 남은 체력에 최대 체력의 절반을 더해 회복하고(쓰러졌던 동료도 절반으로 일어나요) 축복을 하나 골라요. 모두 쓰러지면 끝나요",
+   "싸운 시간과 가장 멀리 간 보스 수가 기록으로 남아요. 보스 연속전은 vC·경험치를 주지 않고 장 진행에도 들어가지 않아요. 친구와 함께도 할 수 있어요"
+  ],
+  "tr": {
+   "en": {
+    "title": "Boss Rush mode",
+    "items": [
+     "\"Boss Rush\" is now on the room setup screen. It unlocks after you clear Chapter 1, and you fight the bosses of the chapters you have cleared, starting from Chapter 1",
+     "After each boss you recover half your max health on top of what is left (fallen allies get back up at half) and choose one blessing. It ends if everyone falls",
+     "Your fight time and the furthest boss you reach are saved as records. Boss Rush gives no vC or experience and does not count toward chapter progress. You can play it with friends too"
+    ]
+   },
+   "es": {
+    "title": "Modo Desafío de jefes",
+    "items": [
+     "«Desafío de jefes» ya está en la pantalla de preparación de la sala. Se desbloquea al superar el capítulo 1 y te enfrentas por orden, desde el capítulo 1, a los jefes de los capítulos superados",
+     "Tras cada jefe recuperas la mitad de tu salud máxima sobre lo que te quede (los aliados caídos se levantan con la mitad) y eliges una bendición. Termina si todos caen",
+     "Se guardan como récord el tiempo de combate y el jefe más lejano alcanzado. El Desafío de jefes no da vC ni experiencia y no cuenta para el progreso de capítulos. También se puede jugar con amigos"
+    ]
+   },
+   "fr": {
+    "title": "Mode Défi des boss",
+    "items": [
+     "Le « Défi des boss » apparaît sur l'écran de préparation de la salle. Il se débloque après le chapitre 1, et vous affrontez dans l'ordre, depuis le chapitre 1, les boss des chapitres terminés",
+     "Après chaque boss, vous récupérez la moitié de votre santé max en plus de ce qui reste (les alliés tombés se relèvent à moitié) et choisissez une bénédiction. Tout s'arrête si tout le monde tombe",
+     "Le temps de combat et le boss le plus lointain atteint sont enregistrés comme records. Le Défi des boss ne donne ni vC ni expérience et ne compte pas dans la progression des chapitres. Il se joue aussi entre amis"
+    ]
+   },
+   "de": {
+    "title": "Modus Boss-Ansturm",
+    "items": [
+     "„Boss-Ansturm“ ist jetzt im Raum-Vorbereitungsbildschirm. Er wird nach Kapitel 1 freigeschaltet, und ihr kämpft der Reihe nach ab Kapitel 1 gegen die Bosse der geschafften Kapitel",
+     "Nach jedem Boss erhaltet ihr zusätzlich zur verbliebenen Gesundheit die Hälfte der maximalen Gesundheit zurück (gefallene Gefährten stehen mit der Hälfte auf) und wählt einen Segen. Es endet, wenn alle fallen",
+     "Kampfzeit und der am weitesten erreichte Boss werden als Rekorde gespeichert. Der Boss-Ansturm gibt kein vC und keine Erfahrung und zählt nicht zum Kapitelfortschritt. Mit Freunden geht er auch"
+    ]
+   },
+   "ja": {
+    "title": "ボスラッシュモード",
+    "items": [
+     "部屋の準備画面に「ボスラッシュ」ができました。1章をクリアすると開き、クリアした章のボスと1章から順番に戦います",
+     "ボスを倒すたびに、残りの体力に最大体力の半分を足して回復し（倒れていた仲間も半分で起き上がります）、祝福を一つ選びます。全員倒れたら終わりです",
+     "戦った時間と最も遠くまで進んだボスの数が記録に残ります。ボスラッシュではvCと経験値はもらえず、章の進行にも数えられません。友達とも遊べます"
+    ]
+   },
+   "pt": {
+    "title": "Modo Desafio de chefes",
+    "items": [
+     "O «Desafio de chefes» agora está na tela de preparação da sala. Ele abre depois de concluir o capítulo 1, e você enfrenta em ordem, a partir do capítulo 1, os chefes dos capítulos concluídos",
+     "Depois de cada chefe, você recupera metade da vida máxima além do que restou (aliados caídos se levantam com metade) e escolhe uma bênção. Acaba se todos caírem",
+     "O tempo de luta e o chefe mais distante alcançado ficam salvos como recordes. O Desafio de chefes não dá vC nem experiência e não conta para o progresso dos capítulos. Também dá para jogar com amigos"
+    ]
+   },
+   "ru": {
+    "title": "Режим «Битва с боссами»",
+    "items": [
+     "На экране подготовки комнаты появилась «Битва с боссами». Она открывается после прохождения главы 1: вы по очереди, начиная с главы 1, сражаетесь с боссами пройденных глав",
+     "После каждого босса к оставшемуся здоровью добавляется половина максимального (павшие союзники встают с половиной), и вы выбираете одно благословение. Всё закончится, если падут все",
+     "Время боя и самый дальний достигнутый босс сохраняются как рекорды. Битва с боссами не даёт vC и опыта и не засчитывается в прохождение глав. Играть можно и с друзьями"
+    ]
+   },
+   "tr": {
+    "title": "Patron akını modu",
+    "items": [
+     "Oda hazırlık ekranına «Patron akını» geldi. 1. bölümü bitirince açılır ve bitirdiğin bölümlerin patronlarıyla 1. bölümden başlayarak sırayla savaşırsın",
+     "Her patrondan sonra kalan canına azami canının yarısı eklenir (düşen müttefikler yarı canla kalkar) ve bir kutsama seçersin. Herkes düşerse biter",
+     "Savaş süresi ve ulaşılan en uzak patron rekor olarak kaydedilir. Patron akını vC ya da deneyim vermez ve bölüm ilerlemesine sayılmaz. Arkadaşlarla da oynanabilir"
+    ]
+   },
+   "it": {
+    "title": "Modalità Sfida dei boss",
+    "items": [
+     "La «Sfida dei boss» è ora nella schermata di preparazione della stanza. Si sblocca dopo aver completato il capitolo 1 e affronti in ordine, dal capitolo 1, i boss dei capitoli completati",
+     "Dopo ogni boss recuperi metà della salute massima oltre a quella rimasta (gli alleati caduti si rialzano a metà) e scegli una benedizione. Finisce se cadono tutti",
+     "Il tempo di combattimento e il boss più lontano raggiunto vengono salvati come record. La Sfida dei boss non dà vC né esperienza e non conta per i progressi nei capitoli. Si può giocare anche con gli amici"
+    ]
+   },
+   "pl": {
+    "title": "Tryb Walka z bossami",
+    "items": [
+     "Na ekranie przygotowania pokoju pojawiła się «Walka z bossami». Odblokowuje się po ukończeniu rozdziału 1, a ty walczysz po kolei, od rozdziału 1, z bossami ukończonych rozdziałów",
+     "Po każdym bossie do pozostałego zdrowia dochodzi połowa maksymalnego (polegli towarzysze wstają z połową) i wybierasz jedno błogosławieństwo. Koniec, gdy wszyscy padną",
+     "Czas walki i najdalszy osiągnięty boss zapisują się jako rekordy. Walka z bossami nie daje vC ani doświadczenia i nie liczy się do postępu rozdziałów. Można grać też ze znajomymi"
+    ]
+   },
+   "ar": {
+    "title": "وضع تحدي الزعماء",
+    "items": [
+     "أصبح «تحدي الزعماء» في شاشة تجهيز الغرفة. يُفتح بعد إنهاء الفصل الأول، وتقاتل بالترتيب، بدءًا من الفصل الأول، زعماء الفصول التي أنهيتها",
+     "بعد كل زعيم تستعيد نصف صحتك القصوى فوق ما تبقى منها (ويقوم الحلفاء الساقطون بنصف الصحة) وتختار بركة واحدة. ينتهي التحدي إذا سقط الجميع",
+     "يُحفظ وقت القتال وأبعد زعيم وصلت إليه كأرقام قياسية. لا يمنح تحدي الزعماء vC ولا خبرة ولا يُحسب ضمن التقدم في الفصول. ويمكن لعبه مع الأصدقاء أيضًا"
+    ]
+   },
+   "nw": {
+    "title": "Bigenemy rush mode",
+    "items": [
+     "\"Bigenemy rush\" now on room ready screen. Opens after Chapter 1 done; fight bigenemies of done chapters one by one, from Chapter 1",
+     "After each bigenemy, half max health back on top of what is left (unstood comrades upstand at half) and pick one goodgift. All unstood is end",
+     "Fight time and farthest bigenemy stay as records. Bigenemy rush gives no vC, no knowgain, and no chapter forward. Friends can play too"
+    ]
+   },
+   "gk": {
+    "title": "사장 서두름 방식",
+    "items": [
+     "「사장 서두름」 이다 지금 위에 그 방 설정 화면. 그것 열다 뒤 당신 깨끗하다 1장, 그리고 당신 싸우다 그 사장들 의 그 장들 당신 깨끗했다, 시작하는 중 로부터 1장",
+     "뒤 각 사장 당신 회복하다 절반 당신의 최대 건강 위에 무엇 이다 왼쪽 (넘어진 동맹들 얻다 뒤로 위로 에 절반) 그리고 고르다 하나 축복. 그것 끝나다 만약 모두 넘어지다",
+     "당신의 싸움 시간 그리고 그 가장 멀리 사장 당신 닿다 이다 저장된 처럼 기록들. 사장 서두름 주다 아니 vC 또는 경험 그리고 하다 아니 세다 쪽으로 장 진행. 당신 할 수 있다 놀다 그것 와 함께 친구들 너무"
+    ]
+   }
+  }
+ },
+ {
    "date": "2026-12-12",
    "build": "b85",
    "title": "시작할 때 로그인 창 없이 바로 시작해요",

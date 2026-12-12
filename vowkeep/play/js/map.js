@@ -1,6 +1,6 @@
 // Vowkeep · © 2026 Frenchfries777 · CC BY-NC-ND 4.0
 // 지도: 벽 칸, 충돌, 시야, 길찾기 (규칙·화면·게스트 이동이 같이 써요)
-import { MAP, CHAPTERS, CH, setChapterData, DEEP_I } from './data.js';
+import { MAP, CHAPTERS, CH, setChapterData, DEEP_I, RUSH_I } from './data.js';
 
 const FIELDS = new Map();
 export let CS = 2, MW = 0, MH = 0, WX = 0, WZ = 0; // 지도 전체 크기 (m)
@@ -20,7 +20,7 @@ export let CUT = new Uint8Array(0), HGT = new Float32Array(0); export const PDOW
 let CUR = -1;
 // 장을 바꾸면 지도를 새로 만들어요 (끝없는 심연은 층마다 새로: force)
 export function useChapter(i, force) {
-  i = i === DEEP_I ? DEEP_I : Math.max(0, Math.min(CHAPTERS.length - 1, i | 0));
+  i = i === DEEP_I || i === RUSH_I ? i : Math.max(0, Math.min(CHAPTERS.length - 1, i | 0));
   if (i === CUR && !force) return CH; CUR = i; setChapterData(i);
   CS = MAP.cs; MW = MAP.w; MH = MAP.h; WX = MW * CS; WZ = MH * CS;
   GRID = new Uint8Array(MW * MH); WATER = new Uint8Array(MW * MH);
