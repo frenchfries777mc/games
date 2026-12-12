@@ -1027,3 +1027,18 @@ prototypes/tumblecrown/patchnotes.json | b325 items[0] | 로비 위쪽에 있던
 prototypes/tumblecrown/index.html | b325 settings 계정 | 계정 | build b325 | 2026-12-12
 dummyparty/index.html | b111 title | 시작할 때 게스트 모드 단추를 누르지 않아도 돼요 | build b111 | 2026-12-12
 dummyparty/index.html | b111 items[0] | 로그인하지 않고 열면 바로 게스트로 시작해요. 로그인은 메뉴의 로그인 단추에서 해요 | build b111 | 2026-12-12
+gatecrash/play/index.html | #resAgain 결과 화면 버튼 | 한 판 더 | build b47 | 2026-12-12
+gatecrash/play/index.html | #sHelp 조작 T 키 | 벽에 낙서(🎨 버튼에서 그림을 골라요) | build b47 | 2026-12-12
+gatecrash/play/index.html | #sHelp 게임패드 안내 | 게임패드: 연결하면 바로 써요. 왼쪽 스틱·십자키 이동 · A 점프(오래 누르면 높이 점프) · 오른쪽 스틱 조준 · RT/RB 무기 사용 · X 바닥 무기와 바꾸기 · Y 낙서. 메뉴에서는 십자키로 고르고 A로 누르고, B로 뒤로 가요. | build b47 | 2026-12-12
+gatecrash/play/index.html | #sHelp 모바일 안내 | 모바일: 왼쪽 ◀ ▶ 로 이동, 오른쪽 점프·교체·낙서 버튼, 화면을 누르면 그쪽으로 조준해서 무기를 써요. 화면은 가로로 돌려 주세요. | build b47 | 2026-12-12
+gatecrash/play/js/main.js | paintHint 게임패드 힌트 | 게임패드: 왼쪽 스틱 이동 · A 점프(길게 누르면 더 높이) · 오른쪽 스틱 조준 · RT 무기 · X 바꾸기 · Y 낙서 | build b47 | 2026-12-12
+gatecrash/play/js/main.js | paintAgain 방 닫힘 | 방이 닫혀서 한 판 더 할 수 없어요 | build b47 | 2026-12-12
+gatecrash/play/js/main.js | paintAgain 친구와 대결 손님 | 방을 연 친구가 한 판 더를 누르면 같이 시작해요 | build b47 | 2026-12-12
+gatecrash/play/js/main.js | resAgain 누른 뒤 | 곧 다 같이 다시 시작해요 | build b47 | 2026-12-12
+gatecrash/play/js/main.js | #grafBtn title | 낙서 고르기 | build b47 | 2026-12-12
+gatecrash/play/js/main.js | #grafBox 안내 | 낙서로 남길 그림을 골라요 (T 키) | build b47 | 2026-12-12
+gatecrash/index.html | 조작 표 게임패드 | 게임패드 / 왼쪽 스틱 이동, A 점프, 오른쪽 스틱 조준, RT 무기, X 바꾸기, Y 낙서 | build b47 | 2026-12-12
+gatecrash/play/patchnotes.json | b47 title | 한 판 더, 게임패드, 낙서 그림 고르기 | build b47 | 2026-12-12
+gatecrash/play/patchnotes.json | b47 items[0] | 결과 화면에 '한 판 더' 버튼이 생겼어요. 봇과 연습은 같은 설정으로 바로 다시 하고, 친구와 대결은 방을 연 사람이, 온라인 대전은 누구든 누르면 방에 남아 있는 사람이 다 같이 다시 시작해요 (나간 자리는 봇이 채워요) | build b47 | 2026-12-12
+gatecrash/play/patchnotes.json | b47 items[1] | 게임패드를 연결하면 바로 쓸 수 있어요. 왼쪽 스틱·십자키로 이동, A 점프(길게 누르면 더 높이), 오른쪽 스틱 조준, RT/RB 무기, X 바꾸기, Y 낙서예요. 메뉴에서는 십자키로 고르고 A로 누르고, B로 뒤로 가요 | build b47 | 2026-12-12
+gatecrash/play/patchnotes.json | b47 items[2] | 이모티콘 버튼 옆 🎨 버튼에서 낙서로 남길 그림을 52가지 중에 골라요. T 키와 폰의 낙서 버튼, 게임패드 Y에 모두 쓰이고, 온라인에서 다른 사람에게도 보여요 | build b47 | 2026-12-12
