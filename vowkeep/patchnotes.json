@@ -122,7 +122,39 @@
    "title": "시작할 때 로그인 창 없이 바로 시작해요",
    "items": [
     "처음 열 때 나오던 로그인 창을 없애고 바로 게스트로 시작해요. 로그인은 설정의 계정 칸에서 해요. 로그인한 상태로 열면 그대로 이어져요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "No more login window at startup",
+     "items": [
+      "The login window that appeared when you first opened the game is gone, and you start right away as a guest. Log in from the Account section in Settings. If you open the game while logged in, you stay logged in"
+     ]
+    },
+    "es": {
+     "title": "Ya no hay ventana de inicio de sesión al empezar",
+     "items": [
+      "Se quitó la ventana de inicio de sesión que salía al abrir el juego y empiezas directamente como invitado. Inicia sesión en la sección Cuenta de los ajustes. Si abres el juego con la sesión iniciada, sigue igual"
+     ]
+    },
+    "fr": {
+     "title": "Plus de fenêtre de connexion au démarrage",
+     "items": [
+      "La fenêtre de connexion qui s'ouvrait au lancement a disparu, vous commencez directement en invité. Connectez-vous dans la section Compte des paramètres. Si vous ouvrez le jeu déjà connecté, vous le restez"
+     ]
+    },
+    "de": {
+     "title": "Kein Anmeldefenster mehr beim Start",
+     "items": [
+      "Das Anmeldefenster beim ersten Öffnen ist weg, du startest direkt als Gast. Anmelden kannst du dich im Bereich Konto in den Einstellungen. Bist du beim Öffnen schon angemeldet, bleibt das so"
+     ]
+    },
+    "ja": {
+     "title": "起動時のログイン画面なしですぐ始まります",
+     "items": [
+      "最初に開いたときに出ていたログイン画面をなくし、すぐにゲストとして始まります。ログインは設定のアカウント欄からできます。ログインしたまま開くとそのまま続きます"
+     ]
+    }
+   }
   },
  {
    "date": "2026-12-04",
@@ -131,7 +163,44 @@
    "items": [
     "게임과 사이트의 언어 선택에서 중국어를 뺐어요",
     "중국어로 저장돼 있던 사람은 영어(또는 브라우저 언어)로 바뀌어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Chinese removed from the language list",
+     "items": [
+      "Removed Chinese from the language options in the game and on the site",
+      "If you had Chinese saved, it switches to English (or your browser language)"
+     ]
+    },
+    "es": {
+     "title": "Se quitó el chino de la lista de idiomas",
+     "items": [
+      "Se quitó el chino de la selección de idioma del juego y del sitio",
+      "Si tenías el chino guardado, cambia a inglés (o al idioma del navegador)"
+     ]
+    },
+    "fr": {
+     "title": "Le chinois retiré de la liste des langues",
+     "items": [
+      "Le chinois a été retiré du choix de langue du jeu et du site",
+      "Si vous aviez le chinois enregistré, la langue passe à l'anglais (ou à celle du navigateur)"
+     ]
+    },
+    "de": {
+     "title": "Chinesisch aus der Sprachliste entfernt",
+     "items": [
+      "Chinesisch wurde aus der Sprachauswahl im Spiel und auf der Seite entfernt",
+      "Wer Chinesisch gespeichert hatte, wird auf Englisch (oder die Browsersprache) umgestellt"
+     ]
+    },
+    "ja": {
+     "title": "言語リストから中国語を外しました",
+     "items": [
+      "ゲームとサイトの言語選択から中国語を外しました",
+      "中国語で保存されていた人は英語（またはブラウザの言語）に変わります"
+     ]
+    }
+   }
   },
  {
    "date": "2026-11-28",
@@ -141,7 +210,49 @@
     "방장이 다른 탭을 보고 있어도 규칙 계산과 방송이 이어져서, 같이 하는 친구들의 게임이 멈추지 않아요",
     "그리스어·노르웨이어(재미 언어)에 빠져 있던 번역 47개를 채웠어요",
     "옛 버전(v0.1) 다운로드 파일이 약 7MB에서 0.6MB로 줄었어요. 음악은 인터넷이 있을 때 사이트에서 불러와요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "No more freezing when the host's tab is hidden",
+     "items": [
+      "Rule calculations and broadcasting keep running even when the host is looking at another tab, so the game no longer freezes for friends playing together",
+      "Filled in 47 missing translations for Greek and Norwegian (fun languages)",
+      "The old version (v0.1) download shrank from about 7MB to 0.6MB. Music loads from the site when you are online"
+     ]
+    },
+    "es": {
+     "title": "Ya no se para si la pestaña del anfitrión está oculta",
+     "items": [
+      "El cálculo de reglas y la transmisión siguen aunque el anfitrión esté en otra pestaña, así que la partida de los amigos ya no se para",
+      "Se completaron 47 traducciones que faltaban en griego y noruego (idiomas de broma)",
+      "La descarga de la versión antigua (v0.1) pasó de unos 7MB a 0,6MB. La música se carga desde el sitio cuando hay internet"
+     ]
+    },
+    "fr": {
+     "title": "Plus de blocage quand l'onglet de l'hôte est caché",
+     "items": [
+      "Le calcul des règles et la diffusion continuent même si l'hôte regarde un autre onglet, la partie de vos amis ne se fige plus",
+      "Ajout de 47 traductions manquantes en grec et en norvégien (langues pour rire)",
+      "Le téléchargement de l'ancienne version (v0.1) passe d'environ 7MB à 0,6MB. La musique se charge depuis le site quand vous êtes en ligne"
+     ]
+    },
+    "de": {
+     "title": "Kein Stillstand mehr bei verstecktem Host-Tab",
+     "items": [
+      "Regelberechnung und Übertragung laufen weiter, auch wenn der Host einen anderen Tab ansieht, so bleibt das Spiel für die Freunde nicht mehr stehen",
+      "47 fehlende Übersetzungen für Griechisch und Norwegisch (Spaßsprachen) ergänzt",
+      "Der Download der alten Version (v0.1) ist von etwa 7MB auf 0,6MB geschrumpft. Musik wird bei Internetverbindung von der Seite geladen"
+     ]
+    },
+    "ja": {
+     "title": "ホストのタブが隠れても止まりません",
+     "items": [
+      "ホストが別のタブを見ていてもルール計算と配信が続き、一緒に遊ぶ友達のゲームが止まらなくなりました",
+      "ギリシャ語・ノルウェー語（おもしろ言語）で抜けていた翻訳47個を埋めました",
+      "旧バージョン（v0.1）のダウンロードファイルが約7MBから0.6MBに小さくなりました。音楽はインターネットにつながっているときにサイトから読み込みます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-26",
@@ -150,7 +261,44 @@
    "items": [
     "로그인하면 명예·장비·업적·겉모습 같은 저장이 계정에도 저장돼요. 브라우저 저장이 지워지거나 주소가 달라져도(github.io · frenchfries777.com) 같은 계정으로 로그인하면 그대로 이어져요",
     "이 기기에 있던 저장은 처음 로그인할 때 자동으로 계정에 올라가요. 화질·기기 설정은 기기마다 달라서 계정에 올리지 않아요. 로그인하지 않으면 지금처럼 이 기기에만 저장돼요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Game saves are kept on your account",
+     "items": [
+      "When you log in, saves like Honor, gear, achievements and looks are also stored on your account. Even if your browser data is cleared or the address changes (github.io · frenchfries777.com), logging in with the same account picks up where you left off",
+      "Saves on this device upload to your account automatically the first time you log in. Graphics and device settings differ per device, so they are not uploaded. If you do not log in, saves stay on this device only, as before"
+     ]
+    },
+    "es": {
+     "title": "Las partidas guardadas se guardan en tu cuenta",
+     "items": [
+      "Al iniciar sesión, datos como el honor, el equipo, los logros y la apariencia también se guardan en tu cuenta. Aunque se borren los datos del navegador o cambie la dirección (github.io · frenchfries777.com), con la misma cuenta sigues donde lo dejaste",
+      "Lo guardado en este dispositivo se sube solo a tu cuenta la primera vez que inicias sesión. Los ajustes gráficos y de dispositivo cambian según el aparato y no se suben. Si no inicias sesión, se guarda solo en este dispositivo, como hasta ahora"
+     ]
+    },
+    "fr": {
+     "title": "Les sauvegardes sont conservées sur votre compte",
+     "items": [
+      "Une fois connecté, vos données comme l'honneur, l'équipement, les succès et l'apparence sont aussi enregistrées sur votre compte. Même si les données du navigateur sont effacées ou que l'adresse change (github.io · frenchfries777.com), vous reprenez là où vous en étiez avec le même compte",
+      "Les sauvegardes de cet appareil sont envoyées automatiquement sur votre compte à la première connexion. Les réglages graphiques et d'appareil dépendent de chaque appareil et ne sont pas envoyés. Sans connexion, tout reste sur cet appareil comme avant"
+     ]
+    },
+    "de": {
+     "title": "Spielstände werden im Konto gesichert",
+     "items": [
+      "Wenn du angemeldet bist, werden Ehre, Ausrüstung, Erfolge und Aussehen auch in deinem Konto gespeichert. Auch wenn die Browserdaten gelöscht werden oder sich die Adresse ändert (github.io · frenchfries777.com), geht es mit demselben Konto nahtlos weiter",
+      "Spielstände auf diesem Gerät werden bei der ersten Anmeldung automatisch ins Konto hochgeladen. Grafik- und Geräteeinstellungen sind je Gerät verschieden und werden nicht hochgeladen. Ohne Anmeldung wird wie bisher nur auf diesem Gerät gespeichert"
+     ]
+    },
+    "ja": {
+     "title": "ゲームのセーブがアカウントに保管されます",
+     "items": [
+      "ログインすると、名誉・装備・実績・見た目などのセーブがアカウントにも保存されます。ブラウザのデータが消えたりアドレスが変わったりしても（github.io · frenchfries777.com）、同じアカウントでログインすればそのまま続きます",
+      "この機器にあったセーブは、初めてログインしたときに自動でアカウントに上がります。画質・機器の設定は機器ごとに違うので、アカウントには上げません。ログインしなければ今までどおりこの機器だけに保存されます"
+     ]
+    }
+   }
   },
  {
    "date": "2026-11-22",
@@ -159,7 +307,44 @@
    "items": [
     "전투 화면의 체력·쿨다운·안내 글을 값이 바뀔 때만 다시 그리게 해서, 특히 모바일에서 더 가벼워졌어요",
     "스킬·폭발 효과 조각이 한꺼번에 너무 많이 쌓이면 오래된 것부터 지워서, 정신없는 전투에서도 끊김이 덜해요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Lighter",
+     "items": [
+      "Health, cooldown and hint text on the battle screen are redrawn only when their values change, making the game lighter, especially on mobile",
+      "When too many skill and explosion effect particles pile up at once, the oldest are removed first, so hectic battles stutter less"
+     ]
+    },
+    "es": {
+     "title": "Más ligero",
+     "items": [
+      "La salud, los tiempos de recarga y los textos de ayuda de la pantalla de combate solo se redibujan cuando cambian, así que el juego va más ligero, sobre todo en el móvil",
+      "Si se acumulan demasiadas partículas de habilidades y explosiones a la vez, se borran primero las más antiguas, así hay menos tirones en los combates caóticos"
+     ]
+    },
+    "fr": {
+     "title": "Plus léger",
+     "items": [
+      "La santé, les temps de recharge et les textes d'aide de l'écran de combat ne sont redessinés que lorsque leur valeur change, ce qui allège le jeu, surtout sur mobile",
+      "Quand trop de particules de compétences et d'explosions s'accumulent, les plus anciennes sont effacées en premier, pour moins de saccades dans les combats agités"
+     ]
+    },
+    "de": {
+     "title": "Leichter",
+     "items": [
+      "Gesundheit, Abklingzeiten und Hinweistexte im Kampfbildschirm werden nur neu gezeichnet, wenn sich ihre Werte ändern, das macht das Spiel vor allem auf dem Handy leichter",
+      "Sammeln sich zu viele Partikel von Fähigkeiten und Explosionen an, werden die ältesten zuerst entfernt, so ruckeln hektische Kämpfe weniger"
+     ]
+    },
+    "ja": {
+     "title": "より軽く",
+     "items": [
+      "戦闘画面の体力・クールダウン・案内文を、値が変わったときだけ描き直すようにして、特にモバイルで軽くなりました",
+      "スキル・爆発エフェクトの粒が一度にたまりすぎると古いものから消すので、慌ただしい戦闘でもカクつきが減りました"
+     ]
+    }
+   }
   },
  {
    "date": "2026-11-22",
@@ -172,7 +357,64 @@
     "알림 글이 조작 버튼이나 파티 창을 가리던 것을 고쳤어요",
     "태블릿에서 대사 상자가 조작 버튼과 겹치던 것을 고쳤어요",
     "이모트 창이 조작 버튼과 겹치던 것을 모바일에서 2줄로 정리해 고쳤어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Overlap fixes for all screen sizes",
+     "items": [
+      "Fixed the emote window covering the minimap. The minimap hides briefly while the emote window is open",
+      "Fixed the party window overlapping skill buttons on small computer screens (around 800px wide)",
+      "Fixed the boss health bar overlapping the dialogue box, party window, room name and notifications in both landscape and portrait",
+      "Fixed notification text covering control buttons or the party window",
+      "Fixed the dialogue box overlapping control buttons on tablets",
+      "Fixed the emote window overlapping control buttons on mobile by arranging it in 2 rows"
+     ]
+    },
+    "es": {
+     "title": "Arreglos de solapamientos en todos los tamaños de pantalla",
+     "items": [
+      "Arreglado que la ventana de gestos tapara el minimapa. Mientras está abierta, el minimapa se oculta un momento",
+      "Arreglado que la ventana del grupo se solapara con los botones de habilidad en pantallas pequeñas de ordenador (unos 800px de ancho)",
+      "Arreglado que la barra de salud del jefe se solapara con el cuadro de diálogo, la ventana del grupo, el nombre de la sala y los avisos, en horizontal y en vertical",
+      "Arreglado que los avisos taparan los botones de control o la ventana del grupo",
+      "Arreglado que en tableta el cuadro de diálogo se solapara con los botones de control",
+      "Arreglado que la ventana de gestos se solapara con los botones de control en el móvil, ordenándola en 2 filas"
+     ]
+    },
+    "fr": {
+     "title": "Correction des chevauchements pour toutes les tailles d'écran",
+     "items": [
+      "Correction de la fenêtre d'emotes qui cachait la mini-carte. La mini-carte se masque brièvement tant que les emotes sont ouvertes",
+      "Correction de la fenêtre de groupe qui chevauchait les boutons de compétence sur les petits écrans d'ordinateur (environ 800px de large)",
+      "Correction de la barre de santé du boss qui chevauchait la boîte de dialogue, la fenêtre de groupe, le nom de la salle et les notifications, en paysage comme en portrait",
+      "Correction des notifications qui cachaient les boutons de commande ou la fenêtre de groupe",
+      "Correction de la boîte de dialogue qui chevauchait les boutons de commande sur tablette",
+      "Correction de la fenêtre d'emotes qui chevauchait les boutons de commande sur mobile, désormais sur 2 lignes"
+     ]
+    },
+    "de": {
+     "title": "Überlappungen auf allen Bildschirmgrößen behoben",
+     "items": [
+      "Behoben, dass das Emote-Fenster die Minikarte verdeckte. Solange Emotes offen sind, wird die Minikarte kurz ausgeblendet",
+      "Behoben, dass das Gruppenfenster auf kleinen Computerbildschirmen (etwa 800px breit) die Fähigkeiten-Buttons überlappte",
+      "Behoben, dass die Boss-Lebensleiste im Quer- und Hochformat Dialogfeld, Gruppenfenster, Raumnamen und Benachrichtigungen überlappte",
+      "Behoben, dass Benachrichtigungen Steuerungsbuttons oder das Gruppenfenster verdeckten",
+      "Behoben, dass das Dialogfeld auf Tablets die Steuerungsbuttons überlappte",
+      "Behoben, dass das Emote-Fenster auf dem Handy die Steuerungsbuttons überlappte, jetzt in 2 Reihen"
+     ]
+    },
+    "ja": {
+     "title": "すべての画面サイズで重なりを修正",
+     "items": [
+      "エモート画面を開くとミニマップを隠していたのを修正しました。エモートが開いている間はミニマップが一時的に隠れます",
+      "小さなパソコン画面（横幅800px前後）でパーティー画面がスキルボタンと重なっていたのを修正しました",
+      "ボスの体力バーがセリフ欄・パーティー画面・部屋名・お知らせと重なっていたのを、横・縦どちらも修正しました",
+      "お知らせの文字が操作ボタンやパーティー画面を隠していたのを修正しました",
+      "タブレットでセリフ欄が操作ボタンと重なっていたのを修正しました",
+      "エモート画面が操作ボタンと重なっていたのを、モバイルで2行にまとめて修正しました"
+     ]
+    }
+   }
   },
  {
    "date": "2026-11-22",
@@ -183,7 +425,54 @@
     "궁수 관통 화살·화살비: 화살 길을 따라 번쩍이는 불똥, 화살비가 여러 번 이어서 번쩍여요",
     "사제 치유·보호막·부활의 빛: 겹쳐 도는 문양, 더 큰 보호막 돔, 부활의 빛은 파동이 세 번 퍼져요",
     "종자 물약·덫·함성: 물약 튀는 불똥, 덫 문양과 파동, 함성 파동이 두 번 퍼져요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Flashier skill effects",
+     "items": [
+      "Knight Block, Charge and Taunt: layered shield light, long-lasting charge afterimages and dust, and a taunt wave that spreads in two layers",
+      "Archer Piercing Arrow and Arrow Rain: sparks flashing along the arrow's path, and Arrow Rain flashes several times in a row",
+      "Priest Heal, Barrier and Light of Revival: overlapping rotating sigils, a bigger barrier dome, and the Light of Revival sends out three waves",
+      "Squire Potion, Trap and Rally: potion splash sparks, trap sigil and wave, and the Rally wave spreads twice"
+     ]
+    },
+    "es": {
+     "title": "Efectos de habilidades más vistosos",
+     "items": [
+      "Bloquear, Embestida y Provocar del Caballero: capas de luz de escudo, estelas y polvo de embestida que duran más y una onda de provocación que se expande en dos capas",
+      "Flecha perforante y Lluvia de flechas del Arquero: chispas que destellan a lo largo de la trayectoria y la Lluvia de flechas destella varias veces seguidas",
+      "Curar, Barrera y Luz de resurrección del Sacerdote: símbolos superpuestos que giran, una cúpula de barrera más grande y la Luz de resurrección lanza tres ondas",
+      "Poción, Trampa y Grito de guerra del Escudero: chispas al salpicar la poción, símbolo y onda de la trampa y la onda del Grito de guerra se expande dos veces"
+     ]
+    },
+    "fr": {
+     "title": "Effets de compétences plus spectaculaires",
+     "items": [
+      "Blocage, Charge et Provocation du Chevalier : lumière de bouclier en plusieurs couches, traînées et poussière de charge plus durables, onde de provocation sur deux couches",
+      "Flèche perçante et Pluie de flèches de l'Archer : étincelles qui jaillissent le long de la trajectoire, et la Pluie de flèches scintille plusieurs fois de suite",
+      "Soin, Barrière et Lumière de résurrection du Prêtre : symboles superposés qui tournent, dôme de barrière plus grand, et la Lumière de résurrection envoie trois ondes",
+      "Potion, Piège et Cri de ralliement de l'Écuyer : étincelles d'éclaboussure de potion, symbole et onde du piège, et l'onde du Cri de ralliement se propage deux fois"
+     ]
+    },
+    "de": {
+     "title": "Prächtigere Fähigkeitseffekte",
+     "items": [
+      "Blocken, Ansturm und Spott des Ritters: mehrschichtiges Schildlicht, länger sichtbare Ansturm-Nachbilder und Staub, eine Spottwelle in zwei Schichten",
+      "Durchbohrender Pfeil und Pfeilregen des Bogenschützen: Funken entlang der Pfeilbahn, und der Pfeilregen blitzt mehrmals nacheinander auf",
+      "Heilung, Barriere und Licht der Wiederbelebung des Priesters: sich überlagernde drehende Muster, eine größere Barrierenkuppel, und das Licht der Wiederbelebung sendet drei Wellen aus",
+      "Trank, Falle und Schlachtruf des Knappen: Funken beim Verspritzen des Tranks, Fallenmuster und Welle, und die Schlachtruf-Welle breitet sich zweimal aus"
+     ]
+    },
+    "ja": {
+     "title": "スキル演出を派手に",
+     "items": [
+      "騎士のガード・突進・挑発：幾重にも重なる盾の光、長く残る突進の残像と土ぼこり、二重に広がる挑発の波動",
+      "弓使いの貫通矢・矢の雨：矢の通り道に沿って光る火花、矢の雨が何度も続けて光ります",
+      "司祭のヒール・バリア・復活の光：重なって回る紋様、より大きなバリアのドーム、復活の光は波動が3回広がります",
+      "従者のポーション・罠・鬨の声：ポーションの飛び散る火花、罠の紋様と波動、鬨の声の波動が2回広がります"
+     ]
+    }
+   }
   },
  {
    "date": "2026-11-20",
@@ -192,7 +481,44 @@
    "items": [
     "모바일에서 내가 맞거나 적을 때리면 짧게 진동해요. 강한 공격은 조금 더 길게 울려요",
     "컴퓨터에서는 울리지 않아요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Vibration when hitting and getting hit",
+     "items": [
+      "On mobile, your device vibrates briefly when you get hit or hit an enemy. Strong attacks vibrate a little longer",
+      "There is no vibration on computers"
+     ]
+    },
+    "es": {
+     "title": "Vibración al golpear y recibir golpes",
+     "items": [
+      "En el móvil vibra un momento cuando te golpean o golpeas a un enemigo. Los ataques fuertes vibran un poco más",
+      "En el ordenador no vibra"
+     ]
+    },
+    "fr": {
+     "title": "Vibration quand on frappe et qu'on est touché",
+     "items": [
+      "Sur mobile, l'appareil vibre brièvement quand vous êtes touché ou frappez un ennemi. Les attaques puissantes vibrent un peu plus longtemps",
+      "Pas de vibration sur ordinateur"
+     ]
+    },
+    "de": {
+     "title": "Vibration bei Treffern",
+     "items": [
+      "Auf dem Handy vibriert das Gerät kurz, wenn du getroffen wirst oder einen Gegner triffst. Starke Angriffe vibrieren etwas länger",
+      "Am Computer gibt es keine Vibration"
+     ]
+    },
+    "ja": {
+     "title": "攻撃を受けたり当てたりしたときの振動",
+     "items": [
+      "モバイルで自分が攻撃を受けたり敵を叩いたりすると短く振動します。強い攻撃は少し長く振動します",
+      "パソコンでは振動しません"
+     ]
+    }
+   }
   },
  {
    "date": "2026-11-16",
@@ -205,7 +531,64 @@
     "세로 화면에서 미니맵이 대사 상자를 가리던 것을 고쳤어요",
     "아주 작은 가로 화면에서는 조작 버튼을 조금 줄여 캐릭터가 덜 가려져요",
     "사이트 첫 화면의 제목이 가로 화면에서 위가 잘리던 것을 고쳤어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Mobile screen cut-off fixes",
+     "items": [
+      "Fixed the start screen title overlapping the right-side menu in landscape",
+      "Fixed the start screen hint text covering the menu",
+      "Fixed the sound sliders in Settings being cut off on small screens",
+      "Fixed the minimap covering the dialogue box in portrait",
+      "On very small landscape screens, control buttons are slightly smaller so they cover your character less",
+      "Fixed the top of the site's front page title being cut off in landscape"
+     ]
+    },
+    "es": {
+     "title": "Arreglos de cortes en la pantalla del móvil",
+     "items": [
+      "Arreglado que en horizontal el título de la pantalla de inicio se solapara con el menú de la derecha",
+      "Arreglado que el texto de ayuda de la pantalla de inicio tapara el menú",
+      "Arreglado que en pantallas pequeñas se cortaran los controles deslizantes de sonido de los ajustes",
+      "Arreglado que en vertical el minimapa tapara el cuadro de diálogo",
+      "En pantallas horizontales muy pequeñas, los botones de control son algo más pequeños y tapan menos al personaje",
+      "Arreglado que en horizontal se cortara la parte de arriba del título de la portada del sitio"
+     ]
+    },
+    "fr": {
+     "title": "Correction des coupures d'écran sur mobile",
+     "items": [
+      "Correction du titre de l'écran d'accueil qui chevauchait le menu de droite en paysage",
+      "Correction du texte d'aide de l'écran d'accueil qui cachait le menu",
+      "Correction des curseurs de son des paramètres coupés sur petit écran",
+      "Correction de la mini-carte qui cachait la boîte de dialogue en portrait",
+      "Sur les très petits écrans en paysage, les boutons de commande sont un peu plus petits et cachent moins le personnage",
+      "Correction du haut du titre de la page d'accueil du site coupé en paysage"
+     ]
+    },
+    "de": {
+     "title": "Abgeschnittene Inhalte auf dem Handy behoben",
+     "items": [
+      "Behoben, dass der Titel des Startbildschirms im Querformat das Menü rechts überlappte",
+      "Behoben, dass der Hinweistext des Startbildschirms das Menü verdeckte",
+      "Behoben, dass die Lautstärkeregler in den Einstellungen auf kleinen Bildschirmen abgeschnitten wurden",
+      "Behoben, dass die Minikarte im Hochformat das Dialogfeld verdeckte",
+      "Auf sehr kleinen Bildschirmen im Querformat sind die Steuerungsbuttons etwas kleiner und verdecken die Figur weniger",
+      "Behoben, dass der Titel der Startseite der Seite im Querformat oben abgeschnitten wurde"
+     ]
+    },
+    "ja": {
+     "title": "モバイル画面の見切れを修正",
+     "items": [
+      "横画面でスタート画面のタイトルが右のメニューと重なっていたのを修正しました",
+      "スタート画面の案内文がメニューを隠していたのを修正しました",
+      "小さな画面で設定の音量スライダーが見切れていたのを修正しました",
+      "縦画面でミニマップがセリフ欄を隠していたのを修正しました",
+      "とても小さな横画面では操作ボタンを少し小さくして、キャラクターが隠れにくくなりました",
+      "サイトのトップ画面のタイトルが横画面で上が見切れていたのを修正しました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-13",
@@ -219,7 +602,69 @@
     "저장이 망가졌거나 특수한 키 입력이 들어와도 멈추지 않게 했어요",
     "작은 지도가 이모트 버튼과 겹치던 것을 아래로 내렸어요",
     "업데이트 직후 옛 파일과 새 파일이 섞여 열리지 않게 했어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Stability fixes",
+     "items": [
+      "Fixed graphics memory building up every time you moved to a new chapter or Abyss floor. Long sessions get less heavy",
+      "Strange control input sent by a friend no longer breaks the host's game",
+      "Fixed the host's character moving along when someone joined the room from another tab in the same browser",
+      "In browsers that block link copying, the link is shown in the waiting room instead of opening a window",
+      "The game no longer freezes on a corrupted save or special key input",
+      "Moved the small map down where it overlapped the emote button",
+      "Old and new files no longer get mixed right after an update"
+     ]
+    },
+    "es": {
+     "title": "Mejoras de estabilidad",
+     "items": [
+      "Arreglado que la memoria gráfica se acumulara cada vez que pasabas de capítulo o de planta del Abismo. Las sesiones largas pesan menos",
+      "Si un amigo envía controles extraños, la partida del anfitrión ya no se rompe",
+      "Arreglado que el personaje del anfitrión se moviera a la vez cuando alguien entraba en la sala desde otra pestaña del mismo navegador",
+      "En navegadores que bloquean copiar enlaces, el enlace se muestra en la sala de espera en vez de abrir una ventana",
+      "El juego ya no se bloquea con una partida guardada dañada o pulsaciones de teclas especiales",
+      "El mapa pequeño, que se solapaba con el botón de gestos, se bajó",
+      "Justo después de una actualización ya no se mezclan archivos viejos y nuevos"
+     ]
+    },
+    "fr": {
+     "title": "Améliorations de stabilité",
+     "items": [
+      "Correction de la mémoire graphique qui s'accumulait à chaque passage de chapitre ou d'étage de l'Abîme. Les longues sessions sont moins lourdes",
+      "Des commandes étranges envoyées par un ami ne cassent plus la partie de l'hôte",
+      "Correction du personnage de l'hôte qui bougeait aussi quand quelqu'un rejoignait la salle depuis un autre onglet du même navigateur",
+      "Dans les navigateurs qui bloquent la copie de lien, le lien s'affiche dans la salle d'attente au lieu d'ouvrir une fenêtre",
+      "Le jeu ne se fige plus avec une sauvegarde corrompue ou des touches spéciales",
+      "La petite carte, qui chevauchait le bouton d'emotes, a été descendue",
+      "Juste après une mise à jour, les anciens et nouveaux fichiers ne se mélangent plus"
+     ]
+    },
+    "de": {
+     "title": "Stabilität verbessert",
+     "items": [
+      "Behoben, dass sich bei jedem Kapitel- oder Abgrund-Etagenwechsel Grafikspeicher ansammelte. Lange Sitzungen werden weniger schwerfällig",
+      "Seltsame Steuerwerte von Freunden bringen das Spiel des Hosts nicht mehr durcheinander",
+      "Behoben, dass sich die Figur des Hosts mitbewegte, wenn jemand aus einem anderen Tab desselben Browsers dem Raum beitrat",
+      "In Browsern, die das Kopieren von Links blockieren, wird der Link im Warteraum angezeigt statt in einem Fenster",
+      "Beschädigte Spielstände oder besondere Tasteneingaben lassen das Spiel nicht mehr hängen",
+      "Die kleine Karte, die den Emote-Button überlappte, wurde nach unten verschoben",
+      "Direkt nach einem Update werden alte und neue Dateien nicht mehr gemischt geladen"
+     ]
+    },
+    "ja": {
+     "title": "安定性の改善",
+     "items": [
+      "章や深淵の階を進むたびにグラフィックメモリがたまっていた問題を修正しました。長く遊んでも重くなりにくくなりました",
+      "友達から送られた操作値がおかしくても、ホストのゲームが壊れないようにしました",
+      "同じブラウザの別タブから部屋に入ると、ホストのキャラクターが一緒に動いていた問題を修正しました",
+      "リンクのコピーが禁止されたブラウザでは、ウィンドウを出さずに待機室にリンクを表示します",
+      "セーブが壊れていたり特殊なキー入力があっても止まらないようにしました",
+      "小さな地図がエモートボタンと重なっていたので下に移しました",
+      "アップデート直後に古いファイルと新しいファイルが混ざって開かないようにしました"
+     ]
+    }
+   }
   },  {
    "date": "2026-11-13",
    "build": "b75",
@@ -227,7 +672,44 @@
    "items": [
     "처음 몇 초의 화면 속도를 재서 느리면 최적화를 알아서 켜고, 그래도 느리면 픽셀을 가장 크게 바꿔요",
     "바꾸면 설정 화면에 작은 안내가 나와요. 설정에서 언제든 되돌릴 수 있어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Slow computers lower settings automatically",
+     "items": [
+      "The game measures screen speed for the first few seconds, turns on Optimize automatically if it is slow, and switches to the largest pixels if it is still slow",
+      "When this happens, a small notice appears in Settings. You can undo it in Settings at any time"
+     ]
+    },
+    "es": {
+     "title": "Los ordenadores lentos bajan la calidad solos",
+     "items": [
+      "El juego mide la velocidad de la pantalla los primeros segundos y, si va lento, activa Optimizar solo; si sigue lento, cambia a los píxeles más grandes",
+      "Cuando pasa, aparece un pequeño aviso en los ajustes. Puedes deshacerlo en los ajustes cuando quieras"
+     ]
+    },
+    "fr": {
+     "title": "Les ordinateurs lents baissent les réglages tout seuls",
+     "items": [
+      "Le jeu mesure la vitesse d'affichage pendant les premières secondes, active l'optimisation s'il est lent, puis passe aux plus gros pixels s'il l'est encore",
+      "Un petit message s'affiche alors dans les paramètres. Vous pouvez revenir en arrière dans les paramètres à tout moment"
+     ]
+    },
+    "de": {
+     "title": "Langsame Computer stellen automatisch herunter",
+     "items": [
+      "Das Spiel misst in den ersten Sekunden die Bildrate, schaltet bei Langsamkeit automatisch die Optimierung ein und wechselt zu den größten Pixeln, wenn es dann noch langsam ist",
+      "Dann erscheint ein kleiner Hinweis in den Einstellungen. Du kannst es dort jederzeit rückgängig machen"
+     ]
+    },
+    "ja": {
+     "title": "遅いパソコンは自動で画質を下げます",
+     "items": [
+      "最初の数秒で画面の速さを測り、遅ければ最適化を自動でオンにし、それでも遅ければピクセルを最大にします",
+      "変更すると設定画面に小さな案内が出ます。設定からいつでも戻せます"
+     ]
+    }
+   }
   },  {
    "date": "2026-11-13",
    "build": "b74",
@@ -236,7 +718,49 @@
     "처음 열면 컴퓨터인지 모바일인지 고르는 창이 나와요. 설정의 기기에서 언제든 바꿀 수 있어요",
     "컴퓨터는 지금 성능 그대로예요",
     "모바일은 최적화 켜기, 가장 큰 픽셀, 빛 번짐 끄기, 효과 조각 4분의 1, 초당 30번으로 가장 가볍게 맞춰요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Choose your device",
+     "items": [
+      "When you first open the game, a window asks whether you are on a computer or mobile. You can change it any time under Device in Settings",
+      "Computer keeps the current performance",
+      "Mobile is set as light as possible: Optimize on, largest pixels, bloom off, a quarter of the effect particles and 30 frames per second"
+     ]
+    },
+    "es": {
+     "title": "Elegir dispositivo",
+     "items": [
+      "Al abrir el juego por primera vez, una ventana te pregunta si usas ordenador o móvil. Puedes cambiarlo cuando quieras en Dispositivo, en los ajustes",
+      "En ordenador el rendimiento sigue igual",
+      "En móvil se ajusta lo más ligero posible: Optimizar activado, píxeles más grandes, resplandor desactivado, una cuarta parte de partículas de efectos y 30 fotogramas por segundo"
+     ]
+    },
+    "fr": {
+     "title": "Choix de l'appareil",
+     "items": [
+      "À la première ouverture, une fenêtre vous demande si vous êtes sur ordinateur ou sur mobile. Vous pouvez changer à tout moment dans Appareil, dans les paramètres",
+      "Sur ordinateur, les performances restent les mêmes",
+      "Sur mobile, tout est réglé au plus léger : optimisation activée, plus gros pixels, halo lumineux désactivé, un quart des particules d'effets et 30 images par seconde"
+     ]
+    },
+    "de": {
+     "title": "Gerät wählen",
+     "items": [
+      "Beim ersten Öffnen fragt ein Fenster, ob du am Computer oder auf dem Handy spielst. Unter Gerät in den Einstellungen kannst du das jederzeit ändern",
+      "Am Computer bleibt die Leistung wie bisher",
+      "Auf dem Handy wird alles so leicht wie möglich eingestellt: Optimierung an, größte Pixel, Lichtschein aus, ein Viertel der Effektpartikel und 30 Bilder pro Sekunde"
+     ]
+    },
+    "ja": {
+     "title": "機器を選ぶ",
+     "items": [
+      "初めて開くと、パソコンかモバイルかを選ぶ画面が出ます。設定の機器からいつでも変えられます",
+      "パソコンは今の性能のままです",
+      "モバイルは最適化オン、ピクセル最大、光のにじみオフ、エフェクトの粒4分の1、1秒に30回で、いちばん軽く合わせます"
+     ]
+    }
+   }
   },  {
    "date": "2026-11-09",
    "build": "b73",
@@ -246,7 +770,54 @@
     "게스트는 이름이 게스트와 숫자 여섯 개로 정해지고, 방 코드나 링크로 온라인 원정을 할 수 있어요",
     "게스트는 프로필·업적 올리기·퀘스트·친구·초대 같은 서버 기능은 쓰지 않아요",
     "로비에 코드로 참가가 생기고, 방장 화면에 링크 복사 버튼이 생겼어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Guest mode",
+     "items": [
+      "If you come in without logging in, a Play as Guest button appears below the login window",
+      "Guests get the name Guest plus six digits and can go on online expeditions with a room code or link",
+      "Guests do not use server features like profiles, achievement uploads, quests, friends or invites",
+      "Added Join by Code to the lobby and a Copy Link button to the host screen"
+     ]
+    },
+    "es": {
+     "title": "Modo invitado",
+     "items": [
+      "Si entras sin iniciar sesión, aparece un botón Jugar como invitado debajo de la ventana de inicio de sesión",
+      "Los invitados reciben el nombre Invitado más seis números y pueden ir a expediciones online con un código de sala o un enlace",
+      "Los invitados no usan funciones del servidor como perfil, subir logros, misiones, amigos o invitaciones",
+      "El lobby tiene ahora Entrar con código, y la pantalla del anfitrión un botón Copiar enlace"
+     ]
+    },
+    "fr": {
+     "title": "Mode invité",
+     "items": [
+      "Si vous arrivez sans vous connecter, un bouton Jouer en invité apparaît sous la fenêtre de connexion",
+      "Les invités reçoivent le nom Invité suivi de six chiffres et peuvent partir en expédition en ligne avec un code de salle ou un lien",
+      "Les invités n'utilisent pas les fonctions serveur comme le profil, l'envoi des succès, les quêtes, les amis ou les invitations",
+      "Ajout de Rejoindre par code dans le lobby et d'un bouton Copier le lien sur l'écran de l'hôte"
+     ]
+    },
+    "de": {
+     "title": "Gastmodus",
+     "items": [
+      "Wenn du ohne Anmeldung hereinkommst, erscheint unter dem Anmeldefenster ein Button Als Gast spielen",
+      "Gäste heißen Gast plus sechs Ziffern und können mit Raumcode oder Link an Online-Expeditionen teilnehmen",
+      "Gäste nutzen keine Serverfunktionen wie Profil, Erfolge hochladen, Quests, Freunde oder Einladungen",
+      "Die Lobby hat jetzt Mit Code beitreten, und der Host-Bildschirm einen Button Link kopieren"
+     ]
+    },
+    "ja": {
+     "title": "ゲストモード",
+     "items": [
+      "ログインせずに入ると、ログイン画面の下に「ゲストモードで遊ぶ」ボタンが出ます",
+      "ゲストの名前はゲストと6桁の数字で決まり、部屋コードやリンクでオンライン遠征ができます",
+      "ゲストはプロフィール・実績のアップロード・クエスト・フレンド・招待などのサーバー機能は使いません",
+      "ロビーに「コードで参加」ができ、ホスト画面にリンクコピーボタンができました"
+     ]
+    }
+   }
   },  {
    "date": "2026-11-07",
    "build": "b72",
@@ -254,7 +825,44 @@
    "items": [
     "쓰러지거나 모닥불에서 기다리는 동안 화면이 살아 있는 동료를 따라가요",
     "화면의 ◀ ▶ 버튼으로 지켜볼 동료를 바꿔요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Watch allies while you are down",
+     "items": [
+      "While you are down or waiting at the campfire, the camera follows a living ally",
+      "Use the on-screen ◀ ▶ buttons to switch which ally you watch"
+     ]
+    },
+    "es": {
+     "title": "Mirar a los aliados mientras estás caído",
+     "items": [
+      "Mientras estás caído o esperas en la hoguera, la cámara sigue a un aliado vivo",
+      "Cambia de aliado con los botones ◀ ▶ de la pantalla"
+     ]
+    },
+    "fr": {
+     "title": "Suivre ses alliés quand on est à terre",
+     "items": [
+      "Quand vous êtes à terre ou attendez au feu de camp, la caméra suit un allié encore en vie",
+      "Changez d'allié suivi avec les boutons ◀ ▶ à l'écran"
+     ]
+    },
+    "de": {
+     "title": "Verbündete beobachten, wenn du am Boden bist",
+     "items": [
+      "Während du am Boden liegst oder am Lagerfeuer wartest, folgt die Kamera einem lebenden Verbündeten",
+      "Mit den Bildschirm-Buttons ◀ ▶ wechselst du den beobachteten Verbündeten"
+     ]
+    },
+    "ja": {
+     "title": "倒れたときに仲間を見守る",
+     "items": [
+      "倒れたり焚き火で待っていたりする間、画面が生きている仲間を追いかけます",
+      "画面の ◀ ▶ ボタンで見守る仲間を切り替えます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-07",
@@ -262,7 +870,39 @@
    "title": "업적 아이콘",
    "items": [
     "업적 목록에서 업적마다 전용 그림이 보여요. 아직 못 깬 업적은 흑백이에요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Achievement icons",
+     "items": [
+      "Each achievement in the achievement list now has its own picture. Achievements you have not earned yet are shown in black and white"
+     ]
+    },
+    "es": {
+     "title": "Iconos de logros",
+     "items": [
+      "Cada logro de la lista tiene ahora su propia imagen. Los que aún no has conseguido se ven en blanco y negro"
+     ]
+    },
+    "fr": {
+     "title": "Icônes de succès",
+     "items": [
+      "Chaque succès de la liste a maintenant sa propre image. Ceux que vous n'avez pas encore obtenus sont en noir et blanc"
+     ]
+    },
+    "de": {
+     "title": "Erfolgssymbole",
+     "items": [
+      "Jeder Erfolg in der Liste hat jetzt ein eigenes Bild. Noch nicht erreichte Erfolge sind schwarz-weiß"
+     ]
+    },
+    "ja": {
+     "title": "実績アイコン",
+     "items": [
+      "実績リストで実績ごとに専用の絵が見られます。まだ達成していない実績は白黒です"
+     ]
+    }
+   }
   },  {
    "date": "2026-11-07",
    "build": "b70",
@@ -271,7 +911,49 @@
     "장을 깨면 동료별로 준 피해, 일으켜 세운 횟수, 쓰러진 횟수를 막대와 함께 보여 줘요",
     "화면 구석에 작은 지도가 생겼어요. 내 둘레와 동료만 점으로 보이고, 쓰러진 동료는 붉은 테두리예요",
     "보스 약점이 켜지면 봇 동료도 약점을 노리고 기술을 몰아 써요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Results contribution, small map, bots target weak points",
+     "items": [
+      "After clearing a chapter, each ally's damage dealt, revives and times downed are shown with bars",
+      "A small map now appears in the corner of the screen. Only your surroundings and allies show as dots, and downed allies have a red outline",
+      "When a boss's weak point lights up, bot allies also aim for it and unload their skills"
+     ]
+    },
+    "es": {
+     "title": "Contribución en resultados, mapa pequeño y bots que atacan el punto débil",
+     "items": [
+      "Al superar un capítulo se muestran con barras el daño causado, las veces que levantó a otros y las veces que cayó cada aliado",
+      "Ahora hay un mapa pequeño en una esquina de la pantalla. Solo se ven como puntos tu entorno y los aliados; los aliados caídos tienen borde rojo",
+      "Cuando se ilumina el punto débil del jefe, los aliados bot también lo atacan y gastan sus habilidades"
+     ]
+    },
+    "fr": {
+     "title": "Contribution dans les résultats, petite carte, bots qui visent le point faible",
+     "items": [
+      "Après un chapitre, les dégâts infligés, les relevés et les chutes de chaque allié s'affichent avec des barres",
+      "Une petite carte apparaît dans un coin de l'écran. Seuls vos environs et vos alliés y figurent en points, et les alliés à terre ont un contour rouge",
+      "Quand le point faible d'un boss s'allume, les alliés bots le visent aussi et enchaînent leurs compétences"
+     ]
+    },
+    "de": {
+     "title": "Beitrag im Ergebnis, kleine Karte, Bots zielen auf Schwachstellen",
+     "items": [
+      "Nach einem Kapitel werden für jeden Verbündeten verursachter Schaden, Wiederbelebungen und Niederlagen mit Balken angezeigt",
+      "In einer Bildschirmecke gibt es jetzt eine kleine Karte. Nur deine Umgebung und Verbündete sind als Punkte zu sehen, Verbündete am Boden haben einen roten Rand",
+      "Leuchtet die Schwachstelle eines Bosses auf, zielen auch Bot-Verbündete darauf und setzen ihre Fähigkeiten gebündelt ein"
+     ]
+    },
+    "ja": {
+     "title": "結果画面の貢献度・小さな地図・ボットの弱点攻略",
+     "items": [
+      "章をクリアすると、仲間ごとに与えたダメージ、助け起こした回数、倒れた回数をバーと一緒に見せます",
+      "画面の隅に小さな地図ができました。自分の周りと仲間だけが点で見え、倒れた仲間は赤い縁取りです",
+      "ボスの弱点が光ると、ボットの仲間も弱点を狙って技を集中して使います"
+     ]
+    }
+   }
   },  {
    "date": "2026-11-02",
    "build": "b69",
@@ -279,7 +961,44 @@
    "items": [
     "로비·대기실·역할·업적·설정 화면의 이모티콘을 원래 모양으로 되돌림",
     "게임 안 화면은 그대로"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Lobby emoji restored",
+     "items": [
+      "Restored the original emoji on the lobby, waiting room, role, achievement and settings screens",
+      "In-game screens stay the same"
+     ]
+    },
+    "es": {
+     "title": "Emoticonos del lobby como antes",
+     "items": [
+      "Los emoticonos de las pantallas de lobby, sala de espera, roles, logros y ajustes vuelven a su forma original",
+      "Las pantallas dentro de la partida no cambian"
+     ]
+    },
+    "fr": {
+     "title": "Émoticônes du lobby comme avant",
+     "items": [
+      "Les émoticônes des écrans du lobby, de la salle d'attente, des rôles, des succès et des paramètres reprennent leur forme d'origine",
+      "Les écrans en jeu ne changent pas"
+     ]
+    },
+    "de": {
+     "title": "Lobby-Emojis wie früher",
+     "items": [
+      "Die Emojis in Lobby, Warteraum, Rollen, Erfolgen und Einstellungen sind wieder in ihrer ursprünglichen Form",
+      "Die Bildschirme im Spiel bleiben unverändert"
+     ]
+    },
+    "ja": {
+     "title": "ロビーの絵文字を元どおりに",
+     "items": [
+      "ロビー・待機室・役割・実績・設定画面の絵文字を元の形に戻しました",
+      "ゲーム内の画面はそのまま"
+     ]
+    }
+   }
   },  {
    "date": "2026-11-02",
    "build": "b68",
@@ -287,7 +1006,44 @@
    "items": [
     "게임과 소개 페이지의 이모지를 허브·다른 게임과 같은 그림으로 보여 줌",
     "초대 창의 접속 표시를 이모지 대신 점으로 바꿈"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Emoji unified with hub images",
+     "items": [
+      "Emoji in the game and on the intro page now use the same images as the hub and other games",
+      "The online indicator in the invite window is now a dot instead of an emoji"
+     ]
+    },
+    "es": {
+     "title": "Emojis unificados con las imágenes del hub",
+     "items": [
+      "Los emojis del juego y de la página de presentación usan ahora las mismas imágenes que el hub y los otros juegos",
+      "El indicador de conexión de la ventana de invitación es ahora un punto en lugar de un emoji"
+     ]
+    },
+    "fr": {
+     "title": "Emojis harmonisés avec les images du hub",
+     "items": [
+      "Les emojis du jeu et de la page de présentation utilisent désormais les mêmes images que le hub et les autres jeux",
+      "L'indicateur de connexion de la fenêtre d'invitation est maintenant un point au lieu d'un emoji"
+     ]
+    },
+    "de": {
+     "title": "Emojis an Hub-Bilder angeglichen",
+     "items": [
+      "Emojis im Spiel und auf der Vorstellungsseite verwenden jetzt dieselben Bilder wie der Hub und die anderen Spiele",
+      "Die Online-Anzeige im Einladungsfenster ist jetzt ein Punkt statt eines Emojis"
+     ]
+    },
+    "ja": {
+     "title": "絵文字をハブの絵に統一",
+     "items": [
+      "ゲームと紹介ページの絵文字を、ハブ・ほかのゲームと同じ絵で表示",
+      "招待画面の接続表示を絵文字の代わりに点に変更"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-31",
@@ -295,7 +1051,39 @@
    "title": "닉네임을 눌러 프로필 보기",
    "items": [
     "친구 목록의 닉네임을 누르면 그 사람의 Vowkeep 프로필 카드가 열려요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Tap a nickname to see a profile",
+     "items": [
+      "Tapping a nickname in your friends list opens that player's Vowkeep profile card"
+     ]
+    },
+    "es": {
+     "title": "Toca un apodo para ver el perfil",
+     "items": [
+      "Al tocar un apodo de la lista de amigos se abre su tarjeta de perfil de Vowkeep"
+     ]
+    },
+    "fr": {
+     "title": "Touchez un pseudo pour voir le profil",
+     "items": [
+      "Toucher un pseudo dans la liste d'amis ouvre sa carte de profil Vowkeep"
+     ]
+    },
+    "de": {
+     "title": "Spitznamen antippen für das Profil",
+     "items": [
+      "Ein Tipp auf einen Spitznamen in der Freundesliste öffnet dessen Vowkeep-Profilkarte"
+     ]
+    },
+    "ja": {
+     "title": "ニックネームを押してプロフィールを見る",
+     "items": [
+      "フレンドリストのニックネームを押すと、その人のVowkeepプロフィールカードが開きます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-31",
@@ -304,7 +1092,44 @@
    "items": [
     "프로필의 Vowkeep 통계에 잡은 몹, 잡은 보스, 모은 깃발 수를 추가",
     "주간 원정 문구에서 '2026년 44주' 같은 표기를 빼고 '이번 주'만 남김"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "New stats and weekly text cleanup",
+     "items": [
+      "Added mobs defeated, bosses defeated and flags collected to the Vowkeep stats on your profile",
+      "Removed labels like \"Week 44 of 2026\" from the Weekly Expedition text, leaving just \"This week\""
+     ]
+    },
+    "es": {
+     "title": "Nuevas estadísticas y texto semanal",
+     "items": [
+      "Las estadísticas de Vowkeep del perfil incluyen ahora monstruos derrotados, jefes derrotados y banderas reunidas",
+      "En el texto de la expedición semanal se quitó lo de «semana 44 de 2026» y queda solo «esta semana»"
+     ]
+    },
+    "fr": {
+     "title": "Nouvelles statistiques et texte hebdomadaire",
+     "items": [
+      "Ajout des monstres vaincus, boss vaincus et drapeaux récupérés aux statistiques Vowkeep du profil",
+      "Le texte de l'expédition hebdomadaire n'affiche plus « semaine 44 de 2026 », seulement « cette semaine »"
+     ]
+    },
+    "de": {
+     "title": "Neue Statistiken und Wochentext",
+     "items": [
+      "Die Vowkeep-Statistik im Profil zeigt jetzt besiegte Monster, besiegte Bosse und gesammelte Flaggen",
+      "Im Text der wöchentlichen Expedition steht statt „Woche 44 von 2026“ nur noch „Diese Woche“"
+     ]
+    },
+    "ja": {
+     "title": "統計の追加と週間の文言の整理",
+     "items": [
+      "プロフィールのVowkeep統計に、倒したモンスター、倒したボス、集めた旗の数を追加",
+      "週間遠征の文言から「2026年第44週」のような表記を外し、「今週」だけにしました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-31",
@@ -409,7 +1234,49 @@
     "동료 이모트 네 가지(고마워요·도와줘요·조심해요·가요): 화면 오른쪽 위 말풍선 버튼으로 보내면 머리 위에 떠요",
     "처음 방에 들어갈 때 직업별 조작 안내를 한 번 보여 줌 (휴대폰은 터치 설명)",
     "전투 숫자: 내가 준 피해만 크게, 동료가 준 피해는 작고 흐리게"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Emotes, control guide, number cleanup",
+     "items": [
+      "Four ally emotes (Thanks, Help, Careful, Let's go): send them with the speech bubble button at the top right and they float above your head",
+      "The first time you enter a room, a control guide for your class is shown once (touch instructions on phones)",
+      "Battle numbers: only damage you deal is shown large; allies' damage is small and faded"
+     ]
+    },
+    "es": {
+     "title": "Gestos, guía de controles y números",
+     "items": [
+      "Cuatro gestos para aliados (Gracias, Ayuda, Cuidado, Vamos): envíalos con el botón de bocadillo de arriba a la derecha y aparecen sobre tu cabeza",
+      "La primera vez que entras en una sala se muestra una vez la guía de controles de tu clase (en el móvil, explicación táctil)",
+      "Números de combate: solo tu daño se ve grande; el de los aliados, pequeño y tenue"
+     ]
+    },
+    "fr": {
+     "title": "Emotes, guide des commandes, chiffres",
+     "items": [
+      "Quatre emotes pour les alliés (Merci, À l'aide, Attention, On y va) : envoyez-les avec le bouton bulle en haut à droite, elles s'affichent au-dessus de votre tête",
+      "À votre première entrée dans une salle, le guide des commandes de votre classe s'affiche une fois (commandes tactiles sur téléphone)",
+      "Chiffres de combat : seuls vos dégâts sont affichés en grand, ceux des alliés en petit et estompés"
+     ]
+    },
+    "de": {
+     "title": "Emotes, Steuerungshilfe, Zahlen",
+     "items": [
+      "Vier Emotes für Verbündete (Danke, Hilfe, Vorsicht, Los): Mit dem Sprechblasen-Button oben rechts senden, sie erscheinen über deinem Kopf",
+      "Beim ersten Betreten eines Raums wird einmal die Steuerungshilfe deiner Klasse gezeigt (auf dem Handy Touch-Erklärung)",
+      "Kampfzahlen: Nur dein eigener Schaden wird groß angezeigt, der von Verbündeten klein und blass"
+     ]
+    },
+    "ja": {
+     "title": "エモート・操作案内・数字の整理",
+     "items": [
+      "仲間へのエモート4種（ありがとう・助けて・気をつけて・行こう）：画面右上の吹き出しボタンで送ると頭の上に浮かびます",
+      "初めて部屋に入るとき、職業ごとの操作案内を一度表示（スマホはタッチ説明）",
+      "戦闘の数字：自分が与えたダメージだけ大きく、仲間のダメージは小さく薄く"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-30",
@@ -418,7 +1285,44 @@
    "items": [
     "보스 가슴의 핵이 11초마다 3초 동안 번쩍임 (그때 맞히면 1.6배 피해)",
     "약점이 드러나면 '약점이 드러났다!' 표시"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Boss weak point",
+     "items": [
+      "The core in the boss's chest flashes for 3 seconds every 11 seconds (hits then deal 1.6x damage)",
+      "\"Weak point exposed!\" appears when the weak point is revealed"
+     ]
+    },
+    "es": {
+     "title": "Punto débil del jefe",
+     "items": [
+      "El núcleo del pecho del jefe brilla 3 segundos cada 11 segundos (si le das entonces, haces 1,6 veces más daño)",
+      "Cuando se descubre el punto débil aparece «¡Punto débil al descubierto!»"
+     ]
+    },
+    "fr": {
+     "title": "Point faible des boss",
+     "items": [
+      "Le cœur dans la poitrine du boss brille 3 secondes toutes les 11 secondes (le toucher à ce moment inflige 1,6 fois plus de dégâts)",
+      "« Point faible exposé ! » s'affiche quand le point faible apparaît"
+     ]
+    },
+    "de": {
+     "title": "Boss-Schwachstelle",
+     "items": [
+      "Der Kern in der Brust des Bosses leuchtet alle 11 Sekunden 3 Sekunden lang auf (Treffer verursachen dann 1,6-fachen Schaden)",
+      "Wird die Schwachstelle sichtbar, erscheint „Schwachstelle freigelegt!“"
+     ]
+    },
+    "ja": {
+     "title": "ボスの弱点",
+     "items": [
+      "ボスの胸のコアが11秒ごとに3秒間光ります（そのときに当てると1.6倍のダメージ）",
+      "弱点が現れると「弱点が現れた！」と表示"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-30",
@@ -426,7 +1330,39 @@
    "title": "휴대폰 해상도 높이기",
    "items": [
     "휴대폰에서 픽셀 칸을 더 곱게 그려 해상도가 높아짐 (기기 화면 해상도에 맞춰 그림)"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Higher resolution on phones",
+     "items": [
+      "Pixels are drawn finer on phones for higher resolution (matched to the device's screen resolution)"
+     ]
+    },
+    "es": {
+     "title": "Más resolución en el móvil",
+     "items": [
+      "En el móvil los píxeles se dibujan más finos y la resolución es mayor (según la resolución de la pantalla del aparato)"
+     ]
+    },
+    "fr": {
+     "title": "Meilleure résolution sur téléphone",
+     "items": [
+      "Sur téléphone, les pixels sont dessinés plus finement pour une meilleure résolution (adaptée à la résolution de l'écran de l'appareil)"
+     ]
+    },
+    "de": {
+     "title": "Höhere Auflösung auf dem Handy",
+     "items": [
+      "Auf dem Handy werden die Pixel feiner gezeichnet, die Auflösung ist höher (angepasst an die Bildschirmauflösung des Geräts)"
+     ]
+    },
+    "ja": {
+     "title": "スマホの解像度アップ",
+     "items": [
+      "スマホでピクセルをより細かく描き、解像度が上がりました（機器の画面解像度に合わせて描画）"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-29",
@@ -434,7 +1370,39 @@
    "title": "허브 퀘스트 한 판 집계",
    "items": [
     "한 장(끝없는 심연은 한 층)을 마치고 로비로 돌아왔을 때만 허브 일일 퀘스트의 '한 판 하기'로 집계됨 (들어갔을 때나 한 장도 못 마치고 나갈 때는 세지 않음)"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Hub quest: counting a match",
+     "items": [
+      "A chapter (one floor in the Endless Abyss) counts toward the hub daily quest \"Play a match\" only when you finish it and return to the lobby (entering, or leaving without finishing a chapter, does not count)"
+     ]
+    },
+    "es": {
+     "title": "Misión del hub: contar una partida",
+     "items": [
+      "Un capítulo (una planta en el Abismo sin fin) solo cuenta para la misión diaria del hub «Juega una partida» si lo terminas y vuelves al lobby (entrar o salir sin terminar ningún capítulo no cuenta)"
+     ]
+    },
+    "fr": {
+     "title": "Quête du hub : compter une partie",
+     "items": [
+      "Un chapitre (un étage dans l'Abîme sans fin) ne compte pour la quête quotidienne du hub « Jouer une partie » que si vous le terminez et revenez au lobby (entrer, ou partir sans finir un chapitre, ne compte pas)"
+     ]
+    },
+    "de": {
+     "title": "Hub-Quest: eine Runde zählen",
+     "items": [
+      "Ein Kapitel (im Endlosen Abgrund eine Etage) zählt nur dann für die tägliche Hub-Quest „Eine Runde spielen“, wenn du es abschließt und in die Lobby zurückkehrst (Beitreten oder Verlassen ohne abgeschlossenes Kapitel zählt nicht)"
+     ]
+    },
+    "ja": {
+     "title": "ハブクエストの1プレイ集計",
+     "items": [
+      "1章（果てなき深淵は1階）を終えてロビーに戻ったときだけ、ハブのデイリークエスト「1回プレイする」に集計されます（入ったときや、1章も終えずに抜けたときは数えません）"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-29",
@@ -442,7 +1410,39 @@
    "title": "프로필 창 꾸미기 버튼 제거",
    "items": [
     "게임 안 프로필 창에서 꾸미기 버튼을 없앰"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Customize button removed from profile window",
+     "items": [
+      "Removed the Customize button from the in-game profile window"
+     ]
+    },
+    "es": {
+     "title": "Se quitó el botón Personalizar del perfil",
+     "items": [
+      "Se quitó el botón Personalizar de la ventana de perfil dentro del juego"
+     ]
+    },
+    "fr": {
+     "title": "Bouton Personnaliser retiré du profil",
+     "items": [
+      "Le bouton Personnaliser a été retiré de la fenêtre de profil en jeu"
+     ]
+    },
+    "de": {
+     "title": "Anpassen-Button aus dem Profilfenster entfernt",
+     "items": [
+      "Der Button Anpassen wurde aus dem Profilfenster im Spiel entfernt"
+     ]
+    },
+    "ja": {
+     "title": "プロフィール画面のカスタマイズボタンを削除",
+     "items": [
+      "ゲーム内のプロフィール画面からカスタマイズボタンをなくしました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-28",
@@ -452,7 +1452,49 @@
     "사이트의 바로 플레이가 항상 최신 빌드 주소로 열림",
     "옛 빌드가 캐시에 남아 있으면 최신 빌드를 확인해 자동으로 한 번 다시 불러옴",
     "사이트로 돌아가기도 새 주소로 열림"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Always open the latest build",
+     "items": [
+      "Play Now on the site always opens the latest build's address",
+      "If an old build is left in the cache, the game checks for the latest build and reloads once automatically",
+      "Back to Site also opens the new address"
+     ]
+    },
+    "es": {
+     "title": "Abrir siempre la última build",
+     "items": [
+      "Jugar ya en el sitio abre siempre la dirección de la última build",
+      "Si queda una build antigua en la caché, el juego busca la última y se recarga solo una vez",
+      "Volver al sitio también abre la nueva dirección"
+     ]
+    },
+    "fr": {
+     "title": "Toujours ouvrir le dernier build",
+     "items": [
+      "Jouer maintenant sur le site ouvre toujours l'adresse du dernier build",
+      "Si un ancien build reste en cache, le jeu vérifie le dernier build et se recharge automatiquement une fois",
+      "Retour au site ouvre aussi la nouvelle adresse"
+     ]
+    },
+    "de": {
+     "title": "Immer den neuesten Build öffnen",
+     "items": [
+      "Jetzt spielen auf der Seite öffnet immer die Adresse des neuesten Builds",
+      "Ist ein alter Build im Cache, prüft das Spiel den neuesten Build und lädt automatisch einmal neu",
+      "Zurück zur Seite öffnet ebenfalls die neue Adresse"
+     ]
+    },
+    "ja": {
+     "title": "常に最新ビルドを開く",
+     "items": [
+      "サイトの「今すぐプレイ」が常に最新ビルドのアドレスで開きます",
+      "古いビルドがキャッシュに残っていれば、最新ビルドを確認して自動で一度読み込み直します",
+      "「サイトに戻る」も新しいアドレスで開きます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-28",
@@ -461,7 +1503,44 @@
    "items": [
     "방에 들어갈 때 버전(0.x)을 비교해서 다르면 '버전이 달라요'를 보여 주고 들어가지 않음 (빌드 번호가 달라도 버전이 같으면 같이 가능)",
     "0.1 버전은 방 이름과 저장 칸을 따로 써서 0.2의 레벨·vC·도전과제에 영향을 주지 않고, 도전과제도 계정에 올리지 않음"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Different versions cannot play together",
+     "items": [
+      "When joining a room, the version (0.x) is compared, and if it differs, \"Different version\" is shown and you do not join (different build numbers can still play together if the version matches)",
+      "Version 0.1 uses separate room names and save slots, so it does not affect 0.2 levels, vC or challenges, and its challenges are not uploaded to your account"
+     ]
+    },
+    "es": {
+     "title": "Con versiones distintas no se puede jugar juntos",
+     "items": [
+      "Al entrar en una sala se compara la versión (0.x) y, si es distinta, aparece «La versión es distinta» y no entras (con distinto número de build se puede jugar si la versión es la misma)",
+      "La versión 0.1 usa nombres de sala y espacios de guardado aparte, así que no afecta al nivel, los vC ni los desafíos de la 0.2, y sus desafíos no se suben a la cuenta"
+     ]
+    },
+    "fr": {
+     "title": "Pas de partie commune entre versions différentes",
+     "items": [
+      "En rejoignant une salle, la version (0.x) est comparée ; si elle diffère, « Version différente » s'affiche et vous n'entrez pas (des numéros de build différents peuvent jouer ensemble si la version est la même)",
+      "La version 0.1 utilise des noms de salle et des emplacements de sauvegarde séparés : elle n'affecte pas le niveau, les vC ni les défis de la 0.2, et ses défis ne sont pas envoyés sur le compte"
+     ]
+    },
+    "de": {
+     "title": "Verschiedene Versionen können nicht zusammen spielen",
+     "items": [
+      "Beim Betreten eines Raums wird die Version (0.x) verglichen; ist sie anders, erscheint „Andere Version“ und du trittst nicht bei (unterschiedliche Build-Nummern gehen, solange die Version gleich ist)",
+      "Version 0.1 nutzt eigene Raumnamen und Speicherplätze, beeinflusst also Level, vC und Herausforderungen von 0.2 nicht, und ihre Herausforderungen werden nicht ins Konto hochgeladen"
+     ]
+    },
+    "ja": {
+     "title": "バージョンが違うと一緒に遊べません",
+     "items": [
+      "部屋に入るときにバージョン（0.x）を比べ、違えば「バージョンが違います」と表示して入りません（ビルド番号が違ってもバージョンが同じなら一緒に遊べます）",
+      "バージョン0.1は部屋名とセーブ枠を別に使うので、0.2のレベル・vC・チャレンジに影響せず、チャレンジもアカウントに上げません"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-28",
@@ -470,7 +1549,44 @@
    "items": [
     "초대 창이 열려 있는 동안 10초마다 접속 중인 친구·플레이어를 다시 불러옴 (허브 첫 화면과 같은 접속 집계)",
     "접속 중인 친구를 못 불러오면 '접속 안 함' 대신 안내 문구를 보임"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Invite window online status refresh",
+     "items": [
+      "While the invite window is open, online friends and players are reloaded every 10 seconds (the same online count as the hub front page)",
+      "If online friends cannot be loaded, a notice is shown instead of \"Offline\""
+     ]
+    },
+    "es": {
+     "title": "Actualización del estado en la ventana de invitación",
+     "items": [
+      "Mientras la ventana de invitación está abierta, los amigos y jugadores conectados se recargan cada 10 segundos (el mismo recuento que la portada del hub)",
+      "Si no se pueden cargar los amigos conectados, se muestra un aviso en lugar de «Desconectado»"
+     ]
+    },
+    "fr": {
+     "title": "Actualisation des connexions dans la fenêtre d'invitation",
+     "items": [
+      "Tant que la fenêtre d'invitation est ouverte, les amis et joueurs en ligne sont rechargés toutes les 10 secondes (même décompte que la page d'accueil du hub)",
+      "Si les amis en ligne ne peuvent pas être chargés, un message s'affiche au lieu de « Hors ligne »"
+     ]
+    },
+    "de": {
+     "title": "Online-Anzeige im Einladungsfenster aktualisiert",
+     "items": [
+      "Solange das Einladungsfenster offen ist, werden Freunde und Spieler online alle 10 Sekunden neu geladen (dieselbe Zählung wie auf der Hub-Startseite)",
+      "Können Freunde online nicht geladen werden, erscheint ein Hinweis statt „Offline“"
+     ]
+    },
+    "ja": {
+     "title": "招待画面の接続表示を更新",
+     "items": [
+      "招待画面が開いている間、10秒ごとに接続中のフレンド・プレイヤーを読み込み直します（ハブのトップ画面と同じ接続集計）",
+      "接続中のフレンドを読み込めないときは「未接続」の代わりに案内文を表示"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-28",
@@ -478,7 +1594,39 @@
    "title": "더블터치 확대 막기",
    "items": [
     "휴대폰·아이패드에서 화면을 두 번 눌러도 확대되지 않음 (게임 화면과 소개 페이지 모두)"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Double-tap zoom blocked",
+     "items": [
+      "Double-tapping the screen on phones and iPads no longer zooms in (both the game screen and the intro page)"
+     ]
+    },
+    "es": {
+     "title": "Bloqueado el zoom con doble toque",
+     "items": [
+      "En móviles e iPad, tocar dos veces la pantalla ya no hace zoom (ni en el juego ni en la página de presentación)"
+     ]
+    },
+    "fr": {
+     "title": "Zoom au double appui bloqué",
+     "items": [
+      "Sur téléphone et iPad, toucher deux fois l'écran ne zoome plus (écran de jeu et page de présentation)"
+     ]
+    },
+    "de": {
+     "title": "Doppeltipp-Zoom gesperrt",
+     "items": [
+      "Auf Handy und iPad zoomt doppeltes Tippen nicht mehr (im Spiel und auf der Vorstellungsseite)"
+     ]
+    },
+    "ja": {
+     "title": "ダブルタップ拡大を防止",
+     "items": [
+      "スマホ・iPadで画面を2回タップしても拡大されません（ゲーム画面と紹介ページの両方）"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-28",
@@ -488,7 +1636,49 @@
     "프로필 창을 허브·다른 게임과 같은 모양으로 통일, 아래에 Vowkeep 통계 (직업별 레벨·완료한 장, vC, 도전과제, 주간 원정 완주)",
     "이름과 프로필은 허브에서만 바꿀 수 있음",
     "로그인하면 맨 위 이름 줄에 프로필 버튼이 생김"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Shared profile window",
+     "items": [
+      "The profile window now has the same design as the hub and other games, with Vowkeep stats below (level and chapters cleared per class, vC, challenges, Weekly Expedition completions)",
+      "Your name and profile can only be changed in the hub",
+      "When logged in, a profile button appears in the name bar at the top"
+     ]
+    },
+    "es": {
+     "title": "Ventana de perfil común",
+     "items": [
+      "La ventana de perfil tiene ahora el mismo diseño que el hub y los otros juegos, con estadísticas de Vowkeep debajo (nivel y capítulos superados por clase, vC, desafíos, expediciones semanales completadas)",
+      "El nombre y el perfil solo se pueden cambiar en el hub",
+      "Con la sesión iniciada aparece un botón de perfil en la barra del nombre de arriba"
+     ]
+    },
+    "fr": {
+     "title": "Fenêtre de profil commune",
+     "items": [
+      "La fenêtre de profil a désormais le même style que le hub et les autres jeux, avec les statistiques Vowkeep en dessous (niveau et chapitres terminés par classe, vC, défis, expéditions hebdomadaires terminées)",
+      "Le nom et le profil ne se modifient que dans le hub",
+      "Une fois connecté, un bouton de profil apparaît dans la barre du nom en haut"
+     ]
+    },
+    "de": {
+     "title": "Gemeinsames Profilfenster",
+     "items": [
+      "Das Profilfenster sieht jetzt aus wie im Hub und in den anderen Spielen, darunter die Vowkeep-Statistik (Level und abgeschlossene Kapitel je Klasse, vC, Herausforderungen, abgeschlossene wöchentliche Expeditionen)",
+      "Name und Profil lassen sich nur im Hub ändern",
+      "Wenn du angemeldet bist, erscheint oben in der Namensleiste ein Profil-Button"
+     ]
+    },
+    "ja": {
+     "title": "共通プロフィール画面",
+     "items": [
+      "プロフィール画面をハブ・ほかのゲームと同じ形に統一し、下にVowkeep統計（職業別レベル・クリアした章、vC、チャレンジ、週間遠征の完走）",
+      "名前とプロフィールはハブでのみ変更できます",
+      "ログインすると、いちばん上の名前の行にプロフィールボタンができます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-27",
@@ -498,7 +1688,49 @@
     "휴대폰 화면: 대사 상자를 화면 가운데가 아닌 위쪽 가장자리로 옮기고 글자·상자를 작게 줄임 (세로·가로 모두)",
     "휴대폰 화면: 방 이름표·나가기·알림·조작 버튼 크기와 자리를 줄여 캐릭터를 가리지 않게 함",
     "휴대폰 화면: 픽셀 칸을 화면 크기에 맞춰 더 곱게 그리고, 보이는 범위를 조금 넓힘"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Phone screen cleanup",
+     "items": [
+      "Phone screen: moved the dialogue box from the middle of the screen to the top edge and made the text and box smaller (portrait and landscape)",
+      "Phone screen: made the room name tag, Leave, notifications and control buttons smaller and moved them so they do not cover your character",
+      "Phone screen: pixels are drawn finer to fit the screen size, and the visible area is slightly wider"
+     ]
+    },
+    "es": {
+     "title": "Pantalla del móvil",
+     "items": [
+      "Pantalla del móvil: el cuadro de diálogo pasa del centro al borde superior y el texto y el cuadro son más pequeños (en vertical y horizontal)",
+      "Pantalla del móvil: la etiqueta del nombre de sala, Salir, los avisos y los botones de control son más pequeños y están colocados para no tapar al personaje",
+      "Pantalla del móvil: los píxeles se dibujan más finos según el tamaño de la pantalla y el área visible es algo más amplia"
+     ]
+    },
+    "fr": {
+     "title": "Écran mobile",
+     "items": [
+      "Écran mobile : la boîte de dialogue passe du centre au bord supérieur, avec un texte et une boîte plus petits (portrait et paysage)",
+      "Écran mobile : l'étiquette du nom de salle, Quitter, les notifications et les boutons de commande sont plus petits et placés pour ne pas cacher le personnage",
+      "Écran mobile : les pixels sont dessinés plus finement selon la taille de l'écran, et la zone visible est un peu plus large"
+     ]
+    },
+    "de": {
+     "title": "Handy-Bildschirm aufgeräumt",
+     "items": [
+      "Handy-Bildschirm: Das Dialogfeld sitzt jetzt am oberen Rand statt in der Mitte, Text und Feld sind kleiner (Hoch- und Querformat)",
+      "Handy-Bildschirm: Raumname, Verlassen, Benachrichtigungen und Steuerungsbuttons sind kleiner und so platziert, dass sie die Figur nicht verdecken",
+      "Handy-Bildschirm: Pixel werden passend zur Bildschirmgröße feiner gezeichnet, der sichtbare Bereich ist etwas größer"
+     ]
+    },
+    "ja": {
+     "title": "スマホ画面の整理",
+     "items": [
+      "スマホ画面：セリフ欄を画面中央ではなく上の端に移し、文字と欄を小さくしました（縦・横とも）",
+      "スマホ画面：部屋の名札・退出・お知らせ・操作ボタンの大きさと位置を縮めて、キャラクターを隠さないようにしました",
+      "スマホ画面：ピクセルを画面サイズに合わせてより細かく描き、見える範囲を少し広げました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-26",

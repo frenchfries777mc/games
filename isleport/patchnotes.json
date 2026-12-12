@@ -118,7 +118,39 @@
    "title": "시작 화면의 로그인 버튼을 설정으로 옮겼어요",
    "items": [
     "처음 화면에서 로그인 버튼을 빼고 설정 버튼을 넣었어요. 로그인은 설정 창의 계정 칸에서 하고, 게임 안 설정에서도 똑같이 할 수 있어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Moved the start screen login button to Settings",
+     "items": [
+      "Removed the login button from the first screen and added a Settings button instead. Log in from the Account section of the Settings window, which works the same from in-game Settings"
+     ]
+    },
+    "es": {
+     "title": "El botón de inicio de sesión de la pantalla de inicio pasa a los ajustes",
+     "items": [
+      "Se quitó el botón de iniciar sesión de la primera pantalla y se puso un botón de ajustes. Inicia sesión en la sección Cuenta de la ventana de ajustes; en los ajustes dentro del juego funciona igual"
+     ]
+    },
+    "fr": {
+     "title": "Le bouton de connexion de l'écran d'accueil passe dans les paramètres",
+     "items": [
+      "Le bouton de connexion du premier écran est remplacé par un bouton Paramètres. Connectez-vous dans la section Compte de la fenêtre des paramètres, de la même façon depuis les paramètres en jeu"
+     ]
+    },
+    "de": {
+     "title": "Anmelde-Button vom Startbildschirm in die Einstellungen verschoben",
+     "items": [
+      "Der Anmelde-Button auf dem ersten Bildschirm wurde durch einen Einstellungen-Button ersetzt. Angemeldet wird im Bereich Konto des Einstellungsfensters, das geht genauso in den Einstellungen im Spiel"
+     ]
+    },
+    "ja": {
+     "title": "スタート画面のログインボタンを設定に移しました",
+     "items": [
+      "最初の画面からログインボタンを外し、設定ボタンを入れました。ログインは設定画面のアカウント欄からでき、ゲーム内の設定でも同じようにできます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-04",
@@ -297,7 +329,39 @@
    "title": "처음 땅·바다 그림을 인트로 동안 나눠서",
    "items": [
     "처음 항해를 시작할 때 땅과 바다 그림을 한꺼번에 만들며 멈추던 것을, 인트로가 도는 동안 조금씩 나눠서 만들도록 했어요 (폰에서 처음 켤 때 특히 덜 끊겨요)"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "First land and sea drawing split up during the intro",
+     "items": [
+      "Instead of freezing while drawing all the land and sea at once when you first set sail, the game now builds it bit by bit while the intro plays (much less stutter on first launch on phones)"
+     ]
+    },
+    "es": {
+     "title": "El primer dibujo de tierra y mar se reparte durante la intro",
+     "items": [
+      "Antes el juego se paraba al dibujar toda la tierra y el mar de golpe al zarpar por primera vez; ahora lo va creando poco a poco mientras suena la intro (muchos menos tirones al abrirlo por primera vez en el móvil)"
+     ]
+    },
+    "fr": {
+     "title": "Premier dessin des terres et de la mer réparti pendant l'intro",
+     "items": [
+      "Au lieu de se figer en dessinant d'un coup les terres et la mer au premier départ en mer, le jeu les construit petit à petit pendant l'intro (bien moins de saccades au premier lancement sur téléphone)"
+     ]
+    },
+    "de": {
+     "title": "Erstes Zeichnen von Land und Meer während des Intros verteilt",
+     "items": [
+      "Statt beim ersten Ablegen hängen zu bleiben, weil Land und Meer auf einmal gezeichnet werden, baut das Spiel sie jetzt nach und nach während des Intros auf (besonders beim ersten Start auf dem Handy viel weniger Ruckeln)"
+     ]
+    },
+    "ja": {
+     "title": "最初の陸と海の描画をイントロの間に分割",
+     "items": [
+      "最初の航海を始めるときに陸と海の絵を一度に作って止まっていたのを、イントロが流れている間に少しずつ分けて作るようにしました（スマホで初めて起動するとき特にカクつきが減ります）"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-26",
