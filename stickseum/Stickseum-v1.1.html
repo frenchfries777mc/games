@@ -1277,6 +1277,7 @@ sting();})();</script>
     <button class="backlink" id="settingsBackBtn" style="position:absolute; top:14px; right:14px; margin:0;">&larr; 뒤로가기</button>
     <h2 style="margin:0;">⚙️ 설정</h2>
     <button class="btn-secondary btn-full" id="settingsToSiteBtn" style="margin-top:12px;">나가기</button>
+    <button class="btn-secondary btn-full" id="settingsLoginBtn" style="margin-top:8px; display:none;">🪪 로그인</button>
     <div style="margin-top:14px;text-align:center;font-size:11px;opacity:.6;"><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener" style="color:inherit;">© 2026 Frenchfries777 · CC BY-NC-ND 4.0</a></div>
     <div style="font-size:12px; color:var(--text-dim); font-weight:700; margin:16px 0 6px;" data-notr>🌐 Language · 언어</div>
     <select id="settingsLangSelect" data-notr style="width:100%; padding:9px 10px; border-radius:8px; border:1px solid var(--line); background:var(--panel-2); color:var(--text); font-size:15px;">
@@ -2166,6 +2167,7 @@ let batHint=false;                     // true while the local player is a bat (
 updateControlsHint();
 function renderSettingsScreen(){
   renderKeybinds();
+  { const lb=document.getElementById('settingsLoginBtn'); if(lb){ lb.style.display=(typeof sbUser!=='undefined' && sbUser)?'none':'block'; lb.onclick=()=>{ try{ FFAuth.openLogin(); }catch(e){} }; } }
   const langSel=document.getElementById('settingsLangSelect');
   if(langSel){ const au=()=>!!(window.FFLang&&FFLang.script&&FFLang.script()); langSel.value=au()?FFLang.script():(window.getLangPref?getLangPref():'ko'); langSel.onchange=()=>{ const v=langSel.value, was=au();   // Aurebesh is English drawn in its own letters: the font is set up when the page loads, so switching it in or out reloads
     if((v==='au'||v==='sg'||v==='em')){ try{ FFLang.set(v); }catch(e){} location.reload(); return; } if(window.setLang) setLang(v); updateControlsHint(); if(was) location.reload(); }; }
@@ -6579,7 +6581,7 @@ function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.
 /* ===== the version of this file =====
    Different BUILDS of one version meet and play together (room names online-v<ver>-<mode>-<map>-<slot>); different VERSIONS (the 0.x part) never do - the host refuses them (verNo) and the dispatcher answers busy.
    The build is only sent along with the join message and the lobby (for information); the corner of the screen shows it. */
-const GAME_BUILD='build 2026-12-04-v886';
+const GAME_BUILD='build 2026-12-12-v887';
 const GAME_VERSION='1.1', GAME_VERSION_NAME='Shadows of London';   // 게임 버전 이름: versions.json의 title과 같게 (빌드마다 바꾸지 않음)
 /* version (the 0.x part) vs build: different BUILDS of one version meet and play together, different VERSIONS never do (rooms, quick match, ranked, friend invites, dispatcher).
    Builds before 470 do not send a version, so it is read from the build number (0.9 started at build 458). */
@@ -25292,6 +25294,8 @@ async function initAuthGate(){
       if(prof){ let meta={}; try{ const gu=await sb.auth.getUser(); meta=(gu && gu.data && gu.data.user && gu.data.user.user_metadata) || (data.session.user.user_metadata) || {}; }catch(e){ meta=data.session.user.user_metadata||{}; } await sbAfterLogin(uid, prof.username, meta); showScreen('menuScreen'); return; }
     }
   }catch(e){ console.error('[auth gate] session check failed', e); }
+  let noSess=true; try{ const g2=await sb.auth.getSession(); noSess=!(g2 && g2.data && g2.data.session && g2.data.session.user); }catch(e){}
+  if(noSess){ sb=null; sbUser=null; myName='게스트'+String(Math.floor(Math.random()*1000000)).padStart(6,'0'); myNameSet=true; showScreen('menuScreen'); return; }      // (no login window at the start: the guest state is the same as the old guest button, and the login button is in the settings)
   renderAuthGateForm();
 }
 function renderAuthGateForm(){
