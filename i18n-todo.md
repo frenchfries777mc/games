@@ -1009,3 +1009,9 @@
 - maps 빵집, 야시장, 냉동실 + descriptions; "맵 클리어!", "새 타워 …", "다음 맵 …", "… 웨이브 10 클리어 시 열림", "최고 N"
 
 - [tumblecrown b322] 새 문구 없음 (안정성·보안 수정; 접속 거부 문구 '이미 접속 중인 사용자예요.'는 한국어 고정 deny 문구)
+crownenvoy/patchnotes.json | b208 title | 시작 화면에서 로그인 버튼을 설정으로 옮겼어요 | build b208 | 2026-12-12
+crownenvoy/patchnotes.json | b208 items[0] | 처음 열 때 오른쪽 위에 보이던 로그인 버튼을 없애고, 설정 창에 계정 항목(로그인)을 넣었어요. 로그인한 뒤에는 오른쪽 위에 계정 이름과 프로필 카드가 그대로 보여요. | build b208 | 2026-12-12
+crownenvoy/CrownEnvoy-v0.8.html | b208 game title | 설정 창 계정 항목 | build b208 game | 2026-12-12
+crownenvoy/CrownEnvoy-v0.8.html | b208 game items[0] | 계정 | build b208 game | 2026-12-12
+crownenvoy/CrownEnvoy-v0.8.html | b208 game items[1] | Frenchfries777 계정으로 로그인하면 닉네임과 저장이 계정에 이어져요. | build b208 game | 2026-12-12
+crownenvoy/CrownEnvoy-v0.8.html | b208 game items[2] | 계정 보기 | build b208 game | 2026-12-12
