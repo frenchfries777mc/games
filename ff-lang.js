@@ -204,21 +204,21 @@ function emoji(){ var h=document.documentElement, base='https://frenchfries777.c
   setTimeout(function(){ h.classList.add('ff-em-ready'); },2500);
   var s=document.createElement('script'); s.src=base+'ff-emoji.js?v=3'; s.onerror=function(){ h.classList.add('ff-em-ready'); }; (document.head||h).appendChild(s); }
 if(scr()==='em'){ try{ emoji(); }catch(e){} }
-/* ===== 게임 목록 한 곳: 새 게임이 생기면 FF_REG에 한 줄만 넣으면 돼요. hub.js(글쓰기·필터·소식·소식 받기 등), 허브 패치노트 페이지, 위키 목록이 여기서 읽어요.
+/* ===== 게임 목록 한 곳: 새 게임이 생기면 FF_REG에 한 줄만 넣으면 돼요 (play = 실제 게임 화면 주소: 챗의 "게임 화면 보내기"가 써요, 없으면 site). hub.js(글쓰기·필터·소식·소식 받기 등), 허브 패치노트 페이지, 위키 목록이 여기서 읽어요.
    notes = 패치노트 파일 주소(site 기준), 없으면 tpl = 게임 페이지 안의 <template id="patchnotes"> 에서 읽어요. ===== */
 (function(){
 var B='https://frenchfries777.com/games/';
 var REG=[
  {id:'hub',name:'허브',cls:'g0',c:'--g0',site:B,notes:'patchnotes.json',hub:true},
- {id:'stickseum',name:'Stickseum',cls:'g1',c:'--g1',site:B+'stickseum/',notes:'patchnotes.json'},
- {id:'crownenvoy',name:'Crown Envoy',cls:'g2',c:'--g2',site:B+'crownenvoy/',notes:'patchnotes.json'},
- {id:'beaconfall',name:'Beaconfall',cls:'g3',c:'--g3',site:B+'beaconfall/',notes:'patchnotes.json'},
- {id:'isleport',name:'Isleport',cls:'g3',c:'--g3',site:B+'isleport/',notes:'patchnotes.json'},
- {id:'vowkeep',name:'Vowkeep',cls:'',c:'--g4',site:B+'vowkeep/',notes:'patchnotes.json'},
- {id:'dummyparty',name:'Dummy Party',cls:'',c:'--g0',site:B+'dummyparty/',tpl:'play/'},
- {id:'gatecrash',name:'Gatecrash',cls:'',c:'--g0',site:B+'gatecrash/',notes:'play/patchnotes.json',nowiki:1},
- {id:'tumblecrown',name:'Tumblecrown',cls:'',c:'--g0',site:B+'prototypes/tumblecrown/',notes:'patchnotes.json'},
- {id:'seumarena',name:'SeumArena',cls:'',c:'--g0',site:'https://frenchfries777.com/seumarena/site/',tpl:'index.html'}
+ {id:'stickseum',name:'Stickseum',play:B+'stickseum/Stickseum-latest.html',cls:'g1',c:'--g1',site:B+'stickseum/',notes:'patchnotes.json'},
+ {id:'crownenvoy',name:'Crown Envoy',play:B+'crownenvoy/CrownEnvoy-latest.html',cls:'g2',c:'--g2',site:B+'crownenvoy/',notes:'patchnotes.json'},
+ {id:'beaconfall',name:'Beaconfall',play:B+'beaconfall/BEACONFALL-latest.html',cls:'g3',c:'--g3',site:B+'beaconfall/',notes:'patchnotes.json'},
+ {id:'isleport',name:'Isleport',play:B+'isleport/IslandTrade-v0.2.html',cls:'g3',c:'--g3',site:B+'isleport/',notes:'patchnotes.json'},
+ {id:'vowkeep',name:'Vowkeep',play:B+'vowkeep/play/',cls:'',c:'--g4',site:B+'vowkeep/',notes:'patchnotes.json'},
+ {id:'dummyparty',name:'Dummy Party',play:B+'dummyparty/play/',cls:'',c:'--g0',site:B+'dummyparty/',tpl:'play/'},
+ {id:'gatecrash',name:'Gatecrash',play:B+'gatecrash/play/',cls:'',c:'--g0',site:B+'gatecrash/',notes:'play/patchnotes.json',nowiki:1},
+ {id:'tumblecrown',name:'Tumblecrown',play:B+'prototypes/tumblecrown/',cls:'',c:'--g0',site:B+'prototypes/tumblecrown/',notes:'patchnotes.json'},
+ {id:'seumarena',name:'SeumArena',play:'https://frenchfries777.com/seumarena/',cls:'',c:'--g0',site:'https://frenchfries777.com/seumarena/site/',tpl:'index.html'}
 ];
 function tplNotes(html){
   var d=new DOMParser().parseFromString(html,'text/html'), t=d.querySelector('template#patchnotes'); if(!t) return [];

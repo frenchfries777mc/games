@@ -15,7 +15,7 @@ function run(){
   if(!window.FFAuth){ return setTimeout(run,300); }
   FFAuth.ready.then(function(){
     me=FFAuth.user(); if(!me){ say('챗 화면 공유는 로그인해야 해요'); return; }
-    say('게임 화면을 기다리는 중…');
+    say('화면을 기다리는 중…');
     var tries=0, w=setInterval(function(){ canvas=pick(); if(canvas||++tries>120){ clearInterval(w); if(canvas) go(); else say('이 페이지에서 보낼 화면을 못 찾았어요'); } },1000);
   });
 }
@@ -27,7 +27,7 @@ async function go(){
   var nick=''; try{ nick=FFAuth.nickname()||''; }catch(e){}
   var game=(window.FFPresence&&FFPresence.game)||''; var name=(nick||'친구')+(game?' ('+game+')':'');
   CH=sb.channel('share-'+rid,{config:{broadcast:{self:false}}}).on('broadcast',{event:'who'},function(){ if(pe&&pe.id&&!off) send('start',{u:me.id,n:name,p:pe.id,k:'game'}); }).subscribe();
-  pe.on('open',function(id){ send('start',{u:me.id,n:name,p:id,k:'game'}); setTimeout(function(){ send('start',{u:me.id,n:name,p:id,k:'game'}); },2500); say('📡 챗 방에 게임 화면을 보내는 중','끄기'); });
+  pe.on('open',function(id){ send('start',{u:me.id,n:name,p:id,k:'game'}); setTimeout(function(){ send('start',{u:me.id,n:name,p:id,k:'game'}); },2500); say('📡 챗 방에 화면을 보내는 중','끄기'); });
   pe.on('connection',function(c){ c.on('open',function(){ calls=calls.filter(function(x){ return x.open; }); if(calls.length>=MAX){ try{ c.close(); }catch(e){} return; } try{ calls.push(pe.call(c.peer,stream)); }catch(e){} }); });
   pe.on('error',function(){ if(!pe.id){ say('연결 서버에 닿지 못했어요'); } });
   iv=setInterval(function(){ if(off) return; var c=pick(); if(!c||c===canvas) return; canvas=c; try{ stream=c.captureStream(30); var t=stream.getVideoTracks()[0]; calls.forEach(function(cl){ try{ var s=cl.peerConnection.getSenders().filter(function(x){ return x.track&&x.track.kind==='video'; })[0]; if(s) s.replaceTrack(t); }catch(e){} }); }catch(e){} },1500);
