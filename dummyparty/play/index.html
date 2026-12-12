@@ -1801,7 +1801,9 @@ body.playing #emoBar{display:flex}
    <div class="row"><input id="codeIn" maxlength="5" placeholder="방 코드" autocomplete="off"><button class="pb dark" id="joinBtn" style="flex:0 0 auto">들어가기</button></div>
    <div class="msg" id="homeMsg"></div>
   </aside>
-  <template id="patchnotes"><details class="notes" open><summary>패치노트 · v0.1 (b110)</summary>
+  <template id="patchnotes"><details class="notes" open><summary>패치노트 · v0.1 (b111)</summary>
+   <b>2026-12-12 · v0.1 · b111 · 시작할 때 게스트 모드 단추를 누르지 않아도 돼요</b>
+   <ul><li>로그인하지 않고 열면 바로 게스트로 시작해요. 로그인은 메뉴의 로그인 단추에서 해요</li></ul>
    <b>2026-11-28 · v0.1 · b110 · 안정성 정리</b>
    <ul><li>한국어가 아닌 언어로 접속자 목록·친구 초대를 열면 화면이 멈추던 것을 고쳤어요</li><li>판에서 빠져 있던 병맛 미로·체스 대난투·병맛 우노의 코드를 완전히 정리해서 게임이 더 가볍게 열려요</li><li>?ps= 주소로 아무 서버나 연결되던 것을 허용된 서버만 되게 막았어요</li></ul>
    <b>2026-11-22 · v0.1 · b108 · 화면 크기 맞춤</b>
@@ -7869,7 +7871,7 @@ var PREFIX = 'ff-dummyparty-', CODE_CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', MAX
 var PTS = [5, 3, 2, 1];
 var T_INTRO = 6, T_COUNT = 3, T_END = 4.0, T_RESULT = 6;
 // 게임 버전(0.x)과 빌드. 버전이 다르면 같은 방에 못 들어와요 (빌드가 달라도 괜찮아요). dp_config 의 min_build 보다 낮은 빌드는 dC를 못 받아요
-var DP_VER = '0.1', DP_BUILD = 110;
+var DP_VER = '0.1', DP_BUILD = 111;
 function dpNotice(msg) { dpAsk(msg, '확인', function () { }); }
 var BOT_NAMES = ['방귀쟁이', '홀쭉이', '바보1', '멍청이', '10급 공무원', '교무실 단골', '벌점부자', '말썽이', '김개똥'];
 var qs = new URLSearchParams(location.search);
@@ -9500,11 +9502,13 @@ function dpAsk(msg, okLabel, onOk) {
     function useNick() {
       try { var u = window.FFAuth && FFAuth.user(), n = u && FFAuth.nickname(); if (n) { $('nameIn').value = cleanName(n); lsSet('dummyparty.name', cleanName(n)); }
         $('pubSeg').style.display = n ? '' : 'none';
-        $('acctLine').textContent = n ? n + ' 님 (Frenchfries777 계정)' : (OFFLINE ? '게스트 모드 · 저장은 안 돼요' : 'dC와 꾸미기는 로그인해야 저장돼요'); $('loginBtn').style.display = n ? 'none' : ''; $('profBtn').style.display = n ? '' : 'none'; $('offBtn').style.display = (n || OFFLINE) ? 'none' : ''; } catch (e) { }
+        $('acctLine').textContent = n ? n + ' 님 (Frenchfries777 계정)' : (OFFLINE ? '게스트 모드 · 저장은 안 돼요' : 'dC와 꾸미기는 로그인해야 저장돼요'); $('loginBtn').style.display = n ? 'none' : ''; $('profBtn').style.display = n ? '' : 'none'; $('offBtn').style.display = 'none'; } catch (e) { }
     }
     window.useNickRefresh = useNick;
-    function hook() { if (!window.FFAuth) return false; FFAuth.ready.then(function () { useNick(); walletRefresh(); autoJoin(); }); FFAuth.onChange(function () { useNick(); walletRefresh(); }); return true; }
-    useNick(); if (!window.FFAuth) { $('loginBtn').style.display = ''; $('offBtn').style.display = ''; $('pubSeg').style.display = 'none'; }
+    function hook() { if (!window.FFAuth) return false; FFAuth.ready.then(function () { useNick(); autoGuest(); walletRefresh(); autoJoin(); }); FFAuth.onChange(function () { useNick(); walletRefresh(); }); return true; }
+    // 로그인 안 했으면 게스트 모드 단추를 누르지 않아도 바로 게스트로 시작해요 (로그인은 메뉴의 로그인 단추)
+    function autoGuest() { if (!loggedIn() && !OFFLINE) { try { $('offBtn').onclick(); } catch (e) { } } $('offBtn').style.display = 'none'; }
+    useNick(); if (!window.FFAuth) { $('loginBtn').style.display = ''; $('pubSeg').style.display = 'none'; autoGuest(); }
     if (!hook()) { var tries = 0, iv = setInterval(function () { if (hook() || ++tries > 40) clearInterval(iv); }, 250); }
   })();
   requestAnimationFrame(frame);
