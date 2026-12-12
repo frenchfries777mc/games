@@ -6,7 +6,39 @@
    "title": "업데이트 0.7 · b273",
    "items": [
     "다른 기기나 계정 저장과 합칠 때 산 스킨이 한쪽 목록으로 덮여 사라지던 문제를 고쳤어요. 이제 두 쪽에 있는 스킨을 모두 합쳐요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b273",
+     "items": [
+      "Fixed purchased skins disappearing when merging with another device or the account save, because one side's list overwrote the other. Skins from both sides are now combined"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b273",
+     "items": [
+      "Corregido que las skins compradas desaparecieran al combinar con otro dispositivo o con el guardado de la cuenta, porque una lista sobrescribía a la otra. Ahora se juntan las skins de ambos lados"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b273",
+     "items": [
+      "Correction des skins achetés qui disparaissaient lors de la fusion avec un autre appareil ou la sauvegarde du compte, une liste écrasant l'autre. Les skins des deux côtés sont maintenant réunis"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b273",
+     "items": [
+      "Behoben: Gekaufte Skins verschwanden beim Zusammenführen mit einem anderen Gerät oder dem Konto-Speicherstand, weil eine Liste die andere überschrieb. Jetzt werden die Skins beider Seiten zusammengeführt"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b273",
+     "items": [
+      "別の端末やアカウント保存と統合するとき、購入したスキンが片方の一覧で上書きされて消える問題を直しました。今は両方のスキンをすべてまとめます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-06",
@@ -115,7 +147,44 @@
    "items": [
     "보스 머리 위 체력바를 없애고, 보스에게 가까이 가면 화면 위쪽에 긴 체력바(이름과 체력 숫자)가 나타나요",
     "아이템 칸에 커서를 올리면 아이템 이름이 바로 말풍선으로 떠요 (방어구 칸도 같아요)"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b271",
+     "items": [
+      "Removed the health bar above the boss's head. When you get close to a boss, a long health bar (name and health number) appears at the top of the screen",
+      "Hovering over an item slot now shows the item name right away in a tooltip (armor slots too)"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b271",
+     "items": [
+      "Se quitó la barra de salud sobre la cabeza del jefe. Al acercarte a un jefe, aparece una barra de salud larga (nombre y cifra de salud) en la parte superior de la pantalla",
+      "Al pasar el cursor por una casilla de objeto, su nombre aparece al instante en un globo (también en las casillas de armadura)"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b271",
+     "items": [
+      "La barre de vie au-dessus de la tête du boss a été retirée. Quand vous vous approchez d'un boss, une longue barre de vie (nom et points de vie) apparaît en haut de l'écran",
+      "Survoler un emplacement d'objet affiche aussitôt son nom dans une bulle (pareil pour les emplacements d'armure)"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b271",
+     "items": [
+      "Die Lebensleiste über dem Kopf des Bosses wurde entfernt. Wenn du dich einem Boss näherst, erscheint oben am Bildschirm eine lange Lebensleiste (Name und Lebenspunkte)",
+      "Fährst du mit dem Cursor über einen Gegenstandsplatz, erscheint sofort der Name in einer Sprechblase (auch bei Rüstungsplätzen)"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b271",
+     "items": [
+      "ボスの頭上の体力バーをなくし、ボスに近づくと画面上部に長い体力バー（名前と体力の数値）が出ます",
+      "アイテム欄にカーソルを合わせると、アイテム名がすぐ吹き出しで出ます（防具欄も同じです）"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-05",
@@ -123,7 +192,39 @@
    "title": "업데이트 0.7 · b270",
    "items": [
     "3D 뷰에서 나무가 1.35배 더 크게 보여요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b270",
+     "items": [
+      "Trees look 1.35 times bigger in 3D view"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b270",
+     "items": [
+      "Los árboles se ven 1,35 veces más grandes en la vista 3D"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b270",
+     "items": [
+      "Les arbres paraissent 1,35 fois plus grands en vue 3D"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b270",
+     "items": [
+      "Bäume wirken in der 3D-Ansicht 1,35-mal größer"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b270",
+     "items": [
+      "3Dビューで木が1.35倍大きく見えます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-05",
@@ -131,7 +232,39 @@
    "title": "업데이트 0.7 · b269",
    "items": [
     "3D 뷰의 가구·문·상자·화로·모루·소파 같은 블록에 판자, 벽돌, 철판, 천 그림을 입혔어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b269",
+     "items": [
+      "Blocks such as furniture, doors, chests, furnaces, anvils and sofas in 3D view now have plank, brick, iron plate and cloth textures"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b269",
+     "items": [
+      "Bloques como muebles, puertas, cofres, hornos, yunques y sofás de la vista 3D ahora tienen texturas de tablones, ladrillo, chapa de hierro y tela"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b269",
+     "items": [
+      "Les blocs comme les meubles, portes, coffres, fours, enclumes et canapés en vue 3D ont maintenant des textures de planches, de briques, de tôle et de tissu"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b269",
+     "items": [
+      "Blöcke wie Möbel, Türen, Truhen, Öfen, Ambosse und Sofas in der 3D-Ansicht haben jetzt Texturen aus Brettern, Ziegeln, Eisenblech und Stoff"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b269",
+     "items": [
+      "3Dビューの家具・ドア・箱・炉・金床・ソファなどのブロックに、板・レンガ・鉄板・布の絵柄をつけました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-05",
@@ -139,7 +272,39 @@
    "title": "업데이트 0.7 · b268",
    "items": [
     "3D 뷰의 나무 벽·강화석재·석재벽돌·보랏빛 유리·창문 벽 그림을 새 3D 전용 디자인으로 바꿨어요 (리소스팩이 있으면 팩이 먼저예요)"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b268",
+     "items": [
+      "Wooden walls, reinforced stone, stone bricks, violet glass and window walls in 3D view now use new 3D-only designs (a resource pack takes priority if you have one)"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b268",
+     "items": [
+      "Las paredes de madera, la piedra reforzada, los ladrillos de piedra, el vidrio violeta y las paredes con ventana de la vista 3D tienen nuevos diseños exclusivos para 3D (si hay un paquete de recursos, tiene prioridad)"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b268",
+     "items": [
+      "Les murs en bois, la pierre renforcée, les briques de pierre, le verre violet et les murs à fenêtre en vue 3D ont de nouveaux motifs propres à la 3D (un pack de ressources reste prioritaire)"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b268",
+     "items": [
+      "Holzwände, verstärkter Stein, Steinziegel, violettes Glas und Fensterwände haben in der 3D-Ansicht neue Designs nur für 3D (ein Ressourcenpaket hat Vorrang)"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b268",
+     "items": [
+      "3Dビューの木の壁・強化石材・石レンガ・紫のガラス・窓の壁の絵柄を、新しい3D専用デザインに変えました（リソースパックがあればパックが優先です）"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-05",
@@ -149,7 +314,49 @@
     "3D 뷰 전용 리소스팩을 만들 수 있어요: 팩 폴더의 blocks3d 폴더에 이름.png(모든 면), 이름_top.png(윗면), 이름_side.png(옆면)을 넣으면 3D 블록 그림이 바뀌어요",
     "모드의 리소스팩 폴더에도 blocks3d를 넣을 수 있어요",
     "기존 blocks 폴더의 블록 그림도 이제 3D 뷰의 블록에 입혀져요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b267",
+     "items": [
+      "You can make resource packs just for 3D view: put name.png (all faces), name_top.png (top) or name_side.png (sides) in a blocks3d folder inside the pack folder to change 3D block textures",
+      "You can also put blocks3d in a mod's resource pack folder",
+      "Block textures in the existing blocks folder are now applied to blocks in 3D view too"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b267",
+     "items": [
+      "Puedes crear paquetes de recursos solo para la vista 3D: pon nombre.png (todas las caras), nombre_top.png (cara superior) o nombre_side.png (laterales) en la carpeta blocks3d del paquete para cambiar las texturas de los bloques 3D",
+      "También puedes poner blocks3d en la carpeta de paquete de recursos de un mod",
+      "Las texturas de bloque de la carpeta blocks existente ahora también se aplican a los bloques de la vista 3D"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b267",
+     "items": [
+      "Vous pouvez créer des packs de ressources propres à la vue 3D : placez nom.png (toutes les faces), nom_top.png (dessus) ou nom_side.png (côtés) dans un dossier blocks3d du pack pour changer les textures des blocs 3D",
+      "Vous pouvez aussi mettre blocks3d dans le dossier de pack de ressources d'un mod",
+      "Les textures de blocs du dossier blocks existant s'appliquent maintenant aussi aux blocs en vue 3D"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b267",
+     "items": [
+      "Du kannst Ressourcenpakete nur für die 3D-Ansicht erstellen: Lege name.png (alle Seiten), name_top.png (oben) oder name_side.png (Seiten) in einen Ordner blocks3d im Paketordner, um die 3D-Blocktexturen zu ändern",
+      "Auch in den Ressourcenpaket-Ordner eines Mods kannst du blocks3d legen",
+      "Blocktexturen aus dem bisherigen Ordner blocks werden jetzt auch auf die Blöcke in der 3D-Ansicht gelegt"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b267",
+     "items": [
+      "3Dビュー専用のリソースパックを作れます。パックフォルダー内の blocks3d フォルダーに 名前.png（全面）、名前_top.png（上面）、名前_side.png（側面）を入れると、3Dブロックの絵柄が変わります",
+      "modのリソースパックフォルダーにも blocks3d を入れられます",
+      "これまでの blocks フォルダーのブロックの絵柄も、3Dビューのブロックに反映されるようになりました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-05",
@@ -157,7 +364,39 @@
    "title": "업데이트 0.7 · b266",
    "items": [
     "모드(BeaconRPG 등)를 적용 해제해도 다시 켜져 있던 문제를 고쳤어요. 계정 저장과 합쳐질 때 해제한 모드가 되살아나지 않아요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b266",
+     "items": [
+      "Fixed mods (such as BeaconRPG) turning back on after you unapplied them. Unapplied mods no longer come back when merging with the account save"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b266",
+     "items": [
+      "Corregido que los mods (como BeaconRPG) volvieran a activarse tras desaplicarlos. Los mods desaplicados ya no reaparecen al combinar con el guardado de la cuenta"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b266",
+     "items": [
+      "Correction des mods (comme BeaconRPG) qui se réactivaient après avoir été désappliqués. Les mods retirés ne reviennent plus lors de la fusion avec la sauvegarde du compte"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b266",
+     "items": [
+      "Behoben: Mods (etwa BeaconRPG) waren nach dem Deaktivieren wieder aktiv. Deaktivierte Mods kommen beim Zusammenführen mit dem Konto-Speicherstand nicht mehr zurück"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b266",
+     "items": [
+      "mod（BeaconRPGなど）の適用を解除しても、また有効になっていた問題を直しました。アカウント保存と統合しても、解除したmodは復活しません"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-05",
@@ -167,7 +406,49 @@
     "3D 뷰에서 멀리 있는 땅과 나무도 밤에 어두워져요",
     "3D 뷰에서 밤에 플레이어 주변이 넓게 밝던 것을 줄였어요. 횃불을 들면 주변이 밝아져요",
     "3D 뷰의 좌우 회전은 마우스를 누른 채 좌우로 끌면 돼요 (왼쪽·오른쪽 버튼 모두)"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b265",
+     "items": [
+      "In 3D view, distant ground and trees also get dark at night",
+      "Reduced the wide bright area around the player at night in 3D view. Holding a torch lights up your surroundings",
+      "To rotate left and right in 3D view, hold the mouse button and drag sideways (left or right button)"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b265",
+     "items": [
+      "En la vista 3D, el terreno y los árboles lejanos también se oscurecen de noche",
+      "Se redujo la amplia zona iluminada alrededor del jugador de noche en la vista 3D. Si llevas una antorcha, se ilumina tu entorno",
+      "Para girar a izquierda y derecha en la vista 3D, mantén pulsado el ratón y arrastra hacia los lados (botón izquierdo o derecho)"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b265",
+     "items": [
+      "En vue 3D, le sol et les arbres lointains s'assombrissent aussi la nuit",
+      "La large zone éclairée autour du joueur la nuit en vue 3D a été réduite. Tenir une torche éclaire les alentours",
+      "Pour pivoter à gauche et à droite en vue 3D, maintenez le bouton de la souris et faites glisser sur le côté (bouton gauche ou droit)"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b265",
+     "items": [
+      "In der 3D-Ansicht werden auch entfernter Boden und Bäume nachts dunkel",
+      "Der große helle Bereich um den Spieler bei Nacht in der 3D-Ansicht wurde verkleinert. Mit einer Fackel in der Hand wird die Umgebung hell",
+      "Zum Drehen nach links und rechts in der 3D-Ansicht die Maustaste gedrückt halten und seitlich ziehen (linke oder rechte Taste)"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b265",
+     "items": [
+      "3Dビューで遠くの地面や木も夜に暗くなります",
+      "3Dビューで夜にプレイヤーの周りが広く明るかったのを抑えました。松明を持つと周りが明るくなります",
+      "3Dビューの左右回転は、マウスを押したまま左右にドラッグします（左右どちらのボタンでもOK）"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-05",
@@ -175,7 +456,39 @@
    "title": "업데이트 0.7 · b264",
    "items": [
     "3D 뷰에서 마우스를 움직여도 좌우 시점이 돌지 않아요. 마우스 오른쪽 버튼을 누른 채 끌 때만 돌고, 놓으면 그 각도 그대로예요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b264",
+     "items": [
+      "Moving the mouse no longer turns the view in 3D view. It only turns while you drag with the right mouse button held, and stays at that angle when you let go"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b264",
+     "items": [
+      "En la vista 3D, mover el ratón ya no gira la vista. Solo gira al arrastrar con el botón derecho pulsado, y al soltarlo se queda en ese ángulo"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b264",
+     "items": [
+      "En vue 3D, bouger la souris ne fait plus tourner la vue. Elle ne tourne que si vous faites glisser en maintenant le bouton droit, et garde cet angle quand vous relâchez"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b264",
+     "items": [
+      "In der 3D-Ansicht dreht sich die Sicht beim Bewegen der Maus nicht mehr. Sie dreht sich nur beim Ziehen mit gedrückter rechter Maustaste und bleibt beim Loslassen in diesem Winkel"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b264",
+     "items": [
+      "3Dビューでマウスを動かしても左右の視点は回りません。右ボタンを押したままドラッグしたときだけ回り、離すとその角度のままです"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-05",
@@ -184,7 +497,44 @@
    "items": [
     "월드 목록과 새 월드 만들기 화면이 중간에서 끊겨 보이던 것을 고쳤어요",
     "3D 뷰의 좌우 회전은 마우스를 화면 가장자리 30%까지 옮겼을 때만 느리게 돌아요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b263",
+     "items": [
+      "Fixed the world list and the new world screen looking cut off in the middle",
+      "In 3D view, the view only turns slowly left or right when you move the mouse into the outer 30% of the screen"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b263",
+     "items": [
+      "Corregido que la lista de mundos y la pantalla de nuevo mundo se vieran cortadas a la mitad",
+      "En la vista 3D, la vista solo gira despacio a los lados cuando mueves el ratón al 30 % exterior de la pantalla"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b263",
+     "items": [
+      "Correction de la liste des mondes et de l'écran de création de monde qui semblaient coupés au milieu",
+      "En vue 3D, la vue ne tourne lentement à gauche ou à droite que lorsque la souris est dans les 30 % du bord de l'écran"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b263",
+     "items": [
+      "Behoben: Weltliste und Bildschirm zum Erstellen einer neuen Welt wirkten in der Mitte abgeschnitten",
+      "In der 3D-Ansicht dreht sich die Sicht nur dann langsam nach links oder rechts, wenn die Maus in den äußeren 30 % des Bildschirms ist"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b263",
+     "items": [
+      "ワールド一覧と新しいワールド作成画面が途中で切れて見えていたのを直しました",
+      "3Dビューの左右回転は、マウスを画面の端30%まで動かしたときだけゆっくり回ります"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-05",
@@ -193,7 +543,44 @@
    "items": [
     "새로 만드는 월드는 숲섬·사막섬·정글섬·맹그로브섬·얼음섬에도 산이 생겨요",
     "새로 만드는 월드의 숲섬은 산이 아닌 초원에 돌과 광석이 없어요. 이전에 만든 월드는 그대로예요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b262",
+     "items": [
+      "In newly created worlds, mountains also appear on forest, desert, jungle, mangrove and ice islands",
+      "On forest islands in new worlds, the grassland outside the mountains has no stones or ores. Existing worlds stay the same"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b262",
+     "items": [
+      "En los mundos nuevos también aparecen montañas en las islas de bosque, desierto, selva, manglar y hielo",
+      "En las islas de bosque de los mundos nuevos, la pradera fuera de las montañas no tiene piedras ni minerales. Los mundos ya creados no cambian"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b262",
+     "items": [
+      "Dans les nouveaux mondes, des montagnes apparaissent aussi sur les îles de forêt, de désert, de jungle, de mangrove et de glace",
+      "Sur les îles de forêt des nouveaux mondes, la prairie hors des montagnes n'a ni pierres ni minerais. Les mondes existants ne changent pas"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b262",
+     "items": [
+      "In neu erstellten Welten gibt es jetzt auch auf Wald-, Wüsten-, Dschungel-, Mangroven- und Eisinseln Berge",
+      "Auf Waldinseln neuer Welten gibt es auf dem Grasland außerhalb der Berge keine Steine und Erze. Bestehende Welten bleiben unverändert"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b262",
+     "items": [
+      "新しく作るワールドでは、森の島・砂漠の島・ジャングルの島・マングローブの島・氷の島にも山ができます",
+      "新しく作るワールドの森の島では、山以外の草原に石と鉱石がありません。以前に作ったワールドはそのままです"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-05",
@@ -201,7 +588,39 @@
    "title": "업데이트 0.7 · b261",
    "items": [
     "새로 만드는 월드는 광물이 블록 설치 격자(16칸)마다 한 번씩 생성을 시도하고, 광물이 나올 확률이 1.25배 늘었어요. 이전에 만든 월드는 그대로예요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b261",
+     "items": [
+      "In new worlds, ores try to spawn once per block placement grid cell (16 tiles), and the chance of ore appearing is 1.25 times higher. Existing worlds stay the same"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b261",
+     "items": [
+      "En los mundos nuevos, los minerales intentan generarse una vez por cada celda de la cuadrícula de colocación (16 casillas), y la probabilidad de que aparezcan es 1,25 veces mayor. Los mundos ya creados no cambian"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b261",
+     "items": [
+      "Dans les nouveaux mondes, les minerais tentent d'apparaître une fois par case de la grille de placement (16 cases), et leur probabilité d'apparition est multipliée par 1,25. Les mondes existants ne changent pas"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b261",
+     "items": [
+      "In neuen Welten versuchen Erze einmal pro Feld des Bauplatzrasters (16 Felder) zu entstehen, und die Chance auf Erz ist 1,25-mal so hoch. Bestehende Welten bleiben unverändert"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b261",
+     "items": [
+      "新しく作るワールドでは、鉱石がブロック設置グリッド（16マス）ごとに1回生成を試み、鉱石が出る確率が1.25倍に増えました。以前に作ったワールドはそのままです"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-05",
@@ -209,7 +628,39 @@
    "title": "업데이트 0.7 · b260",
    "items": [
     "돌은 하나를 캘 때마다 1개만 나와요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b260",
+     "items": [
+      "Mining a stone now gives only 1 stone each time"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b260",
+     "items": [
+      "Cada piedra que extraes da solo 1 piedra"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b260",
+     "items": [
+      "Chaque pierre minée ne donne plus qu'1 pierre"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b260",
+     "items": [
+      "Jeder abgebaute Stein gibt nur noch 1 Stein"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b260",
+     "items": [
+      "石は1つ掘るたびに1個だけ出ます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-05",
@@ -218,7 +669,44 @@
    "items": [
     "3D 뷰에서 돌은 서 있는 땅과 같은 색이라 따로 보이지 않고, 광석은 땅 위에 광물 색으로 평평하게만 보여요",
     "3D 뷰에서 돌이 많은 땅(산·화산섬·돌섬·Deep Void)은 어디를 캐도 돌이 나와요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b259",
+     "items": [
+      "In 3D view, stones are the same color as the ground they stand on and are not shown separately, and ores only appear as flat ore-colored patches on the ground",
+      "In 3D view, rocky ground (mountains, volcanic islands, stone islands, Deep Void) gives stone wherever you mine"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b259",
+     "items": [
+      "En la vista 3D, las piedras tienen el mismo color que el suelo y no se ven aparte, y los minerales solo se ven como manchas planas del color del mineral sobre el suelo",
+      "En la vista 3D, el terreno rocoso (montañas, islas volcánicas, islas de piedra, Deep Void) da piedra en cualquier punto donde extraigas"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b259",
+     "items": [
+      "En vue 3D, les pierres ont la couleur du sol et ne se distinguent pas, et les minerais n'apparaissent que comme des taches plates de leur couleur sur le sol",
+      "En vue 3D, les sols rocheux (montagnes, îles volcaniques, îles de pierre, Deep Void) donnent de la pierre partout où vous minez"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b259",
+     "items": [
+      "In der 3D-Ansicht haben Steine die Farbe des Bodens und sind nicht extra sichtbar, und Erze erscheinen nur als flache Flecken in Erzfarbe auf dem Boden",
+      "In der 3D-Ansicht gibt steiniger Boden (Berge, Vulkaninseln, Steininseln, Deep Void) überall Stein, wo du abbaust"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b259",
+     "items": [
+      "3Dビューでは石は立っている地面と同じ色で別に見えず、鉱石は地面の上に鉱石の色で平らに見えるだけです",
+      "3Dビューでは、石の多い土地（山・火山島・石の島・Deep Void）はどこを掘っても石が出ます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-05",
@@ -230,7 +718,59 @@
     "모바일에서 사진 · 청사진 버튼을 없앴어요",
     "설정과 월드 목록의 버튼 크기를 모두 같게 맞췄어요",
     "언어 목록에서 중국어를 뺐어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b258",
+     "items": [
+      "Added 3D view: turn it on or off per world in world creation or under More in the world list. When on, you see a tilted view that you can rotate all the way around. Existing worlds keep it off",
+      "In 3D view, press Space to jump onto higher ground, and jump to dodge boss attacks that strike the ground. On mobile you jump automatically when you walk into higher ground",
+      "Removed the Photo and Blueprint buttons on mobile",
+      "All buttons in Settings and the world list are now the same size",
+      "Removed Chinese from the language list"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b258",
+     "items": [
+      "Añadida la vista 3D: se activa o desactiva por mundo al crear el mundo o en Más de la lista de mundos. Activada, la vista se inclina y puedes girarla una vuelta completa. Los mundos existentes la tienen desactivada",
+      "En la vista 3D, pulsa Espacio para saltar a terrenos más altos y salta para esquivar los ataques de jefe que golpean el suelo. En móvil saltas solo al caminar hacia terreno más alto",
+      "Se quitaron los botones de Foto y Plano en móvil",
+      "Todos los botones de Ajustes y de la lista de mundos tienen ahora el mismo tamaño",
+      "Se quitó el chino de la lista de idiomas"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b258",
+     "items": [
+      "Ajout de la vue 3D : activez-la ou désactivez-la pour chaque monde à la création ou via Plus dans la liste des mondes. Activée, la vue est inclinée et peut faire un tour complet. Les mondes existants la gardent désactivée",
+      "En vue 3D, appuyez sur Espace pour sauter sur un terrain plus haut, et sautez pour esquiver les attaques de boss qui frappent le sol. Sur mobile, vous sautez automatiquement en marchant vers un terrain plus haut",
+      "Les boutons Photo et Plan ont été retirés sur mobile",
+      "Tous les boutons des paramètres et de la liste des mondes ont maintenant la même taille",
+      "Le chinois a été retiré de la liste des langues"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b258",
+     "items": [
+      "3D-Ansicht hinzugefügt: Sie lässt sich pro Welt beim Erstellen oder unter Mehr in der Weltliste ein- und ausschalten. Eingeschaltet siehst du eine geneigte Ansicht, die sich einmal ganz herum drehen lässt. Bestehende Welten bleiben ausgeschaltet",
+      "In der 3D-Ansicht springst du mit der Leertaste auf höheren Boden, und Bossangriffen, die auf den Boden schlagen, weichst du mit einem Sprung aus. Auf dem Handy springst du automatisch, wenn du auf höheren Boden läufst",
+      "Die Buttons Foto und Bauplan wurden auf dem Handy entfernt",
+      "Alle Buttons in den Einstellungen und der Weltliste haben jetzt die gleiche Größe",
+      "Chinesisch wurde aus der Sprachliste entfernt"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b258",
+     "items": [
+      "3Dビューができました。ワールド作成とワールド一覧の「その他」から、ワールドごとにオン・オフできます。オンにすると傾いた視点になり、左右に一周回せます。既存のワールドはオフのままです",
+      "3DビューではSpaceでジャンプして高い地面に上がり、地面をたたくボスの攻撃はジャンプでよけます。モバイルでは高い地面に歩いていくと自動でジャンプします",
+      "モバイルで写真・設計図ボタンをなくしました",
+      "設定とワールド一覧のボタンの大きさをすべてそろえました",
+      "言語一覧から中国語を外しました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-03",
@@ -238,7 +778,39 @@
    "title": "업데이트 0.7 · b257",
    "items": [
     "월드 목록 버튼을 줄였어요: 열기 · 백업 만들기 · 백업 · 더보기만 보이고, 주소 만들기 · 샌드박스 · PvP · 삭제는 더보기를 눌러야 나와요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b257",
+     "items": [
+      "Fewer buttons in the world list: only Open · Make backup · Backups · More are shown, and Make address · Sandbox · PvP · Delete appear after you press More"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b257",
+     "items": [
+      "Menos botones en la lista de mundos: solo se ven Abrir · Crear copia · Copias · Más, y Crear dirección · Sandbox · PvP · Borrar aparecen al pulsar Más"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b257",
+     "items": [
+      "Moins de boutons dans la liste des mondes : seuls Ouvrir · Créer une copie · Copies · Plus sont visibles, et Créer une adresse · Bac à sable · PvP · Supprimer apparaissent après avoir appuyé sur Plus"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b257",
+     "items": [
+      "Weniger Buttons in der Weltliste: Nur Öffnen · Backup erstellen · Backups · Mehr sind zu sehen, und Adresse erstellen · Sandbox · PvP · Löschen erscheinen erst nach Tippen auf Mehr"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b257",
+     "items": [
+      "ワールド一覧のボタンを減らしました。開く・バックアップ作成・バックアップ・その他だけが表示され、アドレス作成・サンドボックス・PvP・削除は「その他」を押すと出ます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-02",
@@ -249,7 +821,54 @@
     "하늘 섬 탐험 지도: 섬 지도 + 나침반 + 깃털 / 소용돌이 탐험 지도: 섬 지도 + 나침반 + 아무 물고기 / 섬 탐험 지도: 섬 지도 + 나침반 + 그 섬에 사는 몬스터의 전리품 (손으로 만들 수 있어요). 만들 때마다 아직 안 가 본 다른 목적지가 나와요",
     "탐험 지도는 보상 상자·하늘 보물·바다 속 상자·해적 보물 상자에서도 가끔 나와요",
     "b255의 화면 가장자리 화살표는 없앴어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b256",
+     "items": [
+      "Added explorer maps: a map pointing to a sky island, a whirlpool or a specific island shows only one destination and its surroundings instead of every island. Hold it and press Ctrl to open it; if you are outside the map, an arrow on the map's border points toward you",
+      "Sky island explorer map: island map + compass + feather / Whirlpool explorer map: island map + compass + any fish / Island explorer map: island map + compass + loot from a monster living on that island (craftable by hand). Each one you craft points to a different destination you have not visited yet",
+      "Explorer maps sometimes also drop from reward chests, sky treasure, underwater chests and pirate treasure chests",
+      "Removed the screen-edge arrows from b255"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b256",
+     "items": [
+      "Añadidos los mapas de exploración: un mapa que señala una isla del cielo, un remolino o una isla concreta muestra solo un destino y sus alrededores en lugar de todas las islas. Llévalo en la mano y ábrelo con Ctrl; si estás fuera del mapa, una flecha en el borde indica hacia dónde estás",
+      "Mapa de exploración de isla del cielo: mapa de islas + brújula + pluma / Mapa de exploración de remolino: mapa de islas + brújula + cualquier pez / Mapa de exploración de isla: mapa de islas + brújula + botín de un monstruo de esa isla (se fabrican a mano). Cada vez que fabricas uno sale otro destino que aún no has visitado",
+      "Los mapas de exploración también salen a veces de cofres de recompensa, tesoros del cielo, cofres submarinos y cofres del tesoro pirata",
+      "Se quitaron las flechas del borde de la pantalla de b255"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b256",
+     "items": [
+      "Ajout des cartes d'exploration : une carte qui indique une île céleste, un tourbillon ou une île précise ne montre qu'une destination et ses environs au lieu de toutes les îles. Tenez-la et ouvrez-la avec Ctrl ; si vous êtes hors de la carte, une flèche sur son bord indique votre direction",
+      "Carte d'exploration d'île céleste : carte des îles + boussole + plume / Carte d'exploration de tourbillon : carte des îles + boussole + n'importe quel poisson / Carte d'exploration d'île : carte des îles + boussole + butin d'un monstre de cette île (fabricables à la main). Chaque carte fabriquée mène à une autre destination pas encore visitée",
+      "Les cartes d'exploration se trouvent aussi parfois dans les coffres de récompense, les trésors célestes, les coffres sous-marins et les coffres au trésor des pirates",
+      "Les flèches au bord de l'écran ajoutées en b255 ont été retirées"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b256",
+     "items": [
+      "Erkundungskarten hinzugefügt: Eine Karte zu einer Himmelsinsel, einem Strudel oder einer bestimmten Insel zeigt statt aller Inseln nur ein Ziel und seine Umgebung. In die Hand nehmen und mit Strg öffnen; bist du außerhalb der Karte, zeigt ein Pfeil am Kartenrand in deine Richtung",
+      "Himmelsinsel-Erkundungskarte: Inselkarte + Kompass + Feder / Strudel-Erkundungskarte: Inselkarte + Kompass + beliebiger Fisch / Insel-Erkundungskarte: Inselkarte + Kompass + Beute eines Monsters dieser Insel (von Hand herstellbar). Jede neue Karte führt zu einem anderen Ziel, das du noch nicht besucht hast",
+      "Erkundungskarten gibt es manchmal auch in Belohnungstruhen, Himmelsschätzen, Unterwassertruhen und Piratenschatztruhen",
+      "Die Pfeile am Bildschirmrand aus b255 wurden entfernt"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b256",
+     "items": [
+      "探検地図ができました。空の島・渦潮・特定の島を指す地図は、すべての島を見せる代わりに目的地1つとその周りだけを見せます。手に持ってCtrlで開き、自分が地図の外にいると、地図の縁に自分のいる方向を指す矢印が出ます",
+      "空の島の探検地図：島の地図＋コンパス＋羽根 / 渦潮の探検地図：島の地図＋コンパス＋好きな魚 / 島の探検地図：島の地図＋コンパス＋その島に住むモンスターの戦利品（手で作れます）。作るたびに、まだ行っていない別の目的地が出ます",
+      "探検地図は報酬の箱・空の宝・海の中の箱・海賊の宝箱からもときどき出ます",
+      "b255の画面端の矢印はなくしました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-02",
@@ -258,7 +877,44 @@
    "items": [
     "하늘 보물 구름·하늘 요새·바다의 소용돌이를 찾기 쉬워졌어요: 화면 밖에 있으면 가장 가까운 곳을 가리키는 화살표가 화면 가장자리에 나와요 (열기구 1단계부터 보물 구름, 2단계부터 하늘 요새, 배를 타면 소용돌이)",
     "한 번 본 소용돌이는 지도에도 표시돼요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b255",
+     "items": [
+      "Sky treasure clouds, Sky Fortresses and sea whirlpools are easier to find: when they are off screen, an arrow at the screen edge points to the nearest one (treasure clouds from balloon level 1, Sky Fortresses from level 2, whirlpools while on a boat)",
+      "Whirlpools you have seen once are also marked on the map"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b255",
+     "items": [
+      "Es más fácil encontrar nubes del tesoro celeste, fortalezas celestes y remolinos marinos: si están fuera de la pantalla, una flecha en el borde señala el más cercano (nubes del tesoro desde el nivel 1 del globo, fortalezas celestes desde el nivel 2, remolinos al ir en barco)",
+      "Los remolinos que has visto una vez también se marcan en el mapa"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b255",
+     "items": [
+      "Les nuages au trésor célestes, les forteresses célestes et les tourbillons marins sont plus faciles à trouver : hors de l'écran, une flèche au bord indique le plus proche (nuages au trésor dès le niveau 1 de la montgolfière, forteresses célestes dès le niveau 2, tourbillons en bateau)",
+      "Les tourbillons déjà vus sont aussi indiqués sur la carte"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b255",
+     "items": [
+      "Himmelsschatzwolken, Himmelsfestungen und Meeresstrudel sind leichter zu finden: Sind sie außerhalb des Bildschirms, zeigt ein Pfeil am Rand zum nächsten (Schatzwolken ab Ballonstufe 1, Himmelsfestungen ab Stufe 2, Strudel im Boot)",
+      "Einmal gesehene Strudel werden auch auf der Karte markiert"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b255",
+     "items": [
+      "空の宝の雲・空の要塞・海の渦潮が見つけやすくなりました。画面の外にあると、いちばん近い場所を指す矢印が画面の端に出ます（気球1段階から宝の雲、2段階から空の要塞、船に乗ると渦潮）",
+      "一度見た渦潮は地図にも表示されます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-02",
@@ -267,7 +923,44 @@
    "items": [
     "석탄 광석을 캐면 석탄이 1개만 나와요 (이전: 1~3개)",
     "용광로 석탄 칸의 석탄은 석탄 1개로 광물 5개를 두 배 빨리 녹이는 것으로 되돌렸어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b254",
+     "items": [
+      "Mining coal ore now gives only 1 coal (before: 1–3)",
+      "Coal in the furnace's coal slot is back to 1 coal smelting 5 ores twice as fast"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b254",
+     "items": [
+      "Extraer mineral de carbón da solo 1 carbón (antes: 1–3)",
+      "El carbón de la casilla de carbón del horno vuelve a fundir 5 minerales al doble de velocidad por cada carbón"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b254",
+     "items": [
+      "Miner du minerai de charbon ne donne plus qu'1 charbon (avant : 1 à 3)",
+      "Le charbon de l'emplacement à charbon du four revient à 1 charbon pour fondre 5 minerais deux fois plus vite"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b254",
+     "items": [
+      "Kohleerz abzubauen gibt jetzt nur 1 Kohle (vorher: 1–3)",
+      "Kohle im Kohleplatz des Ofens schmilzt wieder mit 1 Kohle 5 Erze doppelt so schnell"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b254",
+     "items": [
+      "石炭鉱石を掘ると石炭が1個だけ出ます（以前：1〜3個）",
+      "溶鉱炉の石炭欄の石炭は、石炭1個で鉱石5個を2倍速く溶かす仕様に戻しました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-02",
@@ -276,7 +969,44 @@
    "items": [
     "용광로에 석탄 칸이 따로 생겼어요: \"석탄 넣기\" 단추 대신 광물 칸 옆 석탄 칸에 석탄을 여러 개 넣어 두면 두 배 빨리 녹이고, 광물 하나를 녹일 때마다 석탄 하나만 써요",
     "예전 \"석탄 넣기\"로 넣어 둔 석탄은 자동으로 석탄 칸으로 옮겨져요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b253",
+     "items": [
+      "The furnace now has its own coal slot: instead of the 'Add coal' button, put several coal in the coal slot next to the ore slot to smelt twice as fast, using one coal per ore",
+      "Coal you added with the old 'Add coal' is moved to the coal slot automatically"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b253",
+     "items": [
+      "El horno tiene ahora una casilla de carbón propia: en lugar del botón «Añadir carbón», pon varios carbones en la casilla junto a la del mineral para fundir al doble de velocidad; se gasta un carbón por mineral",
+      "El carbón que añadiste con el antiguo «Añadir carbón» pasa solo a la casilla de carbón"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b253",
+     "items": [
+      "Le four a maintenant son propre emplacement à charbon : au lieu du bouton « Ajouter du charbon », placez plusieurs charbons dans l'emplacement à côté de celui du minerai pour fondre deux fois plus vite, à raison d'un charbon par minerai",
+      "Le charbon ajouté avec l'ancien « Ajouter du charbon » est déplacé automatiquement dans l'emplacement à charbon"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b253",
+     "items": [
+      "Der Ofen hat jetzt einen eigenen Kohleplatz: Statt über den Button „Kohle einlegen“ legst du mehrere Kohle in den Kohleplatz neben dem Erzplatz, um doppelt so schnell zu schmelzen; pro Erz wird eine Kohle verbraucht",
+      "Kohle, die du mit dem alten „Kohle einlegen“ eingelegt hast, wird automatisch in den Kohleplatz verschoben"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b253",
+     "items": [
+      "溶鉱炉に石炭欄ができました。「石炭を入れる」ボタンの代わりに、鉱石欄の横の石炭欄に石炭を何個か入れておくと2倍速く溶かし、鉱石1つを溶かすごとに石炭を1つだけ使います",
+      "以前の「石炭を入れる」で入れた石炭は、自動で石炭欄に移ります"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-02",
@@ -284,7 +1014,39 @@
    "title": "업데이트 0.7 · b252",
    "items": [
     "기차에서 내리면 기차가 바로 사라지고 기차 아이템으로 가방에 돌아와요: 화물칸 물건도 같이 들어오고, 가방이 가득 차면 못 넣은 것은 그 자리에 떨어져요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b252",
+     "items": [
+      "When you get off a train, it disappears right away and returns to your bag as a train item: cargo items come along too, and if your bag is full, what doesn't fit drops on the spot"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b252",
+     "items": [
+      "Al bajar del tren, desaparece al momento y vuelve a la mochila como objeto de tren: lo que lleva en la carga también entra, y si la mochila está llena, lo que no cabe cae ahí mismo"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b252",
+     "items": [
+      "Quand vous descendez d'un train, il disparaît aussitôt et revient dans votre sac comme objet train : les marchandises suivent aussi, et si le sac est plein, ce qui ne rentre pas tombe sur place"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b252",
+     "items": [
+      "Steigst du aus einem Zug aus, verschwindet er sofort und kommt als Zug-Gegenstand in deinen Beutel: Die Fracht kommt mit, und ist der Beutel voll, fällt der Rest an Ort und Stelle"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b252",
+     "items": [
+      "列車から降りると列車がすぐ消え、列車アイテムとしてカバンに戻ります。貨物の品も一緒に入り、カバンがいっぱいなら入らなかった分はその場に落ちます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-02",
@@ -292,7 +1054,39 @@
    "title": "업데이트 0.7 · b251",
    "items": [
     "열기구 높이마다 보이는 모습이 달라졌어요: 1단계는 그대로, 2단계는 화면이 조금 멀어지고 구름이 가끔 지나가며 살짝 안개가 껴요, 3단계는 화면이 더 멀어지고 구름바다 위로 올라가요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b251",
+     "items": [
+      "Each balloon altitude now looks different: level 1 is unchanged, level 2 zooms out a bit with clouds passing by now and then and a light haze, and level 3 zooms out further and rises above a sea of clouds"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b251",
+     "items": [
+      "Cada altura del globo se ve distinta: el nivel 1 no cambia, en el nivel 2 la vista se aleja un poco, pasan nubes de vez en cuando y hay algo de niebla, y en el nivel 3 se aleja más y subes por encima de un mar de nubes"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b251",
+     "items": [
+      "Chaque altitude de la montgolfière a son propre aspect : le niveau 1 ne change pas, au niveau 2 la vue s'éloigne un peu, des nuages passent parfois et une légère brume apparaît, et au niveau 3 la vue s'éloigne encore et monte au-dessus d'une mer de nuages"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b251",
+     "items": [
+      "Jede Ballonhöhe sieht jetzt anders aus: Stufe 1 bleibt gleich, bei Stufe 2 zoomt die Sicht etwas heraus, ab und zu ziehen Wolken vorbei und es ist leicht dunstig, bei Stufe 3 zoomt sie weiter heraus und steigt über ein Wolkenmeer"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b251",
+     "items": [
+      "気球の高さごとに見え方が変わりました。1段階はそのまま、2段階は画面が少し遠くなり、ときどき雲が流れてうっすら霧がかかります。3段階は画面がさらに遠くなり、雲海の上に出ます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-02",
@@ -301,7 +1095,44 @@
    "items": [
     "세워 둔 기차를 치울 때 가방이 가득 차 있어도 기차가 남지 않아요: 못 넣은 것은 바닥에 떨어져요",
     "선로를 부수면 그 칸에 서 있던 기차도 아이템으로 돌아와요. 선로가 없는 칸에 남은 기차도 아이템으로 돌려받아요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b250",
+     "items": [
+      "Removing a parked train no longer leaves the train behind when your bag is full: what doesn't fit drops on the ground",
+      "Breaking a rail also returns any train standing on that tile as an item. Trains left on tiles without rails are given back as items too"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b250",
+     "items": [
+      "Al quitar un tren parado ya no se queda el tren aunque la mochila esté llena: lo que no cabe cae al suelo",
+      "Al romper una vía, el tren que estuviera en esa casilla también vuelve como objeto. Los trenes que quedaron en casillas sin vía también se devuelven como objeto"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b250",
+     "items": [
+      "Retirer un train à l'arrêt ne laisse plus le train sur place quand le sac est plein : ce qui ne rentre pas tombe au sol",
+      "Casser un rail rend aussi sous forme d'objet le train qui s'y trouvait. Les trains restés sur des cases sans rail sont aussi rendus en objet"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b250",
+     "items": [
+      "Beim Entfernen eines abgestellten Zuges bleibt er auch bei vollem Beutel nicht mehr stehen: Was nicht passt, fällt auf den Boden",
+      "Wird eine Schiene abgebaut, kommt ein Zug auf diesem Feld ebenfalls als Gegenstand zurück. Züge auf Feldern ohne Schiene bekommst du auch als Gegenstand zurück"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b250",
+     "items": [
+      "止めておいた列車を片付けるとき、カバンがいっぱいでも列車が残らなくなりました。入らなかった分は地面に落ちます",
+      "線路を壊すと、そのマスに止まっていた列車もアイテムに戻ります。線路のないマスに残った列車もアイテムとして戻ってきます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-01",
@@ -309,7 +1140,39 @@
    "title": "업데이트 0.7 · b249",
    "items": [
     "싱글 플레이 월드 목록에 \"백업 만들기\" 버튼이 생겼어요: 누르면 그 월드를 바로 백업하고, 직접 만든 백업은 5개까지 오래 남아 \"백업\"에서 되돌릴 수 있어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b249",
+     "items": [
+      "The single-player world list has a new 'Make backup' button: it backs up that world right away, and up to 5 backups you make yourself are kept long-term and can be restored from 'Backups'"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b249",
+     "items": [
+      "La lista de mundos de un jugador tiene un nuevo botón «Crear copia»: hace al momento una copia de seguridad de ese mundo, y hasta 5 copias hechas por ti se conservan mucho tiempo y se pueden restaurar desde «Copias»"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b249",
+     "items": [
+      "La liste des mondes solo a un nouveau bouton « Créer une copie » : il fait aussitôt une copie de secours de ce monde, et jusqu'à 5 copies faites par vous sont gardées longtemps et restaurables depuis « Copies »"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b249",
+     "items": [
+      "Die Weltliste im Einzelspieler hat einen neuen Button „Backup erstellen“: Er sichert die Welt sofort, und bis zu 5 selbst erstellte Backups bleiben lange erhalten und lassen sich unter „Backups“ wiederherstellen"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b249",
+     "items": [
+      "シングルプレイのワールド一覧に「バックアップ作成」ボタンができました。押すとそのワールドをすぐバックアップし、自分で作ったバックアップは5個まで長く残り、「バックアップ」から戻せます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-01",
@@ -317,7 +1180,39 @@
    "title": "업데이트 0.7 · b248",
    "items": [
     "오래 한 월드에 모드의 \"월드 생성\" 규칙이 다시 돌아 지형이 사각형 맵으로 바뀌던 문제를 막았어요: 3일 넘게 한 월드에는 월드 생성 규칙이 돌지 않아요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b248",
+     "items": [
+      "Prevented a mod's 'world generation' rule from running again on long-played worlds and turning the terrain into a square map: world generation rules no longer run on worlds played for more than 3 days"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b248",
+     "items": [
+      "Se evitó que la regla de «generación de mundo» de un mod volviera a ejecutarse en mundos muy jugados y convirtiera el terreno en un mapa cuadrado: ya no se ejecuta en mundos con más de 3 días de juego"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b248",
+     "items": [
+      "La règle de « génération du monde » d'un mod ne se relance plus sur les mondes joués longtemps en transformant le terrain en carte carrée : elle ne s'exécute plus sur les mondes joués plus de 3 jours"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b248",
+     "items": [
+      "Verhindert, dass die Regel „Weltgenerierung“ eines Mods in lange gespielten Welten erneut lief und das Gelände in eine quadratische Karte verwandelte: In Welten mit mehr als 3 Tagen Spielzeit läuft sie nicht mehr"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b248",
+     "items": [
+      "長く遊んだワールドでmodの「ワールド生成」ルールがもう一度動き、地形が四角いマップに変わる問題を防ぎました。3日を超えて遊んだワールドではワールド生成ルールは動きません"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-01",
@@ -325,7 +1220,39 @@
    "title": "업데이트 0.7 · b247",
    "items": [
     "0.6 이후 버전에서 만든 큰 월드를 0.5 이하 옛 버전으로 열면 맵이 깨지고 저장이 덮어씌워지던 문제를 막았어요: 옛 버전에서는 그 월드 대신 다른 월드가 열리고 최신 버전으로 열라고 알려 줘요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b247",
+     "items": [
+      "Prevented large worlds made in 0.6 or later from breaking and having their save overwritten when opened in old versions 0.5 or earlier: old versions open a different world instead and tell you to open it in the latest version"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b247",
+     "items": [
+      "Se evitó que los mundos grandes creados en la 0.6 o posteriores se rompieran y se sobrescribiera su guardado al abrirlos en versiones antiguas 0.5 o anteriores: las versiones antiguas abren otro mundo y te piden que lo abras con la versión más reciente"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b247",
+     "items": [
+      "Les grands mondes créés en 0.6 ou plus ne se cassent plus et leur sauvegarde n'est plus écrasée quand on les ouvre dans une ancienne version 0.5 ou antérieure : l'ancienne version ouvre un autre monde et vous invite à utiliser la dernière version"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b247",
+     "items": [
+      "Verhindert, dass große Welten aus Version 0.6 oder später in alten Versionen bis 0.5 kaputtgehen und ihr Speicherstand überschrieben wird: Alte Versionen öffnen stattdessen eine andere Welt und weisen dich auf die neueste Version hin"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b247",
+     "items": [
+      "0.6以降のバージョンで作った大きなワールドを0.5以前の古いバージョンで開くと、マップが壊れて保存が上書きされる問題を防ぎました。古いバージョンではそのワールドの代わりに別のワールドが開き、最新バージョンで開くよう案内します"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-30",
@@ -335,7 +1262,49 @@
     "갑옷 단조가 조금 쉬워졌어요: 망치 판정 구간이 넓어지고 막대가 조금 느려졌어요",
     "★3 갑옷은 완벽 3번이 아니어도 완벽 2번 + 좋아요 1번이면 받을 수 있어요",
     "b245의 제련 변경은 원래대로 되돌렸어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b246",
+     "items": [
+      "Armor forging is a little easier: the hammer timing zone is wider and the bar moves a bit slower",
+      "You can get ★3 armor with 2 Perfects + 1 Good instead of needing 3 Perfects",
+      "The smelting changes from b245 have been reverted"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b246",
+     "items": [
+      "La forja de armaduras es algo más fácil: la zona de acierto del martillo es más ancha y la barra va un poco más lenta",
+      "Puedes conseguir armadura ★3 con 2 Perfecto + 1 Bien, sin necesidad de 3 Perfecto",
+      "Se revirtieron los cambios de fundición de b245"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b246",
+     "items": [
+      "La forge d'armures est un peu plus facile : la zone de frappe du marteau est plus large et la barre un peu plus lente",
+      "Vous pouvez obtenir une armure ★3 avec 2 Parfait + 1 Bien, sans avoir besoin de 3 Parfait",
+      "Les changements de fonte de b245 ont été annulés"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b246",
+     "items": [
+      "Rüstungsschmieden ist etwas leichter: Der Trefferbereich des Hammers ist breiter und der Balken etwas langsamer",
+      "★3-Rüstung bekommst du jetzt auch mit 2× Perfekt + 1× Gut statt 3× Perfekt",
+      "Die Schmelz-Änderungen aus b245 wurden rückgängig gemacht"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b246",
+     "items": [
+      "防具鍛造が少し簡単になりました。ハンマーの判定範囲が広がり、バーが少しゆっくりになりました",
+      "★3の防具は、完璧3回でなくても完璧2回＋良い1回でもらえます",
+      "b245の製錬の変更は元に戻しました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-30",
@@ -344,7 +1313,44 @@
    "items": [
     "제련이 조금 더 쉬워졌어요: 광물 1개 제련이 3초에서 2초로 빨라졌어요 (자동 용광로도 같이 빨라져요)",
     "석탄 1개로 빠르게 녹이는 광물이 5개에서 7개로 늘었어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b245",
+     "items": [
+      "Smelting is a little easier: smelting 1 ore now takes 2 seconds instead of 3 (the Auto Furnace speeds up too)",
+      "1 coal now speeds up 7 ores instead of 5"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b245",
+     "items": [
+      "Fundir es algo más fácil: fundir 1 mineral tarda ahora 2 segundos en vez de 3 (el horno automático también se acelera)",
+      "1 carbón acelera ahora la fundición de 7 minerales en vez de 5"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b245",
+     "items": [
+      "La fonte est un peu plus facile : fondre 1 minerai prend maintenant 2 secondes au lieu de 3 (le four automatique accélère aussi)",
+      "1 charbon accélère maintenant la fonte de 7 minerais au lieu de 5"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b245",
+     "items": [
+      "Schmelzen ist etwas leichter: 1 Erz zu schmelzen dauert jetzt 2 statt 3 Sekunden (der Automatische Ofen wird ebenfalls schneller)",
+      "1 Kohle beschleunigt jetzt 7 statt 5 Erze"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b245",
+     "items": [
+      "製錬が少し簡単になりました。鉱石1個の製錬が3秒から2秒に速くなりました（自動溶鉱炉も一緒に速くなります）",
+      "石炭1個で速く溶かせる鉱石が5個から7個に増えました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-29",
@@ -355,7 +1361,54 @@
     "석탄 광물과 용광로 석탄 넣기, 모터보트, 화독 무효 확률 증가가 담겼어요",
     "버전이 다르면 방이 서로 보이지 않아요: 같이 하려면 모두 0.7로 들어와 주세요",
     "사이트에 들어오면 석탄 업데이트 트레일러가 전체 화면으로 먼저 재생돼요 (✕나 Esc로 닫아요, 소리는 첫 클릭에 켜져요)"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.7 · b244",
+     "items": [
+      "New version 0.7 is out. Worlds, settings and mods carry over from 0.6",
+      "It includes coal ore, adding coal to furnaces, the motorboat and higher fire/poison immunity chances",
+      "Rooms on different versions can't see each other: to play together, everyone needs to join on 0.7",
+      "When you visit the site, the coal update trailer plays full screen first (close it with ✕ or Esc; sound turns on with your first click)"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.7 · b244",
+     "items": [
+      "Ya está aquí la nueva versión 0.7. Los mundos, ajustes y mods se mantienen desde la 0.6",
+      "Incluye el mineral de carbón, añadir carbón al horno, la lancha motora y más probabilidad de anular fuego y veneno",
+      "Las salas de versiones distintas no se ven entre sí: para jugar juntos, entrad todos con la 0.7",
+      "Al entrar en el sitio, primero se reproduce a pantalla completa el tráiler de la actualización del carbón (se cierra con ✕ o Esc; el sonido se activa con el primer clic)"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.7 · b244",
+     "items": [
+      "La nouvelle version 0.7 est sortie. Les mondes, paramètres et mods sont repris de la 0.6",
+      "Elle comprend le minerai de charbon, l'ajout de charbon au four, le bateau à moteur et de meilleures chances d'annuler feu et poison",
+      "Les salles de versions différentes ne se voient pas : pour jouer ensemble, rejoignez tous la 0.7",
+      "En arrivant sur le site, la bande-annonce de la mise à jour du charbon se lance d'abord en plein écran (fermez-la avec ✕ ou Échap ; le son s'active au premier clic)"
+     ]
+    },
+    "de": {
+     "title": "Update 0.7 · b244",
+     "items": [
+      "Die neue Version 0.7 ist da. Welten, Einstellungen und Mods werden aus 0.6 übernommen",
+      "Enthalten sind Kohleerz, Kohle für den Ofen, das Motorboot und höhere Chancen, Feuer und Gift abzuwehren",
+      "Räume mit unterschiedlichen Versionen sehen sich nicht: Um zusammen zu spielen, kommt bitte alle mit 0.7 rein",
+      "Beim Aufrufen der Seite läuft zuerst der Trailer zum Kohle-Update im Vollbild (mit ✕ oder Esc schließen; der Ton geht beim ersten Klick an)"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.7 · b244",
+     "items": [
+      "新バージョン0.7が出ました。ワールド・設定・modは0.6からそのまま引き継がれます",
+      "石炭鉱石、溶鉱炉への石炭投入、モーターボート、炎・毒無効の確率アップが入っています",
+      "バージョンが違うと部屋がお互いに見えません。一緒に遊ぶには、全員0.7で入ってください",
+      "サイトに入ると、石炭アップデートのトレーラーがまず全画面で流れます（✕かEscで閉じます。音は最初のクリックで出ます）"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-28",
@@ -366,7 +1419,54 @@
     "방장이 정한 역 이름이 참가자에게도 전해져요",
     "모드 목록이 처음에 가볍게 뜨고, 미리보기는 뒤에서 채워져요",
     "월드를 5초마다 저장하는 작업을 줄였어요 (바뀐 게 없으면 다시 쓰지 않고, 기기 안 사본은 30초에 한 번)"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b243",
+     "items": [
+      "Code that a mod puts in an item name can no longer run",
+      "Station names set by the host are now shared with other players",
+      "The mod list loads quickly at first, and previews fill in afterward",
+      "Reduced the work of saving the world every 5 seconds (nothing is rewritten if nothing changed, and the on-device copy is saved once every 30 seconds)"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b243",
+     "items": [
+      "El código que un mod ponga en el nombre de un objeto ya no puede ejecutarse",
+      "Los nombres de estación que pone el anfitrión ahora también llegan a los participantes",
+      "La lista de mods carga rápido al principio y las vistas previas se completan después",
+      "Se redujo el trabajo de guardar el mundo cada 5 segundos (si nada cambió no se vuelve a escribir, y la copia del dispositivo se guarda una vez cada 30 segundos)"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b243",
+     "items": [
+      "Le code qu'un mod place dans un nom d'objet ne peut plus s'exécuter",
+      "Les noms de gare choisis par l'hôte sont maintenant transmis aux participants",
+      "La liste des mods s'affiche d'abord rapidement, et les aperçus se chargent ensuite",
+      "La sauvegarde du monde toutes les 5 secondes est allégée (rien n'est réécrit si rien n'a changé, et la copie sur l'appareil n'est faite qu'une fois toutes les 30 secondes)"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b243",
+     "items": [
+      "Code, den ein Mod in einen Gegenstandsnamen schreibt, kann nicht mehr ausgeführt werden",
+      "Vom Host festgelegte Bahnhofsnamen werden jetzt auch an die Mitspieler übertragen",
+      "Die Mod-Liste lädt zuerst schnell, die Vorschauen werden danach nachgeladen",
+      "Das Speichern der Welt alle 5 Sekunden wurde entlastet (ohne Änderungen wird nichts neu geschrieben, die Kopie auf dem Gerät nur alle 30 Sekunden)"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b243",
+     "items": [
+      "modがアイテム名にコードを入れても実行されないようにしました",
+      "ホストが決めた駅の名前が参加者にも伝わります",
+      "modの一覧が最初に軽く表示され、プレビューは後から埋まります",
+      "ワールドを5秒ごとに保存する処理を減らしました（変化がなければ書き直さず、端末内のコピーは30秒に1回）"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-28",
@@ -376,7 +1476,49 @@
     "월드 저장·백업·월드 목록을 브라우저의 큰 저장소(IndexedDB)에 저장해요. 예전에는 약 5MB뿐인 저장 공간이 차면 저장이 사라질 수 있었어요. 기존 저장은 처음 열 때 자동으로 옮겨져요",
     "같은 월드를 두 기기에서 따로 진행하면 서로 덮어쓰지 않고, 한쪽을 '(다른 기기)' 월드로 따로 남겨요",
     "다른 탭이나 앱에 가 있는 동안에도 1분마다 저장해요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b242",
+     "items": [
+      "World saves, backups and the world list are now stored in the browser's large storage (IndexedDB). Before, saves could be lost when the roughly 5 MB storage filled up. Existing saves move over automatically the first time you open the game",
+      "If you play the same world separately on two devices, they no longer overwrite each other; one is kept as a separate '(other device)' world",
+      "The game also saves every minute while you are in another tab or app"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b242",
+     "items": [
+      "Los guardados, las copias de seguridad y la lista de mundos se almacenan ahora en el almacenamiento grande del navegador (IndexedDB). Antes, los guardados podían perderse al llenarse un espacio de solo unos 5 MB. Los guardados existentes se trasladan solos la primera vez que abres el juego",
+      "Si juegas el mismo mundo por separado en dos dispositivos, ya no se sobrescriben; uno se guarda aparte como mundo «(otro dispositivo)»",
+      "También se guarda cada minuto mientras estás en otra pestaña o aplicación"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b242",
+     "items": [
+      "Les sauvegardes, les copies de secours et la liste des mondes sont maintenant stockées dans le grand stockage du navigateur (IndexedDB). Avant, les sauvegardes pouvaient disparaître quand l'espace d'environ 5 Mo était plein. Les sauvegardes existantes sont transférées automatiquement à la première ouverture",
+      "Si vous jouez le même monde séparément sur deux appareils, ils ne s'écrasent plus : l'un est conservé à part comme monde « (autre appareil) »",
+      "Le jeu sauvegarde aussi chaque minute pendant que vous êtes dans un autre onglet ou une autre appli"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b242",
+     "items": [
+      "Weltspeicherstände, Backups und die Weltliste werden jetzt im großen Browserspeicher (IndexedDB) abgelegt. Früher konnten Speicherstände verloren gehen, wenn der nur etwa 5 MB große Speicher voll war. Bestehende Speicherstände werden beim ersten Öffnen automatisch übertragen",
+      "Spielst du dieselbe Welt getrennt auf zwei Geräten, überschreiben sie sich nicht mehr; eine wird separat als Welt „(anderes Gerät)“ behalten",
+      "Auch während du in einem anderen Tab oder einer anderen App bist, wird jede Minute gespeichert"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b242",
+     "items": [
+      "ワールドの保存・バックアップ・ワールド一覧を、ブラウザーの大きな保存領域（IndexedDB）に保存します。以前は約5MBしかない保存領域がいっぱいになると保存が消えることがありました。既存の保存は最初に開いたとき自動で移されます",
+      "同じワールドを2つの端末で別々に進めても上書きし合わず、片方を「（別の端末）」ワールドとして別に残します",
+      "別のタブやアプリに行っている間も1分ごとに保存します"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-28",
@@ -384,7 +1526,39 @@
    "title": "업데이트 0.6 · b241",
    "items": [
     "바닥에 떨어진 달걀이 월드를 다시 열면 사라지던 문제를 고쳤어요. 이제 떨어진 아이템은 모두 그대로 저장돼요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b241",
+     "items": [
+      "Fixed eggs on the ground disappearing when you reopened the world. All dropped items are now saved as they are"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b241",
+     "items": [
+      "Corregido que los huevos del suelo desaparecieran al volver a abrir el mundo. Ahora todos los objetos del suelo se guardan tal cual"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b241",
+     "items": [
+      "Correction des œufs au sol qui disparaissaient à la réouverture du monde. Tous les objets au sol sont maintenant sauvegardés tels quels"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b241",
+     "items": [
+      "Behoben: Eier auf dem Boden verschwanden beim erneuten Öffnen der Welt. Jetzt werden alle liegenden Gegenstände so gespeichert, wie sie sind"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b241",
+     "items": [
+      "地面に落ちた卵がワールドを開き直すと消える問題を直しました。今は落ちているアイテムがすべてそのまま保存されます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-28",
@@ -393,7 +1567,44 @@
    "items": [
     "퍼지는 고리와 땅속 습격 패턴이 다시 나와요. 고리는 걸어서 바깥으로 벗어날 만큼 느려지고 예고 시간이 길어졌어요",
     "땅속 습격은 표적이 정해진 뒤 1초 동안 피할 수 있어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b240",
+     "items": [
+      "The spreading ring and underground ambush patterns are back. The ring is now slow enough to walk out of, and its warning lasts longer",
+      "You have 1 second to dodge the underground ambush after the target is set"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b240",
+     "items": [
+      "Vuelven los patrones del anillo expansivo y del ataque subterráneo. El anillo va lo bastante lento para salir caminando y el aviso dura más",
+      "Tienes 1 segundo para esquivar el ataque subterráneo una vez fijado el objetivo"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b240",
+     "items": [
+      "Les attaques de l'anneau qui s'étend et de l'assaut souterrain reviennent. L'anneau est assez lent pour en sortir en marchant, et son avertissement dure plus longtemps",
+      "Vous avez 1 seconde pour esquiver l'assaut souterrain une fois la cible choisie"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b240",
+     "items": [
+      "Die Muster sich ausbreitender Ring und Angriff aus dem Boden sind zurück. Der Ring ist jetzt langsam genug, um zu Fuß herauszukommen, und die Warnzeit ist länger",
+      "Nach der Zielwahl hast du 1 Sekunde, um dem Angriff aus dem Boden auszuweichen"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b240",
+     "items": [
+      "広がるリングと地中からの襲撃パターンが再び出ます。リングは歩いて外に抜けられるくらい遅くなり、予告時間が長くなりました",
+      "地中からの襲撃は、標的が決まってから1秒間よけられます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-28",
@@ -402,7 +1613,44 @@
    "items": [
     "보스의 피할 수 없던 패턴(퍼지는 고리, 땅속에서 튀어나오기)을 없앴어요",
     "보스 패턴 사이의 간격이 1.18배로 늘었어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b239",
+     "items": [
+      "Removed the boss patterns that couldn't be dodged (spreading ring, bursting out of the ground)",
+      "The gap between boss patterns is now 1.18 times longer"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b239",
+     "items": [
+      "Se quitaron los patrones de jefe imposibles de esquivar (anillo expansivo, salir del suelo)",
+      "El intervalo entre patrones de jefe es ahora 1,18 veces más largo"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b239",
+     "items": [
+      "Les attaques de boss impossibles à esquiver (anneau qui s'étend, surgissement du sol) ont été retirées",
+      "L'intervalle entre les attaques de boss est maintenant 1,18 fois plus long"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b239",
+     "items": [
+      "Nicht ausweichbare Bossmuster (sich ausbreitender Ring, Hervorbrechen aus dem Boden) wurden entfernt",
+      "Die Pause zwischen Bossmustern ist jetzt 1,18-mal so lang"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b239",
+     "items": [
+      "ボスのよけられなかったパターン（広がるリング、地中から飛び出す）をなくしました",
+      "ボスのパターンの間隔が1.18倍に延びました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-28",
@@ -410,7 +1658,39 @@
    "title": "업데이트 0.6 · b238",
    "items": [
     "보스가 거는 화상·독의 지속시간이 0.75배로 줄었어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b238",
+     "items": [
+      "Burn and poison from bosses now last 0.75 times as long"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b238",
+     "items": [
+      "La quemadura y el veneno de los jefes duran ahora 0,75 veces lo que duraban"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b238",
+     "items": [
+      "La durée des brûlures et poisons infligés par les boss passe à 0,75 fois"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b238",
+     "items": [
+      "Verbrennung und Gift von Bossen halten jetzt nur noch 0,75-mal so lange"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b238",
+     "items": [
+      "ボスがかける火傷・毒の持続時間が0.75倍に減りました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-28",
@@ -421,7 +1701,54 @@
     "용광로 창에 '석탄 넣기' 버튼이 생겼어요. 석탄 1개를 넣으면 다음 광물 5개를 두 배 빨리 녹여요",
     "모터보트가 생겼어요. 작업대에서 보트·철 주괴·구리 주괴·석탄으로 만들 수 있고, 연료로 석탄을 써요. 방향키를 누르면 점점 빨라지고 떼면 천천히 멈춰요",
     "화염·독 무효 확률이 금 갑옷부터는 재질 단계마다 5.125%씩 늘어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b237",
+     "items": [
+      "Added coal as an ore. It appears in mountain rocks a little more often than iron and can be mined with any pickaxe that can mine iron",
+      "The furnace window has a new 'Add coal' button. Adding 1 coal smelts the next 5 ores twice as fast",
+      "Added the motorboat. Craft it at the workbench from a boat, iron ingots, copper ingots and coal; it runs on coal. Hold a direction key to speed up gradually, and let go to slow to a stop",
+      "From gold armor up, the fire/poison immunity chance rises by 5.125% per material tier"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b237",
+     "items": [
+      "Añadido el carbón como mineral. Aparece en las rocas de montaña algo más que el hierro y se extrae con cualquier pico que pueda extraer hierro",
+      "La ventana del horno tiene un nuevo botón «Añadir carbón». Con 1 carbón, los 5 minerales siguientes se funden al doble de velocidad",
+      "Añadida la lancha motora. Se fabrica en el banco de trabajo con barca, lingotes de hierro, lingotes de cobre y carbón, y usa carbón como combustible. Mantén una tecla de dirección para acelerar poco a poco y suéltala para frenar despacio",
+      "A partir de la armadura de oro, la probabilidad de anular fuego y veneno sube un 5,125 % por cada nivel de material"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b237",
+     "items": [
+      "Ajout du charbon comme minerai. Il apparaît dans les roches des montagnes un peu plus souvent que le fer et se mine avec toute pioche capable de miner le fer",
+      "La fenêtre du four a un nouveau bouton « Ajouter du charbon ». 1 charbon fait fondre les 5 minerais suivants deux fois plus vite",
+      "Ajout du bateau à moteur. Il se fabrique à l'établi avec un bateau, des lingots de fer, des lingots de cuivre et du charbon, et fonctionne au charbon. Maintenez une touche de direction pour accélérer peu à peu, et relâchez pour ralentir jusqu'à l'arrêt",
+      "À partir de l'armure en or, la chance d'annuler feu et poison augmente de 5,125 % par niveau de matériau"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b237",
+     "items": [
+      "Kohle als Erz hinzugefügt. Sie kommt in Bergfelsen etwas häufiger vor als Eisen und lässt sich mit jeder Spitzhacke abbauen, die Eisen abbauen kann",
+      "Das Ofenfenster hat einen neuen Button „Kohle einlegen“. 1 Kohle lässt die nächsten 5 Erze doppelt so schnell schmelzen",
+      "Motorboot hinzugefügt. Es wird an der Werkbank aus Boot, Eisenbarren, Kupferbarren und Kohle hergestellt und fährt mit Kohle. Halte eine Richtungstaste, um nach und nach schneller zu werden; lässt du los, hält es langsam an",
+      "Ab Goldrüstung steigt die Chance, Feuer und Gift abzuwehren, um 5,125 % pro Materialstufe"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b237",
+     "items": [
+      "鉱石に石炭が加わりました。山の岩で鉄より少し多く出て、鉄を掘れるつるはしで掘れます",
+      "溶鉱炉の画面に「石炭を入れる」ボタンができました。石炭1個を入れると、次の鉱石5個を2倍速く溶かします",
+      "モーターボートができました。作業台でボート・鉄インゴット・銅インゴット・石炭から作れ、燃料に石炭を使います。方向キーを押すとだんだん速くなり、離すとゆっくり止まります",
+      "炎・毒無効の確率が、金の鎧からは素材の段階ごとに5.125%ずつ上がります"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-28",
@@ -429,7 +1756,39 @@
    "title": "업데이트 0.6 · b236",
    "items": [
     "방어구의 화염·독 무효 확률을 기본 7.125%, 재질 단계마다 +3.7856%로 바꿨어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b236",
+     "items": [
+      "Armor's fire/poison immunity chance is now 7.125% base, +3.7856% per material tier"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b236",
+     "items": [
+      "La probabilidad de anular fuego y veneno de la armadura es ahora 7,125 % de base, +3,7856 % por nivel de material"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b236",
+     "items": [
+      "La chance d'annuler feu et poison de l'armure est maintenant de 7,125 % de base, +3,7856 % par niveau de matériau"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b236",
+     "items": [
+      "Die Chance der Rüstung, Feuer und Gift abzuwehren, liegt jetzt bei 7,125 % als Basis, +3,7856 % pro Materialstufe"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b236",
+     "items": [
+      "防具の炎・毒無効の確率を、基本7.125%、素材の段階ごとに+3.7856%に変えました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-28",
@@ -439,7 +1798,49 @@
     "보스가 남은 체력 그대로 저장돼요. 죽고 다시 들어와도 보스 체력이 다시 차지 않아요",
     "방어구 효과가 1.25배가 됐어요",
     "방어구를 입으면 화염·독 지속 피해를 한 번 받을 때마다 없앨 확률이 생겨요. 방어구가 없으면 0%, 입으면 5%이고 방어구 재질 단계가 오를 때마다 3.75%씩 늘어요. 장비창에서 확인할 수 있어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b235",
+     "items": [
+      "Bosses are saved with their remaining health. Their health doesn't refill even if you die and come back",
+      "Armor effects are now 1.25 times stronger",
+      "Wearing armor gives a chance to cancel each tick of fire or poison damage over time. It is 0% without armor and 5% with it, rising by 3.75% per armor material tier. You can check it in the equipment window"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b235",
+     "items": [
+      "Los jefes se guardan con la salud que les quede. Aunque mueras y vuelvas, su salud no se recupera",
+      "Los efectos de la armadura son ahora 1,25 veces mayores",
+      "Llevar armadura da una probabilidad de anular cada golpe de daño continuo de fuego o veneno. Es 0 % sin armadura y 5 % con ella, y sube un 3,75 % por cada nivel de material. Puedes verla en la ventana de equipo"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b235",
+     "items": [
+      "Les boss sont sauvegardés avec leurs points de vie restants. Même si vous mourez et revenez, leur vie ne remonte pas",
+      "Les effets d'armure sont maintenant multipliés par 1,25",
+      "Porter une armure donne une chance d'annuler chaque dégât continu de feu ou de poison. Elle est de 0 % sans armure et de 5 % avec, et augmente de 3,75 % par niveau de matériau. Vous pouvez la voir dans la fenêtre d'équipement"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b235",
+     "items": [
+      "Bosse werden mit ihrer verbliebenen Gesundheit gespeichert. Auch wenn du stirbst und zurückkommst, füllt sich ihre Gesundheit nicht wieder auf",
+      "Rüstungseffekte sind jetzt 1,25-mal so stark",
+      "Mit Rüstung hast du bei jedem Treffer von Feuer- oder Giftschaden über Zeit eine Chance, ihn aufzuheben. Ohne Rüstung 0 %, mit Rüstung 5 %, und pro Materialstufe der Rüstung 3,75 % mehr. Das siehst du im Ausrüstungsfenster"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b235",
+     "items": [
+      "ボスが残り体力のまま保存されます。死んで入り直しても、ボスの体力は回復しません",
+      "防具の効果が1.25倍になりました",
+      "防具を着ると、炎・毒の継続ダメージを1回受けるたびにそれを無効にする確率が付きます。防具なしなら0%、着ると5%で、防具の素材の段階が上がるごとに3.75%ずつ増えます。装備画面で確認できます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-28",
@@ -449,7 +1850,49 @@
     "월드 저장에 야생 동물과 몬스터도 들어가요. 종류, 수, 위치, 체력이 그대로 이어져요 (보스와 의식·소환 몬스터는 제외)",
     "모드로 만든 아이템을 설치한 블록이 저장하고 다시 열면 일반 블록으로 바뀌던 문제를 고쳤어요",
     "앞으로 새로 추가하는 블록이 상태를 저장해야 하면, 이름을 p_로 시작하게만 해도 월드 저장에 자동으로 들어가요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b234",
+     "items": [
+      "World saves now include wild animals and monsters. Their type, number, position and health carry over (except bosses and ritual or summoned monsters)",
+      "Fixed blocks placed from mod-made items turning into regular blocks after saving and reopening",
+      "From now on, if a newly added block needs to save its state, just starting its name with p_ puts it in the world save automatically"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b234",
+     "items": [
+      "El guardado del mundo incluye ahora animales salvajes y monstruos. Se mantienen su tipo, número, posición y salud (salvo jefes y monstruos de rituales o invocados)",
+      "Corregido que los bloques colocados a partir de objetos de mods se convirtieran en bloques normales al guardar y volver a abrir",
+      "A partir de ahora, si un bloque nuevo necesita guardar su estado, basta con que su nombre empiece por p_ para que entre solo en el guardado del mundo"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b234",
+     "items": [
+      "La sauvegarde du monde inclut maintenant les animaux sauvages et les monstres. Leur type, nombre, position et vie sont conservés (sauf les boss et les monstres de rituel ou invoqués)",
+      "Correction des blocs posés à partir d'objets de mods qui devenaient des blocs ordinaires après sauvegarde et réouverture",
+      "Désormais, si un nouveau bloc doit sauvegarder son état, il suffit que son nom commence par p_ pour qu'il soit inclus automatiquement dans la sauvegarde du monde"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b234",
+     "items": [
+      "Weltspeicherstände enthalten jetzt auch Wildtiere und Monster. Art, Anzahl, Position und Gesundheit bleiben erhalten (außer Bossen und Ritual- oder Beschwörungsmonstern)",
+      "Behoben: Blöcke aus Mod-Gegenständen wurden nach dem Speichern und erneuten Öffnen zu normalen Blöcken",
+      "Wenn ein neu hinzugefügter Block künftig seinen Zustand speichern muss, reicht es, seinen Namen mit p_ beginnen zu lassen, damit er automatisch im Weltspeicherstand landet"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b234",
+     "items": [
+      "ワールドの保存に野生動物とモンスターも入ります。種類・数・位置・体力がそのまま引き継がれます（ボスと儀式・召喚モンスターは除く）",
+      "modで作ったアイテムを設置したブロックが、保存して開き直すと普通のブロックに変わる問題を直しました",
+      "今後新しく追加するブロックが状態を保存する必要があるときは、名前を p_ で始めるだけでワールドの保存に自動で入ります"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-28",
@@ -460,7 +1903,54 @@
     "월드를 지우면 표시가 남아서, 다른 기기와 서버 저장에서 지운 월드가 다시 살아나지 않아요",
     "이 기기 안에 두 번째 사본(IndexedDB)을 만들어요. 브라우저가 기본 저장 공간을 비워도 월드를 되살려요",
     "이 기기에 저장할 공간이 없거나 계정 저장이 계속 실패하면 바로 알려줘요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b233",
+     "items": [
+      "The account save now merges with the server save instead of overwriting it. Even if another device uploaded first or this device's save is empty, the worlds and mods on the server are not reduced",
+      "Deleting a world leaves a marker, so deleted worlds don't come back from other devices or the server save",
+      "A second copy (IndexedDB) is made on this device. Worlds can be restored even if the browser clears its default storage",
+      "You are told right away if this device runs out of storage space or the account save keeps failing"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b233",
+     "items": [
+      "El guardado de la cuenta ahora se combina con el del servidor en lugar de sobrescribirlo. Aunque otro dispositivo haya subido antes o el guardado de este esté vacío, los mundos y mods del servidor no disminuyen",
+      "Al borrar un mundo queda una marca, así que los mundos borrados no reaparecen desde otros dispositivos ni desde el guardado del servidor",
+      "Se crea una segunda copia (IndexedDB) en este dispositivo. Los mundos se recuperan aunque el navegador vacíe su almacenamiento básico",
+      "Se te avisa al momento si este dispositivo se queda sin espacio o si el guardado de la cuenta sigue fallando"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b233",
+     "items": [
+      "La sauvegarde du compte fusionne maintenant avec celle du serveur au lieu de l'écraser. Même si un autre appareil a envoyé avant ou si la sauvegarde de cet appareil est vide, les mondes et mods du serveur ne diminuent pas",
+      "Supprimer un monde laisse une marque, pour que les mondes supprimés ne reviennent pas depuis d'autres appareils ou la sauvegarde du serveur",
+      "Une deuxième copie (IndexedDB) est créée sur cet appareil. Les mondes sont récupérés même si le navigateur vide son stockage de base",
+      "Vous êtes prévenu tout de suite si cet appareil manque d'espace ou si la sauvegarde du compte échoue à répétition"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b233",
+     "items": [
+      "Der Konto-Speicherstand wird jetzt mit dem Server-Speicherstand zusammengeführt, statt ihn zu überschreiben. Auch wenn ein anderes Gerät zuerst hochgeladen hat oder dieses Gerät leer ist, werden Welten und Mods auf dem Server nicht weniger",
+      "Beim Löschen einer Welt bleibt eine Markierung, damit gelöschte Welten nicht über andere Geräte oder den Server-Speicherstand zurückkommen",
+      "Auf diesem Gerät wird eine zweite Kopie (IndexedDB) angelegt. Welten lassen sich wiederherstellen, auch wenn der Browser seinen Standardspeicher leert",
+      "Du wirst sofort benachrichtigt, wenn auf diesem Gerät kein Speicherplatz mehr frei ist oder der Konto-Speicherstand wiederholt fehlschlägt"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b233",
+     "items": [
+      "アカウント保存がサーバーの保存を上書きせず、統合してアップロードされます。別の端末が先にアップロードしていても、この端末の保存が空でも、サーバーにあるワールドとmodは減りません",
+      "ワールドを削除すると印が残るので、別の端末やサーバーの保存から削除したワールドが復活しません",
+      "この端末の中に2つ目のコピー（IndexedDB）を作ります。ブラウザーが基本の保存領域を空にしても、ワールドを復元します",
+      "この端末に保存する空きがないときや、アカウント保存が失敗し続けるときは、すぐにお知らせします"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-28",
@@ -469,7 +1959,44 @@
    "items": [
     "월드마다 PvP를 켜고 끌 수 있어요. 기본은 꺼짐이고, 새 월드를 만들 때 정하거나 이미 만든 월드도 월드 목록의 PvP 버튼으로 바꿀 수 있어요",
     "PvP가 켜진 방에서는 근접 무기와 활로 다른 플레이어를 공격할 수 있어요. 피해는 몬스터에게 줄 때의 절반이고, 방장이 켜고 끄면 방에 있는 사람들에게 바로 적용돼요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b232",
+     "items": [
+      "PvP can be turned on or off per world. It is off by default; set it when creating a new world, or change it for existing worlds with the PvP button in the world list",
+      "In rooms with PvP on, you can attack other players with melee weapons and bows. Damage is half what monsters take, and when the host turns it on or off, it applies to everyone in the room right away"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b232",
+     "items": [
+      "El PvP se puede activar o desactivar por mundo. Está desactivado por defecto; elígelo al crear un mundo nuevo o cámbialo en los existentes con el botón PvP de la lista de mundos",
+      "En las salas con PvP activado puedes atacar a otros jugadores con armas cuerpo a cuerpo y arcos. El daño es la mitad que contra monstruos, y cuando el anfitrión lo activa o desactiva, se aplica al momento a todos en la sala"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b232",
+     "items": [
+      "Le PvP s'active ou se désactive pour chaque monde. Il est désactivé par défaut ; choisissez-le à la création d'un monde, ou changez-le pour un monde existant avec le bouton PvP de la liste des mondes",
+      "Dans les salles avec PvP activé, vous pouvez attaquer les autres joueurs avec des armes de mêlée et des arcs. Les dégâts sont la moitié de ceux infligés aux monstres, et quand l'hôte l'active ou le désactive, cela s'applique aussitôt à toute la salle"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b232",
+     "items": [
+      "PvP lässt sich pro Welt ein- und ausschalten. Standardmäßig ist es aus; lege es beim Erstellen einer neuen Welt fest oder ändere es bei bestehenden Welten mit dem PvP-Button in der Weltliste",
+      "In Räumen mit aktivem PvP kannst du andere Spieler mit Nahkampfwaffen und Bögen angreifen. Der Schaden ist halb so hoch wie gegen Monster, und schaltet der Host PvP ein oder aus, gilt das sofort für alle im Raum"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b232",
+     "items": [
+      "ワールドごとにPvPをオン・オフできます。初期設定はオフで、新しいワールドを作るときに決めるか、作成済みのワールドもワールド一覧のPvPボタンで変えられます",
+      "PvPがオンの部屋では、近接武器と弓でほかのプレイヤーを攻撃できます。ダメージはモンスターに与えるときの半分で、ホストがオン・オフするとすぐ部屋の全員に反映されます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-28",
@@ -477,7 +2004,39 @@
    "title": "업데이트 0.6 · b231",
    "items": [
     "기기 저장을 읽다가 일부만 읽히면 서버에 올리지 않아요. 일부만 올라가서 서버 저장이 줄어드는 일을 막아요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b231",
+     "items": [
+      "If only part of the device save can be read, it is not uploaded to the server. This keeps a partial upload from shrinking the server save"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b231",
+     "items": [
+      "Si solo se puede leer una parte del guardado del dispositivo, no se sube al servidor. Así se evita que una subida parcial reduzca el guardado del servidor"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b231",
+     "items": [
+      "Si seule une partie de la sauvegarde de l'appareil peut être lue, elle n'est pas envoyée au serveur. Cela évite qu'un envoi partiel réduise la sauvegarde du serveur"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b231",
+     "items": [
+      "Kann der Gerätespeicherstand nur teilweise gelesen werden, wird er nicht auf den Server hochgeladen. So verkleinert ein teilweiser Upload den Server-Speicherstand nicht"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b231",
+     "items": [
+      "端末の保存を読み込むとき一部しか読めなければ、サーバーにアップロードしません。一部だけ上がってサーバーの保存が減ることを防ぎます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-28",
@@ -485,7 +2044,39 @@
    "title": "업데이트 0.6 · b230",
    "items": [
     "로그인할 때마다 서버 저장과 먼저 합쳐요. 이 기기가 서버보다 오래된 상태여도 서버 저장을 오래된 것으로 덮어쓰지 않아요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b230",
+     "items": [
+      "Every time you log in, the game first merges with the server save. Even if this device is older than the server, it won't overwrite the server save with old data"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b230",
+     "items": [
+      "Cada vez que inicias sesión, primero se combina con el guardado del servidor. Aunque este dispositivo esté más desactualizado que el servidor, no sobrescribe el guardado del servidor con datos antiguos"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b230",
+     "items": [
+      "À chaque connexion, le jeu fusionne d'abord avec la sauvegarde du serveur. Même si cet appareil est plus ancien que le serveur, il n'écrase pas la sauvegarde du serveur avec d'anciennes données"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b230",
+     "items": [
+      "Bei jeder Anmeldung wird zuerst mit dem Server-Speicherstand zusammengeführt. Auch wenn dieses Gerät älter ist als der Server, wird der Server-Speicherstand nicht mit alten Daten überschrieben"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b230",
+     "items": [
+      "ログインするたびに、まずサーバーの保存と統合します。この端末がサーバーより古い状態でも、サーバーの保存を古いもので上書きしません"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-28",
@@ -493,7 +2084,39 @@
    "title": "업데이트 0.6 · b229",
    "items": [
     "설정의 '계정 저장' 줄에 '서버 저장 지금 가져오기' 버튼이 생겼어요. 로그인한 계정의 서버 저장을 바로 받아서 이 기기와 합쳐요 (자동으로 안 불러와졌을 때 직접 한 번 더)"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b229",
+     "items": [
+      "The 'Account save' row in Settings has a new 'Fetch server save now' button. It downloads the logged-in account's server save right away and merges it with this device (for trying again yourself when it didn't load automatically)"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b229",
+     "items": [
+      "La fila «Guardado de la cuenta» de Ajustes tiene un nuevo botón «Traer guardado del servidor ahora». Descarga al momento el guardado del servidor de la cuenta con sesión iniciada y lo combina con este dispositivo (para reintentarlo tú si no se cargó solo)"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b229",
+     "items": [
+      "La ligne « Sauvegarde du compte » des paramètres a un nouveau bouton « Récupérer la sauvegarde du serveur maintenant ». Il télécharge aussitôt la sauvegarde serveur du compte connecté et la fusionne avec cet appareil (pour réessayer vous-même si elle ne s'est pas chargée seule)"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b229",
+     "items": [
+      "In den Einstellungen hat die Zeile „Konto-Speicherstand“ einen neuen Button „Server-Speicherstand jetzt holen“. Er lädt sofort den Server-Speicherstand des angemeldeten Kontos und führt ihn mit diesem Gerät zusammen (zum manuellen Nachholen, falls er nicht automatisch geladen wurde)"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b229",
+     "items": [
+      "設定の「アカウント保存」の行に「サーバーの保存を今すぐ取得」ボタンができました。ログイン中のアカウントのサーバー保存をすぐ受け取り、この端末と統合します（自動で読み込まれなかったときに自分でもう一度）"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-28",
@@ -501,7 +2124,39 @@
    "title": "업데이트 0.6 · b228",
    "items": [
     "월드를 열 때 이 기기에 남은 자동 백업이 지금 저장보다 확실히 더 많이 한 진행이면(저장이 덮이거나 못 써진 경우) 그 백업으로 자동 복구해요. 복구 전 상태도 백업으로 남고, 직접 '되돌리기'를 한 월드는 건드리지 않아요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b228",
+     "items": [
+      "When you open a world, if an auto backup on this device clearly has more progress than the current save (because the save was overwritten or failed to write), the world is restored from that backup automatically. The pre-restore state is kept as a backup too, and worlds you rolled back yourself with 'Restore' are left alone"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b228",
+     "items": [
+      "Al abrir un mundo, si una copia automática de este dispositivo tiene claramente más progreso que el guardado actual (porque se sobrescribió o no se pudo escribir), el mundo se restaura solo desde esa copia. El estado previo también se guarda como copia, y los mundos que restauraste tú con «Restaurar» no se tocan"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b228",
+     "items": [
+      "À l'ouverture d'un monde, si une copie automatique sur cet appareil contient nettement plus de progression que la sauvegarde actuelle (sauvegarde écrasée ou non écrite), le monde est restauré automatiquement depuis cette copie. L'état d'avant est aussi gardé en copie, et les mondes que vous avez restaurés vous-même avec « Restaurer » ne sont pas touchés"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b228",
+     "items": [
+      "Beim Öffnen einer Welt wird sie automatisch aus einem Auto-Backup auf diesem Gerät wiederhergestellt, wenn dieses deutlich mehr Fortschritt hat als der aktuelle Speicherstand (weil er überschrieben oder nicht geschrieben wurde). Der Zustand davor bleibt als Backup erhalten, und Welten, die du selbst mit „Wiederherstellen“ zurückgesetzt hast, bleiben unberührt"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b228",
+     "items": [
+      "ワールドを開くとき、この端末に残った自動バックアップが今の保存より明らかに多く進んでいれば（保存が上書きされたり書き込めなかった場合）、そのバックアップで自動復旧します。復旧前の状態もバックアップとして残し、自分で「元に戻す」をしたワールドには手を付けません"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-28",
@@ -509,7 +2164,39 @@
    "title": "업데이트 0.6 · b227",
    "items": [
     "로그인했을 때 계정(서버) 저장이 이 기기보다 새것이면 묻지 않고 자동으로 합쳐서 복구해요. 월드는 더 오래 한 쪽을 남기고, 한쪽에만 있는 월드와 모드도 모두 살려요 (설정과 현재 월드는 이 기기 것을 유지해요)"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b227",
+     "items": [
+      "When you log in and the account (server) save is newer than this device, it is merged and restored automatically without asking. For each world the one played longer is kept, and worlds and mods found on only one side are all kept too (settings and the current world stay as on this device)"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b227",
+     "items": [
+      "Al iniciar sesión, si el guardado de la cuenta (servidor) es más reciente que este dispositivo, se combina y restaura solo, sin preguntar. De cada mundo se queda la versión más jugada, y también se conservan los mundos y mods que solo estén en un lado (los ajustes y el mundo actual se mantienen como en este dispositivo)"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b227",
+     "items": [
+      "À la connexion, si la sauvegarde du compte (serveur) est plus récente que cet appareil, elle est fusionnée et restaurée automatiquement sans demander. Pour chaque monde, la version la plus jouée est gardée, et les mondes et mods présents d'un seul côté sont aussi conservés (les paramètres et le monde actuel restent ceux de cet appareil)"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b227",
+     "items": [
+      "Ist beim Anmelden der Konto-(Server-)Speicherstand neuer als dieses Gerät, wird er ohne Nachfrage automatisch zusammengeführt und wiederhergestellt. Von jeder Welt bleibt die länger gespielte Version, und Welten und Mods, die nur auf einer Seite sind, bleiben alle erhalten (Einstellungen und aktuelle Welt bleiben wie auf diesem Gerät)"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b227",
+     "items": [
+      "ログインしたとき、アカウント（サーバー）の保存がこの端末より新しければ、確認なしで自動で統合して復旧します。ワールドは長く遊んだほうを残し、片方にしかないワールドとmodもすべて残します（設定と現在のワールドはこの端末のものを維持します）"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-28",
@@ -519,7 +2206,49 @@
     "로그인한 계정의 서버 저장이 월드를 저장하고 20초 안에 올라가요 (예전엔 최대 45초)",
     "이 기기 저장 공간이 가득 차서 기기에 못 써도, 그 진행은 계정(서버) 저장에는 올라가요",
     "서버 저장이 연달아 실패해도 2분 뒤 다시 시도해요 (예전엔 창을 닫을 때까지 꺼져 있었어요)"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b226",
+     "items": [
+      "The logged-in account's server save now uploads within 20 seconds of saving the world (before: up to 45 seconds)",
+      "Even if this device's storage is full and the save can't be written to it, that progress still goes up to the account (server) save",
+      "If server saves fail several times in a row, it tries again after 2 minutes (before, it stayed off until you closed the window)"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b226",
+     "items": [
+      "El guardado en el servidor de la cuenta con sesión iniciada se sube en menos de 20 segundos tras guardar el mundo (antes: hasta 45 segundos)",
+      "Aunque el almacenamiento de este dispositivo esté lleno y no se pueda escribir en él, ese progreso se sube igualmente al guardado de la cuenta (servidor)",
+      "Si el guardado en el servidor falla varias veces seguidas, vuelve a intentarlo a los 2 minutos (antes quedaba desactivado hasta cerrar la ventana)"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b226",
+     "items": [
+      "La sauvegarde serveur du compte connecté est envoyée dans les 20 secondes après la sauvegarde du monde (avant : jusqu'à 45 secondes)",
+      "Même si le stockage de cet appareil est plein et qu'on ne peut pas y écrire, la progression est quand même envoyée à la sauvegarde du compte (serveur)",
+      "Si la sauvegarde serveur échoue plusieurs fois de suite, elle réessaie au bout de 2 minutes (avant, elle restait coupée jusqu'à la fermeture de la fenêtre)"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b226",
+     "items": [
+      "Der Server-Speicherstand des angemeldeten Kontos wird jetzt innerhalb von 20 Sekunden nach dem Speichern der Welt hochgeladen (vorher: bis zu 45 Sekunden)",
+      "Auch wenn der Speicher dieses Geräts voll ist und nichts darauf geschrieben werden kann, landet der Fortschritt trotzdem im Konto-(Server-)Speicherstand",
+      "Schlägt das Speichern auf dem Server mehrmals hintereinander fehl, wird es nach 2 Minuten erneut versucht (früher blieb es aus, bis du das Fenster geschlossen hast)"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b226",
+     "items": [
+      "ログイン中のアカウントのサーバー保存が、ワールドを保存してから20秒以内にアップロードされます（以前は最大45秒）",
+      "この端末の保存領域がいっぱいで端末に書き込めなくても、その進行はアカウント（サーバー）保存にはアップロードされます",
+      "サーバー保存が続けて失敗しても、2分後にもう一度試します（以前は画面を閉じるまで止まったままでした）"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-28",
@@ -528,7 +2257,44 @@
    "items": [
     "브라우저 저장 공간이 가득 차면 월드 저장이 조용히 실패해서 어제 한 진행이 사라지던 문제를 고쳤어요. 이제 공간이 모자라면 자동 백업을 먼저 지우고 월드 저장을 우선해요",
     "옛 주소에서 가져올 때도 월드를 먼저 가져오고 백업은 공간이 남을 때만 가져와요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b225",
+     "items": [
+      "Fixed world saves silently failing when browser storage was full, which wiped out the previous day's progress. Now, when space runs short, auto backups are deleted first and the world save gets priority",
+      "When importing from the old address, worlds are also brought over first, and backups only if there is space left"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b225",
+     "items": [
+      "Corregido que el guardado del mundo fallara sin avisar al llenarse el almacenamiento del navegador, lo que borraba el progreso del día anterior. Ahora, si falta espacio, primero se borran las copias automáticas y se da prioridad al guardado del mundo",
+      "Al importar desde la dirección antigua, también se traen primero los mundos, y las copias solo si queda espacio"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b225",
+     "items": [
+      "Correction de la sauvegarde du monde qui échouait en silence quand le stockage du navigateur était plein, ce qui effaçait la progression de la veille. Désormais, si l'espace manque, les copies automatiques sont supprimées d'abord et la sauvegarde du monde passe en priorité",
+      "Lors de l'import depuis l'ancienne adresse, les mondes sont aussi récupérés en premier, et les copies seulement s'il reste de la place"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b225",
+     "items": [
+      "Behoben: War der Browserspeicher voll, schlug das Speichern der Welt still fehl und der Fortschritt vom Vortag ging verloren. Jetzt werden bei Platzmangel zuerst Auto-Backups gelöscht und der Weltspeicherstand hat Vorrang",
+      "Auch beim Übernehmen von der alten Adresse werden zuerst die Welten geholt und Backups nur, wenn noch Platz ist"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b225",
+     "items": [
+      "ブラウザーの保存領域がいっぱいになると、ワールドの保存が黙って失敗し、前日の進行が消えていた問題を直しました。今は領域が足りないと自動バックアップを先に消し、ワールドの保存を優先します",
+      "古いアドレスから取り込むときも、ワールドを先に取り込み、バックアップは空きがあるときだけ取り込みます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-28",
@@ -536,7 +2302,39 @@
    "title": "멀티에서 Esc 없이 로비로 나가던 것 고침",
    "items": [
     "방장이 다른 탭을 보거나 창을 가리면 참가자가 10초 뒤 연결이 끊긴 줄 알고 로비로 나가던 것을 고쳤어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Fixed being sent to the lobby in multiplayer without pressing Esc",
+     "items": [
+      "Fixed players being sent back to the lobby after 10 seconds, as if disconnected, when the host switched to another tab or covered the window"
+     ]
+    },
+    "es": {
+     "title": "Corregida la salida al lobby en multijugador sin pulsar Esc",
+     "items": [
+      "Corregido que los participantes volvieran al lobby a los 10 segundos, como si se hubiera cortado la conexión, cuando el anfitrión cambiaba de pestaña o tapaba la ventana"
+     ]
+    },
+    "fr": {
+     "title": "Correction du retour au salon en multijoueur sans appuyer sur Échap",
+     "items": [
+      "Correction des participants renvoyés au salon au bout de 10 secondes, comme s'ils étaient déconnectés, quand l'hôte passait sur un autre onglet ou masquait la fenêtre"
+     ]
+    },
+    "de": {
+     "title": "Behoben: Rückkehr zur Lobby im Mehrspieler ohne Esc",
+     "items": [
+      "Behoben: Mitspieler kamen nach 10 Sekunden zurück in die Lobby, als wäre die Verbindung getrennt, wenn der Host einen anderen Tab ansah oder das Fenster verdeckte"
+     ]
+    },
+    "ja": {
+     "title": "マルチでEscを押さずにロビーに戻る問題を修正",
+     "items": [
+      "ホストが別のタブを見たり画面を隠したりすると、参加者が10秒後に接続が切れたと判断してロビーに戻っていた問題を直しました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-26",
@@ -544,7 +2342,39 @@
    "title": "처음 월드 만드는 계산을 인트로 동안 나눠서",
    "items": [
     "처음 켤 때 월드를 한꺼번에 만들며 멈추던 것을, 인트로가 도는 동안 조금씩 나눠서 만들도록 했어요. 인트로가 끝나면 바로 시작할 수 있어요 (폰에서 처음 켤 때 특히 덜 끊겨요)"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "First world generation is now spread over the intro",
+     "items": [
+      "Instead of freezing while building the whole world at once on first launch, the world is now built bit by bit while the intro plays. You can start right after the intro ends (much less stutter on first launch on phones)"
+     ]
+    },
+    "es": {
+     "title": "La creación del primer mundo se reparte durante la intro",
+     "items": [
+      "En lugar de congelarse al crear todo el mundo de golpe la primera vez, ahora se crea poco a poco mientras se reproduce la intro. Puedes empezar en cuanto acabe la intro (sobre todo hay menos tirones la primera vez en el móvil)"
+     ]
+    },
+    "fr": {
+     "title": "La création du premier monde se répartit pendant l'intro",
+     "items": [
+      "Au lieu de se figer en créant tout le monde d'un coup au premier lancement, le monde se construit maintenant petit à petit pendant l'intro. Vous pouvez commencer dès la fin de l'intro (surtout moins de saccades au premier lancement sur téléphone)"
+     ]
+    },
+    "de": {
+     "title": "Erste Weltgenerierung wird auf das Intro verteilt",
+     "items": [
+      "Statt beim ersten Start einzufrieren, weil die ganze Welt auf einmal erstellt wird, entsteht sie jetzt Stück für Stück, während das Intro läuft. Nach dem Intro kannst du sofort loslegen (vor allem auf dem Handy ruckelt der erste Start weniger)"
+     ]
+    },
+    "ja": {
+     "title": "最初のワールド生成をイントロ中に分けて処理",
+     "items": [
+      "最初に起動したとき、ワールドを一度に作って止まっていたのを、イントロが流れている間に少しずつ分けて作るようにしました。イントロが終わればすぐ始められます（スマホで初めて起動するときは特にカクつきが減ります）"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-26",
@@ -552,7 +2382,39 @@
    "title": "음악 설정도 계정에 저장돼요",
    "items": [
     "로그인하면 월드·설정·설치한 모드에 더해 배경음악 소리 크기와 켜기/끄기도 계정에 저장돼요. 브라우저 저장이 지워지거나 주소가 달라져도(github.io · frenchfries777.com) 같은 계정으로 로그인하면 그대로 이어져요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Music settings are now saved to your account too",
+     "items": [
+      "When logged in, background music volume and on/off are saved to your account along with worlds, settings and installed mods. Even if browser storage is cleared or the address changes (github.io · frenchfries777.com), logging in with the same account carries everything over"
+     ]
+    },
+    "es": {
+     "title": "Los ajustes de música también se guardan en la cuenta",
+     "items": [
+      "Con la sesión iniciada, el volumen y el encendido/apagado de la música de fondo se guardan en la cuenta junto con los mundos, ajustes y mods instalados. Aunque se borre el almacenamiento del navegador o cambie la dirección (github.io · frenchfries777.com), al entrar con la misma cuenta todo sigue igual"
+     ]
+    },
+    "fr": {
+     "title": "Les réglages de musique sont aussi sauvegardés sur le compte",
+     "items": [
+      "Une fois connecté, le volume et l'activation de la musique de fond sont sauvegardés sur le compte avec les mondes, les paramètres et les mods installés. Même si le stockage du navigateur est effacé ou si l'adresse change (github.io · frenchfries777.com), tout est repris en vous connectant avec le même compte"
+     ]
+    },
+    "de": {
+     "title": "Musikeinstellungen werden jetzt auch im Konto gespeichert",
+     "items": [
+      "Wenn du angemeldet bist, werden neben Welten, Einstellungen und installierten Mods auch Lautstärke und Ein/Aus der Hintergrundmusik im Konto gespeichert. Auch wenn der Browserspeicher gelöscht wird oder sich die Adresse ändert (github.io · frenchfries777.com), geht alles mit demselben Konto weiter"
+     ]
+    },
+    "ja": {
+     "title": "音楽の設定もアカウントに保存されます",
+     "items": [
+      "ログインすると、ワールド・設定・インストールしたmodに加えて、BGMの音量とオン/オフもアカウントに保存されます。ブラウザーの保存が消えたりアドレスが変わっても（github.io · frenchfries777.com）、同じアカウントでログインすればそのまま引き継がれます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-24",
@@ -563,7 +2425,54 @@
     "큰 월드 저장도 여러 조각으로 나눠서 가져오고, 중간에 끊겨도 다시 열면 이어서 가져와요",
     "설치한 모드가 비어 있으면 로그인한 계정의 서버 기록에서 한 번 다시 채워요 (직접 지운 모드가 한 번 되살아날 수 있어요)",
     "설치한 모드도 월드·설정처럼 계정에 저장돼서 다른 기기에서 로그인해도 그대로 와요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b221",
+     "items": [
+      "Whether you visit frenchfries777.com or frenchfries777mc.github.io, worlds, installed mods and settings from the other address are imported automatically the first time. Nothing already there is deleted (for worlds, the one played longer is kept); only missing items are filled in",
+      "Large world saves are imported in several pieces, and if it gets interrupted, it picks up where it left off when you reopen",
+      "If your installed mods are empty, they are refilled once from the logged-in account's server record (mods you deleted yourself may come back once)",
+      "Installed mods are saved to your account like worlds and settings, so they come along when you log in on another device"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b221",
+     "items": [
+      "Tanto si entras por frenchfries777.com como por frenchfries777mc.github.io, la primera vez se importan solos los mundos, mods instalados y ajustes de la otra dirección. No se borra nada de lo que ya hay (de cada mundo se queda el más jugado); solo se añade lo que falta",
+      "Los guardados de mundos grandes se importan en varias partes, y si se corta, continúa al volver a abrir",
+      "Si no tienes mods instalados, se vuelven a cargar una vez desde el registro del servidor de la cuenta con sesión iniciada (algún mod que borraste puede volver una vez)",
+      "Los mods instalados se guardan en la cuenta igual que los mundos y ajustes, así que te siguen al entrar desde otro dispositivo"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b221",
+     "items": [
+      "Que vous passiez par frenchfries777.com ou par frenchfries777mc.github.io, les mondes, mods installés et paramètres de l'autre adresse sont importés automatiquement la première fois. Rien de ce qui existe n'est supprimé (pour les mondes, le plus joué est gardé) ; seul ce qui manque est ajouté",
+      "Les grandes sauvegardes de monde sont importées en plusieurs morceaux, et si l'import est interrompu, il reprend à la réouverture",
+      "Si vos mods installés sont vides, ils sont rechargés une fois depuis l'historique serveur du compte connecté (un mod que vous avez supprimé peut revenir une fois)",
+      "Les mods installés sont sauvegardés sur le compte comme les mondes et les paramètres, et vous suivent quand vous vous connectez sur un autre appareil"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b221",
+     "items": [
+      "Egal ob du über frenchfries777.com oder frenchfries777mc.github.io kommst, Welten, installierte Mods und Einstellungen der anderen Adresse werden beim ersten Mal automatisch übernommen. Vorhandenes wird nicht gelöscht (bei Welten bleibt die länger gespielte), nur Fehlendes wird ergänzt",
+      "Große Weltspeicherstände werden in mehreren Teilen übernommen, und bei einer Unterbrechung geht es beim erneuten Öffnen weiter",
+      "Sind keine Mods installiert, werden sie einmal aus dem Server-Eintrag des angemeldeten Kontos neu befüllt (selbst gelöschte Mods können einmal zurückkommen)",
+      "Installierte Mods werden wie Welten und Einstellungen im Konto gespeichert und sind auch da, wenn du dich auf einem anderen Gerät anmeldest"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b221",
+     "items": [
+      "frenchfries777.com から入っても frenchfries777mc.github.io から入っても、反対側のアドレスにあったワールド・インストールしたmod・設定を最初の1回自動で取り込みます。すでにあるものは消さず（ワールドは長く遊んだほうを残します）、ないものだけ補います",
+      "大きなワールドの保存もいくつかに分けて取り込み、途中で切れても開き直せば続きから取り込みます",
+      "インストールしたmodが空なら、ログイン中のアカウントのサーバー記録から一度だけ補い直します（自分で消したmodが一度復活することがあります）",
+      "インストールしたmodもワールド・設定と同じくアカウントに保存されるので、別の端末でログインしてもそのまま使えます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-24",
@@ -571,7 +2480,39 @@
    "title": "업데이트 0.6 · b220",
    "items": [
     "예전 주소(frenchfries777mc.github.io)에 남아 있던 월드 저장과 설치한 모드, 설정을 frenchfries777.com 에서 처음 열 때 자동으로 가져와요. 이미 있는 건 지우지 않고 없는 것만 채워요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b220",
+     "items": [
+      "World saves, installed mods and settings left at the old address (frenchfries777mc.github.io) are imported automatically the first time you open frenchfries777.com. Nothing already there is deleted; only missing items are filled in"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b220",
+     "items": [
+      "Los guardados de mundos, mods instalados y ajustes que quedaban en la dirección antigua (frenchfries777mc.github.io) se importan solos la primera vez que abres frenchfries777.com. No se borra nada de lo que ya hay; solo se añade lo que falta"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b220",
+     "items": [
+      "Les sauvegardes de monde, mods installés et paramètres restés à l'ancienne adresse (frenchfries777mc.github.io) sont importés automatiquement à la première ouverture de frenchfries777.com. Rien de ce qui existe n'est supprimé ; seul ce qui manque est ajouté"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b220",
+     "items": [
+      "Weltspeicherstände, installierte Mods und Einstellungen von der alten Adresse (frenchfries777mc.github.io) werden beim ersten Öffnen von frenchfries777.com automatisch übernommen. Vorhandenes wird nicht gelöscht, nur Fehlendes ergänzt"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b220",
+     "items": [
+      "以前のアドレス（frenchfries777mc.github.io）に残っていたワールドの保存、インストールしたmod、設定を、frenchfries777.com で初めて開いたとき自動で取り込みます。すでにあるものは消さず、ないものだけ補います"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-24",
@@ -580,7 +2521,44 @@
    "items": [
     "신호기 엔딩 시간 기록을 엔딩을 보는 순간 바로 순위표로 보내요. 못 보낸 기록은 월드를 불러올 때 다시 보내요",
     "컴퓨터 시계가 뒤로 돌아가도 플레이 시간이 줄어들지 않아요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b219",
+     "items": [
+      "Your signal beacon ending time is sent to the leaderboard the moment you see the ending. Records that failed to send are sent again when you load the world",
+      "Play time no longer decreases if your computer clock goes backward"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b219",
+     "items": [
+      "Tu tiempo hasta el final del faro de señales se envía a la clasificación en cuanto ves el final. Los registros que no se enviaron se reenvían al cargar el mundo",
+      "El tiempo de juego ya no baja si el reloj del ordenador se atrasa"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b219",
+     "items": [
+      "Votre temps jusqu'à la fin du signal est envoyé au classement dès que vous voyez la fin. Les records non envoyés sont renvoyés au chargement du monde",
+      "Le temps de jeu ne diminue plus si l'horloge de l'ordinateur recule"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b219",
+     "items": [
+      "Deine Zeit bis zum Signalenden wird in dem Moment an die Rangliste geschickt, in dem du das Ende siehst. Nicht gesendete Rekorde werden beim Laden der Welt erneut gesendet",
+      "Die Spielzeit sinkt nicht mehr, wenn die Computeruhr zurückgestellt wird"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b219",
+     "items": [
+      "信号機エンディングのタイム記録を、エンディングを見た瞬間にランキングへ送ります。送れなかった記録はワールドを読み込むときにもう一度送ります",
+      "パソコンの時計が戻っても、プレイ時間が減りません"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-22",
@@ -588,7 +2566,39 @@
    "title": "업데이트 0.6 · b218",
    "items": [
     "밤에 횃불·화덕·랜턴이 많은 기지에서 화면이 버벅이던 것을 고쳤어요. 불빛이 훨씬 가볍게 그려져서 폰에서도 부드러워요 (보이는 모습은 그대로예요)"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b218",
+     "items": [
+      "Fixed stuttering at night in bases with lots of torches, ovens and lanterns. Lights are drawn much more efficiently, so it runs smoothly on phones too (they look the same)"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b218",
+     "items": [
+      "Corregidos los tirones de noche en bases con muchas antorchas, hornos y faroles. Las luces se dibujan de forma mucho más ligera, así que va fluido también en el móvil (se ven igual)"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b218",
+     "items": [
+      "Correction des saccades la nuit dans les bases avec beaucoup de torches, de fours et de lanternes. Les lumières sont dessinées bien plus légèrement, donc c'est fluide aussi sur téléphone (l'aspect ne change pas)"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b218",
+     "items": [
+      "Behoben: Nachts ruckelte das Bild in Basen mit vielen Fackeln, Öfen und Laternen. Lichter werden viel sparsamer gezeichnet, sodass es auch auf dem Handy flüssig läuft (sie sehen gleich aus)"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b218",
+     "items": [
+      "夜に松明・かまど・ランタンが多い拠点で画面がカクついていたのを直しました。明かりがずっと軽く描かれるので、スマホでもなめらかです（見た目はそのままです）"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-22",
@@ -598,7 +2608,49 @@
     "화면이 낮은 가로 화면(폰 눕혔을 때)에서 로그인 창의 제목과 단추가 잘려서 안 보이던 것을 고쳤어요. 이제 작게 맞춰지고, 모자라면 위아래로 밀어서 볼 수 있어요",
     "설정에서 폭이 좁은 화면일 때 '언어', '픽셀 크기' 같은 글씨가 세로로 찌그러지던 것을 고쳤어요",
     "머리·표정 꾸미기에서 좁은 화면일 때 '머리 이름 · 가격'이 두 줄로 갈라지던 것을 고쳤어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b217",
+     "items": [
+      "Fixed the login window's title and buttons being cut off on short landscape screens (phones turned sideways). It now shrinks to fit, and if there still isn't room, you can scroll up and down",
+      "Fixed labels like 'Language' and 'Pixel size' getting squashed vertically in Settings on narrow screens",
+      "Fixed 'hair name · price' splitting onto two lines in hair and face customization on narrow screens"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b217",
+     "items": [
+      "Corregido que el título y los botones de la ventana de inicio de sesión quedaran cortados en pantallas horizontales bajas (móvil tumbado). Ahora se ajusta en pequeño y, si no cabe, puedes desplazarte arriba y abajo",
+      "Corregido que textos como «Idioma» y «Tamaño de píxel» se aplastaran en vertical en Ajustes con pantallas estrechas",
+      "Corregido que «nombre del peinado · precio» se partiera en dos líneas en la personalización de pelo y expresión con pantallas estrechas"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b217",
+     "items": [
+      "Correction du titre et des boutons de la fenêtre de connexion coupés sur les écrans paysage peu hauts (téléphone à l'horizontale). Elle se réduit désormais pour tenir, et sinon vous pouvez faire défiler de haut en bas",
+      "Correction des libellés comme « Langue » et « Taille des pixels » écrasés à la verticale dans les paramètres sur écran étroit",
+      "Correction de « nom de la coiffure · prix » coupé sur deux lignes dans la personnalisation des cheveux et du visage sur écran étroit"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b217",
+     "items": [
+      "Behoben: Titel und Buttons des Anmeldefensters wurden auf niedrigen Querformat-Bildschirmen (Handy quer) abgeschnitten. Es passt sich jetzt verkleinert an, und wenn der Platz nicht reicht, kannst du nach oben und unten scrollen",
+      "Behoben: Beschriftungen wie „Sprache“ und „Pixelgröße“ wurden in den Einstellungen auf schmalen Bildschirmen senkrecht zusammengequetscht",
+      "Behoben: „Frisurname · Preis“ wurde bei der Haar- und Gesichtsanpassung auf schmalen Bildschirmen auf zwei Zeilen umgebrochen"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b217",
+     "items": [
+      "高さの低い横画面（スマホを横にしたとき）で、ログイン画面のタイトルとボタンが切れて見えなかったのを直しました。今は小さく収まり、足りなければ上下にスクロールして見られます",
+      "設定で幅の狭い画面のとき、「言語」「ピクセルの大きさ」などの文字が縦につぶれていたのを直しました",
+      "髪・表情のカスタマイズで、狭い画面のとき「髪の名前・価格」が2行に分かれていたのを直しました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-22",
@@ -608,7 +2660,49 @@
     "Deep Void가 더 예뻐졌어요. 땅에 청남색·자홍색 얼룩이 생기고, 회색 돌멩이와 바위가 보랏빛 수정으로 바뀌었어요",
     "Deep Void에서는 봄 꽃잎이 날리지 않고, 낮에도 밤에도 공허의 빛 알갱이와 빛 구슬이 떠올라요. 보랏빛 안개가 깔리고 밤에는 청록·보라·분홍 오로라가 일렁여요",
     "Deep Void의 공허석이 보라색 바위 속에서 잘 보이도록 청록빛으로 반짝여요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b216",
+     "items": [
+      "Deep Void looks prettier. The ground has indigo and magenta patches, and gray pebbles and rocks have turned into violet crystals",
+      "Spring petals no longer drift in Deep Void; instead, void light specks and orbs float up day and night. A violet mist hangs low, and at night teal, purple and pink auroras ripple",
+      "Void stone in Deep Void now sparkles teal so it stands out among the purple rocks"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b216",
+     "items": [
+      "Deep Void está más bonito. El suelo tiene manchas añil y magenta, y las piedras y rocas grises se han convertido en cristales violetas",
+      "En Deep Void ya no vuelan pétalos de primavera; de día y de noche flotan motas y orbes de luz del vacío. Hay una niebla violeta a ras de suelo y de noche ondulan auroras verde azulado, moradas y rosas",
+      "La piedra del vacío de Deep Void brilla en verde azulado para verse bien entre las rocas moradas"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b216",
+     "items": [
+      "Deep Void est plus joli. Le sol a des taches indigo et magenta, et les cailloux et rochers gris sont devenus des cristaux violets",
+      "Dans Deep Void, plus de pétales de printemps : de jour comme de nuit, des particules et orbes de lumière du vide s'élèvent. Une brume violette couvre le sol et la nuit, des aurores bleu-vert, violettes et roses ondulent",
+      "La pierre du vide de Deep Void scintille en bleu-vert pour bien se voir parmi les rochers violets"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b216",
+     "items": [
+      "Deep Void sieht schöner aus. Der Boden hat indigoblaue und magentafarbene Flecken, und graue Kiesel und Felsen sind zu violetten Kristallen geworden",
+      "Im Deep Void fliegen keine Frühlingsblüten mehr; stattdessen steigen Tag und Nacht Lichtpartikel und Lichtkugeln der Leere auf. Violetter Nebel liegt am Boden, und nachts wogen Polarlichter in Türkis, Lila und Rosa",
+      "Leerenstein im Deep Void funkelt jetzt türkis, damit er zwischen den lila Felsen gut zu sehen ist"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b216",
+     "items": [
+      "Deep Voidがもっときれいになりました。地面に藍色・赤紫の模様ができ、灰色の小石と岩が紫の水晶に変わりました",
+      "Deep Voidでは春の花びらが舞わず、昼も夜も虚空の光の粒と光の玉が浮かび上がります。紫の霧が立ちこめ、夜には青緑・紫・ピンクのオーロラが揺らめきます",
+      "Deep Voidの虚空石が、紫の岩の中でよく見えるように青緑に輝きます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-16",
@@ -618,7 +2712,49 @@
     "공허 유리가 생겼어요. 공허석 2개로 만드는 보랏빛 반투명 블록이에요",
     "공허 랜턴이 생겼어요. 설치하면 보랏빛으로 넓게 밝히고, 가까이에는 몬스터가 생기지 않아요. 공허석 주괴 2 · 공허 유리 1 · 횃불 1로 만들어요",
     "공허나무를 베면 가끔 공허 열매가 나와요. 먹으면 체력이 조금 차고 한동안 천천히 회복돼요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b215",
+     "items": [
+      "Added void glass, a translucent violet block made from 2 void stone",
+      "Added the void lantern. Once placed, it lights a wide area in violet, and no monsters spawn nearby. Made from 2 void stone ingots · 1 void glass · 1 torch",
+      "Chopping void trees sometimes drops void fruit. Eating it restores a little health and then heals you slowly for a while"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b215",
+     "items": [
+      "Añadido el vidrio del vacío, un bloque violeta translúcido hecho con 2 piedras del vacío",
+      "Añadido el farol del vacío. Colocado, ilumina una zona amplia en violeta y no aparecen monstruos cerca. Se hace con 2 lingotes de piedra del vacío · 1 vidrio del vacío · 1 antorcha",
+      "Al talar árboles del vacío a veces sale fruta del vacío. Al comerla recuperas algo de salud y luego te curas despacio durante un rato"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b215",
+     "items": [
+      "Ajout du verre du vide, un bloc violet translucide fabriqué avec 2 pierres du vide",
+      "Ajout de la lanterne du vide. Une fois posée, elle éclaire largement en violet, et aucun monstre n'apparaît à proximité. Fabrication : 2 lingots de pierre du vide · 1 verre du vide · 1 torche",
+      "Couper des arbres du vide donne parfois un fruit du vide. Le manger rend un peu de vie puis vous soigne lentement pendant un moment"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b215",
+     "items": [
+      "Leerenglas hinzugefügt: ein durchscheinender violetter Block aus 2 Leerenstein",
+      "Leerenlaterne hinzugefügt. Aufgestellt leuchtet sie weit in Violett, und in der Nähe erscheinen keine Monster. Herstellung: 2 Leerenbarren · 1 Leerenglas · 1 Fackel",
+      "Beim Fällen von Leerenbäumen fällt manchmal Leerenfrucht ab. Essen stellt etwas Gesundheit wieder her und heilt dich danach eine Weile langsam"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b215",
+     "items": [
+      "虚空ガラスができました。虚空石2個で作る紫の半透明ブロックです",
+      "虚空ランタンができました。設置すると紫の光で広く照らし、近くにはモンスターが出ません。虚空石インゴット2・虚空ガラス1・松明1で作ります",
+      "虚空の木を切ると、ときどき虚空の実が出ます。食べると体力が少し回復し、しばらくゆっくり回復し続けます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-16",
@@ -626,7 +2762,39 @@
    "title": "업데이트 0.6 · b214",
    "items": [
     "Deep Void에 어둡고 차분하고 스산한 새 배경음악이 생겼어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b214",
+     "items": [
+      "Deep Void has new background music that is dark, calm and eerie"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b214",
+     "items": [
+      "Deep Void tiene nueva música de fondo, oscura, tranquila e inquietante"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b214",
+     "items": [
+      "Deep Void a une nouvelle musique de fond, sombre, calme et inquiétante"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b214",
+     "items": [
+      "Deep Void hat neue Hintergrundmusik: dunkel, ruhig und unheimlich"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b214",
+     "items": [
+      "Deep Voidに、暗く落ち着いた不気味な新しいBGMができました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-16",
@@ -636,7 +2804,49 @@
     "폰 세로 화면에서 제작창의 결과 칸이 잘리던 것을 고쳤어요",
     "폰 가로 화면에서 시계가 구르기·청사진 단추를 가리던 것, 제작창 목록이 거의 안 보이던 것을 고쳤어요",
     "폰에서 로비로 단추가 핫바를 가리던 것, 아주 좁은 폰에서 체력 칸이 잘리던 것, 설정의 픽셀 크기 7×·8× 단추가 잘리던 것을 고쳤어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b213",
+     "items": [
+      "Fixed the result slot in the crafting window being cut off on phones in portrait",
+      "Fixed the clock covering the Roll and Blueprint buttons, and the crafting list being barely visible, on phones in landscape",
+      "On phones, fixed the To lobby button covering the hotbar, health slots being cut off on very narrow phones, and the 7× and 8× pixel size buttons in Settings being cut off"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b213",
+     "items": [
+      "Corregido que la casilla de resultado de la ventana de fabricación quedara cortada en el móvil en vertical",
+      "Corregido que el reloj tapara los botones de Rodar y Plano, y que la lista de fabricación apenas se viera, en el móvil en horizontal",
+      "En el móvil, corregido que el botón Al lobby tapara la barra rápida, que las casillas de salud se cortaran en móviles muy estrechos y que se cortaran los botones de tamaño de píxel 7× y 8× en Ajustes"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b213",
+     "items": [
+      "Correction de l'emplacement de résultat de la fenêtre de fabrication coupé sur téléphone en portrait",
+      "Correction de l'horloge qui masquait les boutons Roulade et Plan, et de la liste de fabrication presque invisible, sur téléphone en paysage",
+      "Sur téléphone, correction du bouton Vers le salon qui masquait la barre d'accès rapide, des cases de vie coupées sur les téléphones très étroits et des boutons de taille de pixel 7× et 8× coupés dans les paramètres"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b213",
+     "items": [
+      "Behoben: Das Ergebnisfeld im Herstellungsfenster wurde auf dem Handy im Hochformat abgeschnitten",
+      "Behoben: Auf dem Handy im Querformat verdeckte die Uhr die Buttons Rolle und Bauplan, und die Herstellungsliste war kaum zu sehen",
+      "Auf dem Handy behoben: Der Button Zur Lobby verdeckte die Schnellleiste, die Lebensanzeige wurde auf sehr schmalen Handys abgeschnitten, und die Pixelgrößen-Buttons 7× und 8× in den Einstellungen waren abgeschnitten"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b213",
+     "items": [
+      "スマホの縦画面で、製作画面の結果欄が切れていたのを直しました",
+      "スマホの横画面で、時計がローリング・設計図ボタンを隠していたのと、製作画面の一覧がほとんど見えなかったのを直しました",
+      "スマホで「ロビーへ」ボタンがホットバーを隠していたのと、とても幅の狭いスマホで体力欄が切れていたのと、設定のピクセルの大きさ7×・8×ボタンが切れていたのを直しました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-13",
@@ -647,7 +2857,54 @@
     "숙련도가 생겼어요. 채집·전투·제작을 할수록 레벨이 올라 작업 시간이 줄고, 피해가 늘고, 도구가 덜 닳아요. 통계 창에서 볼 수 있어요",
     "밀짚(작업대: 밀 4)과 화약(몬스터를 잡으면 20% 확률로 1~2개)이 생겼어요",
     "폭탄 블록이 생겼어요 (1~2·5~6번 칸 밀짚, 3~4번 칸 화약). 설치한 뒤 때리거나 F를 누르면 연기가 나다가 터지고, 불·화살·다른 폭탄에도 터져요. 몬스터와 플레이어(나도)가 피해를 입고, 가까운 설치물이 부서져요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b212",
+     "items": [
+      "Added the shield. While held, it reduces damage from attacks coming from the front by 60%, and loses durability each time it blocks (workbench: 4 planks · 2 iron ingots)",
+      "Added proficiency. The more you gather, fight and craft, the higher your level gets, cutting work time, raising damage and making tools wear out less. You can see it in the stats window",
+      "Added straw (workbench: 4 wheat) and gunpowder (1–2 with a 20% chance when you defeat a monster)",
+      "Added the bomb block (straw in slots 1–2 and 5–6, gunpowder in slots 3–4). After placing it, hit it or press F and it smokes, then explodes; fire, arrows and other bombs set it off too. Monsters and players (you included) take damage, and nearby placed objects break"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b212",
+     "items": [
+      "Añadido el escudo. Mientras lo llevas, reduce un 60 % el daño de los ataques frontales y pierde durabilidad cada vez que bloquea (banco de trabajo: 4 tablones · 2 lingotes de hierro)",
+      "Añadida la destreza. Cuanto más recolectas, luchas y fabricas, más sube tu nivel: tardas menos en trabajar, haces más daño y las herramientas se gastan menos. Puedes verla en la ventana de estadísticas",
+      "Añadidos la paja (banco de trabajo: 4 trigo) y la pólvora (1–2 con un 20 % de probabilidad al derrotar a un monstruo)",
+      "Añadido el bloque bomba (paja en las casillas 1–2 y 5–6, pólvora en las 3–4). Tras colocarlo, golpéalo o pulsa F: echa humo y luego explota; también estalla con fuego, flechas y otras bombas. Monstruos y jugadores (tú incluido) reciben daño, y lo colocado cerca se rompe"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b212",
+     "items": [
+      "Ajout du bouclier. Tenu en main, il réduit de 60 % les dégâts des attaques venant de face et perd de la durabilité à chaque blocage (établi : 4 planches · 2 lingots de fer)",
+      "Ajout de la maîtrise. Plus vous récoltez, combattez et fabriquez, plus votre niveau monte : le travail prend moins de temps, les dégâts augmentent et les outils s'usent moins. Elle est visible dans la fenêtre des statistiques",
+      "Ajout de la paille (établi : 4 blé) et de la poudre à canon (1 à 2 avec 20 % de chance en battant un monstre)",
+      "Ajout du bloc bombe (paille dans les cases 1–2 et 5–6, poudre dans les cases 3–4). Une fois posé, frappez-le ou appuyez sur F : il fume puis explose ; le feu, les flèches et les autres bombes le font aussi exploser. Les monstres et les joueurs (vous compris) subissent des dégâts, et les installations proches sont détruites"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b212",
+     "items": [
+      "Schild hinzugefügt. In der Hand verringert er den Schaden von Angriffen von vorn um 60 % und verliert bei jedem Block Haltbarkeit (Werkbank: 4 Bretter · 2 Eisenbarren)",
+      "Fertigkeit hinzugefügt. Je mehr du sammelst, kämpfst und herstellst, desto höher steigt dein Level: Arbeiten geht schneller, du machst mehr Schaden und Werkzeuge nutzen sich weniger ab. Zu sehen im Statistikfenster",
+      "Stroh (Werkbank: 4 Weizen) und Schießpulver (1–2 mit 20 % Chance beim Besiegen eines Monsters) hinzugefügt",
+      "Bombenblock hinzugefügt (Stroh in Feld 1–2 und 5–6, Schießpulver in Feld 3–4). Nach dem Aufstellen schlagen oder F drücken: Er raucht und explodiert dann; auch Feuer, Pfeile und andere Bomben zünden ihn. Monster und Spieler (auch du) nehmen Schaden, und Bauten in der Nähe gehen kaputt"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b212",
+     "items": [
+      "盾ができました。持っていると前からの攻撃のダメージが60%減り、防ぐたびに耐久度が減ります（作業台：板4・鉄インゴット2）",
+      "熟練度ができました。採集・戦闘・製作をするほどレベルが上がり、作業時間が減り、ダメージが増え、道具が減りにくくなります。統計画面で見られます",
+      "わら（作業台：小麦4）と火薬（モンスターを倒すと20%の確率で1〜2個）ができました",
+      "爆弾ブロックができました（1〜2・5〜6番の欄にわら、3〜4番の欄に火薬）。設置したあと叩くかFを押すと煙が出てから爆発し、火・矢・ほかの爆弾でも爆発します。モンスターとプレイヤー（自分も）がダメージを受け、近くの設置物が壊れます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-13",
@@ -656,7 +2913,44 @@
    "items": [
     "컴퓨터에서 처음 플레이할 때 몇 초 동안 화면 속도를 재서 느리면 효과를 자동으로 낮춰요. 창은 뜨지 않고, 설정의 「자동 낮춤」에서 끌 수 있어요",
     "예전의 「화면이 느려요」 창은 없어졌어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b211",
+     "items": [
+      "On computers, the first time you play, the game measures the frame rate for a few seconds and lowers effects automatically if it is slow. No window pops up, and you can turn this off with 'Auto lower' in Settings",
+      "The old 'Screen is slow' window is gone"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b211",
+     "items": [
+      "En ordenador, la primera vez que juegas se mide la velocidad de la pantalla durante unos segundos y, si va lenta, se bajan los efectos solos. No aparece ninguna ventana y puedes desactivarlo en «Bajar automáticamente» de Ajustes",
+      "La antigua ventana «La pantalla va lenta» ya no existe"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b211",
+     "items": [
+      "Sur ordinateur, à la première partie, le jeu mesure la fluidité pendant quelques secondes et baisse les effets automatiquement si c'est lent. Aucune fenêtre ne s'ouvre, et vous pouvez désactiver cela avec « Baisse auto » dans les paramètres",
+      "L'ancienne fenêtre « L'écran est lent » a disparu"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b211",
+     "items": [
+      "Am Computer misst das Spiel beim ersten Spielen einige Sekunden lang die Bildrate und senkt bei Bedarf automatisch die Effekte. Es erscheint kein Fenster, und du kannst das unter „Automatisch senken“ in den Einstellungen ausschalten",
+      "Das alte Fenster „Bild ist langsam“ gibt es nicht mehr"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b211",
+     "items": [
+      "パソコンで初めてプレイするとき、数秒間画面の速さを測り、遅ければ効果を自動で下げます。画面は出ず、設定の「自動で下げる」でオフにできます",
+      "以前の「画面が重い」画面はなくなりました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-13",
@@ -665,7 +2959,44 @@
    "items": [
     "처음 켜면 컴퓨터/모바일을 고르는 창이 떠요. 나중에 설정의 「기기」에서 바꿀 수 있어요",
     "컴퓨터는 지금까지와 똑같아요. 모바일은 터치 조작을 켜고, 효과를 최저로, 프레임을 30으로 제한하고, 화면을 더 크게(거칠게) 그려요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.6 · b210",
+     "items": [
+      "On first launch, a window asks you to choose computer or mobile. You can change it later under 'Device' in Settings",
+      "Computer works the same as before. Mobile turns on touch controls, sets effects to the lowest, caps the frame rate at 30 and draws the screen larger (coarser)"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.6 · b210",
+     "items": [
+      "Al abrir el juego por primera vez, aparece una ventana para elegir ordenador o móvil. Luego puedes cambiarlo en «Dispositivo» de Ajustes",
+      "Ordenador funciona igual que hasta ahora. Móvil activa los controles táctiles, pone los efectos al mínimo, limita los fotogramas a 30 y dibuja la pantalla más grande (más tosca)"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.6 · b210",
+     "items": [
+      "Au premier lancement, une fenêtre vous fait choisir entre ordinateur et mobile. Vous pouvez changer plus tard dans « Appareil » des paramètres",
+      "Ordinateur fonctionne comme avant. Mobile active les commandes tactiles, met les effets au minimum, limite les images à 30 et affiche l'écran en plus gros (plus grossier)"
+     ]
+    },
+    "de": {
+     "title": "Update 0.6 · b210",
+     "items": [
+      "Beim ersten Start erscheint ein Fenster zur Wahl zwischen Computer und Mobil. Später kannst du das unter „Gerät“ in den Einstellungen ändern",
+      "Computer bleibt wie bisher. Mobil schaltet die Touch-Steuerung ein, stellt Effekte auf das Minimum, begrenzt die Bildrate auf 30 und zeichnet das Bild größer (gröber)"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.6 · b210",
+     "items": [
+      "初めて起動すると、パソコン/モバイルを選ぶ画面が出ます。あとから設定の「端末」で変えられます",
+      "パソコンは今までと同じです。モバイルはタッチ操作をオンにし、効果を最低にし、フレームを30に制限し、画面を大きく（粗く）描きます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-09",
