@@ -3,6 +3,122 @@
   {
    "date": "2026-12-12",
    "build": "",
+   "title": "챗 음성 메시지·대화방 고정·초대 링크",
+   "items": [
+    "🎤 버튼으로 1분까지 음성 메시지를 보낼 수 있어요",
+    "대화방을 📍 위에 고정할 수 있어요. 업데이트 소식 방은 늘 맨 위에 있어요",
+    "방장은 방 멤버 창에서 초대 링크를 만들고, 다시 만들고, 끌 수 있어요. 링크를 누르면 확인 창이 뜨고 바로 들어와요"
+   ],
+   "tr": {
+    "en": {
+     "title": "Chat voice messages, pinned rooms, invite links",
+     "items": [
+      "Send voice messages up to 1 minute long with the 🎤 button.",
+      "Pin chat rooms to the top with 📍. The update news room always stays at the very top.",
+      "Room owners can create, regenerate and turn off invite links in the room members window. Tapping a link shows a confirmation window and you join right away."
+     ]
+    },
+    "es": {
+     "title": "Mensajes de voz, salas fijadas y enlaces de invitación en el chat",
+     "items": [
+      "Con el botón 🎤 puedes enviar mensajes de voz de hasta 1 minuto.",
+      "Puedes fijar salas arriba con 📍. La sala de novedades siempre está en lo más alto.",
+      "El dueño de la sala puede crear, regenerar y desactivar enlaces de invitación en la ventana de miembros. Al pulsar el enlace aparece una confirmación y entras al momento."
+     ]
+    },
+    "fr": {
+     "title": "Messages vocaux, salons épinglés et liens d'invitation dans le chat",
+     "items": [
+      "Le bouton 🎤 permet d'envoyer des messages vocaux de 1 minute maximum.",
+      "Vous pouvez épingler des salons en haut avec 📍. Le salon des actualités reste toujours tout en haut.",
+      "Le propriétaire du salon peut créer, régénérer et désactiver des liens d'invitation dans la fenêtre des membres. Un clic sur le lien affiche une confirmation et on entre aussitôt."
+     ]
+    },
+    "de": {
+     "title": "Sprachnachrichten, angeheftete Räume und Einladungslinks im Chat",
+     "items": [
+      "Mit dem 🎤-Button kannst du Sprachnachrichten bis zu 1 Minute senden.",
+      "Chaträume lassen sich mit 📍 oben anheften. Der Raum mit Update-News steht immer ganz oben.",
+      "Raumbesitzer können im Fenster der Raummitglieder Einladungslinks erstellen, neu erstellen und deaktivieren. Ein Tipp auf den Link zeigt eine Bestätigung, und man ist sofort drin."
+     ]
+    },
+    "ja": {
+     "title": "チャットのボイスメッセージ・ルーム固定・招待リンク",
+     "items": [
+      "🎤 ボタンで最大1分のボイスメッセージを送れます。",
+      "チャットルームを 📍 で上に固定できます。アップデート情報のルームは常に一番上にあります。",
+      "ルームのオーナーは、メンバーウィンドウで招待リンクを作成・再作成・無効化できます。リンクを押すと確認ウィンドウが出て、すぐに参加できます。"
+     ]
+    },
+    "pt": {
+     "title": "Mensagens de voz, salas fixadas e links de convite no chat",
+     "items": [
+      "Com o botão 🎤 você pode enviar mensagens de voz de até 1 minuto.",
+      "Dá para fixar salas no topo com 📍. A sala de novidades fica sempre no topo.",
+      "O dono da sala pode criar, gerar de novo e desativar links de convite na janela de membros. Ao tocar no link, aparece uma confirmação e a pessoa entra na hora."
+     ]
+    },
+    "ru": {
+     "title": "Голосовые сообщения, закрепление чатов и ссылки-приглашения",
+     "items": [
+      "Кнопкой 🎤 можно отправить голосовое сообщение длиной до 1 минуты.",
+      "Чат можно закрепить 📍 сверху. Комната новостей об обновлениях всегда в самом верху.",
+      "Владелец комнаты может создать, пересоздать и отключить ссылку-приглашение в окне участников. По ссылке появляется окно подтверждения, и вы сразу входите."
+     ]
+    },
+    "tr": {
+     "title": "Sohbette sesli mesaj, oda sabitleme ve davet bağlantısı",
+     "items": [
+      "🎤 düğmesiyle 1 dakikaya kadar sesli mesaj gönderebilirsin.",
+      "Sohbet odalarını 📍 en üste sabitleyebilirsin. Güncelleme haberleri odası her zaman en üsttedir.",
+      "Oda sahibi, oda üyeleri penceresinde davet bağlantısı oluşturabilir, yenileyebilir ve kapatabilir. Bağlantıya basınca onay penceresi çıkar ve hemen katılırsın."
+     ]
+    },
+    "it": {
+     "title": "Messaggi vocali, stanze fissate e link di invito nella chat",
+     "items": [
+      "Con il pulsante 🎤 puoi inviare messaggi vocali fino a 1 minuto.",
+      "Puoi fissare 📍 le stanze in alto. La stanza delle novità sugli aggiornamenti è sempre in cima.",
+      "Il proprietario della stanza può creare, rigenerare e disattivare il link di invito dalla finestra dei membri. Premendo il link compare una finestra di conferma e si entra subito."
+     ]
+    },
+    "pl": {
+     "title": "Wiadomości głosowe, przypinanie pokojów i linki z zaproszeniem w czacie",
+     "items": [
+      "Przyciskiem 🎤 możesz wysłać wiadomość głosową do 1 minuty.",
+      "Pokoje czatu możesz przypiąć 📍 na górze. Pokój z wiadomościami o aktualizacjach jest zawsze na samej górze.",
+      "Właściciel pokoju może w oknie członków utworzyć, wygenerować ponownie i wyłączyć link z zaproszeniem. Po kliknięciu linku pojawia się okno potwierdzenia i od razu dołączasz."
+     ]
+    },
+    "ar": {
+     "title": "الرسائل الصوتية وتثبيت الغرف وروابط الدعوة في الدردشة",
+     "items": [
+      "يمكنك إرسال رسالة صوتية مدتها حتى 1 دقيقة بزر 🎤.",
+      "يمكنك تثبيت غرف الدردشة 📍 في الأعلى. وغرفة أخبار التحديثات دائمًا في القمة.",
+      "يستطيع مالك الغرفة إنشاء رابط دعوة وإعادة إنشائه وإيقافه من نافذة أعضاء الغرفة. عند الضغط على الرابط تظهر نافذة تأكيد وتدخل مباشرة."
+     ]
+    },
+    "nw": {
+     "title": "Chat voice messages, room pinning, invite links",
+     "items": [
+      "Send voice messages up to 1 minute with the 🎤 button.",
+      "Pin chat rooms 📍 to the top. The update news room is always topmost.",
+      "Room owners can make, remake and unmake invite links in the room members window. Pressing a link shows a confirm window and you join at once."
+     ]
+    },
+    "gk": {
+     "title": "채팅 목소리 메시지 · 대화 방 고정 하다 · 초대 링크",
+     "items": [
+      "🎤 단추 로 1 분 까지 목소리 메시지 를 보내다 수 있다 어요",
+      "대화 방 을 📍 위 에 고정 하다 수 있다 어요. 업데이트 소식 방 은 늘 맨 위 에 있다 어요",
+      "방 장 은 방 회원 창문 에서 초대 링크 를 만들다 고, 다시 만들다 고, 끄다 수 있다 어요. 링크 를 누르다 면 확인 창문 이 뜨다 고 바로 들어오다 아요"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "build": "",
    "title": "게임 패치노트를 여러 언어로 볼 수 있어요",
    "items": [
     "Crown Envoy·Tumble Crown·Gatecrash·Vowkeep·Isleport·Stickseum에 한국어로만 있던 패치노트 593개를 영어·스페인어·프랑스어·독일어·일본어로 옮겼어요. 다른 언어에서는 영어로 보여요",
