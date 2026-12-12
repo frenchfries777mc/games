@@ -29,7 +29,7 @@ function enemyStats(ch) {
   return o;
 }
 export function createGame(slots, seed, ch = 0) {
-  useChapter(ch, ch === D.DEEP_I); resetSecrets();
+  useChapter(ch, ch === D.DEEP_I || ch === D.RUSH_I); resetSecrets();
   const G = {
     ch, CH: D.CH, EN: enemyStats(ch), deep: D.CH.deep ? { floor: DEEP.floor, seed: DEEP.seed, curses: DEEP.curses.slice() } : null, sk: [], combos: {},
     secrets: MAP.secrets.map(() => ({ open: false })), lores: MAP.lores.map(() => ({ read: false, prog: 0 })), bossArea: MAP.areas.findIndex(a => a.boss),
@@ -39,6 +39,7 @@ export function createGame(slots, seed, ch = 0) {
     skip: {}, cp: { x: cw(MAP.start[0]), z: cw(MAP.start[1]) }, cpI: -1, bossIntro: false, bossDead: false, route: 0,
     fires: MAP.fires.map(([x, y]) => ({ x: cw(x), z: cw(y), lit: false })),
     weekly: D.WEEKLY.on ? { id: D.WEEKLY.id, curses: D.WEEKLY.curses.slice() } : null,
+    rush: D.CH.rush ? { stage: D.RUSH.stage, n: D.RUSH.n, seed: D.RUSH.seed, tt: D.RUSH.tt } : null,
     fork: MAP.fork ? { pick: -1, prog: [0, 0], done: 0 } : null,
     altars: MAP.altars.map(([x, y]) => ({ x: cw(x), z: cw(y), used: false, prog: 0 })),
     chests: MAP.chests.map(([x, y, sec], i) => ({ x: cw(x), z: cw(y), open: false, prog: 0, sec: sec || 0, mim: i === MAP.mimic })),
@@ -64,6 +65,8 @@ export function createGame(slots, seed, ch = 0) {
   // 몬스터는 지도에 정해진 자리에 한 번만 나와요
   for (const [k, x, y] of MAP.spawns) spawnEnemy(G, k, cw(x), cw(y), true);
   const b = spawnEnemy(G, 'boss', cw(MAP.boss[0]), cw(MAP.boss[1]), true); b.a = Math.PI / 2;
+  // 보스 연속전: 두 번째 보스부터는 시작할 때 축복을 하나씩 골라요
+  if (G.rush && G.rush.stage > 0) offerBless(G);
   return G;
 }
 function placeAt(G, c) {
@@ -318,6 +321,7 @@ export function step(G, dt, inputs) {
   }
   if (G.phase === 'wipe') { if (G.phaseT > 3) respawnAll(G); return; }
   if (G.phase === 'won' || G.phase === 'over') return;
+  if (G.rush) G.rush.tt += dt;   // 보스 연속전 시간: 이야기 화면과 결말은 빼고 재요
   if (G.phase === 'bossIntro' && G.phaseT > 3.2) { G.phase = 'play'; G.phaseT = 0; const b = G.enemies.find(e => e.k === 'boss' && e.hp > 0); if (b) { wake(G, b); ev(G, 'roar', {}); } }
 
   // 플레이어
@@ -357,6 +361,7 @@ export function step(G, dt, inputs) {
   if ((G.phase === 'play' || G.phase === 'bossIntro') && G.players.every(p => !alive(p))) {
     // 끝없는 심연은 모두 쓰러지면 거기서 끝나요
     if (G.deep) { G.phase = 'over'; G.phaseT = 0; ev(G, 'over', { floor: G.deep.floor }); }
+    else if (G.rush) { G.phase = 'over'; G.phaseT = 0; ev(G, 'over', { rush: G.rush.stage + 1 }); }   // 보스 연속전도 모두 쓰러지면 끝나요
     else { G.phase = 'wipe'; G.phaseT = 0; ev(G, 'wipe', {}); }
   }
   // 보스가 쓰러지면 바로 장을 깨요
@@ -365,10 +370,10 @@ export function step(G, dt, inputs) {
 
 function inTrig(p) { const [x, y, w, h] = MAP.bossTrig, i = p.x / 2, j = p.z / 2; return i >= x && i < x + w && j >= y && j < y + h; }
 function win(G) {
-  for (const p of G.players) G.honor[p.id] += 90;
+  if (!G.rush) for (const p of G.players) G.honor[p.id] += 90;   // 보스 연속전은 vC를 주지 않아요 (기록만 남아요)
   if (G.flag && G.flag.by) { const c = G.players.find(p => p.id === G.flag.by); if (c && alive(c)) { G.flag.got = 1; ev(G, 'flaggot', { id: c.id }); } }
   // 빠른 보스 사냥: 보스 방에 들어간 뒤 3분 안에 쓰러뜨리기
-  if (!G.deep && G.bossT0 != null && G.t - G.bossT0 <= 180) for (const p of G.players) if (!p.bot) ev(G, 'ach', { id: 'escape', pid: p.id });
+  if (!G.deep && !G.rush && G.bossT0 != null && G.t - G.bossT0 <= 180) for (const p of G.players) if (!p.bot) ev(G, 'ach', { id: 'escape', pid: p.id });
   G.won = true; G.winT = G.t; G.phase = 'won'; G.phaseT = 0; ev(G, 'won', {});
 }
 function offerBless(G) {
@@ -383,6 +388,12 @@ function offerBless(G) {
 export function emote(G, pid, k) { const p = G.players.find(q => q.id === pid); if (!p || !alive(p) || !(k >= 0 && k < 4) || (p.emT != null && G.t - p.emT < 1.5)) return; p.emT = G.t; ev(G, 'emote', { id: pid, n: k | 0 }); }
 export function carryOver(G, P) {
   G.players.forEach((p, i) => { const q = P.players[i]; if (!q) return; p.bl = q.bl.slice(); if (hasB(p, 'armor')) { p.maxhp += 25; p.hp = p.maxhp; } });
+}
+// 보스 연속전에서 다음 보스로: 축복은 그대로, 체력은 남은 체력에 최대 체력의 절반을 더해요 (쓰러졌던 동료는 절반으로 일어나요)
+export const RUSH_HEAL = 0.5;
+export function rushCarry(G, P) {
+  carryOver(G, P);
+  G.players.forEach((p, i) => { const q = P.players[i]; if (!q) return; const left = q.down || q.dead ? 0 : Math.max(0, q.hp) / (q.maxhp || 1); p.hp = Math.round(p.maxhp * Math.min(1, left + RUSH_HEAL)); });
 }
 export function chooseBless(G, pid, bid) {
   const opts = G.bless[pid]; if (!opts || opts.indexOf(bid) < 0) return;
@@ -1245,7 +1256,7 @@ const r1 = v => Math.round(v * 100) / 100;
 export function snapshot(G) {
   const near = e => e.k === 'boss' || (e.st !== 'sleep') || G.players.some(p => Math.abs(p.x - e.x) < 34 && Math.abs(p.z - e.z) < 26);
   return {
-    t: r1(G.t), ph: G.phase, pt: r1(G.phaseT), c: G.ch, dp: G.deep, wk: G.weekly, wt: r1(G.winT || 0), msg: G.msg, won: G.won,
+    t: r1(G.t), ph: G.phase, pt: r1(G.phaseT), c: G.ch, dp: G.deep, wk: G.weekly, rs: G.rush, wt: r1(G.winT || 0), msg: G.msg, won: G.won,
     sk: G.players.filter(p => !p.bot && G.skip[p.id]).length, hu: G.players.filter(p => !p.bot).length,
     pl: G.players.map(p => ({ id: p.id, sd: Math.round(p.sd || 0), sr: p.sr || 0, sk: p.sk || 0, role: p.role, cos: p.cos, name: p.name, bot: p.bot, x: r1(p.x), z: r1(p.z), a: r1(p.a), hp: Math.round(p.hp), mx: p.maxhp, dn: p.down ? 1 : 0, dd: p.dead ? 1 : 0, bl: r1(p.bleed), rs: r1(p.respT), rv: r1(p.revT), ro: p.roll > 0 ? 1 : 0, bk: p.block > 0 ? 1 : 0, sh: Math.round(p.shield), tn: p.taunt > 0 ? 1 : 0, ra: p.rally > 0 ? 1 : 0, an: p.animT > 0 ? p.anim : '', aN: p.animN || 0, ak: p.anim, mv: p.moving ? 1 : 0, cd: [r1(p.cd.s0), r1(p.cd.s1), r1(p.cd.s2)], rc: r1(p.rollCd), b: p.bl, cb: p.comboT > 0 ? p.combo : 0, ac: p.animC || 0, fc: p.focus > 0 ? 1 : 0, tc: p.torch || 0, cg: p.chg > 0 ? r1(p.chg) : 0, cl: p.chill > 0 ? 1 : 0, em: p.emb ? 1 : 0 })),
     en: G.enemies.filter(near).map(e => ({ id: e.id, k: e.k, x: r1(e.x), z: r1(e.z), a: r1(e.a), hp: Math.round(e.hp), mx: e.maxhp, st: e.st, mk: e.mark > 0 ? 1 : 0, sn: e.stun > 0 ? 1 : 0, sl: e.slow > 0 ? 1 : 0, bu: e.burn > 0 ? 1 : 0, ph: e.phase || 0, wx: e.wkOn > 0 ? 1 : 0, mb: e.mb || 0, mv: e.moving ? 1 : 0, ak: e.atk ? e.atk.k + (e.atk.go ? '!' : '') : '', ht: e.hitT > 0 ? 1 : 0 })),

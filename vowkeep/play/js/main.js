@@ -1,8 +1,8 @@
 // Vowkeep · © 2026 Frenchfries777 · CC BY-NC-ND 4.0
 // 화면 흐름, 조작, 멀티(친구 초대, PeerJS), 저장
 import { View } from './render.js';
-import { createGame, step, snapshot, chooseBless, carryOver, emote, INTRO_T, HV_DELAY } from './sim.js';
-import { ROLES, ROLE_IDS, BLESSINGS, CHAPTERS, CH, FOES, MAP, ACHIEVEMENTS, TALK, GEAR_TIERS, GEAR_COST, COSMETICS, MIDB, WEEKLY, weekInfo, VERSION, BUILD, roleLevel, LORE, COMBOS, CURSES, DEEP, DEEP_I, TALK_X, ROLE_PUZ, flagShown } from './data.js';
+import { createGame, step, snapshot, chooseBless, carryOver, rushCarry, emote, INTRO_T, HV_DELAY } from './sim.js';
+import { ROLES, ROLE_IDS, BLESSINGS, CHAPTERS, CH, FOES, MAP, ACHIEVEMENTS, TALK, GEAR_TIERS, GEAR_COST, COSMETICS, MIDB, WEEKLY, weekInfo, VERSION, BUILD, roleLevel, LORE, COMBOS, CURSES, DEEP, DEEP_I, RUSH, RUSH_I, TALK_X, ROLE_PUZ, flagShown } from './data.js';
 import { collide as mapCollide, areaAt, floorCell, MW, MH, CS, cw, useChapter, chapterIndex, SOPEN, openSecret, resetSecrets, hiddenCell, GOPEN, openGate, PDOWN, dropPillar, LIFTH, liftOk, CUT } from './map.js';
 import * as SFX from './sfx.js';
 import * as MUS from './music.js';
@@ -39,6 +39,8 @@ if (SAVE.chMax == null) SAVE.chMax = Object.keys(SAVE.clears || {}).length ? 1 :
 if (!ROLES[SAVE.role]) SAVE.role = 'knight'; if (!isFinite(SAVE.honor)) SAVE.honor = 0; for (const k of ['xp', 'gear', 'ach', 'clears']) if (!SAVE[k] || typeof SAVE[k] !== 'object') SAVE[k] = {};   // 망가진 저장도 열리게
 SAVE.cos = SAVE.cos || { own: {}, on: {} }; SAVE.cos.own = SAVE.cos.own || {}; SAVE.cos.on = SAVE.cos.on || {};
 SAVE.lore = SAVE.lore || {}; SAVE.flags = SAVE.flags || {}; SAVE.puz = SAVE.puz | 0; SAVE.combos = SAVE.combos || {}; SAVE.deepBest = SAVE.deepBest | 0;
+// 보스 연속전 기록: far = 한 판에 가장 많이 쓰러뜨린 보스 수, best[보스 수] = 모두 쓰러뜨린 가장 빠른 시간(초). 이야기 진행·vC와는 따로예요
+if (!SAVE.rush || typeof SAVE.rush !== 'object') SAVE.rush = { far: 0, best: {} }; SAVE.rush.far = SAVE.rush.far | 0; if (!SAVE.rush.best || typeof SAVE.rush.best !== 'object') SAVE.rush.best = {};
 // 다음에 이어서 할 장 (모든 장을 깼으면 1장부터 새 원정)
 const chOpen = () => (SAVE.chMax | 0) >= CHAPTERS.length ? 0 : SAVE.chMax | 0;
 function save() { lsSet('vowkeep.save', SAVE); }
@@ -165,6 +167,7 @@ function regStats() {
     h += row(T('도전과제'), ACHIEVEMENTS.filter(a => SAVE.ach[a.id]).length + ' / ' + ACHIEVEMENTS.length);
     const wk = SAVE.wkRec || {}, n = Object.keys(wk).filter(k => wk[k] && wk[k].best).length;
     if (n) h += row(T('주간 원정 완주'), T('{0}회', n));
+    if (SAVE.rush.far) h += row(T('보스 연속전'), T('가장 멀리 {0}명', SAVE.rush.far));
     return h;
   });
 }
@@ -296,12 +299,15 @@ function showWeeklyResult(h) {
   $('resBack').onclick = () => endToLobby('');
   setHud(false); show('sResult');
 }
+// 보스 연속전: 깬 장의 보스까지만 나와요 (1장을 깨면 열려요)
+function rushLen() { return Math.min(CHAPTERS.length, SAVE.chMax | 0); }
+function rushNote() { const n = rushLen(), b = SAVE.rush.best[n]; return T('보스 {0}명', n) + ' · ' + (b ? T('내 최고 {0}', fmtT(b)) : T('아직 기록이 없어요')) + (SAVE.rush.far ? ' · ' + T('가장 멀리 {0}명', SAVE.rush.far) : ''); }
 function paintChapters() {
-  const deep = S.chSel === DEEP_I, c = deep ? null : CHAPTERS[S.chSel], prev = CHAPTERS[S.chSel - 1];
+  const deep = S.chSel === DEEP_I, rush = S.chSel === RUSH_I, c = deep || rush ? null : CHAPTERS[S.chSel], prev = rush ? null : CHAPTERS[S.chSel - 1];
   // 깬 장까지는 골라서 다시 할 수 있어요 (기본은 이어서 할 장). 8장을 깨면 끝없는 심연이 열려요
-  const top = Math.min(CHAPTERS.length - 1, SAVE.chMax | 0), dOpen = (SAVE.chMax | 0) >= CHAPTERS.length, pick = S.net !== 'guest' && (top > 0 || dOpen);
-  const story = S.wk ? '' : deep ? `<div class="story"><b>${T('끝없는 심연')}</b><small>${T('층마다 무작위 구역과 저주가 하나씩 쌓여요. 모두 쓰러지면 끝나요.')}${S.net !== 'guest' ? ' ' + T('최고 기록 {0}층', SAVE.deepBest || 0) : ''}</small></div>` : `<div class="story"><b>${esc(S.chSel ? T('이어서 {0}', c.title) : c.title)}</b><small>${esc(prev ? prev.outro[prev.outro.length - 1] : c.intro[0])}</small></div>`;
-  $('chRow').innerHTML = (pick ? `<div class="chpick">${CHAPTERS.slice(0, top + 1).map((ch, i) => `<button class="btn${i === S.chSel && !S.wk ? ' gold' : ''}" data-ch="${i}">${T('{0}장', i + 1)}</button>`).join('')}${dOpen ? `<button class="btn${deep ? ' gold' : ''}" data-ch="${DEEP_I}">${T('끝없는 심연')}</button>` : ''}</div>` : '') + story;
+  const top = Math.min(CHAPTERS.length - 1, SAVE.chMax | 0), dOpen = (SAVE.chMax | 0) >= CHAPTERS.length, rOpen = rushLen() > 0, pick = S.net !== 'guest' && (top > 0 || dOpen);
+  const story = S.wk ? '' : rush ? `<div class="story"><b>${T('보스 연속전')}</b><small>${T('장 보스들과 차례로 싸워요. 보스를 쓰러뜨릴 때마다 체력을 절반 회복하고 축복을 하나 골라요. 모두 쓰러지면 끝나요.')} ${T('vC와 경험치는 받지 않아요.')}${S.net !== 'guest' ? ' ' + rushNote() : ''}</small></div>` : deep ? `<div class="story"><b>${T('끝없는 심연')}</b><small>${T('층마다 무작위 구역과 저주가 하나씩 쌓여요. 모두 쓰러지면 끝나요.')}${S.net !== 'guest' ? ' ' + T('최고 기록 {0}층', SAVE.deepBest || 0) : ''}</small></div>` : `<div class="story"><b>${esc(S.chSel ? T('이어서 {0}', c.title) : c.title)}</b><small>${esc(prev ? prev.outro[prev.outro.length - 1] : c.intro[0])}</small></div>`;
+  $('chRow').innerHTML = (pick ? `<div class="chpick">${CHAPTERS.slice(0, top + 1).map((ch, i) => `<button class="btn${i === S.chSel && !S.wk ? ' gold' : ''}" data-ch="${i}">${T('{0}장', i + 1)}</button>`).join('')}${dOpen ? `<button class="btn${deep ? ' gold' : ''}" data-ch="${DEEP_I}">${T('끝없는 심연')}</button>` : ''}${rOpen ? `<button class="btn${rush ? ' gold' : ''}" data-ch="${RUSH_I}">${T('보스 연속전')}</button>` : ''}</div>` : '') + story;
   { const W = weekInfo(), cn = W.curses.map(c => CURSES.find(x => x.id === c).name).join(' · '), rec = weeklyRec(W.id), open = (SAVE.chMax | 0) >= W.ch;
     const wkS = `<div class="story"><b>${T('주간 원정 · {0}', esc(CHAPTERS[W.ch].title))}</b><small>${T('이번 주 저주: {0}', cn)}</small></div>`, wk = S.net === 'guest' ? (S.wk ? `<div class="story"><b>${T('주간 원정 · {0}', esc(CHAPTERS[S.chSel].title))}</b><small>${T('이번 주 저주: {0}', cn)}</small></div>` : '')
       : (S.wk ? wkS : '') + `<div class="chpick"><button class="btn${S.wk ? ' gold' : ''}" id="wkBtn"${open ? '' : ' disabled'}>${T('주간 원정 · {0}장 · 저주 {1}', W.ch + 1, cn)}</button></div><small class="note">${open ? T('이번 주 같은 장, 같은 저주로 걸린 시간을 겨뤄요.') + ' ' + (rec.best ? T('내 최고 {0}', fmtT(rec.best)) : T('아직 기록이 없어요')) + (rec.paid ? '' : ' · ' + T('첫 완주 vC +300')) : T('{0}장까지 깨면 열려요.', W.ch + 1)}</small>`;
@@ -309,7 +315,7 @@ function paintChapters() {
     const wb = $('wkBtn'); if (wb) wb.onclick = () => { SFX.play('click'); S.wk = !S.wk; if (S.wk) S.chSel = W.ch; else S.chSel = chOpen(); paintChapters(); hostLobby(); };
   }
   $('chNote').textContent = S.net === 'guest' ? T('방장의 원정을 함께 이어 가요.') : S.chSel === chOpen() && S.chSel ? T('지난번에 멈춘 곳에서 이야기가 이어져요.') : '';
-  if (S.net !== 'guest') $('startBtn').textContent = deep ? T('심연으로 내려가기') : S.chSel ? T('{0}장 시작', S.chSel + 1) : T('원정 시작');
+  if (S.net !== 'guest') $('startBtn').textContent = rush ? T('보스 연속전 시작') : deep ? T('심연으로 내려가기') : S.chSel ? T('{0}장 시작', S.chSel + 1) : T('원정 시작');
   if (S.wk && S.net !== 'guest') $('startBtn').textContent = T('주간 원정 시작');
   $('chRow').querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { SFX.play('click'); S.chSel = +b.dataset.ch; S.wk = false; paintChapters(); hostLobby(); });
 }
@@ -474,7 +480,7 @@ function hostMsg(c, d) {
       if (!p || (!p.bot && p.uid !== uid)) { c.send({ t: 'deny', why: '방이 가득 찼어요 (최대 4명).' }); setTimeout(() => c.close(), 300); return; }
       p.bot = false; p.uid = uid; p.name = name; p.wasHuman = true; S.G.humans = S.G.players.filter(q => !q.bot).length;
       S.conns[uid] = c; c._pid = p.id;
-      c.send({ t: 'welcome', uid, ver: VERSION, start: true, pid: p.id, ch: S.G.ch, dp: S.G.deep, wk: S.G.weekly }); toast(T('{0}님이 {1} 자리에 들어왔어요.', name, ROLES[p.role].name));
+      c.send({ t: 'welcome', uid, ver: VERSION, start: true, pid: p.id, ch: S.G.ch, dp: S.G.deep, wk: S.G.weekly, rs: S.G.rush }); toast(T('{0}님이 {1} 자리에 들어왔어요.', name, ROLES[p.role].name));
       return;
     }
     let sl = S.slots.find(s => s.uid === uid) || S.slots.find(s => !s.uid && s.role === d.role) || S.slots.find(s => !s.uid);
@@ -517,12 +523,12 @@ function startGuest(code) {
 function guestMsg(d) {
   if (!d || typeof d !== 'object') return;
   if (d.t === 'welcome' && d.ver && d.ver !== VERSION) { homeMsg(T('버전이 달라요. 같은 버전끼리만 같이 할 수 있어요.')); leaveNet(); }
-  else if (d.t === 'welcome') { homeMsg(''); if (typeof d.uid === 'string' && d.uid) UID = d.uid; if (d.start) { S.me = d.pid; useDeep(d.dp); { const fw = useWk(d.wk); useChapter(d.ch | 0, !!d.dp || fw); } startClient(); } else { openRoom(); } }
+  else if (d.t === 'welcome') { homeMsg(''); if (typeof d.uid === 'string' && d.uid) UID = d.uid; if (d.start) { S.me = d.pid; useDeep(d.dp); useRush(d.rs); { const fw = useWk(d.wk); useChapter(d.ch | 0, !!d.dp || !!d.rs || fw); } startClient(); } else { openRoom(); } }
   else if (d.t === 'lobby') { S.slots = d.slots; S.chSel = d.ch | 0; S.wk = !!d.wk; if (S.scr === 'sRoom') { paintSlots(); paintChapters(); } }
   else if (d.t === 'deny') { homeMsg(T(d.why || '들어갈 수 없어요.')); leaveNet(); }
-  else if (d.t === 'start') { if (S.snap && S.snap.won) clearChapter(); S.me = d.pid; useDeep(d.dp); { const fw = useWk(d.wk); useChapter(d.ch | 0, !!d.dp || fw); } startClient(); }
+  else if (d.t === 'start') { if (S.snap && S.snap.won) clearChapter(); S.me = d.pid; useDeep(d.dp); useRush(d.rs); { const fw = useWk(d.wk); useChapter(d.ch | 0, !!d.dp || !!d.rs || fw); } startClient(); }
   else if (d.t === 's') {
-    if (d.S && d.S.c != null && (d.S.c !== chapterIndex() || (d.S.dp && d.S.dp.floor !== DEEP.floor) || !!d.S.wk !== WEEKLY.on)) { useDeep(d.S.dp); useWk(d.S.wk); useChapter(d.S.c, true); S.built = false; }
+    if (d.S && d.S.c != null && (d.S.c !== chapterIndex() || (d.S.dp && d.S.dp.floor !== DEEP.floor) || (d.S.rs && d.S.rs.stage !== RUSH.stage) || !!d.S.wk !== WEEKLY.on)) { useDeep(d.S.dp); useRush(d.S.rs); useWk(d.S.wk); useChapter(d.S.c, true); S.built = false; }
     S.snap = d.S; if (d.ev) for (const e of d.ev) S.evq.push(e);
   }
 }
@@ -530,6 +536,8 @@ function guestMsg(d) {
 // 끝없는 심연: 방장이 보낸 층·씨앗·저주로 같은 층을 만들어요
 function useWk(wk) { const was = WEEKLY.on; WEEKLY.on = !!wk; if (wk) { WEEKLY.id = wk.id; WEEKLY.curses = wk.curses.slice(); } return was || !!wk; }
 function useDeep(dp) { if (dp) { DEEP.floor = dp.floor; DEEP.seed = dp.seed; DEEP.curses = dp.curses.slice(); } }
+// 보스 연속전: 방장이 보낸 몇 번째 보스·보스 수·씨앗·시간으로 같은 판을 만들어요
+function useRush(rs) { if (rs && typeof rs === 'object') { RUSH.stage = rs.stage | 0; RUSH.n = rs.n | 0; RUSH.seed = rs.seed | 0; RUSH.tt = +rs.tt || 0; } }
 /* ---------- 게임 시작 ---------- */
 function beginGame(prevG) {
   const solo = S.net === 'solo';
@@ -543,13 +551,14 @@ function beginGame(prevG) {
   if (prevG) sl.forEach((s, i) => { const q = prevG.players[i]; s.bot = q.bot; s.uid = q.uid; s.name = q.name; });
   S.lastSl = sl;
   if (S.chSel === DEEP_I && !prevG) { DEEP.floor = 1; DEEP.seed = (Math.random() * 1e6) | 0; DEEP.curses = []; }
-  { const wk = !!S.wk && !prevG && S.chSel !== DEEP_I, was = WEEKLY.on; WEEKLY.on = wk; if (wk) { const w = weekInfo(); WEEKLY.id = w.id; WEEKLY.curses = w.curses; S.chSel = w.ch; } if (wk || was) useChapter(S.chSel, true); }
+  if (S.chSel === RUSH_I && !prevG) { if (!rushLen()) { S.chSel = chOpen(); paintChapters(); return; } RUSH.stage = 0; RUSH.n = rushLen(); RUSH.seed = (Math.random() * 1e6) | 0; RUSH.tt = 0; }
+  { const wk = !!S.wk && !prevG && S.chSel !== DEEP_I && S.chSel !== RUSH_I, was = WEEKLY.on; WEEKLY.on = wk; if (wk) { const w = weekInfo(); WEEKLY.id = w.id; WEEKLY.curses = w.curses; S.chSel = w.ch; } if (wk || was) useChapter(S.chSel, true); }
   S.G = createGame(sl, (Math.random() * 4e9) >>> 0, S.chSel);
   S.G.lite = !!S.lite;
   S.G.players.forEach((p, i) => { p.uid = sl[i].uid; });
-  if (prevG) carryOver(S.G, prevG);
+  if (prevG) (S.G.rush ? rushCarry : carryOver)(S.G, prevG);
   S.me = sl.find(s => s.uid === UID).id;
-  if (!solo) { for (const uid in S.conns) { const p = S.G.players.find(q => q.uid === uid); if (p) { S.conns[uid]._pid = p.id; S.conns[uid].send({ t: 'start', pid: p.id, ch: S.G.ch, dp: S.G.deep, wk: S.G.weekly }); } } }
+  if (!solo) { for (const uid in S.conns) { const p = S.G.players.find(q => q.uid === uid); if (p) { S.conns[uid]._pid = p.id; S.conns[uid].send({ t: 'start', pid: p.id, ch: S.G.ch, dp: S.G.deep, wk: S.G.weekly, rs: S.G.rush }); } } }
   if (S.G.humans > 1) unlock('friends');
   startClient();
 }
@@ -601,6 +610,7 @@ $('specPrev').onclick = () => specStep(-1); $('specNext').onclick = () => specSt
 function myP() { return S.snap && S.snap.pl.find(p => p.id === S.me); }
 function awardHonor() {
   if (S.saved || !S.snap || !S.me) return; S.saved = true;
+  if (S.snap.rs) return 0;   // 보스 연속전은 vC·경험치를 주지 않아요
   const p = myP(); if (!p) return;
   let h = Math.round((S.snap.honor[S.me] || 0) * ((p.b || []).indexOf('honor') >= 0 ? 1.25 : 1));
   SAVE.honor += h; SAVE.xp[p.role] = (SAVE.xp[p.role] || 0) + h; save();
@@ -795,7 +805,7 @@ function onEvent(e) {
       bigMsg(T('합동기! {0}', (COMBOS.find(x => x.id === e.c) || e).name), '', 2000); view.shock(e.x, e.z, 7, col, 0.6); view.shock(e.x, e.z, 4, 0xffffff, 0.35); view.rune(e.x, e.z, 3.4, col, 1.2, 3); view.column(e.x, e.z, col, 1.0); view.rise(e.x, e.z, col, 30, 3, 1.4, 8); view.flash(e.x, e.z, col, 220);
       view.shake = Math.max(view.shake, 1.1); SFX.play('parry'); if (S.net === 'solo') S.slowT = Math.max(S.slowT || 0, 0.25); break; }
     case 'combo1': if (e.pid === me) { SAVE.combos[e.c] = 1; save(); if (COMBOS.every(c => SAVE.combos[c.id])) unlock('combo5'); } break;
-    case 'over': bigMsg(T('모두 쓰러졌어요'), T('끝없는 심연 {0}층에서 원정이 끝났어요', e.floor), 3400); SFX.play('wipe'); break;
+    case 'over': bigMsg(T('모두 쓰러졌어요'), e.rush ? T('보스 연속전이 끝났어요') : T('끝없는 심연 {0}층에서 원정이 끝났어요', e.floor), 3400); SFX.play('wipe'); break;
     case 'mimic': bigMsg(T('미믹이에요!'), T('상자가 이빨을 드러냈어요'), 2400); TK.q.length = 0; TK.cur = null; talk('mimic'); view.shock(e.x, e.z, 4, 0xff3a2a, 0.4); view.burst(e.x, 1.2, e.z, 0xe8b48a, 14, 6, 0.5, 0.12); view.shake = Math.max(view.shake, 0.8); SFX.play('roar'); break;
     case 'psolve': bigMsg(T('수수께끼를 풀었어요'), T('창살문이 올라가요'), 2600); SFX.play('door'); view.burst(e.x, 2, e.z, 0x9a9aa6, 20, 5, 0.8, 0.14); view.flash(e.x, e.z, 0x9af0a8, 120); view.shake = Math.max(view.shake, 0.5);
       if (e.pk != null && !S.solvedP[e.pk]) { S.solvedP[e.pk] = 1; SAVE.puz = (SAVE.puz | 0) + 1; save(); if (SAVE.puz >= 10) unlock('puzzle10'); } break;
@@ -911,7 +921,7 @@ function setTx(el, v) { if (el._v !== v) { el._v = v; el.textContent = v; } }
 function setSt(el, k, v) { const q = '_' + k; if (el[q] !== v) { el[q] = v; el.style[k] = v; } }
 function paintHud() {
   const sn = S.snap, me = myP();
-  setTx($('roomTag'), CH.title + (S.area >= 0 ? ' · ' + MAP.areas[S.area].name : '') + ' · ' + T('남은 적 {0}', sn.w.left));
+  setTx($('roomTag'), CH.title + (S.area >= 0 ? ' · ' + MAP.areas[S.area].name : '') + ' · ' + (sn.rs ? fmtT(sn.rs.tt || 0) : T('남은 적 {0}', sn.w.left)));
   const boss = sn.w.boss && !sn.w.bd ? sn.en.find(e => e.k === 'boss') : null;
   setSt($('bossBar'), 'display', boss ? 'block' : 'none'); $('hud').classList.toggle('boss', !!boss); if (boss && $('bossName').textContent !== CH.boss.name) $('bossName').textContent = CH.boss.name;
   if (boss) { setSt($('bossHp'), 'width', Math.max(0, boss.hp / boss.mx * 100) + '%'); setTx($('bossPh'), (boss.sn ? T('기절!') : ['', T('1단계'), T('2단계') + ' · ' + CH.boss.ph[0], T('3단계') + ' · ' + CH.boss.ph[1], T('마지막 단계') + ' · ' + (CH.boss.ph[2] || '')][boss.ph] || '')); }
@@ -1076,6 +1086,7 @@ function clearChapter() {
   if (S.cleared) return S.lastH || 0; S.cleared = true; S.matchPending = true; // 장(심연은 한 층)을 마쳤어요: 로비로 돌아올 때 허브 퀘스트에 한 번 알려요
   const h = S.lastH = awardHonor() || 0, me = myP(), ci = chapterIndex();
   if (CH.deep) { deepRecord(DEEP.floor + 1); return h; }
+  if (CH.rush) return h;   // 보스 연속전은 이야기 진행·업적에 넣지 않아요
   if (S.snap && S.snap.wk) return h;
   if (me) { SAVE.clears[me.role] = Math.max(SAVE.clears[me.role] || 0, ci + 1); if (!S.everDown) unlock('nodown'); if (ROLE_IDS.every(r => SAVE.clears[r])) unlock('all4'); }
   if (ci === 0) unlock('boss'); else unlock('ch' + (ci + 1));
@@ -1088,6 +1099,13 @@ function deepRecord(f) { SAVE.deepBest = Math.max(SAVE.deepBest | 0, f); save();
 function afterOutro() {
   const ci = chapterIndex(), h = clearChapter();
   if (S.snap && S.snap.wk) { showWeeklyResult(h); return; }
+  if (CH.rush) { // 다음 보스: 체력 절반 회복, 축복 하나
+    const R = S.snap.rs; S.resultShown = true;
+    if (R.stage + 1 >= R.n) { showRushResult(true); return; }
+    if (S.net === 'guest') { bigMsg(T('{0} 처치', CH.boss.name), T('방장과 함께 다음 보스로 가요'), 0); return; }
+    RUSH.stage = R.stage + 1; RUSH.n = R.n; RUSH.seed = R.seed; RUSH.tt = S.G.rush.tt;
+    S.chSel = RUSH_I; beginGame(S.G); return;
+  }
   if (CH.deep) { // 다음 층: 저주가 하나 더 쌓여요
     S.resultShown = true;
     if (S.net === 'guest') { bigMsg(T('{0} 완료', CH.title), T('vC {0}', h) + ' · ' + T('방장과 함께 더 내려가요'), 0); return; }
@@ -1105,6 +1123,20 @@ function showDeepResult() {
   S.resultShown = true; const h = awardHonor() || 0, f = S.snap.dp ? S.snap.dp.floor : DEEP.floor; deepRecord(f);
   const cs = (S.snap.dp ? S.snap.dp.curses : DEEP.curses).map(c => CURSES.find(x => x.id === c).name);
   $('result').innerHTML = `<div class="big">${T('끝없는 심연 {0}층', f)}</div><p class="note">${T('{0}층에서 모두 쓰러졌어요. {1}층까지 지나왔어요.', f, f - 1)}</p><p class="note">${T('쌓인 저주: {0}', cs.length ? cs.join(', ') : T('없음'))}</p><p>${T('받은 vC {0}', '<b style="color:#ffd36b">' + h + '</b>')} · ${T('최고 기록 {0}층', '<b style="color:#ffd36b">' + SAVE.deepBest)}</b></p><div class="row"><button class="btn gold" id="resBack">${T('로비로')}</button></div>`;
+  $('resBack').onclick = () => endToLobby('');
+  setHud(false); show('sResult');
+}
+// 보스 연속전 결과: 다 깨면 걸린 시간, 아니면 몇 번째 보스에서 쓰러졌는지. 기록은 이 기기(로그인하면 계정)에 남아요
+function rushRecord(win) {
+  const R = S.snap.rs, t = R.tt || 0, k = win ? R.n : R.stage, r = SAVE.rush, old = r.best[R.n] || 0;
+  r.far = Math.max(r.far | 0, k); let rec = false;
+  if (win && (!old || t < old)) { r.best[R.n] = Math.round(t * 10) / 10; rec = true; }
+  save(); return { t, k, n: R.n, rec, best: r.best[R.n] || 0 };
+}
+function showRushResult(win) {
+  S.resultShown = true; const R = rushRecord(win);
+  const head = win ? T('보스 연속전 완료') : T('보스 연속전 {0}/{1}', R.k + 1, R.n), line = win ? T('보스 {0}명을 모두 쓰러뜨렸어요.', R.n) : T('{0}에게 쓰러졌어요. 보스 {1}명을 쓰러뜨렸어요.', CH.boss.name, R.k);
+  $('result').innerHTML = `<div class="big">${head}</div><p class="note">${esc(line)}</p><p>${T('걸린 시간 {0}', '<b style="color:#ffd36b">' + fmtT(R.t) + '</b>')}${R.rec ? ' · ' + T('새 최고 기록') : ''}${R.best ? ' · ' + T('내 최고 {0}', fmtT(R.best)) : ''}</p><p class="note">${T('가장 멀리 {0}명', SAVE.rush.far)} · ${T('vC와 경험치는 받지 않아요.')}</p><div class="row"><button class="btn gold" id="resBack">${T('로비로')}</button></div>`;
   $('resBack').onclick = () => endToLobby('');
   setHud(false); show('sResult');
 }
@@ -1215,7 +1247,7 @@ function frame(now) {
     else {
       for (const e of S.evq) onEvent(e); S.evq.length = 0;
       view.sync(S.snap, S.me, dt, t, !!S.G, specCam(S.snap, me)); paintHud(); paintBless();
-      if (ph === 'over') { S.overT += dt; if (S.overT > 3.6 && !S.resultShown) showDeepResult(); }
+      if (ph === 'over') { S.overT += dt; if (S.overT > 3.6 && !S.resultShown) { if (S.snap.rs) showRushResult(false); else showDeepResult(); } }
       if (ph === 'won') { S.wonT += dt; if (S.wonT > 1.5 && S.wonT < 9) bigMsg(CH.outro[Math.min(CH.outro.length - 1, Math.floor((S.wonT - 1.5) / 2.5))], TOUCH ? T('화면을 누르면 건너뛰어요') : T('Space 키로 건너뛰어요'), 0); if (S.wonT >= 9 && !S.resultShown) afterOutro(); }
     }
     S.evq.length = 0;
