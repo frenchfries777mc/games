@@ -236,8 +236,8 @@ const t=(k,v)=>{const e=I.D[k];let s=(e&&(e[LANG]||e.en||e.ko))||'';if(v)for(con
 const tv=(ver,f,ko)=>{const e=I.V[ver];return (e&&e[f]&&(e[f][LANG]||e[f].en||e[f].ko))||ko;};
 const bldTxt=b=>String(b).replace(/^b(\d+)$/,'build $1');
 const verOf=n=>n.ver||(/^v/.test(n.build||'')?String(n.build).slice(1):'');
-function noteView(n){const k=String(n.build||'').replace(/^v/,''),e0=I.N[k],e=[e0,I.N[k+"#2"]].find(x=>x&&x.title&&x.title.ko===n.title)||e0,tr=e&&e.title&&e.title[LANG],nt=LANG!=='ko'&&n.tr&&(n.tr[LANG]||n.tr.en);
-  return {title:tr||(e&&e.title&&e.title.en)||(nt&&nt.title)||n.title,items:(n.items||[]).map((x,ix)=>{const it=e&&e.items&&e.items[ix];return (it&&(it[LANG]||it.en))||(nt&&nt.items&&nt.items[ix])||x;})};}
+function noteView(n){const k=String(n.build||'').replace(/^v/,''),e0=I.N[k],e=[e0,I.N[k+"#2"]].find(x=>x&&x.title&&x.title.ko===n.title)||e0,tr=e&&e.title&&e.title[LANG],nl=LANG!=='ko'&&n.tr&&n.tr[LANG]||null,ne=LANG!=='ko'&&n.tr&&n.tr.en||null;
+  return {title:tr||(nl&&nl.title)||(e&&e.title&&e.title.en)||(ne&&ne.title)||n.title,items:(n.items||[]).map((x,ix)=>{const it=e&&e.items&&e.items[ix];return (it&&it[LANG])||(nl&&nl.items&&nl.items[ix])||(it&&it.en)||(ne&&ne.items&&ne.items[ix])||x;})};}
 function verNotes(ver,open){const ns=((NDATA&&NDATA.notes)||[]).filter(n=>verOf(n)===String(ver));if(!ns.length)return '';
   return '<details class="vnotes"'+(open?' open':'')+'><summary>'+t('v_notes')+' ('+ns.length+')</summary>'+ns.map(n=>{const v=noteView(n);return '<div class="vn"><b>'+esc(v.title)+'</b><small>'+esc(n.date)+(n.build?' · '+esc(bldTxt(n.build)):'')+'</small><ul>'+v.items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul></div>';}).join('')+'</details>';}
 function render(d){
