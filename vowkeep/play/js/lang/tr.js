@@ -829,6 +829,7 @@ export default {
 "로그인 안 함": "Giriş yapılmadı",
 "vC {0}": "vC {0}",
 "로그인": "Giriş yap",
+"계정": "Hesap",
 "친구와 원정은 Frenchfries777 계정으로 로그인해야 해요.": "Arkadaşlarla sefere çıkmak için Frenchfries777 hesabıyla giriş yapmalısın.",
 "취소됐거나 30분이 지나 만료된 초대예요.": "Bu davet iptal edilmiş ya da 30 dakika geçtiği için süresi dolmuş.",
 "지금 vC {0}": "Şu anki vC: {0}",
