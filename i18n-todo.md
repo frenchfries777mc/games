@@ -1020,3 +1020,5 @@ isleport/patchnotes.json | v0.2 build 107 items[0] | 처음 화면에서 로그�
 vowkeep/patchnotes.json | b85 title | 시작할 때 로그인 창 없이 바로 시작해요 | build b85 | 2026-12-12
 vowkeep/patchnotes.json | b85 items[0] | 처음 열 때 나오던 로그인 창을 없애고 바로 게스트로 시작해요. 로그인은 설정의 계정 칸에서 해요. 로그인한 상태로 열면 그대로 이어져요 | build b85 | 2026-12-12
 vowkeep/play/index.html | b85 settings 계정 | 계정 | build b85 | 2026-12-12
+gatecrash/play/patchnotes.json | b46 title | 로그인 버튼을 더보기 메뉴로 옮겼어요 | build b46 | 2026-12-12
+gatecrash/play/patchnotes.json | b46 items[0] | 로비 위쪽에 있던 로그인 버튼을 더보기 메뉴로 옮겼어요. 로그인한 뒤에는 위쪽에 이름이 그대로 보여요 | build b46 | 2026-12-12
