@@ -1022,3 +1022,6 @@ vowkeep/patchnotes.json | b85 items[0] | 처음 열 때 나오던 로그인 창�
 vowkeep/play/index.html | b85 settings 계정 | 계정 | build b85 | 2026-12-12
 gatecrash/play/patchnotes.json | b46 title | 로그인 버튼을 더보기 메뉴로 옮겼어요 | build b46 | 2026-12-12
 gatecrash/play/patchnotes.json | b46 items[0] | 로비 위쪽에 있던 로그인 버튼을 더보기 메뉴로 옮겼어요. 로그인한 뒤에는 위쪽에 이름이 그대로 보여요 | build b46 | 2026-12-12
+prototypes/tumblecrown/patchnotes.json | b325 title | 로그인 버튼을 설정으로 옮겼어요 | build b325 | 2026-12-12
+prototypes/tumblecrown/patchnotes.json | b325 items[0] | 로비 위쪽에 있던 로그인 버튼을 없애고, 설정 창의 계정 칸에서 로그인하게 했어요. 로그인한 뒤에는 위쪽에 이름이 그대로 보이고, 같은 칸에서 프로필을 열어요 | build b325 | 2026-12-12
+prototypes/tumblecrown/index.html | b325 settings 계정 | 계정 | build b325 | 2026-12-12

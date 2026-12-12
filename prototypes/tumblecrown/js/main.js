@@ -191,7 +191,6 @@ function paintWho() {
   $('who').innerHTML = '';
   const s = document.createElement('span'); s.className = 'tx'; s.textContent = loggedIn() ? myName() : isGuest() ? myName() : T('로그인 안 함'); $('who').appendChild(s);
   { const t = myTitle(); if (t) { const e = document.createElement('small'); e.className = 'tx'; e.style.cssText = 'margin-left:8px;color:#ffd36b'; e.textContent = seasonTitle(t.id, t.tk); $('who').appendChild(e); } }
-  if (!loggedIn() && window.FFAuth) { const b = document.createElement('button'); b.textContent = T('로그인'); b.onclick = () => { try { FFAuth.openLogin(); } catch (e) { } }; $('who').appendChild(b); }
 }
 // 계정 연동: 플레이 기록과 업적을 Frenchfries777 계정 프로필로 보내요
 let ffMarked = '', ffAchT = 0;
@@ -344,6 +343,7 @@ function renderNotes() {
 }
 
 function paintSettings() {
+  { const pb = $('setProf'); if (pb) pb.textContent = loggedIn() ? T('프로필 보기') : T('로그인'); }
   $('setVol').value = SAVE.set.vol; $('setMus').value = SAVE.set.mus != null ? SAVE.set.mus : SAVE.set.vol;
   const sl = $('setLang'); if (!sl.options.length) { for (const [k, n] of LANG_NAMES) sl.add(new Option(n, k)); sl.onchange = () => { try { if (window.FFLang) FFLang.set(sl.value); } catch (e) { } }; }
   try { sl.value = (window.FFLang && FFLang.get()) || 'ko'; } catch (e) { }
@@ -377,6 +377,7 @@ function profStats(box, ctx) {
   return h;
 }
 $('setProf').onclick = async () => {
+  if (!loggedIn() && window.FFAuth) { try { FFAuth.openLogin(); } catch (e) { } return; }
   if (needLogin()) return;
   try { const sb = window.FFAuth && FFAuth.client && FFAuth.client(), u = window.FFAuth && FFAuth.user(); if (!sb || !u || !(await ffProfile())) return homeMsg(T('프로필을 불러오지 못했어요.')); FFProfile.open(sb, u.id, { game: 'tumblecrown', stats: profStats }); } catch (e) { homeMsg(T('프로필을 불러오지 못했어요.')); }
 };
