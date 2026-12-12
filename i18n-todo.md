@@ -1017,17 +1017,6 @@ prototypes/tumblecrown/patchnotes.json | b325 items[0] | 로비 위쪽에 있던
 prototypes/tumblecrown/index.html | b325 settings 계정 | 계정 | build b325 | 2026-12-12
 dummyparty/index.html | b111 title | 시작할 때 게스트 모드 단추를 누르지 않아도 돼요 | build b111 | 2026-12-12
 dummyparty/index.html | b111 items[0] | 로그인하지 않고 열면 바로 게스트로 시작해요. 로그인은 메뉴의 로그인 단추에서 해요 | build b111 | 2026-12-12
-gatecrash/play/index.html | #resAgain 결과 화면 버튼 | 한 판 더 | build b47 | 2026-12-12
-gatecrash/play/index.html | #sHelp 조작 T 키 | 벽에 낙서(🎨 버튼에서 그림을 골라요) | build b47 | 2026-12-12
-gatecrash/play/index.html | #sHelp 게임패드 안내 | 게임패드: 연결하면 바로 써요. 왼쪽 스틱·십자키 이동 · A 점프(오래 누르면 높이 점프) · 오른쪽 스틱 조준 · RT/RB 무기 사용 · X 바닥 무기와 바꾸기 · Y 낙서. 메뉴에서는 십자키로 고르고 A로 누르고, B로 뒤로 가요. | build b47 | 2026-12-12
-gatecrash/play/index.html | #sHelp 모바일 안내 | 모바일: 왼쪽 ◀ ▶ 로 이동, 오른쪽 점프·교체·낙서 버튼, 화면을 누르면 그쪽으로 조준해서 무기를 써요. 화면은 가로로 돌려 주세요. | build b47 | 2026-12-12
-gatecrash/play/js/main.js | paintHint 게임패드 힌트 | 게임패드: 왼쪽 스틱 이동 · A 점프(길게 누르면 더 높이) · 오른쪽 스틱 조준 · RT 무기 · X 바꾸기 · Y 낙서 | build b47 | 2026-12-12
-gatecrash/play/js/main.js | paintAgain 방 닫힘 | 방이 닫혀서 한 판 더 할 수 없어요 | build b47 | 2026-12-12
-gatecrash/play/js/main.js | paintAgain 친구와 대결 손님 | 방을 연 친구가 한 판 더를 누르면 같이 시작해요 | build b47 | 2026-12-12
-gatecrash/play/js/main.js | resAgain 누른 뒤 | 곧 다 같이 다시 시작해요 | build b47 | 2026-12-12
-gatecrash/play/js/main.js | #grafBtn title | 낙서 고르기 | build b47 | 2026-12-12
-gatecrash/play/js/main.js | #grafBox 안내 | 낙서로 남길 그림을 골라요 (T 키) | build b47 | 2026-12-12
-gatecrash/index.html | 조작 표 게임패드 | 게임패드 / 왼쪽 스틱 이동, A 점프, 오른쪽 스틱 조준, RT 무기, X 바꾸기, Y 낙서 | build b47 | 2026-12-12
 dummyparty/index.html | b112 title | 대기실 한마디, 내보내기, 관전 | build b112 | 2026-12-12
 dummyparty/index.html | b112 items[0] | 대기실에서 한마디를 적어 보내면 내 마네킹 머리 위에 말풍선으로 떠요. 옆 목록에도 남아요. 40자까지 글자만 보낼 수 있고, 너무 빨리 여러 번은 못 보내요 | build b112 | 2026-12-12
 dummyparty/index.html | b112 items[1] | 방장은 대기실 목록의 「내보내기」로 사람을 내보낼 수 있어요. 한 번 더 물어본 뒤에 내보내고, 내보내진 사람은 첫 화면으로 돌아가 10분 동안 그 방에 다시 들어올 수 없어요 | build b112 | 2026-12-12
