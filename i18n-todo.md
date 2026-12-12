@@ -1034,3 +1034,19 @@ dummyparty/index.html | b112 items[1] | 방장은 대기실 목록의 「내보�
 dummyparty/index.html | b112 items[2] | 경기 중에 방에 들어오면 막히지 않고 지금 미니게임을 관전하다가, 다음 판부터 같이 해요 | build b112 | 2026-12-12
 dummyparty/index.html | b112 items[3] | 탈락하면 화면 아래에 알려 주고 끝날 때까지 남은 마네킹들을 구경해요. 장애물 달리기와 쇼윈도 얼음땡에서는 먼저 들어온 사람과 관전하는 사람의 화면이 아직 뛰는 마네킹을 따라가요 | build b112 | 2026-12-12
 dummyparty/play/index.html | b112 게임 안 문구 12개(대기실 한마디·내보내기·관전) | 5개 언어 번역 넣음 (번역 사전 빌드 112 블록) | build b112 | 2026-12-12
+
+## Beaconfall v0.8 b274 (2026-12-12)
+
+beaconfall/patchnotes.json | v0.8 b274 items[0] | 기차를 직접 만들어요. 연료를 넣고 전선으로 가속하고 분기점·신호 블록으로 철길을 꾸며요 | build b274 | 2026-12-12
+beaconfall/patchnotes.json | v0.8 b274 items[1] | 기차에서 내려도 철길 위에 그대로 남아요 | build b274 | 2026-12-12
+beaconfall/patchnotes.json | v0.8 b274 items[2] | 화면과 인터페이스를 새로 단장 — 로비 남색·금색 HUD, 테두리 없는 HUD, 반투명 단축바, 선택 아이템 이름 표시 | build b274 | 2026-12-12
+beaconfall/patchnotes.json | v0.8 b274 items[3] | 달리기 체력 막대 추가 — Ctrl 달리기는 약 8초, 구르기는 34 소모, 먹으면 +40 회복 | build b274 | 2026-12-12
+beaconfall/patchnotes.json | v0.8 b274 items[4] | 말을 더 작게 새로 그림 | build b274 | 2026-12-12
+beaconfall/patchnotes.json | v0.8 b274 items[5] | 몹과 동물이 플레이어에게서 일정 거리 밖에서 나타남 | build b274 | 2026-12-12
+beaconfall/patchnotes.json | v0.8 b274 items[6] | 월드를 열 때 저장된 위치 주변 땅을 먼저 그려서 시작 직후 끊김 감소 (로딩 문구 추가) | build b274 | 2026-12-12
+beaconfall/patchnotes.json | v0.8 b274 items[7] | 노을·밤 하늘 지평선 줄무늬와 안개 경계 수정, 먼 나무 그리기 최적화로 3D 시점 프레임 개선 | build b274 | 2026-12-12
+beaconfall/patchnotes.json | v0.8 b274 items[8] | BeaconScript 창 색(background·border·title·text color) 지정 추가, 리소스팩 UI 모양 키(stamina_bar, stamina_fill, hp_panel, window, script_window, slot_selected, recipe_row) 추가 | build b274 | 2026-12-12
+beaconfall/patchnotes.json | v0.8 b274 items[9] | 싱글 플레이 월드 목록 버튼 글자색 수정 | build b274 | 2026-12-12
+beaconfall/patchnotes.json | v0.8 b274 title | 업데이트 0.8 · b274 | build b274 | 2026-12-12
+beaconfall/versions.json | 0.8 title/summary/highlights | 철길 위의 봉화 (기차 만들기·화면 새 단장·시작 끊김 감소) | build b274 | 2026-12-12
+beaconfall/BEACONFALL-v0.8.html | 로딩 문구·기차 안내·BeaconScript 오류 문구·체력 막대 | 주변 땅을 그리는 중… / 지도를 만드는 중… 등 새 한국어 문구 | build b274 | 2026-12-12
