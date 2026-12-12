@@ -311,7 +311,7 @@ function playGame(map, pl) {
   $('hint').style.visibility = ''; paintHint(); grafBox(false);
   show('game'); BGM.play('pixel-sprint'); const tok = loop.tok = (loop.tok || 0) + 1; loop.on = true; requestAnimationFrame(n => loop(n, tok));      // 한 판 더로 이어서 시작해도 화면 그리기가 두 번 돌지 않게
 }
-function paintHint() { $('hint').textContent = PAD.on ? '게임패드: 왼쪽 스틱 이동 · A 점프(길게 누르면 더 높이) · 오른쪽 스틱 조준 · RT 무기 · X 바꾸기 · Y 낙서' : 'A D 이동 · W/Space 점프(길게 누르면 더 높이) · 클릭 무기 · F 바꾸기 · T 낙서'; }
+function paintHint() { $('hint').textContent = PAD.on ? GT.t('pad_hint') : 'A D 이동 · W/Space 점프(길게 누르면 더 높이) · 클릭 무기 · F 바꾸기 · T 낙서'; }
 /* 한 판 더: 결과 화면에서 같은 설정으로 바로 다시 해요.
    봇과 연습은 같은 맵(랜덤 맵을 골랐으면 다시 무작위), 친구와 대결은 방을 연 사람이, 온라인 대전은 누구든 눌러서 방에 남아 있는 사람이 다 같이 다시 시작해요 */
 function rematch() {
@@ -322,13 +322,13 @@ function rematch() {
 function paintAgain() {
   const b = $('resAgain'), m = $('resAgainNote'); b.style.display = ''; b.disabled = false; m.textContent = '';
   if (N.mode === 'guest') {
-    if (!N.host || !N.host.open) { b.style.display = 'none'; m.textContent = '방이 닫혀서 한 판 더 할 수 없어요'; }
-    else if (!N.pub) { b.style.display = 'none'; m.textContent = '방을 연 친구가 한 판 더를 누르면 같이 시작해요'; }
+    if (!N.host || !N.host.open) { b.style.display = 'none'; m.textContent = GT.t('rm_closed'); }
+    else if (!N.pub) { b.style.display = 'none'; m.textContent = GT.t('rm_friend'); }
   }
 }
 $('resAgain').onclick = () => {
   SFX.unlock(); if (!G || G.phase !== 'end') return;
-  if (N.mode === 'guest') { if (N.pub && N.host && N.host.open) { countDone(); send(N.host, { t: 'again' }); $('resAgain').disabled = true; $('resAgainNote').textContent = '곧 다 같이 다시 시작해요'; } else paintAgain(); return; }
+  if (N.mode === 'guest') { if (N.pub && N.host && N.host.open) { countDone(); send(N.host, { t: 'again' }); $('resAgain').disabled = true; $('resAgainNote').textContent = GT.t('again_wait'); } else paintAgain(); return; }
   rematch();
 };
 /* 한 판을 끝까지 마치고(결과 화면에서) 로비로 돌아올 때만 한 번 허브 퀘스트에 알려요 */
@@ -397,10 +397,10 @@ function grafBox(on) {
 }
 (function () {
   const row = $('emo'); if (!row) return;
-  const gb = document.createElement('button'); gb.className = 'eb'; gb.id = 'grafBtn'; gb.title = '낙서 고르기'; grafFace(gb, SAVE.graf);
+  const gb = document.createElement('button'); gb.className = 'eb'; gb.id = 'grafBtn'; gb.title = GT.t('graf_title'); grafFace(gb, SAVE.graf);
   gb.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); SFX.unlock(); grafBox(); }); row.appendChild(gb);
   const box = document.createElement('div'); box.id = 'grafBox';
-  const head = document.createElement('div'); head.className = 'gh'; head.textContent = '낙서로 남길 그림을 골라요 (T 키)'; box.appendChild(head);
+  const head = document.createElement('div'); head.className = 'gh'; head.textContent = GT.t('graf_head'); box.appendChild(head);
   const grid = document.createElement('div'); grid.className = 'gg'; box.appendChild(grid);
   const vals = [1, 2, 3, 4].concat(GRAF.map((g, i) => 10 + i));
   for (const v of vals) {
