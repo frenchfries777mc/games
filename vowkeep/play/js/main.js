@@ -186,7 +186,7 @@ function ffSync() {
     } catch (e) { }
   }, 1500);
 }
-function gate() { const g = $('gate'); if (g) g.classList.toggle('on', !!window.FFAuth && !loggedIn() && !GUEST); }
+function gate() { const g = $('gate'); if (g) g.classList.remove('on'); if (window.FFAuth && !loggedIn() && !GUEST) GUEST = true; }  // 시작할 때 로그인 창 없이 바로 게스트로 시작해요. 로그인은 설정에서
 $('gLogin').onclick = () => { try { FFAuth.openLogin(); } catch (e) { } };
 $('gGuest').onclick = () => { GUEST = true; try { sessionStorage.setItem('vk.guest', '1'); } catch (e) { } gate(); paintWho(); autoJoin(); };
 if (window.FFAuth) { FFAuth.ready.then(() => { gate(); paintWho(); autoJoin(); ffSync(); claimVC(); }); FFAuth.onChange(() => { gate(); paintWho(); ffSync(); claimVC(); autoJoin(); }); }
@@ -269,6 +269,7 @@ devPick();
 function paintSettings() {
   { let n = false; try { n = !!localStorage.getItem('vk_autoNote'); } catch (e) { } $('lowNote').style.display = n ? '' : 'none'; }
   document.querySelectorAll('#setDev button').forEach(b => { b.classList.toggle('on', b.dataset.d === (SAVE.set.dev || (TOUCH ? 'mobile' : 'pc'))); b.onclick = () => { applyDevice(b.dataset.d, true); paintSettings(); }; });
+  { const lb = $('setLogin'); if (lb) { lb.textContent = loggedIn() ? myName() : T('로그인'); lb.onclick = () => { try { if (!loggedIn()) FFAuth.openLogin(); } catch (e) { } }; } }
   $('setVol').value = SAVE.set.vol;
   const seg = (id, v, f) => { const el = $(id); el.querySelectorAll('button').forEach(b => { b.classList.toggle('on', +b.dataset.v === +v); b.onclick = () => { f(+b.dataset.v); save(); paintSettings(); }; }); };
   seg('setPx', SAVE.set.px, v => { SAVE.set.px = v; view.setPixel(v); });
