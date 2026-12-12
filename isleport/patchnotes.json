@@ -2,6 +2,118 @@
  "notes": [
   {
    "date": "2026-12-12",
+   "build": "v0.2 build 108",
+   "title": "상단 단위 멀티 무역, 접근성 설정",
+   "items": [
+    "방에서 상단을 만들거나 가입해 금화와 물건을 함께 모아요. 다른 상단에 팔기·사기 제안을 보내고, 상단 순위에서 재산과 무역액을 겨뤄요 (방 창의 상단 버튼)",
+    "대표는 창고에서 물건을 꺼내고 금고를 지분대로 나눌 수 있어요. 방장이 방을 닫으면 상단 재산을 지분대로 돌려받아요",
+    "설정에 글자 크기(보통·크게·아주 크게), 색약 모드(적록·청황), 진동 세기(끔·약하게·보통·강하게)를 넣었어요",
+    "배가 돌아오거나 물건이 팔릴 때, 나쁜 소식이 있을 때 진동을 지원하는 휴대폰이 살짝 울려요"
+   ],
+   "tr": {
+    "en": {
+     "title": "Company trading in multiplayer, accessibility settings",
+     "items": [
+      "In a room, found or join a trading company and pool gold and goods. Send buy and sell offers to other companies and compete on worth and trade volume in the company ranking (Companies button in the room window)",
+      "The leader can take goods out of the warehouse and pay out the vault by share. If the host closes the room, everyone gets their share back",
+      "Settings now have text size (normal, large, extra large), color-blind mode (red-green, blue-yellow) and vibration strength (off, weak, normal, strong)",
+      "Phones that support vibration now buzz lightly when a ship returns, goods sell or bad news arrives"
+     ]
+    },
+    "ja": {
+     "title": "商団単位のマルチ貿易、アクセシビリティ設定",
+     "items": [
+      "ルームで商団を作るか加入して、金貨と品物を一緒に集めます。ほかの商団に売り・買いの提案を送り、商団ランキングで財産と貿易額を競います(ルーム画面の商団ボタン)",
+      "代表は倉庫から品物を取り出し、金庫を持ち分どおりに分けられます。ホストがルームを閉じると、商団の財産を持ち分どおりに返してもらえます",
+      "設定に文字の大きさ(ふつう・大きく・とても大きく)、色覚サポート(赤緑・青黄)、振動の強さ(オフ・弱く・ふつう・強く)を入れました",
+      "船が戻ったとき、品物が売れたとき、悪い知らせがあったときに、振動に対応したスマホが軽く震えます"
+     ]
+    },
+    "es": {
+     "title": "Comercio entre compañías en multijugador, ajustes de accesibilidad",
+     "items": [
+      "En una sala, funda o únete a una compañía y juntad oro y mercancías. Envía ofertas de compra y venta a otras compañías y compite en valor y volumen en la clasificación (botón Compañías de la sala)",
+      "El líder puede sacar mercancías del almacén y repartir la caja según las partes. Si el anfitrión cierra la sala, cada uno recupera su parte",
+      "Los ajustes tienen tamaño del texto (normal, grande, muy grande), modo daltónico (rojo-verde, azul-amarillo) e intensidad de vibración (no, suave, normal, fuerte)",
+      "Los móviles con vibración vibran un poco cuando vuelve un barco, se venden mercancías o llega una mala noticia"
+     ]
+    },
+    "fr": {
+     "title": "Commerce entre compagnies en multijoueur, réglages d’accessibilité",
+     "items": [
+      "Dans un salon, fonde ou rejoins une compagnie et mettez en commun or et biens. Envoie des offres d’achat et de vente aux autres compagnies et rivalisez en valeur et en volume au classement (bouton Compagnies du salon)",
+      "Le chef peut retirer des biens de l’entrepôt et répartir le coffre selon les parts. Si l’hôte ferme le salon, chacun récupère sa part",
+      "Les réglages proposent la taille du texte (normal, grand, très grand), un mode daltonien (rouge-vert, bleu-jaune) et la force de vibration (non, faible, normale, forte)",
+      "Les téléphones compatibles vibrent légèrement quand un navire rentre, quand des biens se vendent ou quand une mauvaise nouvelle arrive"
+     ]
+    },
+    "de": {
+     "title": "Handel als Gesellschaft im Mehrspieler, Barrierefreiheits-Einstellungen",
+     "items": [
+      "Gründe im Raum eine Handelsgesellschaft oder tritt einer bei und legt Gold und Waren zusammen. Schick anderen Gesellschaften Kauf- und Verkaufsangebote und messt euch in der Rangliste nach Wert und Handelsvolumen (Knopf Handelsgesellschaften im Raumfenster)",
+      "Die Leitung kann Waren aus dem Lager nehmen und die Kasse nach Anteilen auszahlen. Schließt der Host den Raum, bekommt jeder seinen Anteil zurück",
+      "In den Einstellungen gibt es jetzt Textgröße (normal, groß, sehr groß), Farbenblind-Modus (Rot-Grün, Blau-Gelb) und Vibrationsstärke (aus, schwach, normal, stark)",
+      "Handys mit Vibration summen kurz, wenn ein Schiff zurückkehrt, Waren verkauft werden oder schlechte Nachrichten kommen"
+     ]
+    },
+    "pt": {
+     "title": "Comércio entre companhias no multijogador, ajustes de acessibilidade",
+     "items": [
+      "Numa sala, funde ou entre numa companhia e juntem ouro e mercadorias. Envie ofertas de compra e venda a outras companhias e disputem valor e volume no ranking (botão Companhias na janela da sala)",
+      "O líder pode retirar mercadorias do armazém e dividir o cofre pelas partes. Se o anfitrião fechar a sala, cada um recebe sua parte de volta",
+      "Os ajustes agora têm tamanho do texto (normal, grande, muito grande), modo daltônico (vermelho-verde, azul-amarelo) e força da vibração (não, fraca, normal, forte)",
+      "Celulares com vibração vibram de leve quando um navio volta, mercadorias são vendidas ou chega uma má notícia"
+     ]
+    },
+    "ru": {
+     "title": "Торговля компаниями в мультиплеере, настройки доступности",
+     "items": [
+      "В комнате создайте компанию или вступите в неё и собирайте золото и товары вместе. Отправляйте другим компаниям предложения о покупке и продаже и соревнуйтесь в рейтинге по стоимости и обороту (кнопка «Компании» в окне комнаты)",
+      "Глава может забирать товары со склада и делить казну по долям. Если хозяин закроет комнату, каждый получит свою долю",
+      "В настройках появились размер текста (обычный, крупный, очень крупный), режим для дальтоников (красно-зелёный, сине-жёлтый) и сила вибрации (выкл., слабая, обычная, сильная)",
+      "Телефоны с вибрацией слегка вибрируют, когда возвращается корабль, продаются товары или приходят плохие новости"
+     ]
+    },
+    "tr": {
+     "title": "Çok oyunculuda şirket ticareti, erişilebilirlik ayarları",
+     "items": [
+      "Odada bir şirket kur ya da katıl, altın ve malları birlikte topla. Diğer şirketlere alım ve satım teklifleri gönder, sıralamada değer ve hacimle yarış (oda penceresindeki Şirketler düğmesi)",
+      "Lider depodan mal çıkarabilir ve kasayı paylara göre dağıtabilir. Ev sahibi odayı kapatırsa herkes payını geri alır",
+      "Ayarlara yazı boyutu (normal, büyük, çok büyük), renk körlüğü modu (kırmızı-yeşil, mavi-sarı) ve titreşim gücü (kapalı, zayıf, normal, güçlü) eklendi",
+      "Titreşimi destekleyen telefonlar bir gemi dönünce, mallar satılınca ya da kötü bir haber gelince hafifçe titrer"
+     ]
+    },
+    "it": {
+     "title": "Commercio tra compagnie in multigiocatore, impostazioni di accessibilità",
+     "items": [
+      "In una stanza fonda o unisciti a una compagnia e mettete in comune oro e merci. Invia offerte di acquisto e vendita ad altre compagnie e sfidatevi in classifica su valore e volume (pulsante Compagnie nella finestra della stanza)",
+      "Il capo può prelevare merci dal magazzino e dividere la cassa in base alle quote. Se l’host chiude la stanza, ognuno riavrà la propria quota",
+      "Nelle impostazioni ci sono dimensione del testo (normale, grande, molto grande), modalità daltonici (rosso-verde, blu-giallo) e intensità della vibrazione (no, debole, normale, forte)",
+      "I telefoni che la supportano vibrano leggermente quando una nave torna, si vendono merci o arriva una brutta notizia"
+     ]
+    },
+    "pl": {
+     "title": "Handel kompanii w trybie wieloosobowym, ustawienia dostępności",
+     "items": [
+      "W pokoju załóż kompanię lub do niej dołącz i zbierajcie razem złoto i towary. Wysyłaj innym kompaniom oferty kupna i sprzedaży i rywalizujcie w rankingu wartością i obrotem (przycisk Kompanie w oknie pokoju)",
+      "Lider może wyjmować towary z magazynu i dzielić skarbiec według udziałów. Gdy gospodarz zamknie pokój, każdy odzyska swój udział",
+      "W ustawieniach są teraz rozmiar tekstu (normalny, duży, bardzo duży), tryb dla daltonistów (czerwono-zielony, niebiesko-żółty) i siła wibracji (wył., słabe, normalne, silne)",
+      "Telefony z wibracjami lekko wibrują, gdy statek wraca, towary się sprzedają lub przychodzi zła wiadomość"
+     ]
+    },
+    "ar": {
+     "title": "تجارة الشركات في اللعب الجماعي، وإعدادات سهولة الوصول",
+     "items": [
+      "في الغرفة، أسّس شركة أو انضم إلى واحدة واجمعوا الذهب والبضائع معًا. أرسل عروض بيع وشراء إلى الشركات الأخرى، وتنافسوا في الترتيب بالقيمة وحجم التجارة (زر الشركات في نافذة الغرفة)",
+      "يستطيع القائد أخذ البضائع من المستودع وتوزيع الخزنة حسب الحصص. إذا أغلق المضيف الغرفة، يسترجع كل واحد حصته",
+      "صارت الإعدادات تضم حجم النص (عادي، كبير، كبير جدًا)، ووضع عمى الألوان (أحمر-أخضر، أزرق-أصفر)، وقوة الاهتزاز (إيقاف، ضعيف، عادي، قوي)",
+      "تهتز الهواتف التي تدعم الاهتزاز قليلًا عند عودة سفينة أو بيع بضائع أو وصول خبر سيئ"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-12",
    "build": "v0.2 build 107",
    "title": "시작 화면의 로그인 버튼을 설정으로 옮겼어요",
    "items": [
