@@ -74,6 +74,78 @@
       "リアルタイム戦闘のオンラインルームを改善しました。ゲストの命令が通らないときはその理由がゲストの画面に表示され、圧縮を解凍できないブラウザで入っても国の状況を正しく受け取れます。国を選んでいる間にルームが閉じると通知し、ルームコードが重複したら新しいコードで開き直します。ホストの国が滅んでもゲストの試合は続き、ゲストの国が領土の55%を占めると全員に試合終了を通知します。",
       "観戦中も[試合のまとめ]と[外交提案の記録]を開けます。"
      ]
+    },
+    "ar": {
+     "title": "إعادة عرض المباريات وسجلات لكل دولة وخرائط للتهديد والتجارة",
+     "items": [
+      "تُحفظ المباريات المنتهية تلقائياً. من زر [🎬 إعادة العرض] في شاشة النهاية أو [السجلات · الإعادات] في السجلات والإعدادات، يمكنك مشاهدة تغيّر الأراضي على الخريطة من جديد مع التشغيل والإيقاف والتقدّم خطوة بخطوة وسرعة من 1x إلى 4x. تُحفظ آخر 5 مباريات بحجم صغير على هذا الجهاز.",
+      "تعرض [السجلات · الإعادات] أيضاً سجلات لكل دولة: عدد المباريات والانتصارات ونسبة الفوز والدولة الأكثر لعباً في كل سيناريو. وعند تسجيل الدخول تُحفظ في حسابك أيضاً.",
+      "صار في عرض الخريطة [التهديد] و[التجارة]. تلوّن خريطة التهديد كل حدود من حدودك بالأخضر أو الأصفر أو البرتقالي أو الأحمر حسب قوة قوات الجار مقارنة بقواتك، وترسم خريطة التجارة طرق التجارة وتبادل البضائع والسفن التجارية كخطوط. كلما كان الخط أعرض زاد الذهب المتبادل.",
+      "صار في السجلات والإعدادات [سجل المقترحات الدبلوماسية]. يمكنك أن ترى من اقترح ماذا على من ومتى، وكيف انتهى الأمر: قُبل أو رُفض أو انتهت مهلته أو قوبل بعرض مضاد.",
+      "يخفي زر ⛶ أسفل أزرار التكبير، أو مفتاح F، كل اللوحات لترى الخريطة وحدها. اضغط [← إظهار اللوحات] أو Esc للعودة.",
+      "إصلاحات لغرف اللعب عبر الإنترنت في المعركة الآنية. عندما يُرفض أمر أحد الضيوف يظهر السبب على شاشته، والضيوف الذين لا يستطيع متصفحهم فك ضغط البيانات يتلقّون الحالة كاملة. يُبلَّغ الضيف إذا أُغلقت الغرفة أثناء اختياره دولة، وإذا كان رمز الغرفة مستخدماً تُفتح برمز جديد. إذا سقطت دولة المضيف تستمر لعبة الضيوف، وعندما تسيطر دولة ضيف على 55% من الأراضي يُبلَّغ الجميع بانتهاء المباراة.",
+      "صار بإمكان المشاهدين أيضاً فتح [ملخص المباراة] و[سجل المقترحات الدبلوماسية]."
+     ]
+    },
+    "pt": {
+     "title": "Replays de partidas, recordes por país e mapas de ameaça e comércio",
+     "items": [
+      "As partidas terminadas são salvas automaticamente. Em [🎬 Replay] na tela final ou em [Recordes · Replays] em Registros e configurações, você pode rever no mapa como os territórios mudaram, com reproduzir, pausar, avançar passo a passo e velocidade de 1x a 4x. As últimas 5 partidas ficam guardadas de forma compacta neste aparelho.",
+      "Em [Recordes · Replays] você também vê recordes por país: partidas jogadas, vitórias, taxa de vitória e o país mais jogado em cada cenário. Com login, eles também ficam guardados na sua conta.",
+      "A visualização do mapa agora tem [Ameaça] e [Comércio]. O mapa de ameaça colore cada uma das suas fronteiras de verde, amarelo, laranja ou vermelho conforme a força das tropas vizinhas em relação às suas, e o mapa de comércio desenha rotas comerciais, trocas de mercadorias e navios mercantes como linhas. Quanto mais grossa a linha, mais ouro circula.",
+      "Registros e configurações agora tem [Histórico de propostas diplomáticas]. Você vê quem propôs o quê a quem e quando, e como terminou: aceita, recusada, expirada ou com contraproposta.",
+      "O botão ⛶ abaixo dos botões de zoom, ou a tecla F, esconde todos os painéis para ver só o mapa. Toque em [← Mostrar painéis] ou Esc para voltar.",
+      "Correções nas salas online da batalha em tempo real. Quando a ordem de um convidado é bloqueada, o motivo aparece na tela dele, e convidados com navegadores que não conseguem descompactar dados recebem o estado completo mesmo assim. Quem está escolhendo o país é avisado se a sala fechar, e uma sala cujo código já está em uso reabre com um código novo. Se o país do anfitrião cair, a partida dos convidados continua, e quando o país de um convidado domina 55% das terras todos são avisados de que a partida acabou.",
+      "Espectadores agora também podem abrir [Resumo da partida] e [Histórico de propostas diplomáticas]."
+     ]
+    },
+    "ru": {
+     "title": "Повтор партий, статистика по странам и карты угроз и торговли",
+     "items": [
+      "Завершённые партии сохраняются автоматически. Кнопкой [🎬 Повтор] на экране итогов или в разделе [Статистика · Повторы] в меню «Журнал и настройки» можно снова посмотреть на карте, как менялись владения: воспроизведение, пауза, пошаговый просмотр и скорость от 1x до 4x. Последние 5 партий компактно хранятся на этом устройстве.",
+      "В разделе [Статистика · Повторы] есть и статистика по странам: сыгранные партии, победы, доля побед и самая частая страна в каждом сценарии. Если вы вошли в аккаунт, она сохраняется и там.",
+      "В режимах карты появились [Угроза] и [Торговля]. Карта угроз окрашивает каждую вашу границу в зелёный, жёлтый, оранжевый или красный — по тому, насколько войска соседа сильнее ваших, а торговая карта показывает линиями торговые пути, обмен товарами и торговые суда. Чем толще линия, тем больше золота по ней идёт.",
+      "В меню «Журнал и настройки» появилась [История дипломатических предложений]. Видно, кто, кому, что и когда предложил и чем всё закончилось: принято, отклонено, истёк срок или встречное предложение.",
+      "Кнопка ⛶ под кнопками масштаба или клавиша F скрывает все панели, чтобы смотреть только на карту. Вернуться можно кнопкой [← Показать панели] или клавишей Esc.",
+      "Исправления онлайн-комнат битвы в реальном времени. Если приказ гостя отклонён, причина теперь видна на его экране, а гости, чей браузер не умеет распаковывать данные, всё равно получают полное состояние игры. Гостя, выбирающего страну, предупредят о закрытии комнаты, а если код комнаты уже занят, она откроется с новым кодом. Если страна хозяина падёт, игра гостей продолжится, а когда страна гостя займёт 55% суши, всем сообщат о конце партии.",
+      "Зрители теперь тоже могут открывать [Итоги партии] и [Историю дипломатических предложений]."
+     ]
+    },
+    "tr": {
+     "title": "Maç tekrarları, ülke bazında kayıtlar ve tehdit/ticaret haritaları",
+     "items": [
+      "Bitirilen oyunlar otomatik kaydedilir. Bitiş ekranındaki [🎬 Tekrar izle] düğmesinden ya da Kayıtlar ve ayarlar’daki [Kayıtlar · Tekrarlar] bölümünden toprakların nasıl değiştiğini haritada oynat, duraklat, adım adım ilerlet ve 1x–4x hızla yeniden izleyebilirsin. Son 5 oyun bu cihazda küçük bir yer kaplayarak saklanır.",
+      "[Kayıtlar · Tekrarlar] bölümünde ülke bazında kayıtları da görebilirsin: her senaryo için oyun sayısı, galibiyet, kazanma oranı ve en çok oynadığın ülke. Giriş yaptıysan hesabında da saklanır.",
+      "Harita görünümüne [Tehdit] ve [Ticaret] eklendi. Tehdit haritası her sınırını, komşu birliklerin seninkilere göre ne kadar güçlü olduğuna göre yeşil, sarı, turuncu ya da kırmızıya boyar; ticaret haritası ticaret yollarını, mal takaslarını ve ticaret gemilerini çizgilerle gösterir. Çizgi kalınlaştıkça dolaşan altın artar.",
+      "Kayıtlar ve ayarlar’a [Diplomasi teklif geçmişi] eklendi. Kimin kime neyi ne zaman teklif ettiğini ve teklifin kabul, ret, süre dolması ya da karşı teklifle nasıl bittiğini görebilirsin.",
+      "Yakınlaştırma düğmelerinin altındaki ⛶ düğmesi ya da F tuşu tüm panelleri gizler, böylece yalnızca haritayı görürsün. Geri dönmek için [← Panelleri göster] düğmesine ya da Esc’ye bas.",
+      "Gerçek zamanlı savaş çevrim içi odaları düzeltildi. Bir misafirin emri engellenirse nedeni artık misafirin ekranında görünür; verileri açamayan tarayıcılarla gelen misafirler de oyun durumunu eksiksiz alır. Ülke seçerken oda kapanırsa misafire bildirilir ve oda kodu zaten kullanılıyorsa oda yeni bir kodla açılır. Ev sahibinin ülkesi çökse de misafirlerin oyunu sürer; bir misafirin ülkesi toprakların %55’ini aldığında herkese oyunun bittiği bildirilir.",
+      "İzleyiciler artık [Oyun özeti] ve [Diplomasi teklif geçmişi] ekranlarını da açabilir."
+     ]
+    },
+    "it": {
+     "title": "Replay delle partite, record per nazione e mappe di minaccia e commercio",
+     "items": [
+      "Le partite concluse vengono salvate automaticamente. Da [🎬 Rivedi] nella schermata finale o da [Record · Replay] in Registro e impostazioni puoi rivedere sulla mappa come cambiano i territori, con riproduci, pausa, passo singolo e velocità da 1x a 4x. Le ultime 5 partite restano salvate in modo compatto su questo dispositivo.",
+      "In [Record · Replay] trovi anche i record per nazione: partite giocate, vittorie, percentuale di vittorie e la nazione più giocata in ogni scenario. Se hai effettuato l’accesso, vengono salvati anche nel tuo account.",
+      "La vista mappa ora include [Minaccia] e [Commercio]. La mappa di minaccia colora ogni tuo confine di verde, giallo, arancione o rosso in base a quanto sono forti le truppe vicine rispetto alle tue, mentre la mappa del commercio disegna come linee le rotte commerciali, gli scambi di merci e le navi mercantili. Più la linea è spessa, più oro passa.",
+      "In Registro e impostazioni c’è ora [Storico delle proposte diplomatiche]. Puoi vedere chi ha proposto cosa a chi e quando, e come è finita: accettata, rifiutata, scaduta o con controproposta.",
+      "Il pulsante ⛶ sotto i pulsanti dello zoom, o il tasto F, nasconde tutti i pannelli per vedere solo la mappa. Premi [← Mostra pannelli] o Esc per tornare.",
+      "Correzioni per le stanze online della battaglia in tempo reale. Quando l’ordine di un ospite viene bloccato, il motivo compare sul suo schermo, e gli ospiti con browser che non sanno decomprimere i dati ricevono comunque lo stato completo. Chi sta scegliendo la nazione viene avvisato se la stanza si chiude, e una stanza il cui codice è già in uso si riapre con un codice nuovo. Se la nazione dell’host cade, la partita degli ospiti continua, e quando la nazione di un ospite controlla il 55% delle terre tutti vengono avvisati che la partita è finita.",
+      "Ora anche gli spettatori possono aprire [Riepilogo della partita] e [Storico delle proposte diplomatiche]."
+     ]
+    },
+    "pl": {
+     "title": "Powtórki rozgrywek, statystyki krajów oraz mapy zagrożeń i handlu",
+     "items": [
+      "Ukończone rozgrywki zapisują się automatycznie. Przyciskiem [🎬 Powtórka] na ekranie końcowym albo w [Statystyki · Powtórki] w menu Historia i ustawienia możesz znów obejrzeć na mapie, jak zmieniały się terytoria – z odtwarzaniem, pauzą, krokiem do przodu i prędkością od 1x do 4x. Ostatnie 5 rozgrywek jest przechowywanych oszczędnie na tym urządzeniu.",
+      "W [Statystyki · Powtórki] zobaczysz też statystyki krajów: rozegrane gry, zwycięstwa, odsetek zwycięstw i najczęściej wybierany kraj w każdym scenariuszu. Po zalogowaniu zapisują się także na koncie.",
+      "Widok mapy ma teraz tryby [Zagrożenie] i [Handel]. Mapa zagrożeń koloruje każdą twoją granicę na zielono, żółto, pomarańczowo lub czerwono w zależności od tego, jak silne są wojska sąsiada w porównaniu z twoimi, a mapa handlu pokazuje liniami szlaki handlowe, wymiany towarów i statki kupieckie. Im grubsza linia, tym więcej złota przepływa.",
+      "W menu Historia i ustawienia pojawiła się [Historia propozycji dyplomatycznych]. Widać, kto, komu, co i kiedy zaproponował oraz jak to się skończyło: przyjęta, odrzucona, wygasła albo kontrpropozycja.",
+      "Przycisk ⛶ pod przyciskami powiększenia albo klawisz F ukrywa wszystkie panele, żeby widzieć samą mapę. Wrócisz przyciskiem [← Pokaż panele] lub klawiszem Esc.",
+      "Poprawki pokojów online bitwy w czasie rzeczywistym. Gdy rozkaz gościa zostanie zablokowany, powód pojawia się na jego ekranie, a goście z przeglądarkami, które nie umieją rozpakować danych, i tak dostają pełny stan gry. Gość wybierający kraj dowie się, że pokój został zamknięty, a pokój z zajętym już kodem otworzy się z nowym kodem. Gdy upadnie kraj gospodarza, gra gości toczy się dalej, a gdy kraj gościa zajmie 55% lądu, wszyscy dowiedzą się, że rozgrywka się skończyła.",
+      "Widzowie mogą teraz też otwierać [Podsumowanie gry] i [Historię propozycji dyplomatycznych]."
+     ]
     }
    }
   },
@@ -114,6 +186,42 @@
      "title": "スタート画面のログインボタンを設定に移しました",
      "items": [
       "最初に開いたとき右上に表示されていたログインボタンをなくし、設定ウィンドウにアカウント項目（ログイン）を追加しました。ログイン後は右上にアカウント名とプロフィールカードがこれまで通り表示されます。"
+     ]
+    },
+    "ar": {
+     "title": "نقلنا زر تسجيل الدخول من شاشة البداية إلى الإعدادات",
+     "items": [
+      "أزلنا زر تسجيل الدخول الذي كان يظهر أعلى اليمين عند فتح اللعبة أول مرة، وأضفنا بند الحساب (تسجيل الدخول) في نافذة الإعدادات. بعد تسجيل الدخول يبقى اسم الحساب وبطاقة الملف الشخصي ظاهرين أعلى اليمين."
+     ]
+    },
+    "pt": {
+     "title": "O botão de login saiu da tela inicial e foi para as Configurações",
+     "items": [
+      "Tiramos o botão de login que aparecia no canto superior direito ao abrir o jogo e colocamos o item Conta (login) na janela de Configurações. Depois do login, o nome da conta e o cartão de perfil continuam aparecendo no canto superior direito."
+     ]
+    },
+    "ru": {
+     "title": "Кнопка входа переехала со стартового экрана в настройки",
+     "items": [
+      "Кнопка входа в правом верхнем углу при первом запуске убрана, а в окне настроек появился пункт «Аккаунт» (вход). После входа имя аккаунта и карточка профиля по-прежнему видны справа вверху."
+     ]
+    },
+    "tr": {
+     "title": "Giriş düğmesi başlangıç ekranından Ayarlar’a taşındı",
+     "items": [
+      "Oyunu ilk açtığında sağ üstte görünen giriş düğmesi kaldırıldı; Ayarlar penceresine Hesap (giriş) satırı eklendi. Giriş yaptıktan sonra hesap adın ve profil kartın sağ üstte görünmeye devam eder."
+     ]
+    },
+    "it": {
+     "title": "Il pulsante di accesso è passato dalla schermata iniziale alle Impostazioni",
+     "items": [
+      "Il pulsante di accesso che compariva in alto a destra all’apertura è stato tolto e nella finestra Impostazioni c’è ora la voce Account (accesso). Dopo l’accesso, il nome dell’account e la scheda del profilo restano visibili in alto a destra."
+     ]
+    },
+    "pl": {
+     "title": "Przycisk logowania przeniesiono z ekranu startowego do ustawień",
+     "items": [
+      "Przycisk logowania widoczny w prawym górnym rogu przy pierwszym uruchomieniu zniknął, a w oknie ustawień jest teraz pozycja Konto (logowanie). Po zalogowaniu nazwa konta i karta profilu nadal są widoczne w prawym górnym rogu."
      ]
     }
    }
