@@ -1,6 +1,6 @@
 # BeaconScript(.bs) AI 학습용 자료
 
-작성일 2026-11-29, 2026-12-01 갱신. 비콘폴 v0.7 build 249 기준.
+작성일 2026-11-29, 2026-12-12 갱신. 비콘폴 v0.8 build 274 기준.
 
 ## 0. 이 자료를 믿어도 되는 범위
 
@@ -265,7 +265,7 @@ defined window "Shop":
         say "Clicked"
 ```
 
-- 창 안에는 `text` `input` `button` 만 쓸 수 있어요.
+- 창 안에는 `text` `input` `button` 과 색 줄(0.8)만 쓸 수 있어요. 색 줄은 `background color "#rrggbb"`(바탕, 기본 #10161f), `border color "#rrggbb"`(테두리, 기본 #e9d9a4), `title color "#rrggbb"`(제목, 기본 #e9d9a4), `text color "#rrggbb"`(본문 글자) 네 가지이고 6자리 16진수만 돼요. 쓴 줄만 바뀌어요.
 - 버튼의 `at` 은 위치 5가지, `color` 는 `"#rrggbb"`(생략 가능). 순서는 `at ... color ...`. 그 밖의 말이 끼면 오류.
 - 버튼 아래 들여쓴 줄은 보통 명령 묶음이에요.
 
@@ -851,7 +851,7 @@ rename:
 ## 16. 출처
 
 - 읽기 코드: `games` 저장소 `beaconfall/mods.html` 의 `parseScript`(약 332~777줄), 아이템 표 `ITEMN`.
-- 이벤트·변수·글 치환: `beaconfall/BEACONFALL-v0.7.html` 의 `modEvent`, `modVars`, `modVarSet`, `modTxt`, `modMonEach`, `modGen`, `modWorldLoad`.
+- 이벤트·변수·글 치환: `beaconfall/BEACONFALL-v0.8.html` 의 `modEvent`, `modVars`, `modVarSet`, `modTxt`, `modMonEach`, `modGen`, `modWorldLoad`.
 - 확인 방법: 읽기 코드를 그대로 가져와 예제와 오류 사례를 돌려 봤어요(예제 82개 통과, 위 §11 오류 문구는 실제 출력).
 
 ## 17. 추가 예제 72개 (모두 읽기 코드 통과 확인)
@@ -1808,7 +1808,7 @@ on kill slime by player:
 <!-- AUTO:HISTORY -->
 ## 버전별 변천사
 
-출처: git 기록: 커밋 제목에 BeaconScript 가 들어간 것(번역·Fry 도구 커밋 제외)와 Beaconfall 패치노트에서 BeaconScript 를 말하는 항목. BeaconScript 는 자기 패치노트나 빌드 번호를 쓰지 않는다. 81건, 2026-11-04 ~ 2026-12-02. 새 것이 위에 있다. 원문 그대로 옮겼고, 기록이 없는 시기는 비어 있다.
+출처: git 기록: 커밋 제목에 BeaconScript 가 들어간 것(번역·Fry 도구 커밋 제외)와 Beaconfall 패치노트에서 BeaconScript 를 말하는 항목. BeaconScript 는 자기 패치노트나 빌드 번호를 쓰지 않는다. 82건, 2026-11-04 ~ 2026-12-02. 새 것이 위에 있다. 원문 그대로 옮겼고, 기록이 없는 시기는 비어 있다.
 
 - **2026-12-02** 공략집 매일 점검: 비콘폴 b249, 탐 크라운 b324, BeaconScript 월드 생성 규칙
 - **2026-11-09** BeaconScript: 새 명령 12가지
@@ -1885,6 +1885,7 @@ on kill slime by player:
 - **2026-11-05** BeaconScript: Potato API 모드가 %...% 값을 직접 제공 (provide)
 - **2026-11-05** BeaconScript: %변수% 로도 변수 읽기
 - **2026-11-04** Beaconfall b175: BeaconScript 명령 확장 (월드 생성, 화면, 키, 위치, 아이템 수치)
+- **2026-12-12 · v0.8 b274** (Beaconfall 패치노트) BeaconScript 창 색(background·border·title·text color) 지정 추가, 리소스팩 UI 모양 키(stamina_bar, stamina_fill, hp_panel, window, script_window, slot_selected, recipe_row) 추가
 - **2026-11-05 · v0.5 b190** (Beaconfall 패치노트) BeaconScript 새 명령: loop N times, heal/damage player, set time, set weather, give effect, play sound, broadcast, set variable ... to random A to B
 - **2026-11-05 · v0.5 b183** (Beaconfall 패치노트) 모드/리소스팩 구분이 폴더 이름이 아니라 mode.bs 파일로 바뀌었어요: 폴더에 mode.bs가 있으면 모드, 없으면 리소스팩
 - **2026-11-05 · v0.5 b182** (Beaconfall 패치노트) 모드/리소스팩 올리기가 폴더 방식으로 바뀌었어요: mod 또는 resourcepack 폴더 안에 .bs 파일(여러 개)과 PNG 그림을 넣고 폴더째 올려요
