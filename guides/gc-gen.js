@@ -55,7 +55,9 @@ if (A.includes('--guide')) {
 }
 if (A.includes('--wiki')) {
   const f = path.join(path.resolve(arg('--hub')), 'wiki/pages.json'), P = JSON.parse(fs.readFileSync(f, 'utf8'));
-  const body = ':: 맵 수 = 12개\n:: 출처 = 게임 코드의 맵 데이터 (매일 다시 만듦)\n\n' + md.split('\n').slice(2).join('\n').replace(/^### /gm, '## ');
+  // 위키는 플레이어가 읽는 글이라 출처 줄(3번째 줄) 대신 맵 설명만 두고, 기준 빌드는 머리 줄에 적어요
+  const wl = md.split('\n').slice(2); wl[0] = '칸은 타일 한 칸이고 ' + ctx.TS + '픽셀이다. 맵 모양은 늘 같고, 판마다 바뀌는 것은 무기 종류뿐이다.';
+  const body = ':: 맵 수 = 12개\n:: 기준 = v' + ctx.VERSION + ' · 빌드 ' + ctx.BUILD + '\n\n' + wl.join('\n').replace(/^### /gm, '## ');
   let p = P.find(x => x.game === 'gatecrash' && x.slug === 'map-details'), ch = 0;
   const now = new Date().toISOString().slice(0, 19) + 'Z';
   if (!p) { P.push({ game: 'gatecrash', slug: 'map-details', title: '맵 12개 구조 자세히', sort: 3.5, body, updated_at: now }); ch = 1; }
