@@ -52,7 +52,7 @@ export function createGame(slots, seed, ch = 0, mode = 'normal') {
   };
   slots.forEach((s, i) => {
     const R = ROLES[s.role], lv = s.lv || 1;
-    const maxhp = Math.round((R.hp * (1 + 0.03 * (lv - 1))) * (D.CH.pvp ? D.TEAM_HP : 1));
+    const maxhp = Math.round(R.hp * (1 + 0.03 * (lv - 1)));
     G.players.push({
       id: s.id, team: s.team != null ? s.team : i % 2, tIdx: 0, deaths: 0, role: s.role, col: s.col || 0, cos: s.cos || null, name: s.name, bot: !!s.bot, mp: s.mp | 0, rl: s.rl | 0, slot: i, x: 0, z: 0, vx: 0, vz: 0, a: -Math.PI / 2,
       hp: maxhp, maxhp, baseHp: maxhp, down: false, dead: false, bleed: 0, revT: 0, respT: 0, roll: 0, rollCd: 0, inv: 0,
@@ -75,7 +75,6 @@ export function createGame(slots, seed, ch = 0, mode = 'normal') {
 /* ---------- 대전 (마지막 한 명이 남을 때까지) ---------- */
 // 투기장 가장자리에 둥글게 서서 시작해요. 플레이어마다 보이지 않는 표적(dummy)이 따라다니고,
 // 보우킵의 공격·화살·기술이 적을 치는 그대로 이 표적을 치면 그 플레이어가 피해를 받아요 (자기 표적은 못 쳐요)
-export const PVP_DMG = 0.45;
 function teamPos(G, p) {
   const sp = MAP.tspawn[p.team], bx = cw(sp[0]), bz = cw(sp[1]), cx = cw(MAP.boss[0]), cz = cw(MAP.boss[1]), a = Math.atan2(cz - bz, cx - bx), k = p.tIdx - (G.tn - 1) / 2;
   p.x = bx + Math.cos(a + Math.PI / 2) * k * 2.4 - Math.cos(a) * Math.abs(k) * 0.8; p.z = bz + Math.sin(a + Math.PI / 2) * k * 2.4 - Math.sin(a) * Math.abs(k) * 0.8; p.vx = p.vz = 0; p.a = a; p.roll = 0; mapCollide(p, 0.6);
@@ -119,9 +118,14 @@ function hurtProxy(G, e, dmg, p, o) {
   if (!t || (p && (p.id === t.id || p.team === t.team)) || !alive(t) || G.phase !== 'play') return 0;
   let d = dmg * (p ? p.dmgMul * (hasB(p, 'blade') ? 1.15 : 1) * (p.rally > 0 ? 1.3 : 1) * (p.capB > 0 ? 1.2 : 1) * mkM(G, p) * (p.focus > 0 ? 1.5 : 1) * (p.covT > 0 ? 1.25 : 1) * (p.stl > 0 ? 1.8 : 1) * (p.inFl ? 1.2 : 1) : 1);
   if (e.mark > 0) d *= 1.5;
-  const r = hurtPlayer(G, t, Math.max(1, d * PVP_DMG), p);
+  // 직업 고유 능력(공격하는 쪽)
+  if (p && p.role === 'assassin' && angDiff(t.a, angTo(t, p)) > 2.1) d *= 1.25;   // 자객: 등 뒤에서 친 공격은 25% 더 아파요
+  if (p && p.role === 'crossbow' && o.basic && G.t - (p.lastHurtT != null ? p.lastHurtT : -99) >= 3) d *= 1.4;   // 석궁병: 3초 동안 맞지 않았으면 기본 사격이 40% 더 아파요
+  const r = hurtPlayer(G, t, Math.max(1, d), p);
+  if (r > 0 && p && p.role === 'chainer' && o.basic) { t.slowM = t.slow > 0 ? Math.min(t.slowM || 0.5, 0.75) : 0.75; t.slow = Math.max(t.slow || 0, 0.8); }   // 철퇴 병사: 기본 공격에 맞은 상대는 0.8초 동안 25% 느려져요
   if (r > 0 && o.burn) t.burn = 3;
-  if (r > 0 && o.push) { const vx = Math.cos(o.kbA) * o.push, vz = Math.sin(o.kbA) * o.push; t.kvx = (t.kvx || 0) + vx; t.kvz = (t.kvz || 0) + vz; ev(G, 'push', { id: t.id, vx, vz }); }   // 밀치기: 방장 화면 선수는 여기서, 손님은 알림을 받아 자기 화면에서 밀려나요
+  if (r > 0 && o.push) { const pm = t.role === 'telaris' ? 0.5 : 1, vx = Math.cos(o.kbA) * o.push * pm, vz = Math.sin(o.kbA) * o.push * pm;   // 텔라리스는 절반만 밀려나요
+    t.kvx = (t.kvx || 0) + vx; t.kvz = (t.kvz || 0) + vz; ev(G, 'push', { id: t.id, vx, vz }); }   // 밀치기: 방장 화면 선수는 여기서, 손님은 알림을 받아 자기 화면에서 밀려나요
   if (r > 0 && p && p.leech > 0) p.hp = Math.min(p.maxhp, p.hp + r * 0.6);
   return r;
 }
@@ -139,6 +143,9 @@ export function koPlayer(G, p, src) {
   p.hp = 0; p.dead = true; p.down = false; p.respT = D.RESP_T + (G.pvp && G.fl && D.pushTime(G.fl.filter(f => f.own === 1 - p.team).length, G.fl.length, G.mode)); p.roll = 0; p.hvT = p.pbT = p.slT = 0; p.pl = null; p.mh = null; p.block = p.taunt = 0; p.burn = 0; p.deaths++;
   const k = src && src.id && src.id !== p.id ? G.players.find(q => q.id === src.id) : null; if (k && k.team !== p.team) { k.kills++; if (G.pvp) { if (k.lastKillT != null && G.t - k.lastKillT <= 8) for (const c of ['s0', 's1', 's2']) k.cd[c] *= 0.5; k.mkN = k.lastKillT != null && G.t - k.lastKillT <= 8 ? (k.mkN || 1) + 1 : 1; if (k.mkN >= 2) ev(G, 'multi', { id: k.id, n: k.mkN }); k.lastKillT = G.t; } }
   if (G.pvp && p.hitBy) { for (const [id, t] of Object.entries(p.hitBy)) { const q = G.players.find(x => x.id === id); if (q && q.team !== p.team && (!k || q.id !== k.id) && G.t - t <= 10) q.assists = (q.assists | 0) + 1; } p.hitBy = null; }   // 쓰러뜨리기 10초 안에 때린 다른 상대에게 도움 1   // 8초 안에 연속으로 쓰러뜨리면 기술 대기가 절반으로 줄어요
+  // 직업 고유 능력(쓰러질 때·쓰러뜨릴 때)
+  if (G.pvp && p.role === 'bomber') throwBomb(G, p, p.x, p.z, 0.6, 3, 20, 0);   // 폭파병: 쓰러진 자리가 0.6초 뒤 터져요
+  if (G.pvp) for (const q of G.players) if (q.role === 'necro' && q.team !== p.team && alive(q) && Math.hypot(q.x - p.x, q.z - p.z) < 10) { const v = healP(G, q, 15); if (v > 0) ev(G, 'heal', { id: q.id, x: q.x, z: q.z, v }); }   // 네크로멘서: 둘레 10 안에서 상대가 쓰러지면 체력 15
   G.stats.downs++; ev(G, 'ko', { id: p.id, by: k ? k.id : null, x: p.x, z: p.z });
 }
 // 순차 점령: 진지 → 중앙 → 측면 전부 → 상대 진지 순서로 차지할 수 있어요
@@ -215,7 +222,7 @@ function spawnCenterPair(G) {
     let x = bx + dx, z = bz + dz;
     for (let r = 0; r < 14 && isWall(x, z); r++) { x = bx + dx + (r % 2 ? r : -r) * MAP.cs * 0.7; z = bz + dz + ((r >> 1) % 2 ? 2 : -2) * MAP.cs; }
     const e = spawnEnemy(G, 'elite', x, z, false);
-    e.mon = 1; e.cn = 2; e.dm *= 0.6; e.hp = e.maxhp = 1400; e.hx = x; e.hz = z; e.summoned = false; e.dmgBy = [0, 0];
+    e.mon = 1; e.cn = 2; e.dm *= 0.6; e.hp = e.maxhp = 630; e.hx = x; e.hz = z; e.summoned = false; e.dmgBy = [0, 0];
     if (!k) ev(G, 'monster', { x, z });
   });
 }
@@ -226,7 +233,7 @@ function spawnMonsters(G, ci) {
     let x = cx + (k ? 2.5 : -2.5), z = cz;
     for (let r = 0; r < 14 && isWall(x, z); r++) { x = cx + (r % 2 ? r : -r) * MAP.cs * 0.7 + (k ? 2.5 : -2.5); z = cz + ((r >> 1) % 2 ? 2 : -2) * MAP.cs; }
     const e = spawnEnemy(G, 'elite', x, z, false);
-    e.mon = 1; e.cn = ci; e.dm *= 0.6; e.hp = e.maxhp = 1400; e.hx = x; e.hz = z; e.summoned = false; e.dmgBy = [0, 0];
+    e.mon = 1; e.cn = ci; e.dm *= 0.6; e.hp = e.maxhp = 630; e.hx = x; e.hz = z; e.summoned = false; e.dmgBy = [0, 0];
     if (!k) ev(G, 'monster', { x, z });
   }
 }
@@ -235,7 +242,7 @@ function spawnBig(G) {
   let x = (MAP.boss[0] + 0.5) * MAP.cs, z = (MAP.boss[1] + 0.5) * MAP.cs;
   for (let r = 0; r < 14 && isWall(x, z); r++) { x += (r % 2 ? r : -r) * MAP.cs * 0.7; z += ((r >> 1) % 2 ? 2 : -2) * MAP.cs; }
   const e = spawnEnemy(G, 'elite', x, z, false);
-  e.mon = 1; e.cn = 2; e.big = 1; e.dm *= 0.9; e.hp = e.maxhp = 7000; e.hx = x; e.hz = z; e.summoned = false; e.dmgBy = [0, 0];
+  e.mon = 1; e.cn = 2; e.big = 1; e.dm *= 0.9; e.hp = e.maxhp = 3150; e.hx = x; e.hz = z; e.summoned = false; e.dmgBy = [0, 0];
   ev(G, 'monster', { x, z, big: 1 });
 }
 // 쓰러뜨린 팀은 영구히 공격이 2%씩 올라요 (겹쳐서 쌓여요)
@@ -252,7 +259,7 @@ function rangeStep(G, dt) {
     if (G.enemies.some(e => e.train === sp.i && e.hp > 0)) { sp.t = 0; continue; }
     sp.t += dt; if (sp.t < 2) continue;
     const x = sp.x, z = sp.z; if (isWall(x, z)) continue;
-    const e = spawnEnemy(G, 'skel', x, z, false); e.train = sp.i; e.hp = e.maxhp = 900; e.summoned = false; sp.t = 0;
+    const e = spawnEnemy(G, 'skel', x, z, false); e.train = sp.i; e.hp = e.maxhp = 405; e.summoned = false; sp.t = 0;
   }
 }
 function stepTrain(G, e, dt) {
@@ -277,7 +284,7 @@ function pvpCheck(G, dt) {
     const B = G.br; B.t -= dt;
     if (B.t <= 0) {
       if (B.s === 0) { B.s = 1; B.t = D.BR_WARN_T; setBridges(1); ev(G, 'brwarn', {}); }
-      else if (B.s === 1) { B.s = 2; B.t = D.BR_DOWN_T; setBridges(2); ev(G, 'brdown', {}); for (const p of G.players) if (!p.dead && onBridge(p.x, p.z)) { ev(G, 'fall', { id: p.id, x: p.x, z: p.z }); for (const id of Object.keys(p.hitBy || {})) if (G.t - p.hitBy[id] > 4) delete p.hitBy[id]; koPlayer(G, p, null); } }   // 최근 4초 안에 맞았으면 때린 적에게 어시스트가 돌아가요 (킬은 없어요)
+      else if (B.s === 1) { B.s = 2; B.t = D.BR_DOWN_T; setBridges(2); ev(G, 'brdown', {}); for (const p of G.players) if (!p.dead && onBridge(p.x, p.z)) { ev(G, 'fall', { id: p.id, x: p.x, z: p.z }); for (const id of Object.keys(p.hitBy || {})) { if (G.t - p.hitBy[id] > 4) { delete p.hitBy[id]; continue; } const q = G.players.find(x => x.id === id); if (q && q.team !== p.team) { q.fas = (q.fas | 0) + 1; ev(G, 'fallas', { id: q.id, v: p.id }); } } koPlayer(G, p, null); } }   // 최근 4초 안에 맞았으면 때린 적에게 어시스트가 돌아가요 (킬은 없어요)
       else { B.s = 0; B.t = D.BR_UP_T; setBridges(0); ev(G, 'brup', {}); }
     }
   }
@@ -375,11 +382,12 @@ function hurtPlayer(G, p, dmg, src) {
   // 수호 맹세: 맹세를 건 성벽지기가 피해의 40%를 대신 맞아요
   if (p.vow && p.vow.t > 0 && !p.vow.busy) { const w = G.players.find(q => q.id === p.vow.by); if (w && alive(w) && w !== p) { const part = d * 0.4; d -= part; p.vow.busy = 1; hurtPlayer(G, w, part, src); p.vow.busy = 0; ev(G, 'vowhit', { id: w.id, x: w.x, z: w.z, tx: p.x, tz: p.z }); } }
   if (hasB(p, 'last') && p.hp < p.maxhp * 0.3) d *= 0.75;
+  if (p.pgT > G.t) d *= 0.9;   // 사제의 축복: 치유·보호막을 받고 3초 동안 받는 피해 10% 줄어요
   if (p.shield > 0) { const s = Math.min(p.shield, d); p.shield -= s; d -= s; }
   d = Math.round(d); if (d <= 0) return 0;
-  p.hp -= d; p.hitT = 0.25; p.noHit = 0; if (src && src.id && src.id !== p.id) (p.hitBy || (p.hitBy = {}))[src.id] = G.t;   // 도움 판정용: 누가 언제 때렸는지
+  p.hp -= d; p.hitT = 0.25; p.noHit = 0; p.lastHurtT = G.t; if (src && src.id && src.id !== p.id) (p.hitBy || (p.hitBy = {}))[src.id] = G.t;   // 도움 판정용: 누가 언제 때렸는지
   ev(G, 'phit', { id: p.id, x: p.x, z: p.z, v: d, by: src && src.id || null });
-  if (hasB(p, 'thorn') && src && src.hp > 0 && src.id) hurtEnemy(G, src, 8, null, {});
+  if (hasB(p, 'thorn') && src && src.hp > 0 && src.id) hurtEnemy(G, src, 4, null, {});
   if (p.hp <= 0 && G.pvp) { koPlayer(G, p, src); return d; }
   if (p.hp <= 0) { if (p.emb) { p.emb = 0; ev(G, 'emb', { id: p.id, on: 0 }); } p.hp = 0; p.down = true; p.bleed = 20; p.revT = 0; p.everDown = true; G.stats.downs++; ev(G, 'down', { id: p.id, x: p.x, z: p.z }); }
   return d;
@@ -403,7 +411,6 @@ function hurtEnemy(G, e, dmg, p, o) {
   if (p && hasB(p, 'leech') && alive(p)) healP(G, p, 1);
   if ((o.burn || (p && hasB(p, 'fire') && o.basic)) && e.hp > 0) { e.burn = 3; }
   // 종자 함성 중에는 횃불 공격의 불똥이 튀어 옆의 적도 불타요
-  if (o.burn && p && p.role === 'squire' && p.rally > 0 && !o.spread) { let n = 0; for (const q of G.enemies) if (q !== e && q.hp > 0 && Math.hypot(q.x - e.x, q.z - e.z) < 3) { q.burn = 3; n++; } if (n) ev(G, 'flare', { x: e.x, z: e.z }); }
   if (o.kb && e.k !== 'boss') { e.vx += Math.cos(o.kbA) * o.kb; e.vz += Math.sin(o.kbA) * o.kb; }
   if (e.hp <= 0) killEnemy(G, e);
   return d;
@@ -431,7 +438,7 @@ export const BOSS_DMG = 1.3;
 export const COMBO_T = 1.0, COMBO_PRIEST = 1.0;
 // 폭탄: 던지면 fuse초 뒤 그 자리에서 터져 둘레 상대에게 피해 (같은 편은 안 맞아요)
 function throwBomb(G, p, x, z, fuse, r, dmg, chill) {
-  G.zones.push({ id: G.uid++, k: 'tcircle', x, z, r, t: fuse, T: fuse, dmg: dmg / 0.7, fx: 'bomb', own: p.id, chill });
+  G.zones.push({ id: G.uid++, k: 'tcircle', x, z, r, t: fuse, T: fuse, dmg, fx: 'bomb', own: p.id, chill });
   ev(G, 'throw', { id: p.id, x: p.x, z: p.z, tx: x, tz: z, T: fuse });
 }
 function basicAttack(G, p, inp, nShot = 1) {
@@ -453,13 +460,13 @@ function basicAttack(G, p, inp, nShot = 1) {
   if (A.kind === 'melee') {
     hitPuzzle(G, p.x + Math.cos(p.a) * 1.6, p.z + Math.sin(p.a) * 1.6, A.range * 0.8, p, 1, 'melee');
     ev(G, 'swing', { id: p.id, x: p.x, z: p.z, a: p.a, r: A.range * (big ? 1.3 : 1), t3: third ? 1 : 0, role: p.role, w: A.w ? A.w * 2 : 0 });
-    for (const e of G.enemies) { if (e.hp <= 0) continue; const d = dist(p, e); const ca = Math.cos(p.a), sa = Math.sin(p.a), fx = (e.x - p.x) * ca + (e.z - p.z) * sa, sx = -(e.x - p.x) * sa + (e.z - p.z) * ca; if (A.w ? (fx > -0.5 && fx < A.range * (big ? 1.3 : 1) + e.r && Math.abs(sx) < A.w + e.r) : (d < A.range * (big ? 1.3 : 1) + e.r && angDiff(p.a, angTo(p, e)) < A.arc / 2 + (big ? 0.7 : 0.25))) hurtEnemy(G, e, A.dmg * hm, p, { basic: true, aid, burn: A.burn || p.venom > 0, kb: A.kb || (big ? 6 : 3), kbA: angTo(p, e), push: A.push }); }
+    for (const e of G.enemies) { if (e.hp <= 0) continue; const d = dist(p, e); const ca = Math.cos(p.a), sa = Math.sin(p.a), fx = (e.x - p.x) * ca + (e.z - p.z) * sa, sx = -(e.x - p.x) * sa + (e.z - p.z) * ca; if (A.w ? (fx > -0.5 && fx < A.range * (big ? 1.3 : 1) + e.r && Math.abs(sx) < A.w + e.r) : (d < A.range * (big ? 1.3 : 1) + e.r && angDiff(p.a, angTo(p, e)) < A.arc / 2 + (big ? 0.7 : 0.25))) hurtEnemy(G, e, A.dmg * hm * (p.role === 'spearman' && (A.w ? fx : d) > A.range * 0.6 ? 1.3 : 1), p, { basic: true, aid, burn: A.burn || p.venom > 0, kb: A.kb || (big ? 6 : 3), kbA: angTo(p, e), push: A.push }); }
   } else if (A.kind === 'bomb') {
     const q = aimPoint(p, inp, A.range); throwBomb(G, p, q.x, q.z, 0.75, A.r, A.dmg, 0);
   } else {
     // 모아 쏜 화살: 두 발은 한 발마다 1.3배, 세 발은 1.7배 피해로 살짝 퍼져 나가요
     const sm = CHG_M[nShot - 1], spread = nShot === 1 ? [0] : nShot === 2 ? [-0.07, 0.07] : [-0.13, 0, 0.13];
-    for (const da of spread) { const a = p.a + da; G.projs.push({ id: G.uid++, k: A.kind, big: big ? 1 : 0, own: p.id, x: p.x + Math.cos(a) * 0.8, z: p.z + Math.sin(a) * 0.8, vx: Math.cos(a) * A.speed * (nShot > 1 ? 1.15 : 1), vz: Math.sin(a) * A.speed * (nShot > 1 ? 1.15 : 1), dmg: A.dmg * hm * sm, life: A.life || 1.1, hr: (A.hr || 0) * (p.covT > 0 ? 1.6 : 1) || undefined, sz: p.covT > 0 ? 1.6 : 0, hit: [], basic: true, aid, team: 0, cs: nShot }); }
+    for (const da of spread) { const a = p.a + da; G.projs.push({ id: G.uid++, k: A.kind, big: big ? 1 : 0, own: p.id, x: p.x + Math.cos(a) * 0.8, z: p.z + Math.sin(a) * 0.8, vx: Math.cos(a) * A.speed * (nShot > 1 ? 1.15 : 1), vz: Math.sin(a) * A.speed * (nShot > 1 ? 1.15 : 1), dmg: A.dmg * hm * sm * (p.role === 'streltsy' && !p.moving ? 1.2 : 1), life: A.life || 1.1, hr: (A.hr || 0) * (p.covT > 0 ? 1.6 : 1) || undefined, sz: p.covT > 0 ? 1.6 : 0, hit: [], basic: true, aid, team: 0, cs: nShot }); }
     ev(G, 'shoot', { id: p.id, pk: A.kind, x: p.x, z: p.z, a: p.a });
   }
   if (p.stl > 0) { p.stl = 0; ev(G, 'skill', { id: p.id, s: 'unvanish', x: p.x, z: p.z, a: p.a }); }   // 숨은 채 때리면 모습이 드러나요
@@ -512,12 +519,12 @@ function comboFx(G, C, A, B) {
   switch (C.id) {
     case 'lightdash': { // 기사가 지나간 길을 따라 빛이 터져요
       const ox = A.x - Math.cos(A.a) * 6, oz = A.z - Math.sin(A.a) * 6; x = (ox + A.x) / 2; z = (oz + A.z) / 2;
-      for (const e of G.enemies) if (e.hp > 0 && segDist(ox, oz, A.x + Math.cos(A.a) * 2, A.z + Math.sin(A.a) * 2, e.x, e.z) < 2.4 + e.r) { hit(e, 80, A); if (e.hp > 0) e.stun = Math.max(e.stun, e.k === 'boss' ? 0.6 : 1.5); }
+      for (const e of G.enemies) if (e.hp > 0 && segDist(ox, oz, A.x + Math.cos(A.a) * 2, A.z + Math.sin(A.a) * 2, e.x, e.z) < 2.4 + e.r) { hit(e, 36, A); if (e.hp > 0) e.stun = Math.max(e.stun, e.k === 'boss' ? 0.6 : 1.5); }
       A.shield = Math.max(A.shield, 60); A.shieldT = 6; break;
     }
     case 'sanct': // 기사 둘레가 성역이 돼요
       for (const o of G.players) if (alive(o) && dist(A, o) < 8) ev(G, 'heal', { id: o.id, x: o.x, z: o.z, v: healP(G, o, 40) });
-      for (const e of G.enemies) if (e.hp > 0 && dist(A, e) < 8 + e.r) hit(e, 55, B); break;
+      for (const e of G.enemies) if (e.hp > 0 && dist(A, e) < 8 + e.r) hit(e, 25, B); break;
     case 'wall': // 방패진: 모두에게 큰 보호막
       for (const o of G.players) if (alive(o) && dist(A, o) < 10) { o.shield = Math.max(o.shield, 50); o.shieldT = 6; ev(G, 'ward', { id: o.id }); } break;
     case 'firerain': { // 화살비가 불타올라요
@@ -525,7 +532,7 @@ function comboFx(G, C, A, B) {
     }
     case 'net': { // 표시한 적 둘레를 모두 묶어요
       const m = G.enemies.filter(e => e.hp > 0 && e.mark > 0).sort((a, b) => dist(A, a) - dist(A, b))[0] || G.enemies.filter(e => e.hp > 0).sort((a, b) => dist(B, a) - dist(B, b))[0];
-      if (m) { x = m.x; z = m.z; for (const e of G.enemies) if (e.hp > 0 && Math.hypot(e.x - m.x, e.z - m.z) < 5.5) { e.root = Math.max(e.root, e.k === 'boss' ? 1.2 : 3.5); if (e.k === 'boss') e.slow = 2, e.slowM = 0.6; hit(e, 30, B); } } break;
+      if (m) { x = m.x; z = m.z; for (const e of G.enemies) if (e.hp > 0 && Math.hypot(e.x - m.x, e.z - m.z) < 5.5) { e.root = Math.max(e.root, e.k === 'boss' ? 1.2 : 3.5); if (e.k === 'boss') e.slow = 2, e.slowM = 0.6; hit(e, 14, B); } } break;
     }
   }
   G.combos[C.id] = 1;
@@ -533,6 +540,8 @@ function comboFx(G, C, A, B) {
   if (!A.bot || !B.bot) { for (const o of [A, B]) if (!o.bot) { ev(G, 'ach', { id: 'combo', pid: o.id }); ev(G, 'combo1', { c: C.id, pid: o.id }); } }
 }
 const ANIMOF = { necroheal: 'heal', necroraise: 'rally', courtswap: 'blink', runetrap: 'mark', courtshift: 'shadow', bigbomb: 'mark', sticky: 'mark', barrage: 'scatter', wall: 'ward', aegis: 'ward', shieldslam: 'block', rush: 'block', vow: 'heal', bastion: 'block', vanish: 'blink', venom: 'mark', execute: 'shadow', rootbolt: 'pierce', rapidfire: 'pierce', bigshot: 'pierce', cover: 'ward', backstep: 'dash', snipe: 'pierce', shieldbash: 'hv', frost: 'curse', leap: 'leap', flurry: 'flurry', blink: 'shadow', scatter: 'scatter', fan: 'pierce', bonestorm: 'storm', march: 'rally', lullaby: 'ward', chorus: 'heal', lunge: 'lunge', spearthrow: 'pierce', sweep: 'whirl' };
+// 음유시인: 둘레 7 안 우리 편(자기 포함)이 10% 빨라져요
+function bardNear(G, p) { for (const q of G.players) if (q.role === 'bard' && alive(q) && (q === p || (G.pvp ? q.team === p.team : true)) && Math.hypot(q.x - p.x, q.z - p.z) < 7) return true; return false; }
 const friends = (G, p) => G.pvp ? G.players.filter(q => q.team === p.team) : G.players;   // 대전에서는 같은 팀이 내 편이에요
 function swapPos(G, a, b, inv) {
   const ax = a.x, az = a.z; a.x = b.x; a.z = b.z; b.x = ax; b.z = az;
@@ -545,7 +554,7 @@ const CHAIN_LEN = 10, MS_DELAY = 0.95;
 function maceLand(G, p) {
   const cx = p.x + Math.cos(p.a) * 2.2, cz = p.z + Math.sin(p.a) * 2.2;
   ev(G, 'skill', { id: p.id, s: 'slamfx', x: cx, z: cz, a: p.a });
-  for (const e of G.enemies) if (e.hp > 0 && foeOf(G, p.id, e) && Math.hypot(e.x - cx, e.z - cz) < 3.2 + e.r) { hurtEnemy(G, e, 64, p, { kb: 4, kbA: Math.atan2(e.z - cz, e.x - cx), push: 8 }); if (e.hp > 0) e.stun = Math.max(e.stun || 0, e.k === 'boss' ? 0.3 : 0.6); }
+  for (const e of G.enemies) if (e.hp > 0 && foeOf(G, p.id, e) && Math.hypot(e.x - cx, e.z - cz) < 3.2 + e.r) { hurtEnemy(G, e, 29, p, { kb: 4, kbA: Math.atan2(e.z - cz, e.x - cx), push: 8 }); if (e.hp > 0) e.stun = Math.max(e.stun || 0, e.k === 'boss' ? 0.3 : 0.6); }
 }
 function useSkill(G, p, si, inp) {
   const R = ROLES[p.role], S = R.skills[si], key = 's' + si;
@@ -561,11 +570,10 @@ function useSkill(G, p, si, inp) {
         if (Math.hypot(p.x - qx, p.z - qz) > 0.02) { p.x = px; p.z = pz; break; } d += st;
       }
       p.inv = 0.3;
-      for (const e of G.enemies) { if (e.hp <= 0) continue; if (segDist(ox, oz, p.x, p.z, e.x, e.z) < 1.3 + e.r) { hurtEnemy(G, e, 40, p, { kb: 8, kbA: p.a }); if (e.hp > 0) { e.slow = Math.max(e.slow || 0, 1.5); e.slowM = 0.6; } } }   // 맞은 상대는 1.5초 느려져요 (도망치는 상대를 따라잡기 쉬워요)
+      for (const e of G.enemies) { if (e.hp <= 0) continue; if (segDist(ox, oz, p.x, p.z, e.x, e.z) < 1.3 + e.r) { hurtEnemy(G, e, 18, p, { kb: 8, kbA: p.a }); if (e.hp > 0) { e.slow = Math.max(e.slow || 0, 1.5); e.slowM = 0.6; } } }   // 맞은 상대는 1.5초 느려져요 (도망치는 상대를 따라잡기 쉬워요)
       break;
     }
-    case 'taunt': p.taunt = 4; for (const e of G.enemies) if (dist(p, e) < 10) { e.tgt = p.id; e.tauntT = 4; } break;
-    case 'pierce': G.projs.push({ id: G.uid++, k: 'pierce', own: p.id, x: p.x, z: p.z, vx: Math.cos(p.a) * 32, vz: Math.sin(p.a) * 32, dmg: 45, life: 1.2, pierce: true, hit: [], team: 0 }); break;
+    case 'pierce': G.projs.push({ id: G.uid++, k: 'pierce', own: p.id, x: p.x, z: p.z, vx: Math.cos(p.a) * 32, vz: Math.sin(p.a) * 32, dmg: 20, life: 1.2, pierce: true, hit: [], team: 0 }); break;
     case 'rain': { const q = aimPoint(p, inp, 12); G.zones.push({ id: G.uid++, k: 'rain', x: q.x, z: q.z, r: 3.5, t: 1.5, tick: 0, own: p.id }); break; }
     case 'mark': {
       let best = null, bs = 1e9;
@@ -573,34 +581,26 @@ function useSkill(G, p, si, inp) {
       if (best) { best.mark = 6; ev(G, 'mark', { id: best.id, x: best.x, z: best.z }); }
       break;
     }
-    case 'heal': for (const q of friends(G, p)) if (alive(q) && dist(p, q) < 6) ev(G, 'heal', { id: q.id, x: q.x, z: q.z, v: healP(G, q, 18) }); rolePuz(G, p, 'basins', 6); break;
-    case 'ward': for (const q of friends(G, p)) if (alive(q) && dist(p, q) < 7.5) { q.shield = 24; q.shieldT = 5; ev(G, 'ward', { id: q.id }); } break;
-    case 'raise': {
-      // 1초 동안 빛을 모은 뒤 가까이 쓰러진 동료가 일어나요 (그 사이 사제가 쓰러지면 없던 일)
-      const n = G.players.filter(q => q.down && !q.dead && dist(p, q) < 6).length;
-      if (!n) p.cd[key] = 2; else { p.raiseT = 1; ev(G, 'raising', { id: p.id, x: p.x, z: p.z }); } // 아무도 없으면 대기 시간을 거의 쓰지 않아요
-      break;
-    }
+    case 'heal': for (const q of friends(G, p)) if (alive(q) && dist(p, q) < 6) { q.pgT = G.t + 3; ev(G, 'heal', { id: q.id, x: q.x, z: q.z, v: healP(G, q, 18) }); } rolePuz(G, p, 'basins', 6); break;
+    case 'ward': for (const q of friends(G, p)) if (alive(q) && dist(p, q) < 7.5) { q.shield = 24; q.shieldT = 5; q.pgT = G.t + 3; ev(G, 'ward', { id: q.id }); } break;
     case 'potion': { const q = aimPoint(p, inp, 9); G.projs.push({ id: G.uid++, k: 'potion', own: p.id, x: p.x, z: p.z, tx: q.x, tz: q.z, sx: p.x, sz: p.z, t: 0, T: 0.55, team: 0 }); break; }
-    case 'trap': G.zones.push({ id: G.uid++, k: 'ptrap', x: p.x, z: p.z, r: 1.4, t: 20, own: p.id }); break;
-    case 'rally': for (const q of friends(G, p)) if (alive(q) && dist(p, q) < 9) { q.rally = 7; ev(G, 'rally', { id: q.id }); } break;
-    case 'whirl': p.mh = { t: 0.8, tick: 0, gap: 0.27, dmg: 12, r: 3.4, fx: 'stormfx' }; p.animT = 1.0; break;   // 제자리에서 두 바퀴 돌며 둘레 모두를 세 번 베요
+    case 'whirl': p.mh = { t: 0.8, tick: 0, gap: 0.27, dmg: 5, r: 3.4, fx: 'stormfx' }; p.animT = 1.0; break;   // 제자리에서 두 바퀴 돌며 둘레 모두를 세 번 베요
     case 'quake': { // 앞으로 길게 땅을 갈라요: 갈라진 길 위 모두가 피해를 받고 느려져요
       ev(G, 'skill', { id: p.id, s: 'quakeline', x: p.x, z: p.z, a: p.a });
       const L = 11, ex = p.x + Math.cos(p.a) * L, ez = p.z + Math.sin(p.a) * L;
-      for (const e of G.enemies) if (e.hp > 0 && foeOf(G, p.id, e) && segDist(p.x, p.z, ex, ez, e.x, e.z) < 1.9 + e.r) { hurtEnemy(G, e, 42, p, {}); if (e.hp > 0) { e.slow = 2.5; e.slowM = 0.5; } }
+      for (const e of G.enemies) if (e.hp > 0 && foeOf(G, p.id, e) && segDist(p.x, p.z, ex, ez, e.x, e.z) < 1.9 + e.r) { hurtEnemy(G, e, 19, p, {}); if (e.hp > 0) { e.slow = 2.5; e.slowM = 0.5; } }
       break;
     }
     case 'shieldbash': { // 방패를 앞세워 파고들며 세게 쳐서 맞은 상대를 잠깐 기절시켜요
       p.x += Math.cos(p.a) * 2.6; p.z += Math.sin(p.a) * 2.6; collide(G, p, 0.6); ev(G, 'skill', { id: p.id, s: 'bashfx', x: p.x, z: p.z, a: p.a });
       ev(G, 'swing', { id: p.id, x: p.x, z: p.z, a: p.a, r: 3.0, role: p.role });
-      for (const e of G.enemies) if (e.hp > 0 && foeOf(G, p.id, e) && dist(p, e) < 3.0 + e.r && angDiff(p.a, angTo(p, e)) < 1.0) { hurtEnemy(G, e, 36, p, {}); e.stun = 1.1; }
+      for (const e of G.enemies) if (e.hp > 0 && foeOf(G, p.id, e) && dist(p, e) < 3.0 + e.r && angDiff(p.a, angTo(p, e)) < 1.0) { hurtEnemy(G, e, 16, p, {}); e.stun = 1.1; }
       break;
     }
     case 'frost': { // 조준한 곳에 서리를 터뜨려 둘레 상대를 느리게 해요
       const q = aimPoint(p, inp, 12);
       ev(G, 'skill', { id: p.id, s: 'frostfx', x: q.x, z: q.z, a: p.a });
-      for (const e of G.enemies) if (e.hp > 0 && foeOf(G, p.id, e) && Math.hypot(e.x - q.x, e.z - q.z) < 3.4 + e.r) { hurtEnemy(G, e, 22, p, {}); if (e.hp > 0) { e.slow = 3; e.slowM = 0.5; e.stun = Math.max(e.stun || 0, 0.6); } }
+      for (const e of G.enemies) if (e.hp > 0 && foeOf(G, p.id, e) && Math.hypot(e.x - q.x, e.z - q.z) < 3.4 + e.r) { hurtEnemy(G, e, 10, p, {}); if (e.hp > 0) { e.slow = 3; e.slowM = 0.5; e.stun = Math.max(e.stun || 0, 0.6); } }
       break;
     }
     case 'chainpull': { // 철퇴 병사 Q: 사슬을 던져 맞은 첫 상대 한 명을 내 앞까지 끌어와요 (벽 너머는 못 끌어요)
@@ -608,44 +608,44 @@ function useSkill(G, p, si, inp) {
       for (const e of G.enemies) { if (e.hp <= 0 || !foeOf(G, p.id, e)) continue; const fx = (e.x - p.x) * ca + (e.z - p.z) * sa, sx = -(e.x - p.x) * sa + (e.z - p.z) * ca; if (fx > 0.5 && fx < CHAIN_LEN && Math.abs(sx) < 1.2 + e.r && fx < bf && lineClear(p.x, p.z, e.x, e.z)) { bf = fx; best = e; } }
       ev(G, 'skill', { id: p.id, s: 'chainfx', x: p.x, z: p.z, a: p.a, l: best ? bf : CHAIN_LEN, n: best ? 1 : 0 });
       if (!best) { p.cd[key] = 3; break; }   // 빗나가면 짧게 쉬고 다시 던질 수 있어요
-      hurtEnemy(G, best, 22, p, {});
+      hurtEnemy(G, best, 10, p, {});
       const tg = best.pid ? G.players.find(q => q.id === best.pid) : best; if (tg) p.pl = { tg, t: 0.45, pl: !!best.pid };
       break;
     }
     case 'maceslam': p.slT = MS_DELAY; p.animT = MS_DELAY + 0.3; break;   // 머리 위에서 돌리다 뛰어올라 내려치는 순간(MS_DELAY 뒤) 맞아요
-    case 'maceswirl': p.mh = { t: 3, tick: 0.25, gap: 0.5, dmg: 32, r: 4.6, fx: 'maceswirlfx', push: 3.5, st: 0.3 }; p.animT = 3; break;   // 3초 동안 몸째 돌며 0.5초마다 둘레를 쳐요 (움직일 수 있어요)
+    case 'maceswirl': p.mh = { t: 3, tick: 0.25, gap: 0.5, dmg: 14, r: 4.6, fx: 'maceswirlfx', push: 3.5, st: 0.3 }; p.animT = 3; break;   // 3초 동안 몸째 돌며 0.5초마다 둘레를 쳐요 (움직일 수 있어요)
     case 'necrodoom': { // 네트로멘서 R: 넓은 원 안의 상대를 1초 기절시키고 피해를 주고, 3초 동안 이동속도를 반으로 줄여요
       const q = aimPoint(p, inp, 10);
       ev(G, 'skill', { id: p.id, s: 'necrofx', x: q.x, z: q.z, a: p.a, r: 6.5 });
-      for (const e of G.enemies) if (e.hp > 0 && foeOf(G, p.id, e) && Math.hypot(e.x - q.x, e.z - q.z) < 6.5 + e.r) { hurtEnemy(G, e, 36, p, {}); if (e.hp > 0) { e.slow = 3; e.slowM = 0.5; e.stun = Math.max(e.stun || 0, 1); } }
+      for (const e of G.enemies) if (e.hp > 0 && foeOf(G, p.id, e) && Math.hypot(e.x - q.x, e.z - q.z) < 6.5 + e.r) { hurtEnemy(G, e, 16, p, {}); if (e.hp > 0) { e.slow = 3; e.slowM = 0.5; e.stun = Math.max(e.stun || 0, 1); } }
       break;
     }
     case 'leap': { // 앞으로 크게 뛰어올라 내려앉으며 둘레에 피해
       p.x += Math.cos(p.a) * 8; p.z += Math.sin(p.a) * 8; collide(G, p, 0.6); p.inv = 0.4;
       ev(G, 'skill', { id: p.id, s: 'leapland', x: p.x, z: p.z, a: p.a });
-      for (const e of G.enemies) if (e.hp > 0 && foeOf(G, p.id, e) && dist(p, e) < 3.4 + e.r) { hurtEnemy(G, e, 36, p, {}); if (e.hp > 0) { e.slow = Math.max(e.slow || 0, 1.5); e.slowM = 0.6; } }
+      for (const e of G.enemies) if (e.hp > 0 && foeOf(G, p.id, e) && dist(p, e) < 3.4 + e.r) { hurtEnemy(G, e, 16, p, {}); if (e.hp > 0) { e.slow = Math.max(e.slow || 0, 1.5); e.slowM = 0.6; } }
       break;
     }
     case 'bloodlust': p.blT = 1.36; p.cd.atk = Math.max(p.cd.atk || 0, 1.36); ev(G, 'skill', { id: p.id, s: 'bloodfx', x: p.x, z: p.z, a: p.a }); break;   // 5초 동안 준 피해의 일부를 체력으로 되찾아요
     case 'flurry': { // 앞으로 파고들며 다섯 번 번갈아 베요
       p.x += Math.cos(p.a) * 2.2; p.z += Math.sin(p.a) * 2.2; collide(G, p, 0.6); ev(G, 'skill', { id: p.id, s: 'flurryfx', x: p.x, z: p.z, a: p.a });
-      p.mh = { t: 0.5, tick: 0.05, gap: 0.1, dmg: 9, r: 3.0, arc: 0.9, fx: 'stabfx' }; p.animT = 0.7; break;
+      p.mh = { t: 0.5, tick: 0.05, gap: 0.1, dmg: 4, r: 3.0, arc: 0.9, fx: 'stabfx' }; p.animT = 0.7; break;
     }
     case 'blink': { // 가장 가까운 상대 뒤로 순간이동해 베요
       let best = null, bd = 13;
       for (const e of G.enemies) if (e.hp > 0 && foeOf(G, p.id, e) && dist(p, e) < bd) { bd = dist(p, e); best = e; }
       if (!best) { p.cd[key] = 2; break; }
       const a = angTo(p, best); p.x = best.x + Math.cos(a) * 1.7; p.z = best.z + Math.sin(a) * 1.7; collide(G, p, 0.6); p.a = angTo(p, best); p.inv = 0.4;
-      ev(G, 'skill', { id: p.id, s: 'blinkend', x: p.x, z: p.z, a: p.a }); hurtEnemy(G, best, 34, p, {}); break;
+      ev(G, 'skill', { id: p.id, s: 'blinkend', x: p.x, z: p.z, a: p.a }); hurtEnemy(G, best, 15, p, {}); break;
     }
     case 'scatter': { // 몸이 뼈로 흩어지며 뒤로 빠지고, 뼛조각 여덟 개가 사방으로 튀어요
       const ox = p.x, oz = p.z; p.x -= Math.cos(p.a) * 6; p.z -= Math.sin(p.a) * 6; collide(G, p, 0.6); p.inv = 0.5;
-      for (let k = 0; k < 8; k++) { const a = k / 8 * 6.283 + p.a; G.projs.push({ id: G.uid++, k: 'arrow', own: p.id, x: ox + Math.cos(a) * 0.8, z: oz + Math.sin(a) * 0.8, vx: Math.cos(a) * 20, vz: Math.sin(a) * 20, dmg: 12, life: 0.45, hit: [], team: 0 }); }
+      for (let k = 0; k < 8; k++) { const a = k / 8 * 6.283 + p.a; G.projs.push({ id: G.uid++, k: 'arrow', own: p.id, x: ox + Math.cos(a) * 0.8, z: oz + Math.sin(a) * 0.8, vx: Math.cos(a) * 20, vz: Math.sin(a) * 20, dmg: 5, life: 0.45, hit: [], team: 0 }); }
       ev(G, 'skill', { id: p.id, s: 'scatterfx', x: ox, z: oz, a: p.a });
       break;
     }
-    case 'fan': for (let k = -2; k <= 2; k++) G.projs.push({ id: G.uid++, k: 'arrow', own: p.id, x: p.x, z: p.z, vx: Math.cos(p.a + k * 0.26) * 28, vz: Math.sin(p.a + k * 0.26) * 28, dmg: 15, life: 0.85, hit: [], team: 0 }); break;
-    case 'bonestorm': p.mh = { t: 1.4, tick: 0, gap: 0.35, dmg: 13, r: 3.2, fx: 'stormfx' }; p.animT = 1.5; break;   // 1.4초 동안 몸을 돌리며 둘레를 계속 쳐요
+    case 'fan': for (let k = -2; k <= 2; k++) G.projs.push({ id: G.uid++, k: 'arrow', own: p.id, x: p.x, z: p.z, vx: Math.cos(p.a + k * 0.26) * 28, vz: Math.sin(p.a + k * 0.26) * 28, dmg: 7, life: 0.85, hit: [], team: 0 }); break;
+    case 'bonestorm': p.mh = { t: 1.4, tick: 0, gap: 0.35, dmg: 6, r: 3.2, fx: 'stormfx' }; p.animT = 1.5; break;   // 1.4초 동안 몸을 돌리며 둘레를 계속 쳐요
     case 'wall': { // 앞에 돌 방벽: 닿는 화살과 구슬이 사라져요 (방벽을 세운 사람 편의 것은 지나가요)
       const wx = p.x + Math.cos(p.a) * 3.6, wz = p.z + Math.sin(p.a) * 3.6;
       G.zones.push({ id: G.uid++, k: 'wall', x: wx, z: wz, r: 4, a: p.a + Math.PI / 2, len: 8, t: 6, T: 6, own: p.id });
@@ -662,10 +662,10 @@ function useSkill(G, p, si, inp) {
     }
     case 'shieldslam': { // 방패를 바닥에 내려찍어 둘레 상대에게 25 피해와 0.8초 기절
       ev(G, 'skill', { id: p.id, s: 'slamfx', x: p.x, z: p.z, a: p.a });
-      for (const e of G.enemies) if (e.hp > 0 && foeOf(G, p.id, e) && dist(p, e) < 4.2 + e.r) { hurtEnemy(G, e, 25, p, {}); if (e.hp > 0) e.stun = Math.max(e.stun || 0, 0.8); }
+      for (const e of G.enemies) if (e.hp > 0 && foeOf(G, p.id, e) && dist(p, e) < 4.2 + e.r) { hurtEnemy(G, e, 11, p, {}); if (e.hp > 0) e.stun = Math.max(e.stun || 0, 0.8); }
       break;
     }
-    case 'rush': { // 2.5초 곧장 돌진 (조작 불가). 닿은 상대는 한 번씩 피해와 큰 밀치기
+    case 'rush': { // 4.5초 곧장 돌진 (조작 불가). 닿은 상대는 한 번씩 피해와 큰 밀치기
       p.rush = { t: 4.5, a: p.a, hit: {} }; p.block = 4.5; p.animT = 4.5; p.roll = 0; p.hvT = 0; break;
     }
     case 'bastion': { // 3초 동안 모든 방향에서 피해 60% 감소, 가까운 아군 보호막, 둘레 상대 느려짐
@@ -683,12 +683,12 @@ function useSkill(G, p, si, inp) {
       for (const e of G.enemies) { if (e.hp <= 0 || !foeOf(G, p.id, e) || dist(p, e) > 13) continue; const q = e.pid ? G.players.find(o => o.id === e.pid) : null, f = q ? q.hp / q.maxhp : e.hp / e.maxhp; if (f < bs) { bs = f; best = e; } }
       if (!best) { p.cd[key] = 2; break; }
       const a = angTo(p, best), low = bs < 0.35; p.x = best.x + Math.cos(a) * 1.5; p.z = best.z + Math.sin(a) * 1.5; collide(G, p, 0.6); p.a = angTo(p, best); p.inv = 0.4;
-      ev(G, 'skill', { id: p.id, s: 'execfx', x: p.x, z: p.z, a: p.a, n: low ? 1 : 0 }); hurtEnemy(G, best, low ? 90 : 45, p, {}); break;
+      ev(G, 'skill', { id: p.id, s: 'execfx', x: p.x, z: p.z, a: p.a, n: low ? 1 : 0 }); hurtEnemy(G, best, low ? 40 : 20, p, {}); break;
     }
     case 'necroheal': for (const q of friends(G, p)) if (alive(q) && dist(p, q) < 9) { ev(G, 'heal', { id: q.id, x: q.x, z: q.z, v: healP(G, q, 22) }); ev(G, 'ward', { id: q.id }); } break;
     case 'necroraise': for (let i = 0; i < 4; i++) {   // 둘레에 약한 해골 넷 (우리 팀 편이고 18초 뒤 사라져요)
       const a = p.a + i * TAU / 4 + 0.4; let x = p.x + Math.cos(a) * 2.4, z = p.z + Math.sin(a) * 2.4; if (isWall(x, z)) { x = p.x; z = p.z; }
-      const e = spawnEnemy(G, 'skel', x, z, false); e.tm = p.team; e.own = p.id; e.hp = e.maxhp = 70; e.dm = 0.6; e.life = 18; e.stT = 0.5; ev(G, 'skill', { id: p.id, s: 'summonfx', x: e.x, z: e.z, a: p.a });
+      const e = spawnEnemy(G, 'skel', x, z, false); e.tm = p.team; e.own = p.id; e.hp = e.maxhp = 32; e.dm = 0.6; e.life = 18; e.stT = 0.5; ev(G, 'skill', { id: p.id, s: 'summonfx', x: e.x, z: e.z, a: p.a });
     } break;
     case 'courtswap': { // 가까운 아군과 자리를 맞바꿔요 (아군이 없으면 대기가 짧아요)
       let ally = null, bd = 18; for (const q of friends(G, p)) if (q !== p && alive(q) && dist(p, q) < bd) { bd = dist(p, q); ally = q; }
@@ -703,15 +703,15 @@ function useSkill(G, p, si, inp) {
       best.runeT = 0; swapPos(G, p, t, 0); t.stun = Math.max(t.stun || 0, 1); break;
     }
     case 'march': for (const q of friends(G, p)) if (alive(q) && dist(p, q) < 9) { q.rally = 6; ev(G, 'rally', { id: q.id }); ev(G, 'heal', { id: q.id, x: q.x, z: q.z, v: healP(G, q, 8) }); } break;
-    case 'lullaby': for (const e of G.enemies) if (e.hp > 0 && foeOf(G, p.id, e) && dist(p, e) < 7 + e.r) { hurtEnemy(G, e, 12, p, {}); if (e.hp > 0) { e.slow = 3; e.slowM = 0.45; } } break;
+    case 'lullaby': for (const e of G.enemies) if (e.hp > 0 && foeOf(G, p.id, e) && dist(p, e) < 7 + e.r) { hurtEnemy(G, e, 5, p, {}); if (e.hp > 0) { e.slow = 3; e.slowM = 0.45; } } break;
     case 'chorus': for (const q of friends(G, p)) if (alive(q) && dist(p, q) < 8) { ev(G, 'heal', { id: q.id, x: q.x, z: q.z, v: healP(G, q, 30) }); q.shield = 18; q.shieldT = 4; ev(G, 'ward', { id: q.id }); } break;
     case 'lunge': { const ox = p.x, oz = p.z; p.x += Math.cos(p.a) * 5.5; p.z += Math.sin(p.a) * 5.5; collide(G, p, 0.6); p.inv = 0.25;
       ev(G, 'skill', { id: p.id, s: 'backfx', x: ox, z: oz, a: p.a });
-      for (const e of G.enemies) if (e.hp > 0 && foeOf(G, p.id, e) && segDist(ox, oz, p.x + Math.cos(p.a) * 1.8, p.z + Math.sin(p.a) * 1.8, e.x, e.z) < 1.5 + e.r) { hurtEnemy(G, e, 40, p, { kb: 3, kbA: p.a }); if (e.hp > 0) { e.slow = Math.max(e.slow || 0, 1.5); e.slowM = 0.6; } } break; }
-    case 'spearthrow': G.projs.push({ id: G.uid++, k: 'spear', own: p.id, x: p.x + Math.cos(p.a) * 0.8, z: p.z + Math.sin(p.a) * 0.8, vx: Math.cos(p.a) * 30, vz: Math.sin(p.a) * 30, dmg: 42, life: 0.9, hit: [], team: 0, slow: 1.5 }); break;
-    case 'sweep': for (const e of G.enemies) if (e.hp > 0 && foeOf(G, p.id, e) && dist(p, e) < 3.9 + e.r) { hurtEnemy(G, e, 36, p, { kb: 6, kbA: angTo(p, e) }); if (e.hp > 0) { e.slow = 1.5; e.slowM = 0.5; } } ev(G, 'swing', { id: p.id, x: p.x, z: p.z, a: p.a, r: 3.9, role: p.role, n: 1 }); break;
+      for (const e of G.enemies) if (e.hp > 0 && foeOf(G, p.id, e) && segDist(ox, oz, p.x + Math.cos(p.a) * 1.8, p.z + Math.sin(p.a) * 1.8, e.x, e.z) < 1.5 + e.r) { hurtEnemy(G, e, 18, p, { kb: 3, kbA: p.a }); if (e.hp > 0) { e.slow = Math.max(e.slow || 0, 1.5); e.slowM = 0.6; } } break; }
+    case 'spearthrow': G.projs.push({ id: G.uid++, k: 'spear', own: p.id, x: p.x + Math.cos(p.a) * 0.8, z: p.z + Math.sin(p.a) * 0.8, vx: Math.cos(p.a) * 30, vz: Math.sin(p.a) * 30, dmg: 19, life: 0.9, hit: [], team: 0, slow: 1.5 }); break;
+    case 'sweep': for (const e of G.enemies) if (e.hp > 0 && foeOf(G, p.id, e) && dist(p, e) < 3.9 + e.r) { hurtEnemy(G, e, 16, p, { kb: 6, kbA: angTo(p, e) }); if (e.hp > 0) { e.slow = 1.5; e.slowM = 0.5; } } ev(G, 'swing', { id: p.id, x: p.x, z: p.z, a: p.a, r: 3.9, role: p.role, n: 1 }); break;
     case 'rapidfire': p.burst = { n: 3, t: 0 }; ev(G, 'skill', { id: p.id, s: 'rapidfx', x: p.x, z: p.z, a: p.a }); break;
-    case 'bigshot': G.projs.push({ id: G.uid++, k: 'bigshot', own: p.id, x: p.x + Math.cos(p.a) * 0.9, z: p.z + Math.sin(p.a) * 0.9, vx: Math.cos(p.a) * 30, vz: Math.sin(p.a) * 30, dmg: 88, life: 1.15, hr: 2 * (p.covT > 0 ? 1.6 : 1), sz: 2.6, hit: [], team: 0 }); ev(G, 'shoot', { id: p.id, pk: 'bigshot', x: p.x, z: p.z }); break;
+    case 'bigshot': G.projs.push({ id: G.uid++, k: 'bigshot', own: p.id, x: p.x + Math.cos(p.a) * 0.9, z: p.z + Math.sin(p.a) * 0.9, vx: Math.cos(p.a) * 30, vz: Math.sin(p.a) * 30, dmg: 40, life: 1.15, hr: 2 * (p.covT > 0 ? 1.6 : 1), sz: 2.6, hit: [], team: 0 }); ev(G, 'shoot', { id: p.id, pk: 'bigshot', x: p.x, z: p.z }); break;
     case 'morale': for (const q of friends(G, p)) if (alive(q) && dist(p, q) < 10) { q.moraleT = 2; } ev(G, 'skill', { id: p.id, s: 'moralefx', x: p.x, z: p.z, a: p.a, r: 10 }); break;   // 사기 고양: 범위 안 아군 이동 속도 +50% 2초
     case 'hold': case 'seize': {   // 견고한 수비: 가장 가까운 우리 깃발을 8초 지켜요 / 점령: 가장 가까운 상대(또는 주인 없는) 깃발을 8초 동안 우리가 유리하게 차지해요
       const mine = S.id === 'hold', pool = G.fl.filter(f => mine ? f.own === p.team : f.own !== p.team && !(G.dr && f === G.fl[G.gi] && !DSTATE.open));
@@ -721,12 +721,12 @@ function useSkill(G, p, si, inp) {
       ev(G, 'skill', { id: p.id, s: mine ? 'holdfx' : 'seizefx', x: p.x, z: p.z, a: Math.atan2(best.z - p.z, best.x - p.x), fx: best.x, fz: best.z, i: G.fl.indexOf(best) }); break;
     }
     case 'axeswing': p.axeSw = 0.2; ev(G, 'swing', { id: p.id, x: p.x, z: p.z, a: p.a, r: 4.4, role: p.role, n: 1 }); p.animT = 0.8; break;   // 도끼를 휘두르는 순간(0.2초 뒤)에 맞아요
-    case 'rootbolt': G.projs.push({ id: G.uid++, k: 'bolt', own: p.id, x: p.x + Math.cos(p.a) * 0.8, z: p.z + Math.sin(p.a) * 0.8, vx: Math.cos(p.a) * 28, vz: Math.sin(p.a) * 28, dmg: 18, life: 0.9, hit: [], team: 0, slow: 2.5 }); break;
+    case 'rootbolt': G.projs.push({ id: G.uid++, k: 'bolt', own: p.id, x: p.x + Math.cos(p.a) * 0.8, z: p.z + Math.sin(p.a) * 0.8, vx: Math.cos(p.a) * 28, vz: Math.sin(p.a) * 28, dmg: 8, life: 0.9, hit: [], team: 0, slow: 2.5 }); break;
     case 'backstep': { const ox = p.x, oz = p.z; p.x -= Math.cos(p.a) * 6; p.z -= Math.sin(p.a) * 6; collide(G, p, 0.6); p.inv = 0.3; p.focus = Math.max(p.focus || 0, 3); ev(G, 'skill', { id: p.id, s: 'backfx', x: ox, z: oz, a: p.a }); break; }
     case 'snipe': p.snipeT = 1.2; ev(G, 'skill', { id: p.id, s: 'snipecharge', x: p.x, z: p.z, a: p.a }); break;
     case 'smite': case 'curse': { // 조준한 곳에 표시가 생기고, 잠시 뒤 터져요 (모두에게 보여서 피할 수 있어요)
       const sm = S.id === 'smite', q = aimPoint(p, inp, 12);
-      G.zones.push({ id: G.uid++, k: 'tcircle', x: q.x, z: q.z, r: sm ? 3.2 : 2.6, t: sm ? 1.0 : 0.9, T: sm ? 1.0 : 0.9, dmg: sm ? 42 : 40, fx: S.id, own: p.id, chill: sm ? 0 : 3 });
+      G.zones.push({ id: G.uid++, k: 'tcircle', x: q.x, z: q.z, r: sm ? 3.2 : 2.6, t: sm ? 1.0 : 0.9, T: sm ? 1.0 : 0.9, dmg: sm ? 29 : 28, fx: S.id, own: p.id, chill: sm ? 0 : 3 });
       break;
     }
   }
@@ -787,7 +787,6 @@ export function step(G, dt, inputs) {
     tr.up = up;
     for (const p of G.players) {
       if (!alive(p) || Math.hypot(p.x - tr.x, p.z - tr.z) > 1.1) continue;
-      if (p.role === 'squire') { tr.on = false; ev(G, 'disarm', { x: tr.x, z: tr.z }); break; }
       if (up && !(p.trapHit > G.t)) { p.trapHit = G.t + 0.8; hurtPlayer(G, p, 10, null); }
     }
   }
@@ -850,7 +849,7 @@ function respawnAll(G) {
   G.phase = 'play'; G.phaseT = 0; ev(G, 'restart', {});
 }
 function resetEnemy(e) {
-  e.keepHp = e.hp; e.x = e.hx; e.z = e.hz; e.hp = e.maxhp; e.st = 'sleep'; e.vx = e.vz = 0; e.burn = e.mark = e.stun = e.root = e.slow = 0; e.tauntT = 0; e.charging = false;
+  e.keepHp = e.hp; e.x = e.hx; e.z = e.hz; e.hp = e.maxhp; e.st = 'sleep'; e.vx = e.vz = 0; e.burn = e.mark = e.stun = e.root = e.slow = 0; e.charging = false;
   // 보스는 깎아 둔 체력과 단계를 그대로 두고 조금만 회복해요
   if (e.k === 'boss') { e.hp = Math.min(e.maxhp, e.keepHp + e.maxhp * 0.05); e.atk = null; e.summonT = 10; e.fireT = 5; e.cdT = 0; e.a = Math.PI / 2; }
 }
@@ -881,7 +880,7 @@ function stepPlayer(G, p, inp, dt) {
       const st = 20 * dt; r.d = (r.d || 0) + st; const ex = p.x + Math.cos(r.a) * st, ez = p.z + Math.sin(r.a) * st; p.x = ex; p.z = ez; collide(G, p, 0.6);
       if (Math.hypot(p.x - ex, p.z - ez) > 0.02) { p.stun = 0.5; p.rush = null; p.block = 0; ev(G, 'skill', { id: p.id, s: 'rushbump', x: p.x, z: p.z, a: r.a }); }
       else {
-        for (const e of G.enemies) { if (e.hp <= 0 || r.hit[e.id] || !foeOf(G, p.id, e) || dist(p, e) > 2.6 + e.r || angDiff(r.a, angTo(p, e)) > 0.9) continue; r.hit[e.id] = 1; r.stop = 1; const f = Math.min(1, (r.d || 0) / 90); hurtEnemy(G, e, Math.round(40 + 120 * f), p, { kb: 10 + 20 * f, kbA: r.a, push: 25 + 55 * f }); ev(G, 'skill', { id: p.id, s: 'rushhit', x: e.x, z: e.z, a: r.a }); }
+        for (const e of G.enemies) { if (e.hp <= 0 || r.hit[e.id] || !foeOf(G, p.id, e) || dist(p, e) > 2.6 + e.r || angDiff(r.a, angTo(p, e)) > 0.9) continue; r.hit[e.id] = 1; r.stop = 1; const f = Math.min(1, (r.d || 0) / 90); hurtEnemy(G, e, Math.round(18 + 54 * f), p, { kb: 10 + 20 * f, kbA: r.a, push: 25 + 55 * f }); ev(G, 'skill', { id: p.id, s: 'rushhit', x: e.x, z: e.z, a: r.a }); }
         if (r.t <= 0 || r.stop) { p.rush = null; p.block = 0; }   // 상대와 부딪히면 거기서 멈춰요
       }
     }
@@ -919,14 +918,13 @@ function stepPlayer0(G, p, inp, dt) {
   if (p.covT > 0) p.covT -= dt;
   if (p.slT > 0) { p.slT -= dt; if (p.slT <= 0) { p.slT = 0; if (!p.down && !p.dead) maceLand(G, p); } }
   if (p.pl) { const t = p.pl.tg, d = dist(p, t); p.pl.t -= dt; if (p.pl.t <= 0 || !alive(p) || d <= 2.5 || (p.pl.pl ? !alive(t) : t.hp <= 0)) p.pl = null; else { const m = Math.min(d - 2.4, 28 * dt) / d; t.x += (p.x - t.x) * m; t.z += (p.z - t.z) * m; if (p.pl.pl) collide(G, t, 0.6); else mapCollide(t, 0.6); } }   // 사슬에 걸린 상대가 끌려와요
-  if (p.axeSw > 0) { p.axeSw -= dt; if (p.axeSw <= 0 && alive(p)) { p.axeSw = 0; for (const e of G.enemies) if (e.hp > 0 && foeOf(G, p.id, e) && dist(p, e) < 4.4 + e.r && angDiff(p.a, angTo(p, e)) < 1.2) hurtEnemy(G, e, 90, p, { kb: 11, kbA: angTo(p, e), push: 40 }); } }
+  if (p.axeSw > 0) { p.axeSw -= dt; if (p.axeSw <= 0 && alive(p)) { p.axeSw = 0; for (const e of G.enemies) if (e.hp > 0 && foeOf(G, p.id, e) && dist(p, e) < 4.4 + e.r && angDiff(p.a, angTo(p, e)) < 1.2) hurtEnemy(G, e, 41, p, { kb: 11, kbA: angTo(p, e), push: 40 }); } }
   if (p.kvx || p.kvz) { if (inp.px == null) { p.x += p.kvx * dt; p.z += p.kvz * dt; collide(G, p, 0.6); } const dk = Math.pow(0.02, dt); p.kvx *= dk; p.kvz *= dk; if (Math.hypot(p.kvx, p.kvz) < 0.5) p.kvx = p.kvz = 0; }
   if (p.burst) {   // 연사: 0.14초마다 한 발씩, 그때그때 바라보는 쪽으로 나가요
     if (p.down || p.dead) p.burst = null;
-    else { p.burst.t -= dt; if (p.burst.t <= 0) { p.burst.t = 0.14; p.burst.n--; G.projs.push({ id: G.uid++, k: 'musket', own: p.id, x: p.x + Math.cos(p.a) * 0.8, z: p.z + Math.sin(p.a) * 0.8, vx: Math.cos(p.a) * 46, vz: Math.sin(p.a) * 46, dmg: 26, life: 1.0, hr: 0.7 * (p.covT > 0 ? 1.6 : 1), sz: p.covT > 0 ? 1.6 : 0, hit: [], team: 0 }); ev(G, 'shoot', { id: p.id, pk: 'musket', x: p.x, z: p.z }); if (p.burst.n <= 0) p.burst = null; } }
+    else { p.burst.t -= dt; if (p.burst.t <= 0) { p.burst.t = 0.14; p.burst.n--; G.projs.push({ id: G.uid++, k: 'musket', own: p.id, x: p.x + Math.cos(p.a) * 0.8, z: p.z + Math.sin(p.a) * 0.8, vx: Math.cos(p.a) * 46, vz: Math.sin(p.a) * 46, dmg: 12, life: 1.0, hr: 0.7 * (p.covT > 0 ? 1.6 : 1), sz: p.covT > 0 ? 1.6 : 0, hit: [], team: 0 }); ev(G, 'shoot', { id: p.id, pk: 'musket', x: p.x, z: p.z }); if (p.burst.n <= 0) p.burst = null; } }
   }
   if (p.pbT > 0) { p.pbT -= dt; if (p.pbT <= 0) { p.pbT = 0; if (!p.down && !p.dead) priestBlast(G, p); } }
-  if (p.raiseT > 0) { p.raiseT -= dt; if (p.down || p.dead) p.raiseT = 0; else if (p.raiseT <= 0) { p.raiseT = 0; for (const q of G.players) if (q.down && !q.dead && dist(p, q) < 6) revive(G, q, 0.25, p); } }
   if (p.shieldT > 0) { p.shieldT -= dt; if (p.shieldT <= 0) p.shield = 0; }
   if (p.dead) {
     if (G.pvp) { if (inp && inp.rsp) p.rspF = inp.rsp > 0 ? inp.rsp - 1 : null; if (G.phase === 'play' && !p.gone) { p.respT -= dt; if (p.respT <= 0) respawnP(G, p); } return; }
@@ -947,9 +945,9 @@ function stepPlayer0(G, p, inp, dt) {
   p.reviving = null;
   if (p.burn > 0) { p.burn -= dt; if ((p.burnT = (p.burnT || 0) - dt) <= 0) { p.burnT = 0.5; if (p.roll <= 0) hurtPlayer(G, p, 3, null); } }
   const R = ROLES[p.role];
-  let sp = R.speed * (G.pvp && !p.bot && R.atk.kind === 'melee' ? 1.06 : 1) * (hasB(p, 'feet') ? 1.12 : 1) * (p.rally > 0 ? 1.3 : 1) * (p.capB > 0 ? 1.2 : 1) * (p.moraleT > 0 ? 1.5 : 1) * (p.cry > 0 ? 1.15 : 1) * (p.block > 0 ? 0.8 : 1) * (hasFlag(G, p) ? 0.7 : 1) * (p.chill > 0 ? 0.6 : 1) * (p.emb ? 0.75 : 1) * (p.slow > 0 ? (p.slowM || 0.5) : 1) * (p.stl > 0 ? 1.25 : 1) * (p.snipeT > 0 ? 0.25 : 1) * (p.bast > 0 ? 0.6 : 1);
+  let sp = R.speed * (bardNear(G, p) ? 1.1 : 1) * (G.pvp && !p.bot && R.atk.kind === 'melee' ? 1.06 : 1) * (hasB(p, 'feet') ? 1.12 : 1) * (p.rally > 0 ? 1.3 : 1) * (p.capB > 0 ? 1.2 : 1) * (p.moraleT > 0 ? 1.5 : 1) * (p.cry > 0 ? 1.15 : 1) * (p.block > 0 ? 0.8 : 1) * (hasFlag(G, p) ? 0.7 : 1) * (p.chill > 0 ? 0.6 : 1) * (p.emb ? 0.75 : 1) * (p.slow > 0 ? (p.slowM || 0.5) : 1) * (p.stl > 0 ? 1.25 : 1) * (p.snipeT > 0 ? 0.25 : 1) * (p.bast > 0 ? 0.6 : 1);
   const fl = hasFlag(G, p);
-  if (p.snipeT > 0) { p.snipeT -= dt; if (p.snipeT <= 0) { p.snipeT = 0; const a = p.a; G.projs.push({ id: G.uid++, k: 'pierce', own: p.id, x: p.x + Math.cos(a) * 0.8, z: p.z + Math.sin(a) * 0.8, vx: Math.cos(a) * 60, vz: Math.sin(a) * 60, dmg: 110, life: 0.9, pierce: true, hit: [], team: 0, snipe: 1 }); ev(G, 'skill', { id: p.id, s: 'snipefx', x: p.x, z: p.z, a }); } }
+  if (p.snipeT > 0) { p.snipeT -= dt; if (p.snipeT <= 0) { p.snipeT = 0; const a = p.a; G.projs.push({ id: G.uid++, k: 'pierce', own: p.id, x: p.x + Math.cos(a) * 0.8, z: p.z + Math.sin(a) * 0.8, vx: Math.cos(a) * 60, vz: Math.sin(a) * 60, dmg: 50, life: 0.9, pierce: true, hit: [], team: 0, snipe: 1 }); ev(G, 'skill', { id: p.id, s: 'snipefx', x: p.x, z: p.z, a }); } }
   if (inp.aim != null && isFinite(inp.aim)) p.a = inp.aim;
   const swirl = !!(p.mh && p.mh.fx === 'maceswirlfx');   // 회오리 철퇴로 도는 동안에는 공격·기술·구르기를 못 해요 (동작이 끊겨 멈춘 것처럼 보이지 않게)
   const ox = p.x, oz = p.z;
@@ -975,11 +973,6 @@ function stepPlayer0(G, p, inp, dt) {
   // 승강기 발판: 발판이 오르내리는 동안은 타고 내릴 수 없어요
   if (!liftOk(ox, oz, p.x, p.z)) { p.x = ox; p.z = oz; }
   p.f = !!inp.f; const fe = p.f && !p.fPrev; p.fPrev = p.f;
-  // 종자: 구르기 대신 미끄러지며 다리를 걸어요. 닿은 적은 넘어져 잠깐 기절해요
-  if (p.role === 'squire' && p.roll > 0 && p.tkHit) for (const e of G.enemies) {
-    if (e.hp <= 0 || e.st === 'rise' || p.tkHit[e.id] || Math.hypot(e.x - p.x, e.z - p.z) > 1.5 + e.r) continue;
-    p.tkHit[e.id] = 1; hurtEnemy(G, e, 14, p, { basic: 1 }); if (e.hp > 0) { e.stun = Math.max(e.stun || 0, e.k === 'boss' ? 0.25 : 0.9); ev(G, 'trip', { id: e.id, x: e.x, z: e.z }); }
-  }
   if (p.roll > 0) return;
   if (G.phase !== 'play' && G.phase !== 'bossIntro') return;
   // 궁수 모아 쏘기: 꾹 누르고 있다가 놓으면 쏴요 (0.8초 두 발, 2초 세 발). 봇은 바로바로 쏴요
@@ -1172,7 +1165,7 @@ function stepPuzzles(G, dt) {
     const there = G.players.some(p => alive(p) && areaAt(p.x, p.z) === D.area), Dk = G.darks[k];
     if (!there || torchOf(G, k).length) { Dk.t = 0; return; }
     Dk.t += dt; if (Dk.t < (G.humans ? 5 : 0.5)) return;
-    const b = ['priest', 'squire', 'archer', 'knight'].map(r => G.players.find(p => p.bot && p.role === r && alive(p) && !p.torch && !far(p))).find(Boolean);
+    const b = ['priest', 'archer', 'knight'].map(r => G.players.find(p => p.bot && p.role === r && alive(p) && !p.torch && !far(p))).find(Boolean);
     if (b) { b.torch = k + 1; ev(G, 'torch', { id: b.id, on: 1 }); Dk.t = 0; }
   });
 }
@@ -1334,7 +1327,6 @@ function botPuzzle(G, p, inp, leader) {
 
 /* ---------- 적 ---------- */
 function pickTarget(G, e) {
-  if (e.tauntT > 0) { const t = G.players.find(p => p.id === e.tgt && alive(p)); if (t) return t; }
   let best = null, bd = 1e9;
   for (const p of G.players) { if (!alive(p) || (e.tm != null && p.team === e.tm)) continue; let d = dist(e, p); if (p.taunt > 0) d -= 6; if (hasFlag(G, p)) d -= 4; if (d < bd) { bd = d; best = p; } }
   return best;
@@ -1342,8 +1334,8 @@ function pickTarget(G, e) {
 function stepEnemy(G, e, dt) {
   if (e.k === 'dummy') return;
   const E = G.EN[e.k];
-  ['root', 'mark', 'stun', 'hitT', 'tauntT', 'slow'].forEach(k => { if (e[k] > 0) e[k] = Math.max(0, e[k] - dt); });
-  if (e.burn > 0) { e.burn -= dt; e.burnT += dt; if (e.burnT >= 0.5) { e.burnT = 0; hurtEnemy(G, e, 2, null, {}); if (e.hp <= 0) return; } }
+  ['root', 'mark', 'stun', 'hitT', 'slow'].forEach(k => { if (e[k] > 0) e[k] = Math.max(0, e[k] - dt); });
+  if (e.burn > 0) { e.burn -= dt; e.burnT += dt; if (e.burnT >= 0.5) { e.burnT = 0; hurtEnemy(G, e, 1, null, {}); if (e.hp <= 0) return; } }
   if (e.train != null) { stepTrain(G, e, dt); return; }
   // 잠든 적: 사람이 보이는 곳까지 오면 깨어나요
   if (e.st === 'sleep') {
@@ -1370,10 +1362,6 @@ function stepEnemy(G, e, dt) {
   if (e.stun > 0) return;
   // 소환형 중간 보스: 아홉 초마다 부하 둘을 불러요
   if (e.mb === 2 && e.st !== 'rise') { e.sumT = (e.sumT || 5) - dt; if (e.sumT <= 0) { e.sumT = 9; for (let i = 0; i < 2; i++) { const a = G.rng() * TAU; let sx = e.x + Math.cos(a) * 3, sz = e.z + Math.sin(a) * 3; if (isWall(sx, sz) || !lineClear(e.x, e.z, sx, sz)) { sx = e.x; sz = e.z; } spawnEnemy(G, 'skel', sx, sz, false); } ev(G, 'summon', {}); } }
-  // 함정
-  for (const z of G.zones) if (z.k === 'ptrap' && Math.hypot(z.x - e.x, z.z - e.z) < z.r) { const ow = G.players.find(p => p.id === z.own); e.root = 2; hurtEnemy(G, e, 40, ow, {}); e.root = 2.5; z.t = 0; ev(G, 'snap', { x: z.x, z: z.z }); ev(G, 'launch', { id: e.id, x: e.x, z: e.z });
-    // 덫이 터지며 불길이 번져요: 둘레 적이 불타고 조금 다쳐요
-    for (const q of G.enemies) if (q !== e && q.hp > 0 && Math.hypot(q.x - z.x, q.z - z.z) < 3) { q.burn = 3; hurtEnemy(G, q, 10, ow, { spread: 1 }); } if (e.hp <= 0) return; }
   const t = pickTarget(G, e); if (!t) return;
   if (e.mon && e.st === 'idle' && Math.hypot(t.x - e.hx, t.z - e.hz) > 22) { e.st = 'home'; e.tgt = null; e.moving = false; return; }   // 가장 가까운 사람마저 너무 멀면 자기 자리로 돌아가요 (멀리서 쏘는 사람에게 가만히 맞고 있지 않아요)
   const d = dist(e, t), sees = lineClear(e.x, e.z, t.x, t.z), ta = angTo(e, t);
@@ -1588,7 +1576,7 @@ function stepProjs(G, dt) {
     if (pr.k === 'potion') {
       pr.t += dt; const u = Math.min(1, pr.t / pr.T); pr.x = pr.sx + (pr.tx - pr.sx) * u; pr.z = pr.sz + (pr.tz - pr.sz) * u; pr.y = Math.sin(u * Math.PI) * 3;
       if (u >= 1) { pr.dead = true; hitPuzzle(G, pr.tx, pr.tz, 1.4, G.players.find(q => q.id === pr.own), 1, 'potion'); ev(G, 'splash', { x: pr.tx, z: pr.tz }); const po = G.players.find(q => q.id === pr.own);
-        if (G.pvp) { for (const e of G.enemies) if (e.k === 'dummy' && e.hp > 0 && foeOf(G, pr.own, e) && Math.hypot(e.x - pr.tx, e.z - pr.tz) < 3.2) hurtEnemy(G, e, 30, po, { burn: 1 }); }
+        if (G.pvp) { for (const e of G.enemies) if (e.k === 'dummy' && e.hp > 0 && foeOf(G, pr.own, e) && Math.hypot(e.x - pr.tx, e.z - pr.tz) < 3.2) hurtEnemy(G, e, 14, po, { burn: 1 }); }
         else for (const q of G.players) if (alive(q) && Math.hypot(q.x - pr.tx, q.z - pr.tz) < 3) ev(G, 'heal', { id: q.id, x: q.x, z: q.z, v: healP(G, q, 40) }); }
       continue;
     }
@@ -1623,7 +1611,7 @@ function stepProjs(G, dt) {
 function stepZones(G, dt) {
   for (const z of G.zones) {
     z.t -= dt;
-    if (z.k === 'rain') { z.tick -= dt; if (z.tick <= 0) { z.tick = 0.5; const own = G.players.find(p => p.id === z.own); for (const e of G.enemies) if (e.hp > 0 && Math.hypot(e.x - z.x, e.z - z.z) < z.r + e.r) hurtEnemy(G, e, z.fire ? 36 : 18, own, { from: { x: e.x, z: e.z - 1 }, burn: z.fire }); } }
+    if (z.k === 'rain') { z.tick -= dt; if (z.tick <= 0) { z.tick = 0.5; const own = G.players.find(p => p.id === z.own); for (const e of G.enemies) if (e.hp > 0 && Math.hypot(e.x - z.x, e.z - z.z) < z.r + e.r) hurtEnemy(G, e, z.fire ? 16 : 8, own, { from: { x: e.x, z: e.z - 1 }, burn: z.fire }); } }
     if (z.k === 'rune') for (const e of G.enemies) {   // 룬 족쇄: 안의 상대는 느려지고, 룬 표식이 붙은 상대는 가운데로 끌려와요
       if (e.hp <= 0 || !foeOf(G, z.own, e) || Math.hypot(e.x - z.x, e.z - z.z) > z.r + e.r) continue;
       e.slow = Math.max(e.slow || 0, 0.3); e.slowM = 0.55;
@@ -1638,7 +1626,7 @@ function stepZones(G, dt) {
     for (const p of G.players) {
       if (!alive(p) || p.id === z.own || (z.own && G.pvp && tOf(G, z.own) === p.team)) continue;
       const inside = z.k === 'tline' ? segDist(z.x, z.z, z.x + Math.cos(z.a) * z.len, z.z + Math.sin(z.a) * z.len, p.x, p.z) < z.w / 2 + 0.4 : Math.hypot(p.x - z.x, p.z - z.z) < z.r;
-      if (inside && hurtPlayer(G, p, z.dmg * (z.own ? 0.7 : 1), src) > 0 && z.chill) p.chill = Math.max(p.chill || 0, z.chill);
+      if (inside && hurtPlayer(G, p, z.dmg, src) > 0 && z.chill) p.chill = Math.max(p.chill || 0, z.chill);
     }
     ev(G, 'zfx', { f: z.fx, x: z.x, z: z.z, a: z.a, len: z.len, r: z.r });
   }
@@ -1752,10 +1740,6 @@ function botThink(G, p, dt) {
     case 'knight': if (nearFoes >= 3 && p.cd.s2 <= 0) inp.r = true; else if (d > 3 && d < 7 && p.cd.s1 <= 0 && G.rng() < 0.02) inp.e = true; break;
     case 'archer': if (p.cd.s0 <= 0 && d < 12) inp.q = true; else if (p.cd.s1 <= 0 && nearFoes + foes.length >= 3) inp.e = true; else if (p.cd.s2 <= 0 && (tgt.k === 'boss' || tgt.k === 'elite')) inp.r = true; break;
     case 'priest': if (p.cd.s0 <= 0 && hurt.some(q => dist(p, q) < 6)) inp.q = true; else if (p.cd.s1 <= 0 && (foes.some(e => e.k === 'boss') || foes.length >= 4)) inp.e = true; break;
-    case 'squire': {
-      const low = hurt.find(q => dist(p, q) < 9); if (low && p.cd.s0 <= 0) { inp.q = true; inp.ax = low.x; inp.az = low.z; inp.aim = angTo(p, low); }
-      else if (p.cd.s1 <= 0 && nearFoes >= 2) inp.e = true; else if (p.cd.s2 <= 0 && foes.length >= 3) inp.r = true; break;
-    }
   }
   return inp;
 }
@@ -1950,8 +1934,6 @@ function botPvp(G, p, dt) {
       case 'block': go = d < 4 && hpf < 0.8 && r < 0.03; break;
       case 'shieldbash': go = d < 2.8 && r < 0.3; break;
       case 'dash': go = d > 4 && d < 11 && r < 0.15; break;
-      case 'taunt': go = d < 6 && hpf < 0.7 && r < 0.1; break;
-      case 'rally': go = d < 11 && r < 0.1; break;
       case 'pierce': go = d < 16 && r < 0.25; break;
       case 'rain': case 'potion': go = d < 12 && r < 0.14; break;
       case 'mark': go = d < 15 && r < 0.2; break;
@@ -2019,7 +2001,7 @@ export function snapshot(G) {
     mn: G.enemies.filter(e => e.mon && e.hp > 0).map(m => [r1(m.x), r1(m.z), Math.round(m.hp / m.maxhp * 100)]), mk: G.mk || [0, 0],
     pv: G.pvp ? 1 : 0, win: G.winner || 0, wtm: G.winTeam != null ? G.winTeam : -1, lt: G.limit ? Math.max(0, Math.ceil(G.limit - G.mt)) : -1, tf: G.fl ? G.fl.map(f => [f.own, f.cap, r1(f.prog), f.hold > 0 ? r1(f.hold) : 0, f.seize > 0 ? r1(f.seize) : 0, (flagLocked(G, G.fl.indexOf(f), 0) ? 1 : 0) | (flagLocked(G, G.fl.indexOf(f), 1) ? 2 : 0)]) : 0, rg: G.range ? 1 : 0, dr: G.dr ? [DSTATE.open, r1(G.dr.t)] : 0, br: G.br ? [G.br.s, r1(G.br.t)] : 0, sm: G.sm ? [G.sm.on, r1(G.sm.t)] : 0, nt: G.nt ? [G.nt.on, r1(G.nt.t)] : 0, mc: G.cb ? [Math.ceil(G.cb[0]), Math.ceil(G.cb[1])] : 0, t: r1(G.t), mt: Math.floor(G.mt || 0), ph: G.phase, pt: r1(G.phaseT), c: G.ch, dp: G.deep, wk: G.weekly, wt: r1(G.winT || 0), msg: G.msg, won: G.won,
     sk: G.players.filter(p => !p.bot && G.skip[p.id]).length, hu: G.players.filter(p => !p.bot).length,
-    pl: G.players.map(p => ({ id: p.id, tm: p.team, fz: p.inFl ? 1 : 0, dth: p.deaths | 0, role: p.role, rn: p.px && p.px.runeT > G.t ? r1(p.px.runeT - G.t) : 0, col: p.col, cos: p.cos, name: p.name, mp: p.mp | 0, rl: p.rl | 0, bot: p.bot, x: r1(p.x), z: r1(p.z), a: r1(p.a), hp: Math.round(p.hp), mx: p.maxhp, dn: p.down ? 1 : 0, dd: p.dead ? 1 : 0, bl: r1(p.bleed), rs: r1(p.respT), rv: r1(p.revT), ro: p.roll > 0 ? 1 : 0, bk: p.block > 0 ? 1 : 0, sh: Math.round(p.shield), tn: p.taunt > 0 ? 1 : 0, ra: p.rally > 0 ? 1 : 0, mr: p.moraleT > 0 ? 1 : 0, cb: p.capB > 0 ? r1(p.capB) : 0, an: p.animT > 0 ? p.anim : '', aN: p.animN || 0, ak: p.anim, mv: p.moving ? 1 : 0, cd: [r1(p.cd.s0), r1(p.cd.s1), r1(p.cd.s2)], rc: r1(p.rollCd), cv: p.covT > 0 ? r1(p.covT) : 0, rct: p.rcT > 0 ? r1(p.rcT) : 0, rcc: p.rcCd > 0 ? r1(p.rcCd) : 0, b: p.bl, cmb: p.comboT > 0 ? p.combo : 0, ac: p.animC || 0, fc: p.focus > 0 ? 1 : 0, tc: p.torch || 0, cg: p.chg > 0 ? r1(p.chg) : 0, cl: p.chill > 0 ? 1 : 0, em: p.emb ? 1 : 0, kl: p.kills | 0, as: p.assists | 0, fcp: p.fcap | 0, mkp: p.monK | 0, pc: p.place | 0, sv: r1(p.survT || 0), bn: p.burn > 0 ? 1 : 0, sw: p.slow > 0 ? 1 : 0, stl: p.stl > 0 ? 1 : 0, sp: p.snipeT > 0 ? 1 : 0, bs: p.bast > 0 ? 1 : 0, rsh: p.rush ? 1 : 0, rst: p.rush ? r1(Math.max(0, p.rush.t)) : 0, cy: p.cry > 0 ? 1 : 0, vw: (p.vow && p.vow.t > 0) || p.vwSelf > 0 ? 1 : 0 })),
+    pl: G.players.map(p => ({ id: p.id, tm: p.team, fz: p.inFl ? 1 : 0, dth: p.deaths | 0, role: p.role, rn: p.px && p.px.runeT > G.t ? r1(p.px.runeT - G.t) : 0, col: p.col, cos: p.cos, name: p.name, mp: p.mp | 0, rl: p.rl | 0, bot: p.bot, x: r1(p.x), z: r1(p.z), a: r1(p.a), hp: Math.round(p.hp), mx: p.maxhp, dn: p.down ? 1 : 0, dd: p.dead ? 1 : 0, bl: r1(p.bleed), rs: r1(p.respT), rv: r1(p.revT), ro: p.roll > 0 ? 1 : 0, bk: p.block > 0 ? 1 : 0, sh: Math.round(p.shield), tn: p.taunt > 0 ? 1 : 0, ra: p.rally > 0 ? 1 : 0, mr: p.moraleT > 0 ? 1 : 0, cb: p.capB > 0 ? r1(p.capB) : 0, an: p.animT > 0 ? p.anim : '', aN: p.animN || 0, ak: p.anim, mv: p.moving ? 1 : 0, cd: [r1(p.cd.s0), r1(p.cd.s1), r1(p.cd.s2)], rc: r1(p.rollCd), cv: p.covT > 0 ? r1(p.covT) : 0, rct: p.rcT > 0 ? r1(p.rcT) : 0, rcc: p.rcCd > 0 ? r1(p.rcCd) : 0, b: p.bl, cmb: p.comboT > 0 ? p.combo : 0, ac: p.animC || 0, fc: p.focus > 0 ? 1 : 0, tc: p.torch || 0, cg: p.chg > 0 ? r1(p.chg) : 0, cl: p.chill > 0 ? 1 : 0, em: p.emb ? 1 : 0, kl: p.kills | 0, as: p.assists | 0, fa: p.fas | 0, fcp: p.fcap | 0, mkp: p.monK | 0, pc: p.place | 0, sv: r1(p.survT || 0), bn: p.burn > 0 ? 1 : 0, sw: p.slow > 0 ? Math.round((p.slowM || 0.5) * 100) / 100 : 0, stl: p.stl > 0 ? 1 : 0, sp: p.snipeT > 0 ? 1 : 0, bs: p.bast > 0 ? 1 : 0, rsh: p.rush ? 1 : 0, rst: p.rush ? r1(Math.max(0, p.rush.t)) : 0, cy: p.cry > 0 ? 1 : 0, vw: (p.vow && p.vow.t > 0) || p.vwSelf > 0 ? 1 : 0 })),
     en: G.enemies.filter(e => e.k !== 'dummy' && near(e)).map(e => ({ id: e.id, k: e.k, x: r1(e.x), z: r1(e.z), a: r1(e.a), hp: Math.round(e.hp), mx: e.maxhp, st: e.st, mk: e.mark > 0 ? 1 : 0, sn: e.stun > 0 ? 1 : 0, sl: e.slow > 0 ? 1 : 0, bu: e.burn > 0 ? 1 : 0, ph: e.phase || 0, mb: e.mb || 0, bg: e.big ? 1 : 0, tm: e.tm != null ? e.tm : -1, mv: e.moving ? 1 : 0, ak: e.atk ? e.atk.k + (e.atk.go ? '!' : '') : '', ht: e.hitT > 0 ? 1 : 0 })),
     pr: G.projs.map(p => ({ id: p.id, k: p.k, x: r1(p.x), z: r1(p.z), y: r1(p.y || 0), bg: p.big ? 1 : 0, sz: p.k === 'musket' ? p.sz || 0 : 0, a: r1(Math.atan2(p.vz || (p.tz - p.sz) || 0, p.vx || (p.tx - p.sx) || 1)) })),
     zn: G.zones.map(z => ({ tm: z.k === 'wall' || z.k === 'cover' || z.k === 'rune' ? tOf(G, z.own) : -1, id: z.id, k: z.k, x: r1(z.x), z: r1(z.z), r: z.r, a: z.a, len: z.len, w: z.w, arc: z.arc, t: r1(z.t), T: z.T, dl: z.delay > 0 ? 1 : 0 })),

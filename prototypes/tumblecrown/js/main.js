@@ -302,7 +302,9 @@ function achBars() {
 
 /* ---------- 직업 소개 ---------- */
 const BARS = [T('힘'), T('속도'), T('사거리'), T('난이도')];
-function roleCard(id) { const c = ROLES[id]; return '<div class="wc"><b>' + c.name + '</b><small>' + c.role + '</small><em>' + T('공격') + ': ' + c.atkTxt + '</em>' + c.skills.map(s => '<em>' + s.key + ' · ' + s.name + '</em><small>' + s.desc + '</small>').join('') + '</div>'; }
+// 기본 공격 설명 뒤에 실제 피해와 공격 간격을 붙여요 (데이터 값을 그대로 읽어요)
+function atkLine(c) { return c.atkTxt + ' · ' + T('피해 {0}', c.atk.dmg) + ' · ' + T('{0}초마다', c.atk.cd); }
+function roleCard(id) { const c = ROLES[id]; return '<div class="wc"><b>' + c.name + '</b><small>' + c.role + '</small><em>' + T('공격') + ': ' + atkLine(c) + '</em>' + (c.passive ? '<em>' + T('고유 능력') + ' · ' + c.passive.name + '</em><small>' + c.passive.desc + '</small>' : '') + c.skills.map(s => '<em>' + s.key + ' · ' + s.name + '</em><small>' + s.desc + '</small>').join('') + '</div>'; }
 function paintWepInfo() { $('wepInfo').innerHTML = ROLE_IDS.map(roleCard).join(''); }
 
 /* ---------- 패치노트 ---------- */
@@ -371,6 +373,7 @@ function profStats(box, ctx) {
   h += row(T('대전'), T('{0}판 · {1}승', st.matches | 0, st.wins | 0));
   h += row(T('깃발 점령'), T('{0}번', st.flags | 0));
   h += row(T('상대 처치'), T('{0}명', st.kills | 0));
+  h += row(T('도움'), T('{0}번', st.as | 0) + ((st.fa | 0) ? ' · ' + T('낙사 도움 {0}번', st.fa | 0) : ''));
   h += row(T('괴물 처치'), T('{0}마리', st.mon | 0));
   h += row(T('도전과제'), ACHIEVEMENTS.filter(a => SAVE.ach[a.id]).length + ' / ' + ACHIEVEMENTS.length);
   h += '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">' + ACHIEVEMENTS.map(a => '<span title="' + ctx.esc(a.name + ' · ' + a.desc) + '">' + achImg(a.id, 40, !!SAVE.ach[a.id]) + '</span>').join('') + '</div>';
@@ -445,7 +448,7 @@ function paintRoom() {
   $('clsList').querySelectorAll('button').forEach(el => el.onclick = () => { SFX.play('click'); SAVE.role = el.dataset.c; save(); pick(); });
   const bt = pickP && S.bans ? capOf(UID) : -1, bl = pickP && S.bans ? '<p class="note">🚫 ' + T('금지') + ': ' + (S.bans.filter(Boolean).map(r => ROLES[r].name).join(', ') || T('없음')) + '</p>' + (bt >= 0 ? '<button class="btn" id="banBtn">' + (S.bans[bt] === mine.role ? T('금지 취소') : T('🚫 이 직업 금지 (팀장)')) + '</button>' : '<p class="note">' + T('팀장이 직업 하나를 금지해요') + '</p>') : '';
   $('clsInfo').innerHTML = bl + '<h2>' + roleImg(mine.role, 34) + c.name + ' <small class="lv">Lv.' + roleLevel(SAVE.xp[mine.role]) + '</small></h2><p class="note">' + typeImg(c.type, 18) + c.type + '</p><p>' + c.role + '</p>' + roleXpBar(mine.role) + rankBar(mine.role) + BARS.map((n, k) => '<div class="bar"><span>' + n + '</span><u>' + '<i class="on"></i>'.repeat(c.st[k]) + '<i></i>'.repeat(5 - c.st[k]) + '</u></div>').join('') +
-    '<h4>' + T('기본 공격') + '</h4><p>' + c.atkTxt + '</p>' + c.skills.map(s => '<h4>' + s.key + ' · ' + s.name + '</h4><p>' + s.desc + '</p>').join('');
+    '<h4>' + T('기본 공격') + '</h4><p>' + atkLine(c) + '</p>' + (c.passive ? '<h4>' + T('고유 능력') + ' · ' + c.passive.name + '</h4><p>' + c.passive.desc + '</p>' : '') + c.skills.map(s => '<h4>' + s.key + ' · ' + s.name + '</h4><p>' + s.desc + '</p>').join('');
   if ($('banBtn')) $('banBtn').onclick = () => { SFX.play('click'); banSend(S.bans[bt] === mine.role ? null : mine.role); };
   const srvSeat = online && S.slots.some(s => s.srv), all = (online ? S.slots : roster()).filter(s => !s.srv), cap = (online ? S.cap : pcap()) - (srvSeat ? 1 : 0);
   const myIdx = all.findIndex(s => s.uid === UID), myTm = myIdx < 0 ? 0 : myIdx % 2, shown = pickP ? all.filter((s, i) => i % 2 === myTm) : all;   // 직업을 고를 때는 우리 팀만 위쪽 목록에 보여요   // 서버 자리는 목록에 보이지 않아요
@@ -922,8 +925,8 @@ function awardHonor() {
   const p = myP(); if (!p) return;
   let h = Math.round((S.snap.honor[S.me] || 0) * ((p.b || []).indexOf('honor') >= 0 ? 1.25 : 1));
   const gain = S.net === 'solo' || S.priv ? 0 : h;   // 봇과 연습은 tC를 못 얻어요
-  SAVE.honor += gain; const won = p.tm === S.snap.wtm; S.lastRt = null; if (S.G && S.G.mode === 'rank' && S.net !== 'solo') { seasonRoll(); const rb = SAVE.rating | 0, rg = won ? RANK_WIN : -RANK_LOSS; SAVE.rating = Math.max(0, rb + rg); S.lastRt = { gain: SAVE.rating - rb, total: SAVE.rating }; } S.dailyGain = 0; if (S.net !== 'solo' && !S.priv) dailyAward(p.role, p.kl | 0, won); SAVE.pts = SAVE.pts || {}; SAVE.winStreak = won ? (SAVE.winStreak | 0) + 1 : 0; const kp = (p.kl | 0) * MASTERY_PT.kill + (p.as | 0) * MASTERY_PT.assist + (p.mkp | 0) * MASTERY_PT.mon, wp = won ? MASTERY_PT.win : 0, sp = won ? streakBonusFor(SAVE.winStreak) : 0, mmul = (S.net !== 'solo' ? MODE_MASTERY[(S.G && S.G.mode) || S.mode || 'normal'] || 1 : 1) * MASTERY_BASE, mg = Math.round((kp + wp + sp + MASTERY_PT.match) * mmul), mb = SAVE.pts[p.role] || 0; SAVE.pts[p.role] = mb + mg; S.lastMp = { role: p.role, gain: mg, mul: mmul, k: p.kl | 0, a: p.as | 0, mk: p.mkp | 0, won, sp, st: SAVE.winStreak, total: mb + mg, up: charRankFor(mb + mg).name !== charRankFor(mb).name }; const xg = 20 + (p.kl | 0) * 5 + (won ? 30 : 0); if (!S.range) { const st = SAVE.st = SAVE.st || {}; st.matches = (st.matches | 0) + 1; if (won) st.wins = (st.wins | 0) + 1; st.kills = (st.kills | 0) + (p.kl | 0); st.flags = (st.flags | 0) + (p.fcp | 0); st.mon = (st.mon | 0) + (p.mkp | 0); st.pl = st.pl || {}; st.pl[p.role] = (st.pl[p.role] | 0) + 1;
-    if (st.wins >= 10) unlock('wins10'); if (st.kills >= 50) unlock('kill50'); if (st.kills >= 300) unlock('kill300'); if (st.flags >= 10) unlock('flag10'); if (st.flags >= 100) unlock('flag100'); if (st.mon >= 1) unlock('mon1'); if (st.mon >= 10) unlock('mon10'); if (st.mon >= 100) unlock('mon100'); if (SAVE.winStreak >= 5) unlock('streak'); if (st.matches >= 50) unlock('match50'); if ((p.kl | 0) >= 5) unlock('kill5');
+  SAVE.honor += gain; const won = p.tm === S.snap.wtm; S.lastRt = null; if (S.G && S.G.mode === 'rank' && S.net !== 'solo') { seasonRoll(); const rb = SAVE.rating | 0, rg = won ? RANK_WIN : -RANK_LOSS; SAVE.rating = Math.max(0, rb + rg); S.lastRt = { gain: SAVE.rating - rb, total: SAVE.rating }; } S.dailyGain = 0; if (S.net !== 'solo' && !S.priv) dailyAward(p.role, p.kl | 0, won); SAVE.pts = SAVE.pts || {}; SAVE.winStreak = won ? (SAVE.winStreak | 0) + 1 : 0; const kp = (p.kl | 0) * MASTERY_PT.kill + (p.as | 0) * MASTERY_PT.assist + (p.mkp | 0) * MASTERY_PT.mon, wp = won ? MASTERY_PT.win : 0, sp = won ? streakBonusFor(SAVE.winStreak) : 0, mmul = (S.net !== 'solo' ? MODE_MASTERY[(S.G && S.G.mode) || S.mode || 'normal'] || 1 : 1) * MASTERY_BASE, mg = Math.round((kp + wp + sp + MASTERY_PT.match) * mmul), mb = SAVE.pts[p.role] || 0; SAVE.pts[p.role] = mb + mg; S.lastMp = { role: p.role, gain: mg, mul: mmul, k: p.kl | 0, a: p.as | 0, mk: p.mkp | 0, won, sp, st: SAVE.winStreak, total: mb + mg, up: charRankFor(mb + mg).name !== charRankFor(mb).name }; const xg = 20 + (p.kl | 0) * 5 + (won ? 30 : 0); if (!S.range) { const st = SAVE.st = SAVE.st || {}; st.matches = (st.matches | 0) + 1; if (won) st.wins = (st.wins | 0) + 1; st.kills = (st.kills | 0) + (p.kl | 0); st.flags = (st.flags | 0) + (p.fcp | 0); st.mon = (st.mon | 0) + (p.mkp | 0); st.as = (st.as | 0) + (p.as | 0); st.fa = (st.fa | 0) + (p.fa | 0); st.pl = st.pl || {}; st.pl[p.role] = (st.pl[p.role] | 0) + 1;
+    if (st.wins >= 10) unlock('wins10'); if (st.kills >= 50) unlock('kill50'); if (st.kills >= 300) unlock('kill300'); if (st.flags >= 10) unlock('flag10'); if (st.flags >= 100) unlock('flag100'); if (st.mon >= 1) unlock('mon1'); if (st.mon >= 10) unlock('mon10'); if (st.mon >= 100) unlock('mon100'); if (SAVE.winStreak >= 5) unlock('streak'); if (st.matches >= 50) unlock('match50'); if (st.fa >= 1) unlock('fall1'); if (st.fa >= 10) unlock('fall10'); if ((p.kl | 0) >= 5) unlock('kill5');
     { const md = S.mode || 'normal'; if (won) { st.mw = st.mw || {}; st.mw[md] = (st.mw[md] | 0) + 1; if (md === 'rank') unlock('rankwin'); if (md === 'normal' && st.mw.normal >= 30) unlock('classic30'); if (md === 'duel' && st.mw.duel >= 10) unlock('duel10'); } if (md === 'hyper' && (p.kl | 0) >= 10) unlock('hyper10'); } }
   S.lastXp = xg; S.lastLv = roleLevel(SAVE.xp[p.role]); SAVE.xp[p.role] = (SAVE.xp[p.role] || 0) + xg; S.lastLv = roleLevel(SAVE.xp[p.role]) > S.lastLv ? roleLevel(SAVE.xp[p.role]) : 0; if (roleLevel(SAVE.xp[p.role]) >= 10) unlock('lv10'); if (SAVE.pts[p.role] >= 530) unlock('gold'); save();   // 직업 경험치: 한 판 20 + 쓰러뜨림당 5 + 승리 30
   return gain;
@@ -1047,7 +1050,6 @@ function gatherInput(p) {
     const f = nearestFoe(pos, 14);
     if (f) { inp.aim = Math.atan2(f.z - pos.z, f.x - pos.x); inp.ax = f.x; inp.az = f.z; }
     else if (Math.hypot(mx, mz) > 0.2) inp.aim = Math.atan2(mz, mx);
-    if (p.role === 'squire') { const low = S.snap.pl.filter(q => !q.dn && !q.dd && q.hp < q.mx * 0.7).sort((a, b) => a.hp / a.mx - b.hp / b.mx)[0]; if (low && once.q) { inp.ax = low.x; inp.az = low.z; inp.aim = Math.atan2(low.z - pos.z, low.x - pos.x); } }
     if (touch.jid != null && Math.hypot(mx, mz) > 0.2) { const ml = Math.hypot(mx, mz); inp.aim = Math.atan2(mz, mx); inp.ax = pos.x + mx / ml * 8; inp.az = pos.z + mz / ml * 8; }   // 조이스틱을 움직이는 동안은 가는 방향을 봐요
     const dg = touch.drag;   // 버튼을 끈 방향으로 조준해요 (조금만 움직이면 가까운 상대에게 자동 조준)
     if (dg && Math.hypot(dg.cx - dg.ox, dg.cy - dg.oy) > 14) { try { const g0 = view.groundAt(dg.ox, dg.oy), g1 = view.groundAt(dg.cx, dg.cy), ddx = g1.x - g0.x, ddz = g1.z - g0.z; inp.aim = Math.atan2(ddz, ddx); inp.ax = pos.x + ddx * 1.6; inp.az = pos.z + ddz * 1.6; } catch (e) { } }
@@ -1063,6 +1065,8 @@ function gatherInput(p) {
 }
 
 /* 게스트: 내 캐릭터는 내 화면에서 바로 움직여요 */
+// 손님 화면 이동도 방장과 같은 속도 규칙을 써요: 근접 직업 보너스, 음유시인 가락, 느려짐(상태에 실린 배수)
+function bardBy(p) { const L = S.local || p; return S.snap.pl.some(q => q.role === 'bard' && !q.dn && !q.dd && (q.id === p.id || q.tm === p.tm) && Math.hypot((q.id === p.id ? L.x : q.x) - L.x, (q.id === p.id ? L.z : q.z) - L.z) < 7); }
 function localMove(p, inp, dt) {
   const L = S.local; const R = ROLES[p.role];
   if (p.dn || p.dd || S.snap.ph === 'intro' || S.snap.ph === 'wipe' || S.snap.ph === 'won') { L.x = p.x; L.z = p.z; L.roll = 0; return; }
@@ -1077,7 +1081,7 @@ function localMove(p, inp, dt) {
   const fl = S.snap.w.fl && S.snap.w.fl[2] === p.id;
   if (inp.roll && !fl && L.rollCd <= 0 && !(L.roll > 0)) { L.roll = 0.35; L.rollCd = 1.2 * ((p.b || []).indexOf('roll') >= 0 ? 0.6 : 1); const ra = ml > 0.1 ? Math.atan2(mz, mx) : p.a; L.rdx = Math.cos(ra); L.rdz = Math.sin(ra); }
   if (L.roll > 0) { L.roll -= dt; L.x += L.rdx * 15 * dt; L.z += L.rdz * 15 * dt; }
-  else { const sp = R.speed * ((p.b || []).indexOf('feet') >= 0 ? 1.12 : 1) * (p.ra ? 1.3 : 1) * (p.mr ? 1.5 : 1) * (p.cb ? 1.2 : 1) * (p.bk ? 0.8 : 1) * (fl ? 0.7 : 1) * (p.cl ? 0.6 : 1) * (p.em ? 0.75 : 1) * (p.cy ? 1.15 : 1) * (p.stl ? 1.25 : 1) * (p.sp ? 0.25 : 1) * (p.bs ? 0.6 : 1); L.x += mx * sp * dt; L.z += mz * sp * dt; }
+  else { const sp = R.speed * (S.snap.pv && R.atk.kind === 'melee' ? 1.06 : 1) * (bardBy(p) ? 1.1 : 1) * (p.sw || 1) * ((p.b || []).indexOf('feet') >= 0 ? 1.12 : 1) * (p.ra ? 1.3 : 1) * (p.mr ? 1.5 : 1) * (p.cb ? 1.2 : 1) * (p.bk ? 0.8 : 1) * (fl ? 0.7 : 1) * (p.cl ? 0.6 : 1) * (p.em ? 0.75 : 1) * (p.cy ? 1.15 : 1) * (p.stl ? 1.25 : 1) * (p.sp ? 0.25 : 1) * (p.bs ? 0.6 : 1); L.x += mx * sp * dt; L.z += mz * sp * dt; }
   if (L.kvx || L.kvz) { L.x += L.kvx * dt; L.z += L.kvz * dt; const dk = Math.pow(0.02, dt); L.kvx *= dk; L.kvz *= dk; if (Math.hypot(L.kvx, L.kvz) < 0.5) L.kvx = L.kvz = 0; }   // 밀치기 속도는 빠르게 줄어요
   mapCollide(L, 0.6);
   { const ws = (S.snap.zn || []).filter(z => z.k === 'wall' || z.k === 'cover'); if (ws.length && p.tm != null) wallClamp(ws, p.tm, ox, oz, L); }
@@ -1106,7 +1110,7 @@ function pickBlessIdx(i) {
 // 기술마다 번쩍임, 바닥 문양, 충격파 같은 연출을 붙여요
 function skillFx(e) {
   const c = Math.cos(e.a || 0), s = Math.sin(e.a || 0), mine = e.id === S.me;
-  if (mine && ['block', 'pierce', 'ward', 'trap', 'rain', 'heal'].includes(e.s)) view.shake = Math.max(view.shake, 0.35);
+  if (mine && ['block', 'pierce', 'ward', 'rain', 'heal'].includes(e.s)) view.shake = Math.max(view.shake, 0.35);
   { const sp = S.G && S.G.players.find(q => q.id === e.id), rc = sp && ROLES[sp.role] ? parseInt(ROLES[sp.role].color.slice(1), 16) : 0;   // 스킬을 쓰는 순간 직업 색 오라가 번쩍해요
     if (rc) { view.ring(e.x, e.z, 2.6, rc, 0.45); view.shock(e.x, e.z, 3, rc, 0.35); view.column(e.x, e.z, rc, 0.4); view.flash(e.x, e.z, rc, 60); } }
   switch (e.s) {
@@ -1126,14 +1130,11 @@ function skillFx(e) {
       view.streak(e.x, e.z, a2, dd, col, 0.35, 0.5); if (big) view.shock(e.tx, e.tz, 6, col, 0.5);
       if (mine && big) view.shake = Math.max(view.shake, 0.6); SFX.play('orb'); break; }
     case 'dash': view.streak(e.x, e.z, e.a, 6, 0xcfe0ff, 0.4, 1.2); view.burst(e.x, 0.4, e.z, 0xbcae94, 16, 5, 0.6, 0.16); view.shock(e.x + c * 6, e.z + s * 6, 2.4, 0xcfe0ff, 0.35); view.flash(e.x + c * 4, e.z + s * 4, 0xcfe0ff, 90); if (mine) view.shake = Math.max(view.shake, 0.75); SFX.play('roll'); break;
-    case 'taunt': view.shock(e.x, e.z, 10, 0xff6a4a, 0.6); view.rune(e.x, e.z, 2.6, 0xff6a4a, 1.2, 3); view.rise(e.x, e.z, 0xff6a4a, 18, 1.5, 0.9, 7); view.flash(e.x, e.z, 0xff6a4a, 120); if (mine) view.shake = Math.max(view.shake, 1.0); SFX.play('roar'); break;
     case 'pierce': view.streak(e.x, e.z, e.a, 18, 0xffe08a, 0.3, 0.35); view.burst(e.x + c, 1.6, e.z + s, 0xffe08a, 12, 6, 0.4, 0.12); view.flash(e.x, e.z, 0xffe08a, 80); break;
     case 'rain': view.rune(e.x, e.z, 1.2, 0xffd36b, 0.5, 5); view.rise(e.x, e.z, 0xffd36b, 8, 0.8, 0.5, 9); break;
     case 'heal': view.rune(e.x, e.z, 4.5, 0x9af0a8, 0.9, 1.5); view.rise(e.x, e.z, 0x9af0a8, 12, 4, 1, 4); view.column(e.x, e.z, 0x9af0a8, 0.5); view.flash(e.x, e.z, 0x9af0a8, 45); break;
     case 'ward': view.rune(e.x, e.z, 5, 0x9af0e0, 0.9, -1.5); view.flash(e.x, e.z, 0x9af0e0, 40); break;
-    case 'raise': view.rune(e.x, e.z, 8, 0xfff0b0, 1.8, 1); view.column(e.x, e.z, 0xfff0b0, 1.4); view.rise(e.x, e.z, 0xfff0b0, 28, 7, 1.6, 6); view.shock(e.x, e.z, 8, 0xfff0b0, 0.7); view.flash(e.x, e.z, 0xfff0b0, 200); view.shake = Math.max(view.shake, 0.9); break;
     case 'potion': view.burst(e.x + c, 1.8, e.z + s, 0xd0543a, 6, 3, 0.3, 0.1); break;
-    case 'trap': view.rune(e.x, e.z, 1.5, 0xffb060, 0.8, 6); view.burst(e.x, 0.3, e.z, 0x9a9aa6, 10, 4, 0.4, 0.12); SFX.play('click'); break;
     case 'whirl': view.shock(e.x, e.z, 4.4, 0xffd0a0, 0.45); view.ring(e.x, e.z, 3.4, 0xffd0a0, 0.5); view.burst(e.x, 1.2, e.z, 0xffd0a0, 18, 7, 0.5, 0.12); view.flash(e.x, e.z, 0xffd0a0, 90); if (mine) view.shake = Math.max(view.shake, 0.6); break;
     case 'leap': view.streak(e.x, e.z, e.a, 7, 0xffd0a0, 0.45, 1.4); view.burst(e.x, 0.4, e.z, 0xbcae94, 14, 5, 0.6, 0.16); SFX.play('roll'); break;
     case 'bloodlust': view.shock(e.x, e.z, 6, 0xd03030, 0.6); view.rise(e.x, e.z, 0xe04040, 22, 2, 1.2, 7); view.rune(e.x, e.z, 2.6, 0xd03030, 1.0, 3); view.flash(e.x, e.z, 0xd03030, 110); if (mine) view.shake = Math.max(view.shake, 0.6); SFX.play('roar'); break;
@@ -1172,7 +1173,6 @@ function skillFx(e) {
     case 'backfx': view.streak(e.x, e.z, e.a + Math.PI, 6, 0xe8d8b0, 0.3, 0.9); view.burst(e.x, 0.4, e.z, 0xbcae94, 12, 5, 0.5, 0.14); SFX.play('roll'); break;
     case 'snipecharge': view.ring(e.x, e.z, 1.6, 0xff6a4a, 1.1); view.rise(e.x, e.z, 0xff6a4a, 10, 1.4, 1.1, 5); SFX.play('clang'); break;
     case 'snipefx': view.streak(e.x, e.z, e.a, 40, 0xffd0a0, 0.35, 1.2); view.flash(e.x + c * 2, e.z + s * 2, 0xffd0a0, 140); view.burst(e.x + c * 1.5, 1.4, e.z + s * 1.5, 0xffd0a0, 14, 9, 0.35, 0.1); if (mine) view.shake = Math.max(view.shake, 0.8); SFX.play('arrow'); break;
-    case 'rally': view.shock(e.x, e.z, 9, 0xffd36b, 0.6); view.rune(e.x, e.z, 3, 0xffb040, 1.2, -3); view.flash(e.x, e.z, 0xffb040, 120); if (mine) view.shake = Math.max(view.shake, 0.9); SFX.play('roar'); break;
   }
 }
 const COL = { chainer: 0xc8ccd4, wellington: 0xffd36b, streltsy: 0xffc060, necro: 0x6aff8a, knight: 0xcfe0ff, viking: 0xffb060, mamluk: 0xffd0a0, skeleton: 0xe8e0c8 };
@@ -1202,7 +1202,6 @@ function onEvent(e) {
     case 'vowhit': view.streak(e.tx, e.tz, Math.atan2(e.z - e.tz, e.x - e.tx), Math.hypot(e.x - e.tx, e.z - e.tz), 0xffe08a, 0.25, 0.4); break;
     case 'shoot': if (e.pk === 'musket') { const c = Math.cos(e.a || 0), s = Math.sin(e.a || 0); view.burst(e.x + c * 3.6, 2.0, e.z + s * 3.6, 0xffc060, 8, 5, 0.25, 0.1); view.burst(e.x + c * 3.2, 2.0, e.z + s * 3.2, 0x8a8a8a, 5, 2, 0.6, 0.2); view.flash(e.x + c * 3.4, e.z + s * 3.4, 0xffc060, 70); SFX.play('slam'); } else SFX.play(e.pk === 'orb' ? 'orb' : 'arrow'); break;
     case 'charge': view.ring(e.x, e.z, e.n === 3 ? 2.4 : 1.6, e.n === 3 ? 0xffd36b : 0x9af0a8, 0.4); view.burst(e.x, 1.8, e.z, e.n === 3 ? 0xffd36b : 0x9af0a8, e.n === 3 ? 12 : 6, 3, 0.4, 0.1); if (e.id === S.me) SFX.play(e.n === 3 ? 'clear' : 'clang'); break;
-    case 'raising': view.column(e.x, e.z, 0xfff0b0, 1.1); view.ring(e.x, e.z, 6, 0xfff0b0, 1.0); break;
     case 'eshoot': SFX.play('arrow'); break;
     case 'ehit': view.react(e.id, e.hv || e.crit); if (e.hv) view.spark(e.x, e.z, e.id, true); else view.burst(e.x, 1.6, e.z, 0xe8e0c8, e.crit ? 6 : 3, 4, 0.3, 0.09); num(e.x, e.z, e.v, e.crit ? '#ffd36b' : '#ffffff', e.crit ? 1.3 : 1); SFX.play('hit'); break;
     case 'pdodge': view.ring(e.x, e.z, 2.6, 0x9ad0ff, 0.4); view.streak(e.x, e.z, 0, 0.1, 0x9ad0ff, 0.2, 0.1); view.rise(e.x, e.z, 0x9ad0ff, 10, 1, 0.6, 6); if (e.id === me) { num(e.x, e.z, T('완벽한 회피!'), '#9ad0ff', 1.3, 4.2); view.flash(e.x, e.z, 0x9ad0ff, 120); SFX.play('parry'); if (S.net === 'solo') S.slowT = Math.max(S.slowT || 0, 0.45); } break;
@@ -1269,15 +1268,12 @@ function onEvent(e) {
     case 'eswing': view.eAct(e.id); break;
     case 'trip': SFX.play('clang'); view.trip(e.id, false); view.burst(e.x, 0.4, e.z, 0xb8a888, 10, 4, 0.4, 0.12); break;
     case 'launch': view.trip(e.id, true); view.burst(e.x, 0.6, e.z, 0xff8a2a, 22, 7, 0.6, 0.14); view.shock(e.x, e.z, 3, 0xff7a20, 0.4); view.flash(e.x, e.z, 0xff7a20, 110); break;
-    case 'flare': view.burst(e.x, 1.4, e.z, 0xffa040, 12, 6, 0.4, 0.1); break;
     case 'bphase': { view.roar(); const P = e.p === 2 ? CH.boss.p2 : e.p === 3 ? CH.boss.p3 : e.p === 4 ? CH.boss.p4 : null, sub = P && P[1], mp = myP();
       // 기사단장 3단계: 망토가 찢겨 날아가요
       if (e.p === 3 && CH.boss.ai === 'warden') { const b = S.snap && S.snap.en.find(q => q.k === 'boss'); if (b) { view.shatter(b.x, b.z, [0x3a0e14, 0x5a1a22, 0x2a0a10], 36, true); view.shock(b.x, b.z, 7, 0xff5a20, 0.6); view.flash(b.x, b.z, 0xff5a20, 220); } } if (P) { if (mp && mp.dn) toast(P[0] + ' · ' + sub, 3600); else bigMsg(P[0], sub, 3700); } } SFX.play('roar'); view.shake = 1.2; break;
     case 'parry': bigMsg(T('완벽한 막기!'), T('보스가 기절했어요. 지금 공격해요'), 2400); SFX.play('parry'); view.burst(e.x, 2, e.z, 0xffffff, 16, 8, 0.6, 0.12); view.shake = 0.8; break;
     case 'summon': SFX.play('spawn'); break;
     case 'fire': SFX.play('fire'); break;
-    case 'snap': SFX.play('clang'); break;
-    case 'disarm': toast(T('종자가 바닥 함정을 해체했어요.')); SFX.play('click'); break;
     case 'chest': toast(T('상자에서 명예 {0}을 얻었어요.', e.h || 25)); SFX.play('clear'); view.rise(e.x, e.z, 0xffd36b, 16, 1.2, 1, 6); break;
     case 'secret': { // 금 간 벽이 무너지고 비밀 방이 열려요
       view.shatter(e.x, e.z, [0x6e6a74, 0x58545e, 0x8a8494, 0x4a4650], 40, true); view.burst(e.x, 1.5, e.z, 0xbcae94, 30, 8, 0.8, 0.2); view.shock(e.x, e.z, 5, 0xffe08a, 0.5); view.flash(e.x, e.z, 0xffe08a, 200);
@@ -1342,6 +1338,7 @@ function onEvent(e) {
     case 'brdown': bigMsg(T('다리가 무너졌어요!'), T('한동안 끊겨 있어요. 가운데 땅으로 돌아가요'), 2600); SFX.play('slam'); view.shake = Math.max(view.shake, 0.9); for (const [bx, by, bw, bh] of MAP.bridges || []) view.burst((bx + bw / 2) * CS, 1.2, (by + bh / 2) * CS, 0x9a7a52, 26, 8, 1.0, 0.2); break;
     case 'brup': toast(T('다리가 다시 놓였어요'), 2400); SFX.play('door'); break;
     case 'fall': if (e.id === S.me) toast(T('다리에서 떨어졌어요!'), 2400); break;
+    case 'fallas': if (e.id === S.me) toast(T('낙사 도움! 내가 때린 상대가 다리에서 떨어졌어요'), 2400); break;
     case 'storm': toast(e.on ? T('모래폭풍이 불어요! 멀리가 안 보여요') : T('모래폭풍이 잦아들었어요'), 2400); break;
     case 'monster': view.column(e.x, e.z, 0xff7a3a, 1.6); view.shock(e.x, e.z, 8, 0xff7a3a, 0.6); view.flash(e.x, e.z, 0xff7a3a, 140); if (e.big) { bigMsg(T('가운데에 큰 괴물이 나타났어요!'), T('쓰러뜨린 팀은 점령이 40초 동안 빨라지고 공격이 영구히 4% 올라요'), 3200); SFX.play('roar'); break; } bigMsg(T('꼭짓점에 괴물이 나타났어요!'), T((S.G ? S.G.mode : S.mode) === 'hyper' ? '쓰러뜨리면 우리 팀 공격과 점령 속도가 영구히 3% 올라요' : '쓰러뜨리면 우리 팀 공격과 점령 속도가 영구히 2% 올라요'), 2600); SFX.play('roar'); break;
     case 'push': if (e.id === S.me && S.local) { S.local.kvx = (S.local.kvx || 0) + e.vx; S.local.kvz = (S.local.kvz || 0) + e.vz; } break;
@@ -1469,33 +1466,38 @@ function nightDraw(dt) {
   }
   nvc.globalAlpha = 1; nvc.globalCompositeOperation = 'source-over';
 }
+// 같은 값을 매 프레임 다시 쓰지 않아요: 글자·스타일이 실제로 바뀐 칸만 DOM에 써요 (읽기는 배치를 다시 계산하지 않아요)
+function sTx(el, v) { v = String(v); if (el.textContent !== v) el.textContent = v; }
+function sSt(el, k, v) { if (el.style[k] !== v) el.style[k] = v; }
+function pct(f) { return Math.max(0, Math.round(f * 1000) / 10) + '%'; }
 function paintHud() {
   const sn = S.snap, me = myP();
   if (sn.dr) { if (sn.dr[0] !== DSTATE.open) { setDoors(sn.dr[0]); mini.dirty = true; } } else if (DSTATE.open) { setDoors(0); mini.dirty = true; }
   if (sn.br) { if (sn.br[0] !== BR.s) { setBridges(sn.br[0]); mini.dirty = true; } } else if (BR.s) { setBridges(0); mini.dirty = true; }   // 무너지는 다리 협곡
   $('storm').classList.toggle('on', !!(sn.sm && sn.sm[0]));   // 사막 신전 모래폭풍
   const mt = myTm(), nf = [0, 0]; if (sn.tf) for (const f of sn.tf) if (f[0] >= 0) nf[f[0]]++;
-  $('roomTag').textContent = (S.net && S.net !== 'solo' ? MODES[S.mode || 'normal'].name + ' · ' : '') + CH.title + ' · ' + T('우리 깃발 {0} · 상대 깃발 {1}', nf[mt], nf[1 - mt]) + (sn.lt >= 0 ? ' · ' + T('남은 시간 {0}:{1}', Math.floor(sn.lt / 60), String(sn.lt % 60).padStart(2, '0')) : '');
+  sTx($('roomTag'), (S.net && S.net !== 'solo' ? MODES[S.mode || 'normal'].name + ' · ' : '') + CH.title + ' · ' + T('우리 깃발 {0} · 상대 깃발 {1}', nf[mt], nf[1 - mt]) + (sn.lt >= 0 ? ' · ' + T('남은 시간 {0}:{1}', Math.floor(sn.lt / 60), String(sn.lt % 60).padStart(2, '0')) : ''));
   const boss = sn.w.boss && !sn.w.bd ? sn.en.find(e => e.k === 'boss') : null;
-  $('bossBar').style.display = boss ? 'block' : 'none'; if (boss && $('bossName').textContent !== CH.boss.name) $('bossName').textContent = CH.boss.name;
-  if (boss) { $('bossHp').style.width = Math.max(0, boss.hp / boss.mx * 100) + '%'; $('bossPh').textContent = boss.sn ? T('기절!') : ['', T('1단계'), T('2단계') + ' · ' + CH.boss.ph[0], T('3단계') + ' · ' + CH.boss.ph[1], T('마지막 단계') + ' · ' + (CH.boss.ph[2] || '')][boss.ph] || ''; }
+  sSt($('bossBar'), 'display', boss ? 'block' : 'none'); if (boss) sTx($('bossName'), CH.boss.name);
+  if (boss) { sSt($('bossHp'), 'width', pct(boss.hp / boss.mx)); sTx($('bossPh'), boss.sn ? T('기절!') : ['', T('1단계'), T('2단계') + ' · ' + CH.boss.ph[0], T('3단계') + ' · ' + CH.boss.ph[1], T('마지막 단계') + ' · ' + (CH.boss.ph[2] || '')][boss.ph] || ''); }
   // 동료 칸
   const tl = sn.pl.filter(q => q.tm === mt), pb = $('party'); if (pb.children.length !== tl.length) { pb.innerHTML = ''; tl.forEach(() => { const d = document.createElement('div'); d.className = 'pf'; d.innerHTML = '<div class="n"><i></i><b></b><span></span></div><div class="hp"><i></i><em></em></div><div class="st"></div>'; pb.appendChild(d); }); }
   tl.forEach((p, i) => {
-    const d = pb.children[i], R = ROLES[p.role];
-    d.querySelector('.n i').style.background = pcol(p); d.querySelector('.n b').textContent = R.name; d.querySelector('.n span').textContent = p.id === S.me ? T('나') : p.bot ? T('봇') : p.name;
-    d.querySelector('.hp i').style.width = (p.hp / p.mx * 100) + '%'; d.querySelector('.hp em').style.width = Math.min(100, p.sh / p.mx * 100) + '%';
+    const d = pb.children[i], R = ROLES[p.role], r = d._r || (d._r = { c: d.querySelector('.n i'), b: d.querySelector('.n b'), n: d.querySelector('.n span'), hp: d.querySelector('.hp i'), sh: d.querySelector('.hp em'), st: d.querySelector('.st') });
+    const col = pcol(p); if (r.cv !== col) { r.cv = col; r.c.style.background = col; }   // 색은 읽으면 rgb()로 바뀌어 비교가 어긋나니 따로 기억해요
+    sTx(r.b, R.name); sTx(r.n, p.id === S.me ? T('나') : p.bot ? T('봇') : p.name);
+    sSt(r.hp, 'width', pct(p.hp / p.mx)); sSt(r.sh, 'width', pct(Math.min(1, p.sh / p.mx)));
     d.classList.toggle('down', !!(p.dn || p.dd));
-    d.querySelector('.st').textContent = p.dd ? T('{0}초 뒤 부활', Math.ceil(p.rs)) : p.tn ? T('외침') : p.ra ? T('함성') : p.kl ? T('{0}명 쓰러뜨림', p.kl) : '';
+    sTx(r.st, p.dd ? T('{0}초 뒤 부활', Math.ceil(p.rs)) : p.tn ? T('외침') : p.ra ? T('함성') : p.kl ? T('{0}명 쓰러뜨림', p.kl) : '');
   });
   // 기술 칸
   if (me) {
     const R = ROLES[me.role], sk = $('skills');
     const kbs = JSON.stringify(KB()); if (sk.dataset.role !== me.role || sk.dataset.kb !== kbs) { sk.dataset.role = me.role; sk.dataset.kb = kbs; sk.innerHTML = ''; [{ key: 'f', name: T('귀환'), cd: 25 }].concat(R.skills, [{ key: 'roll', name: T('구르기'), cd: 1.2 }]).forEach((s, i) => { const kk = i === 0 ? 'F' : keyLabel(KB()[['q', 'e', 'r', 'roll'][i - 1]]); const d = document.createElement('div'); d.className = 'sk'; d.innerHTML = `<i class="cd"></i><span class="nm" style="font-size:${skFs(s.name, 14)}px">${s.name}</span><small>${kk}</small><b class="cn"></b>`; sk.appendChild(d); }); ['tQ', 'tE', 'tR'].forEach((id, i) => { const sp = $(id).querySelector('span'); sp.textContent = R.skills[i].name; sp.style.fontSize = skFs(R.skills[i].name, 13) + 'px'; }); }
     const cds = me.cd.concat([me.rc]), maxs = R.skills.map(s => s.cd).concat([1.2]), cds1 = [me.rcc || 0].concat(cds), maxs1 = [25].concat(maxs);
-    [...sk.children].forEach((d, i) => { const c = Math.max(0, cds1[i]); d.querySelector('.cd').style.height = Math.min(100, c / maxs1[i] * 100) + '%'; d.querySelector('.cn').textContent = c > 0.05 ? Math.ceil(c) : ''; d.classList.toggle('cool', c > 0.05); });
-    ['tQ', 'tE', 'tR', 'tRoll'].forEach((id, i) => { const c = Math.max(0, cds[i]); $(id).querySelector('.cd').style.height = Math.min(100, c / maxs[i] * 100) + '%'; });
-    $('tF').querySelector('.cd').style.height = Math.min(100, (me.rcc || 0) / RECALL_CD * 100) + '%';
+    [...sk.children].forEach((d, i) => { const c = Math.max(0, cds1[i]), r = d._r || (d._r = { cd: d.querySelector('.cd'), cn: d.querySelector('.cn') }); sSt(r.cd, 'height', pct(Math.min(1, c / maxs1[i]))); sTx(r.cn, c > 0.05 ? Math.ceil(c) : ''); d.classList.toggle('cool', c > 0.05); });
+    ['tQ', 'tE', 'tR', 'tRoll'].forEach((id, i) => { const c = Math.max(0, cds[i]); sSt($(id).querySelector('.cd'), 'height', pct(Math.min(1, c / maxs[i]))); });
+    sSt($('tF').querySelector('.cd'), 'height', pct(Math.min(1, (me.rcc || 0) / RECALL_CD)));
   }
   // 안내
   let pr = '';
@@ -1517,7 +1519,7 @@ function paintHud() {
     else if (MAP.fires.some(([x, y], k) => sn.w.fi[k] && Math.hypot(cw(x) - pos.x, cw(y) - pos.z) < 4) && me.hp < me.mx) pr = T('모닥불 곁에서 체력이 차올라요');
     else if (sn.bless && Object.values(sn.bless).some(Boolean) && !(sn.bless[S.me])) pr = T('동료가 축복을 고르는 중이에요');
   }
-  const pe = $('prompt'); pe.textContent = pr; pe.style.display = pr ? 'block' : 'none';
+  const pe = $('prompt'); sTx(pe, pr); sSt(pe, 'display', pr ? 'block' : 'none');
 }
 // 수수께끼 방 안내
 function puzPrompt(sn, pos) {
@@ -1830,10 +1832,20 @@ function clearChapter() {
 /* ---------- 하이라이트: 내가 쓰러뜨린 장면(연속·위기)을 짧게 저장해 두었다가 경기가 끝나면 다시 보여 줘요 ---------- */
 const HL = { buf: [], ev: [], clips: [], pend: null, kl: 0, kt: [], acc: 0 };
 function hlReset() { HL.buf = []; HL.ev = []; HL.clips = []; HL.pend = null; HL.kl = 0; HL.kt = []; HL.acc = 0; S.replay = null; }
+// 하이라이트용 복사: 상태 묶음은 매 단계 새로 만들어지니 통째로 깊은 복사(JSON)할 필요 없이,
+// 살아 있는 게임 객체를 그대로 가리키는 칸(축복 목록·점수·명예)과 화면에서 고쳐 쓰는 플레이어 칸만 따로 복사해요
+function snapKeep(sn) {
+  const c = Object.assign({}, sn);
+  c.pl = sn.pl.map(p => Object.assign({}, p, { cd: p.cd.slice(), b: Array.isArray(p.b) ? p.b.slice() : p.b }));
+  if (Array.isArray(sn.mk)) c.mk = sn.mk.slice();
+  if (sn.bless && typeof sn.bless === 'object') c.bless = Object.assign({}, sn.bless);
+  if (sn.honor && typeof sn.honor === 'object') c.honor = Object.assign({}, sn.honor);
+  return c;
+}
 function hlTick(dt, t) {
   const sn = S.snap; if (!sn || sn.ph !== 'play' || sn.rg || S.replay) return;
   HL.acc += dt; if (HL.acc < 0.1) return; HL.acc -= 0.1;
-  const me = myP(), fr = { s: JSON.parse(JSON.stringify(sn)), ev: HL.ev }; HL.ev = []; HL.buf.push(fr); if (HL.buf.length > 40) HL.buf.shift();
+  const me = myP(), fr = { s: snapKeep(sn), ev: HL.ev }; HL.ev = []; HL.buf.push(fr); if (HL.buf.length > 40) HL.buf.shift();
   if (HL.pend) { HL.pend.post.push(fr); if (HL.pend.post.length >= HL.pend.need) { const c = HL.pend; HL.pend = null; HL.clips.push({ fr: c.pre.concat(c.post), score: c.score, tri: c.tri }); if (HL.clips.length > 3) HL.clips.splice(HL.clips.indexOf(HL.clips.slice().sort((a, b) => a.score - b.score)[0]), 1); } }
   if (me) {
     const kl = me.kl | 0;
@@ -1867,8 +1879,8 @@ function showWin() {
   if (won) { unlock('win'); SAVE.wins = SAVE.wins || {}; SAVE.wins[mine.role] = 1; save(); if (ROLE_IDS.every(r => SAVE.wins[r])) unlock('winall'); if (!S.range && sn.pv) { SAVE.mapWins = SAVE.mapWins || {}; SAVE.mapWins[CH.id] = 1; save(); if (CHAPTERS.filter(c => c.pvp).every(c => SAVE.mapWins[c.id])) unlock('maps'); if ((sn.mt | 0) > 0 && sn.mt <= 300) unlock('fast'); if (S.mode === 'quick' && (sn.mt | 0) > 0 && sn.mt <= 180) unlock('blitz3'); } }
   if (mine && mine.kl >= 3) unlock('kill3');
   if (won && mine && !(mine.dth | 0)) unlock('flawless');
-  const row = p => `<tr${p.id === S.me ? ' style="background:#2a2014"' : ''}><td style="color:${ROLES[p.role].color}">${roleImg(p.role, 16)}${ROLES[p.role].name}</td><td>${esc(p.id === S.me ? T('나') : p.bot ? T('봇') : p.name)}${!p.bot && p.rl ? ` <small style="color:${charRankFor(p.mp).color}">${rankImg(charRankFor(p.mp), 13)}${charRankFor(p.mp).name} · Lv.${p.rl}</small>` : ''}</td><td>${p.kl | 0}</td><td>${p.dth | 0}</td></tr>`;
-  const tab = t => `<div><h3 style="color:${hex(TEAMS[t].c)}">${tmName(t)}${t === wt ? ' · ' + T('승리') : ''}</h3><table><tr><th>${T('직업')}</th><th>${T('이름')}</th><th>${T('쓰러뜨림')}</th><th>${T('쓰러짐')}</th></tr>${sn.pl.filter(p => p.tm === t).map(row).join('')}</table></div>`;
+  const row = p => `<tr${p.id === S.me ? ' style="background:#2a2014"' : ''}><td style="color:${ROLES[p.role].color}">${roleImg(p.role, 16)}${ROLES[p.role].name}</td><td>${esc(p.id === S.me ? T('나') : p.bot ? T('봇') : p.name)}${!p.bot && p.rl ? ` <small style="color:${charRankFor(p.mp).color}">${rankImg(charRankFor(p.mp), 13)}${charRankFor(p.mp).name} · Lv.${p.rl}</small>` : ''}</td><td>${p.kl | 0}</td><td>${p.dth | 0}</td><td>${p.as | 0}${p.fa ? ` <small title="${T('다리가 무너질 때 떨어진 상대를 도운 횟수')}">(${T('낙사 {0}', p.fa)})</small>` : ''}</td></tr>`;
+  const tab = t => `<div><h3 style="color:${hex(TEAMS[t].c)}">${tmName(t)}${t === wt ? ' · ' + T('승리') : ''}</h3><table><tr><th>${T('직업')}</th><th>${T('이름')}</th><th>${T('쓰러뜨림')}</th><th>${T('쓰러짐')}</th><th>${T('도움')}</th></tr>${sn.pl.filter(p => p.tm === t).map(row).join('')}</table></div>`;
   const top3 = sn.pl.slice().sort((a, b) => (b.kl | 0) - (a.kl | 0)).slice(0, 3), pod = [[1, 'd8d8e0', 46], [0, 'ffd36b', 62], [2, 'c8884a', 36]].filter(([i]) => top3[i]).map(([i, c, hh]) => { const q = top3[i]; return `<div style="flex:1;text-align:center"><div style="font-size:12px;color:${ROLES[q.role].color}">${ROLES[q.role].name}</div><div style="font-size:12px;margin:2px 0 4px">${esc(q.id === S.me ? T('나') : q.bot ? T('봇') : q.name)}</div><div style="height:${hh}px;background:#${c};color:#201810;font-weight:700;line-height:${hh}px;border-radius:4px 4px 0 0">${q.kl | 0} · ${q.dth | 0}</div></div>`; }).join('');
   $('winBox').innerHTML = `<div class="wt" style="color:${won ? '#ffd36b' : '#ff6a5a'}">${won ? T('승리!') : T('패배')}</div><div class="ws">${S.snap.tf.length === 7 ? T('깃발 일곱 개를 모두 차지했어요') : T('깃발 {0}개를 모두 차지했어요', S.snap.tf.length)}</div><div class="pod">${pod}</div><div class="rk">${tab(0)}${tab(1)}</div><div class="tc">${T('받은 tC {0}', '<b style="color:#ffd36b">' + h + '</b>')} · ${T('지금 tC {0}', SAVE.honor)} · ${T('경험치 +{0}', S.lastXp | 0)}${S.lastLv ? ' · ' + T('레벨 {0} 달성!', S.lastLv) : ''}</div>${S.dailyGain ? `<div class="tc">${T('일일 임무 완료')}: ${(S.lastDaily || []).join(', ')} · <b style="color:#ffd36b">+${S.dailyGain} tC</b></div>` : ''}${S.lastRt ? `<div class="tc">${T('랭킹 점수 {0}', (S.lastRt.gain >= 0 ? '+' : '') + S.lastRt.gain)} · <b style="color:${charRankFor(S.lastRt.total).color}">${S.lastRt.total}${T('점')} · ${rankImg(charRankFor(S.lastRt.total), 18)}${charRankFor(S.lastRt.total).name}</b></div>` : ''}${S.lastMp ? `<div class="tc">${T('마스터리 +{0}', '<b style="color:#ffd36b">' + S.lastMp.gain + '</b>')} (${T('처치 {0}×{1}', S.lastMp.k, MASTERY_PT.kill)} + ${T('도움 {0}×{1}', S.lastMp.a, MASTERY_PT.assist)} + ${T('괴물 {0}×{1}', S.lastMp.mk | 0, MASTERY_PT.mon)} + ${T('완주 {0}', MASTERY_PT.match)}${S.lastMp.won ? ' + ' + T('승리 {0}', MASTERY_PT.win) : ''}${S.lastMp.sp ? ' + 🔥' + T('{0}연승 +{1}', S.lastMp.st, S.lastMp.sp) : ''})${S.lastMp.mul !== 1 ? ' × ' + T('모드 배율 {0}', +(S.lastMp.mul).toFixed(3)) : ''} · <b style="color:${charRankFor(S.lastMp.total).color}">${rankImg(charRankFor(S.lastMp.total), 18)}${charRankFor(S.lastMp.total).name}</b>${S.lastMp.up ? ' ' + T('계급 올랐어요!') : ''}</div>` : ''}`;
   $('winBox').classList.toggle('me', !!won);
@@ -1879,8 +1891,8 @@ function showWin() {
 }
 function showResult() {
   S.resultShown = true; bigMsg('', '', 0); const h = awardHonor() || S.lastH || 0, sn = S.snap, wt = sn.wtm, mine0 = myP();
-  const row = p => `<tr${p.id === S.me ? ' style="background:#2a2014"' : ''}><td style="color:${ROLES[p.role].color}">${roleImg(p.role, 16)}${ROLES[p.role].name}</td><td>${esc(p.id === S.me ? T('나') : p.bot ? T('봇') : p.name)}${!p.bot && p.rl ? ` <small style="color:${charRankFor(p.mp).color}">${rankImg(charRankFor(p.mp), 13)}${charRankFor(p.mp).name} · Lv.${p.rl}</small>` : ''}</td><td>${p.kl}</td><td>${p.dth}</td></tr>`;
-  const tab = t => `<h3 style="color:${hex(TEAMS[t].c)}">${tmName(t)}${t === wt ? ' · ' + T('승리') : ''}</h3><table><tr><th>${T('직업')}</th><th>${T('이름')}</th><th>${T('쓰러뜨림')}</th><th>${T('쓰러짐')}</th></tr>${sn.pl.filter(p => p.tm === t).map(row).join('')}</table>`;
+  const row = p => `<tr${p.id === S.me ? ' style="background:#2a2014"' : ''}><td style="color:${ROLES[p.role].color}">${roleImg(p.role, 16)}${ROLES[p.role].name}</td><td>${esc(p.id === S.me ? T('나') : p.bot ? T('봇') : p.name)}${!p.bot && p.rl ? ` <small style="color:${charRankFor(p.mp).color}">${rankImg(charRankFor(p.mp), 13)}${charRankFor(p.mp).name} · Lv.${p.rl}</small>` : ''}</td><td>${p.kl}</td><td>${p.dth}</td><td>${p.as | 0}${p.fa ? ` <small title="${T('다리가 무너질 때 떨어진 상대를 도운 횟수')}">(${T('낙사 {0}', p.fa)})</small>` : ''}</td></tr>`;
+  const tab = t => `<h3 style="color:${hex(TEAMS[t].c)}">${tmName(t)}${t === wt ? ' · ' + T('승리') : ''}</h3><table><tr><th>${T('직업')}</th><th>${T('이름')}</th><th>${T('쓰러뜨림')}</th><th>${T('쓰러짐')}</th><th>${T('도움')}</th></tr>${sn.pl.filter(p => p.tm === t).map(row).join('')}</table>`;
   const top3 = sn.pl.slice().sort((a, b) => (b.kl | 0) - (a.kl | 0)).slice(0, 3), pod = [[1, 'd8d8e0', 58], [0, 'ffd36b', 78], [2, 'c8884a', 44]].filter(([i]) => top3[i]).map(([i, c, hh]) => { const q = top3[i]; return `<div style="flex:1;text-align:center"><div style="font-size:12px;color:${ROLES[q.role].color}">${ROLES[q.role].name}</div><div style="font-size:12px;margin:2px 0 4px">${esc(q.id === S.me ? T('나') : q.bot ? T('봇') : q.name)}</div><div style="height:${hh}px;background:#${c};color:#201810;font-weight:700;line-height:${hh}px;border-radius:4px 4px 0 0">${q.kl | 0} · ${q.dth | 0}</div></div>`; }).join('');
   $('result').innerHTML = `<div class="big">${mine0 && mine0.tm === wt ? T('승리') : T('패배')}</div><div style="display:flex;align-items:flex-end;gap:8px;margin:8px 0 14px">${pod}</div>${tab(0)}${tab(1)}<p>${T('받은 tC {0}', '<b style="color:#ffd36b">' + h + '</b>')} · ${T('지금 tC {0}', SAVE.honor)}</p><div class="row"><button class="btn gold" id="resBack">${T('로비로')}</button></div>`;
   $('resBack').onclick = () => endToLobby('');

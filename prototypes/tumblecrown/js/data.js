@@ -3,144 +3,144 @@
 
 import { T } from './tr.js';
 
-export const VERSION = 'v0.2', BUILD = 325;
+export const VERSION = 'v0.2', BUILD = 326;
 
 export const ROLES = {
   knight: {
-    name: T('기사'), type: T('근접 딜러'), color: '#3f6fd0', hp: 335, speed: 6.8,
-    atk: { kind: 'melee', range: 2.65, arc: 1.9, dmg: 24, cd: 0.45 },
+    name: T('기사'), type: T('근접 딜러'), color: '#3f6fd0', hp: 503, speed: 6.8,
+    atk: { kind: 'melee', range: 2.65, arc: 1.9, dmg: 11, cd: 0.45 },
     skills: [
       { id: 'block', name: T('막기'), key: 'Q', cd: 5, desc: T('1.2초 동안 방패를 들어 앞에서 오는 피해를 70% 줄여요.') },
-      { id: 'dash', name: T('돌진'), key: 'E', cd: 5, desc: T('앞으로 돌진하며 부딪힌 상대에게 40 피해를 주고 1.5초 동안 느리게 해요.') },
-      { id: 'shieldbash', name: T('방패 강타'), key: 'R', cd: 10, desc: T('방패를 앞세워 짧게 파고들며 36 피해를 주고 상대를 1.1초 기절시켜요.') }
+      { id: 'dash', name: T('돌진'), key: 'E', cd: 5, desc: T('앞으로 돌진하며 부딪힌 상대에게 18 피해를 주고 1.5초 동안 느리게 해요.') },
+      { id: 'shieldbash', name: T('방패 강타'), key: 'R', cd: 10, desc: T('방패를 앞세워 짧게 파고들며 16 피해를 주고 상대를 1.1초 기절시켜요.') }
     ],
-    st: [3, 3, 2, 1], atkTxt: T('칼 베기 (이어 치면 세 번째에 내려찍는 강타)'),
+    st: [3, 4, 2, 1], atkTxt: T('칼 베기 (이어 치면 세 번째에 둘레를 내려찍는 강타, 37 피해)'),
     role: T('튼튼하게 버티며 공격·공격·강타로 몰아붙여요.')
   },
   priest: {
-    name: T('사제'), type: T('서포터'), color: '#e8e4ef', hp: 150, speed: 6.0,
-    atk: { kind: 'orb', dmg: 10, cd: 0.5, speed: 16 },
+    name: T('사제'), type: T('서포터'), color: '#e8e4ef', hp: 225, speed: 6.0,
+    atk: { kind: 'orb', dmg: 5, cd: 0.5, speed: 16 },
     skills: [
       { id: 'heal', name: T('치유'), key: 'Q', cd: 9, desc: T('내 체력을 18 회복해요.') },
       { id: 'ward', name: T('보호막'), key: 'E', cd: 14, desc: T('5초 동안 피해 24를 막는 보호막을 씌워요.') },
-      { id: 'smite', name: T('천벌'), key: 'R', cd: 12, desc: T('조준한 곳에 빛기둥을 세워요. 잠시 뒤 안에 있는 상대가 큰 피해를 받아요.') }
+      { id: 'smite', name: T('천벌'), key: 'R', cd: 12, desc: T('조준한 곳에 빛기둥을 세워요. 잠시 뒤 안에 있는 상대가 29 피해를 받아요.') }
     ],
-    st: [2, 3, 4, 2], atkTxt: T('빛 구슬 (세 번째는 꿰뚫는 큰 빛)'),
+    st: [2, 2, 4, 2], atkTxt: T('빛 구슬 (세 번째는 꿰뚫는 큰 빛)'),
     role: T('빛 구슬로 따라붙고, 세 번째 공격은 큰 빛을 꿰뚫어 쏴요.')
   },
   archer: {
-    name: T('사냥꾼'), type: T('원거리 딜러'), color: '#5a9a4e', hp: 205, speed: 6.4,
-    atk: { kind: 'arrow', dmg: 13, cd: 0.36, speed: 26 },
+    name: T('사냥꾼'), type: T('원거리 딜러'), color: '#5a9a4e', hp: 308, speed: 6.4,
+    atk: { kind: 'arrow', dmg: 6, cd: 0.36, speed: 26 },
     skills: [
-      { id: 'pierce', name: T('관통 화살'), key: 'Q', cd: 5, desc: T('상대를 꿰뚫고 날아가는 강한 화살이에요. 45 피해.') },
-      { id: 'rain', name: T('화살비'), key: 'E', cd: 9, desc: T('조준한 곳에 1.5초 동안 화살비를 내려요.') },
+      { id: 'pierce', name: T('관통 화살'), key: 'Q', cd: 5, desc: T('상대를 꿰뚫고 날아가는 강한 화살이에요. 20 피해.') },
+      { id: 'rain', name: T('화살비'), key: 'E', cd: 9, desc: T('조준한 곳에 1.5초 동안 화살비를 내려요. 0.5초마다 8 피해.') },
       { id: 'mark', name: T('약점 표시'), key: 'R', cd: 12, desc: T('조준한 상대에게 6초 동안 표시를 남겨 그 상대가 받는 피해가 50% 늘어요.') }
     ],
-    st: [2, 4, 5, 3], atkTxt: T('화살 (꾹 누르면 여러 발)'),
+    st: [2, 3, 5, 3], atkTxt: T('화살 (꾹 누르면 여러 발)'),
     role: T('멀리서 쏴요. 공격을 꾹 누르면 0.8초에 두 발, 2초에 세 발을 한 번에 쏴요.')
   },
   viking: {
-    name: T('바이킹'), type: T('근접 딜러'), color: '#c8873a', hp: 314, speed: 6.16,
-    atk: { kind: 'melee', range: 2.6, arc: 2.0, dmg: 22, cd: 0.55 },
+    name: T('바이킹'), type: T('근접 딜러'), color: '#c8873a', hp: 471, speed: 6.16,
+    atk: { kind: 'melee', range: 2.6, arc: 2.0, dmg: 10, cd: 0.55 },
     skills: [
-      { id: 'leap', name: T('도약 강타'), key: 'Q', cd: 5, desc: T('앞으로 크게 뛰어올라 내려앉으며 둘레 상대에게 36 피해를 주고 1.5초 동안 느리게 해요.') },
-      { id: 'bloodlust', name: T('피의 갈증'), key: 'E', cd: 12, desc: T('5초 동안 공격이 30% 빨라지고, 준 피해의 일부를 체력으로 되찾아요.') },
-      { id: 'quake', name: T('지진'), key: 'R', cd: 12, desc: T('앞으로 11칸 길게 땅을 갈라 그 길 위 모두에게 42 피해를 주고 느려지게 해요.') }
+      { id: 'leap', name: T('도약 강타'), key: 'Q', cd: 5, desc: T('앞으로 크게 뛰어올라 내려앉으며 둘레 상대에게 16 피해를 주고 1.5초 동안 느리게 해요.') },
+      { id: 'bloodlust', name: T('피의 갈증'), key: 'E', cd: 12, desc: T('피의 도끼를 받아 드는 1.4초 동안은 공격하지 못하고, 그 뒤 5초 동안 공격 간격이 30% 짧아지며 상대 플레이어에게 준 피해의 60%를 체력으로 되찾아요.') },
+      { id: 'quake', name: T('지진'), key: 'R', cd: 12, desc: T('앞으로 11칸 길게 땅을 갈라 그 길 위 모두에게 19 피해를 주고 느려지게 해요.') }
     ],
-    st: [5, 2, 2, 2], atkTxt: T('도끼 내리치기'),
+    st: [5, 3, 2, 2], atkTxt: T('도끼 내리치기'),
     role: T('느리지만 도끼 한 방이 무거운 가장 튼튼한 전사예요.')
   },
   mamluk: {
-    name: T('맘루크'), type: T('근접 딜러'), color: '#d0443a', hp: 316, speed: 7.92,
-    atk: { kind: 'melee', range: 2.2, arc: 1.8, dmg: 18, cd: 0.3 },
+    name: T('맘루크'), type: T('근접 딜러'), color: '#d0443a', hp: 474, speed: 7.92,
+    atk: { kind: 'melee', range: 2.2, arc: 1.8, dmg: 8, cd: 0.3 },
     skills: [
-      { id: 'flurry', name: T('연속 베기'), key: 'Q', cd: 4, desc: T('앞으로 파고들며 다섯 번 번갈아 베어 9씩 피해를 줘요.') },
-      { id: 'whirl', name: T('회전 베기'), key: 'E', cd: 8, desc: T('제자리에서 두 바퀴 돌며 둘레 모두를 세 번 베어 12씩 피해를 줘요.') },
-      { id: 'blink', name: T('순간 베기'), key: 'R', cd: 10, desc: T('가장 가까운 상대 뒤로 순간이동해 베어 34 피해를 줘요.') }
+      { id: 'flurry', name: T('연속 베기'), key: 'Q', cd: 4, desc: T('앞으로 파고들며 다섯 번 번갈아 베어 4씩 피해를 줘요.') },
+      { id: 'whirl', name: T('회전 베기'), key: 'E', cd: 8, desc: T('제자리에서 두 바퀴 돌며 둘레 모두를 세 번 베어 5씩 피해를 줘요.') },
+      { id: 'blink', name: T('순간 베기'), key: 'R', cd: 10, desc: T('가장 가까운 상대 뒤로 순간이동해 베어 15 피해를 줘요.') }
     ],
-    st: [2, 5, 2, 3], atkTxt: T('굽은 칼 연속 베기'),
+    st: [3, 5, 2, 3], atkTxt: T('굽은 칼 연속 베기'),
     role: T('굽은 칼로 빠르게 베고 파고드는 날랜 전사예요.')
   },
   witch: {
-    name: T('마녀'), type: T('원거리 딜러'), color: '#a56ad8', hp: 163, speed: 6.2,
-    atk: { kind: 'orb', dmg: 11, cd: 0.45, speed: 16 },
+    name: T('마녀'), type: T('원거리 딜러'), color: '#a56ad8', hp: 245, speed: 6.2,
+    atk: { kind: 'orb', dmg: 5, cd: 0.45, speed: 16 },
     skills: [
-      { id: 'potion', name: T('독 물약'), key: 'Q', cd: 7, desc: T('조준한 곳에 물약을 던져 터진 자리 둘레 상대에게 30 피해를 주고 불태워요.') },
-      { id: 'curse', name: T('저주'), key: 'E', cd: 10, desc: T('조준한 곳에 저주를 터뜨려 잠시 뒤 40 피해를 주고 3초 동안 느리게 해요.') },
-      { id: 'frost', name: T('서리 폭발'), key: 'R', cd: 12, desc: T('조준한 곳에 서리를 터뜨려 둘레 상대에게 22 피해를 주고 0.6초 얼리고 3초 동안 느리게 해요.') }
+      { id: 'potion', name: T('독 물약'), key: 'Q', cd: 7, desc: T('조준한 곳에 물약을 던져 터진 자리 둘레 상대에게 14 피해를 주고 불태워요.') },
+      { id: 'curse', name: T('저주'), key: 'E', cd: 10, desc: T('조준한 곳에 저주를 터뜨려 잠시 뒤 28 피해를 주고 3초 동안 느리게 해요.') },
+      { id: 'frost', name: T('서리 폭발'), key: 'R', cd: 12, desc: T('조준한 곳에 서리를 터뜨려 둘레 상대에게 10 피해를 주고 0.6초 얼리고 3초 동안 느리게 해요.') }
     ],
     st: [3, 3, 4, 4], atkTxt: T('마법 구슬'),
     role: T('마법 구슬과 저주로 멀리서 괴롭혀요.')
   },
   skeleton: {
-    name: T('스켈레톤'), type: T('근접 딜러'), color: '#cfc8b0', hp: 292, speed: 7.7,
-    atk: { kind: 'melee', range: 2.0, arc: 2.0, dmg: 16, cd: 0.32 },
+    name: T('스켈레톤'), type: T('근접 딜러'), color: '#cfc8b0', hp: 438, speed: 7.7,
+    atk: { kind: 'melee', range: 2.0, arc: 2.0, dmg: 7, cd: 0.32 },
     skills: [
-      { id: 'scatter', name: T('뼈 흩어지기'), key: 'Q', cd: 6, desc: T('뒤로 빠지며 몸이 흩어져 뼛조각 여덟 개가 사방으로 튀어요. 하나에 12 피해.') },
-      { id: 'fan', name: T('뼈 창 다섯 갈래'), key: 'E', cd: 6, desc: T('뼈 창 다섯 대를 부채꼴로 던져요. 하나에 15 피해.') },
-      { id: 'bonestorm', name: T('뼈 폭풍'), key: 'R', cd: 14, desc: T('1.4초 동안 몸을 돌리며 둘레를 계속 쳐 13씩 피해를 줘요.') }
+      { id: 'scatter', name: T('뼈 흩어지기'), key: 'Q', cd: 6, desc: T('뒤로 빠지며 몸이 흩어져 뼛조각 여덟 개가 사방으로 튀어요. 하나에 5 피해.') },
+      { id: 'fan', name: T('뼈 창 다섯 갈래'), key: 'E', cd: 6, desc: T('뼈 창 다섯 대를 부채꼴로 던져요. 하나에 7 피해.') },
+      { id: 'bonestorm', name: T('뼈 폭풍'), key: 'R', cd: 14, desc: T('1.4초 동안 몸을 돌리며 둘레를 계속 쳐 6씩 피해를 줘요.') }
     ],
-    st: [2, 5, 1, 4], atkTxt: T('뼈 몽둥이'),
+    st: [3, 5, 1, 4], atkTxt: T('뼈 몽둥이'),
     role: T('가볍고 빠른 뼈다귀예요. 몸이 약하니 파고들었다 빠져요.')
   },
   warden: {
-    name: T('성벽지기'), type: T('유틸리티'), color: '#9a8f78', hp: 430, speed: 5.6,
-    atk: { kind: 'melee', range: 2.4, arc: 1.9, dmg: 24, cd: 0.5 },
+    name: T('성벽지기'), type: T('유틸리티'), color: '#9a8f78', hp: 645, speed: 5.6,
+    atk: { kind: 'melee', range: 2.4, arc: 1.9, dmg: 11, cd: 0.5 },
     skills: [
       { id: 'wall', name: T('방벽 세우기'), key: 'Q', cd: 9, desc: T('앞에 돌 방벽을 4초 동안 세워요. 방벽에 닿는 화살과 구슬은 사라져요.') },
       { id: 'vow', name: T('수호 맹세'), key: 'E', cd: 14, desc: T('가까운 아군에게 6초 동안 맹세를 걸어 그 아군이 받는 피해의 40%를 대신 맞아요. 아군이 없으면 나에게 걸어 6초 동안 받는 피해가 25% 줄어요.') },
       { id: 'bastion', name: T('철벽'), key: 'R', cd: 16, desc: T('3초 동안 어느 쪽에서 맞아도 피해를 60% 덜 받고, 가까운 아군에게 보호막을 씌우고, 둘레 상대를 느리게 해요.') }
     ],
-    st: [3, 1, 1, 2], atkTxt: T('무거운 방패 내려치기'),
+    st: [3, 2, 2, 2], atkTxt: T('무거운 방패 내려치기'),
     role: T('길목을 막고 아군을 지켜요. 느리고 공격은 약하지만 가장 오래 버텨요.')
   },
   telaris: {
-    name: T('텔라리스'), type: T('서포터'), color: '#2fa58f', hp: 460, speed: 5.4,
-    atk: { kind: 'melee', range: 2.5, arc: 2.8, dmg: 20, cd: 0.75, push: 32, kb: 10 },
+    name: T('텔라리스'), type: T('서포터'), color: '#2fa58f', hp: 690, speed: 5.4,
+    atk: { kind: 'melee', range: 2.5, arc: 2.8, dmg: 9, cd: 0.75, push: 32, kb: 10 },
     skills: [
       { id: 'aegis', name: T('수호의 가호'), key: 'Q', cd: 8, desc: T('가장 가까운 아군(없으면 나)에게 4초 동안 피해 60을 막는 보호막을 씌워요.') },
-      { id: 'shieldslam', name: T('방패 내려찍기'), key: 'E', cd: 12, desc: T('방패를 바닥에 내려찍어 둘레 상대에게 25 피해를 주고 0.8초 기절시켜요.') },
-      { id: 'rush', name: T('철벽 쇄도'), key: 'R', cd: 16, desc: T('몸을 둥글게 말아 4.5초 동안 아주 빠르게 굴러가요(이동 키는 안 먹고 마우스로 방향만 틀 수 있어요, 구르는 동안 스킬 쿨타임이 차지 않아요). 앞쪽 부채꼴에 상대가 닿으면 그 자리에서 멈추고 피해(40~160)와 밀치기를 줘요. 멀리 굴러올수록 둘 다 커져요. 벽에 부딪히면 잠깐 어지러워요.') }
+      { id: 'shieldslam', name: T('방패 내려찍기'), key: 'E', cd: 12, desc: T('방패를 바닥에 내려찍어 둘레 상대에게 11 피해를 주고 0.8초 기절시켜요.') },
+      { id: 'rush', name: T('철벽 쇄도'), key: 'R', cd: 16, desc: T('몸을 둥글게 말아 4.5초 동안 아주 빠르게 굴러가요(이동 키는 안 먹고 마우스로 방향만 틀 수 있어요, 구르는 동안 스킬 쿨타임이 차지 않아요). 앞쪽 부채꼴에 상대가 닿으면 그 자리에서 멈추고 피해(18~72)와 밀치기를 줘요. 멀리 굴러올수록 둘 다 커져요. 벽에 부딪히면 잠깐 어지러워요.') }
     ],
-    st: [4, 1, 1, 3], atkTxt: T('방패로 밀치기 (넓게 밀어서 크게 밀려나요)'),
+    st: [3, 2, 2, 3], atkTxt: T('방패로 밀치기 (넓게 밀어서 크게 밀려나요)'),
     role: T('방패로 아군을 지키고 밀어붙이는 수호자예요. 느리지만 가장 든든해요.')
   },
   assassin: {
-    name: T('자객'), type: T('근접 딜러'), color: '#3a5a66', hp: 220, speed: 8.58,
-    atk: { kind: 'melee', range: 2.1, arc: 1.6, dmg: 20, cd: 0.3 },
+    name: T('자객'), type: T('근접 딜러'), color: '#3a5a66', hp: 330, speed: 8.58,
+    atk: { kind: 'melee', range: 2.1, arc: 1.6, dmg: 9, cd: 0.3 },
     skills: [
       { id: 'vanish', name: T('그림자 걸음'), key: 'Q', cd: 10, desc: T('3.5초 동안 멀리 있는 상대 눈에 보이지 않고 25% 빨라져요. 숨은 채 처음 때리는 한 번은 피해가 1.8배예요.') },
       { id: 'venom', name: T('독 단검'), key: 'E', cd: 9, desc: T('다음 공격 네 번이 상대를 불태워요.') },
-      { id: 'execute', name: T('처형'), key: 'R', cd: 14, desc: T('체력이 가장 낮은 상대 뒤로 순간이동해 베요. 상대 체력이 35% 아래면 피해가 두 배예요.') }
+      { id: 'execute', name: T('처형'), key: 'R', cd: 14, desc: T('체력이 가장 낮은 상대 뒤로 순간이동해 베어 20 피해를 줘요. 상대 체력이 35% 아래면 두 배인 40 피해예요.') }
     ],
     st: [4, 5, 1, 5], atkTxt: T('짧은 칼 연속 찌르기'),
     role: T('몰래 파고들어 약한 한 명을 끊어요. 몸이 약해 들키면 위험해요.')
   },
   bomber: {
-    name: T('폭파병'), type: T('원거리 딜러'), color: '#c8643a', hp: 290, speed: 6.3,
+    name: T('폭파병'), type: T('원거리 딜러'), color: '#c8643a', hp: 435, speed: 6.3,
     atk: { kind: 'bomb', dmg: 42, cd: 1.3, speed: 0, range: 13, r: 2.4 },
     skills: [
       { id: 'bigbomb', name: T('큰 폭탄'), key: 'Q', cd: 8, desc: T('조준한 곳에 큰 폭탄을 던져요. 1.1초 뒤 넓게 터져 60 피해를 줘요.') },
       { id: 'sticky', name: T('끈끈이 폭탄'), key: 'E', cd: 11, desc: T('터진 자리에 있던 상대를 3초 동안 크게 느리게 만들어요. 15 피해.') },
       { id: 'barrage', name: T('폭격'), key: 'R', cd: 18, desc: T('앞쪽으로 줄지어 폭탄 다섯 발을 떨어뜨려요. 한 발마다 38 피해.') }
     ],
-    st: [4, 2, 3, 4], atkTxt: T('포물선으로 폭탄을 던져요 (닿은 자리에서 0.75초 뒤 터져요)'),
+    st: [4, 3, 3, 4], atkTxt: T('포물선으로 폭탄을 던져요 (닿은 자리에서 0.75초 뒤 터져요)'),
     role: T('벽 너머 깃발 위를 폭탄으로 때려 점령을 방해해요. 터지기 전에 움직이는 상대에겐 잘 안 맞아요.')
   },
   streltsy: {
-    name: T('스트렐치'), type: T('원거리 딜러'), color: '#6a7a8a', hp: 220, speed: 5.6,
-    atk: { kind: 'musket', dmg: 67, cd: 1.75, speed: 52, life: 1.2, hr: 0.5 },
+    name: T('스트렐치'), type: T('원거리 딜러'), color: '#6a7a8a', hp: 330, speed: 5.6,
+    atk: { kind: 'musket', dmg: 30, cd: 1.75, speed: 52, life: 1.2, hr: 0.5 },
     skills: [
-      { id: 'rapidfire', name: T('연사'), key: 'Q', cd: 9, desc: T('같은 방향으로 총알 세 발을 잇달아 쏴요. 한 발에 26 피해.') },
-      { id: 'bigshot', name: T('거대 총알'), key: 'E', cd: 11, desc: T('크고 느린 총알을 한 발 쏴요. 88 피해.') },
-      { id: 'axeswing', name: T('도끼 휘두르기'), key: 'R', cd: 14, desc: T('다른 손의 러시아 도끼를 앞쪽 부채꼴로 크게 휘둘러요. 주변 상대에게 90 피해를 주고 강하게 밀쳐 내요.') }
+      { id: 'rapidfire', name: T('연사'), key: 'Q', cd: 9, desc: T('같은 방향으로 총알 세 발을 잇달아 쏴요. 한 발에 12 피해.') },
+      { id: 'bigshot', name: T('거대 총알'), key: 'E', cd: 11, desc: T('크고 느린 총알을 한 발 쏴요. 40 피해.') },
+      { id: 'axeswing', name: T('도끼 휘두르기'), key: 'R', cd: 14, desc: T('다른 손의 러시아 도끼를 앞쪽 부채꼴로 크게 휘둘러요. 주변 상대에게 41 피해를 주고 강하게 밀쳐 내요.') }
     ],
-    st: [5, 2, 5, 3], atkTxt: T('총 한 발 (가장 멀리 날아가지만 맞추기 어렵고 다시 쏘기까지 오래 걸려요)'),
+    st: [5, 1, 5, 4], atkTxt: T('총 한 발 (가장 멀리 날아가지만 맞추기 어렵고 다시 쏘기까지 오래 걸려요)'),
     role: T('아주 멀리서 한 발씩 강하게 쏘고, 가까이 온 상대는 도끼를 휘둘러 밀쳐 내요.')
   },
   wellington: {
-    name: T('웰링턴'), type: T('유틸리티'), color: '#1f2d52', hp: 250, speed: 6.0,
-    atk: { kind: 'melee', range: 2.8, arc: 1.5, dmg: 18, cd: 0.5 },
+    name: T('웰링턴'), type: T('유틸리티'), color: '#1f2d52', hp: 375, speed: 6.0,
+    atk: { kind: 'melee', range: 2.8, arc: 1.5, dmg: 8, cd: 0.5 },
     skills: [
       { id: 'morale', name: T('사기 고양'), key: 'Q', cd: 12, desc: T('손을 들어 범위 안의 아군(나 포함)의 이동 속도를 2초 동안 50% 늘려요.') },
       { id: 'hold', name: T('견고한 수비'), key: 'E', cd: 18, desc: T('나와 가장 가까운 우리 팀 깃발에 황금 깃발을 세워요. 8초 동안 적이 와도 그 깃발은 변하지 않아요.') },
@@ -150,67 +150,67 @@ export const ROLES = {
     role: T('깃발을 지키고 빼앗는 지휘관이에요. 아군을 빠르게 하고 깃발 싸움의 판을 바꿔요.')
   },
   crossbow: {
-    name: T('석궁병'), type: T('원거리 딜러'), color: '#8a6a3a', hp: 190, speed: 5.8,
-    atk: { kind: 'xbolt', dmg: 23, cd: 0.6, speed: 32 },
+    name: T('석궁병'), type: T('원거리 딜러'), color: '#8a6a3a', hp: 285, speed: 5.8,
+    atk: { kind: 'xbolt', dmg: 10, cd: 0.6, speed: 32 },
     skills: [
-      { id: 'rootbolt', name: T('속박 볼트'), key: 'Q', cd: 8, desc: T('맞은 상대를 2.5초 동안 크게 느리게 하는 볼트를 쏴요. 18 피해.') },
+      { id: 'rootbolt', name: T('속박 볼트'), key: 'Q', cd: 8, desc: T('맞은 상대를 2.5초 동안 크게 느리게 하는 볼트를 쏴요. 8 피해.') },
       { id: 'backstep', name: T('뒤로 물러나기'), key: 'E', cd: 8, desc: T('뒤로 크게 물러나고, 3초 동안 공격 피해가 1.5배가 돼요.') },
-      { id: 'snipe', name: T('저격'), key: 'R', cd: 14, desc: T('1.2초 동안 느리게 걸으며 조준을 모았다가, 벽을 뚫고 끝까지 날아가는 한 발을 쏴요. 110 피해.') }
+      { id: 'snipe', name: T('저격'), key: 'R', cd: 14, desc: T('1.2초 동안 느리게 걸으며 조준을 모았다가, 맞은 상대를 모두 꿰뚫고 멀리 날아가는 한 발을 쏴요. 상대가 세운 방벽은 뚫지만 지형 벽에는 막혀요. 50 피해.') }
     ],
     st: [4, 2, 5, 4], atkTxt: T('석궁 한 발 (꾹 눌러도 한 발씩)'),
     role: T('느리게 움직이며 멀리서 한 발씩 정확히 쏘고, 저격으로 마무리해요.')
   },
   bard: {
-    name: T('음유시인'), type: T('서포터'), color: '#c05a7a', hp: 175, speed: 6.2,
-    atk: { kind: 'orb', dmg: 9, cd: 0.5, speed: 16 },
+    name: T('음유시인'), type: T('서포터'), color: '#c05a7a', hp: 263, speed: 6.2,
+    atk: { kind: 'orb', dmg: 4, cd: 0.5, speed: 16 },
     skills: [
-      { id: 'march', name: T('행진곡'), key: 'Q', cd: 12, desc: T('가까운 아군(나 포함)이 6초 동안 30% 빨라지고, 체력을 8 되찾아요.') },
-      { id: 'lullaby', name: T('자장가'), key: 'E', cd: 11, desc: T('둘레 상대가 3초 동안 크게 느려지고 12 피해를 받아요.') },
+      { id: 'march', name: T('행진곡'), key: 'Q', cd: 12, desc: T('가까운 아군(나 포함)이 6초 동안 30% 빨라지고 주는 피해가 30% 늘며, 체력을 8 되찾아요.') },
+      { id: 'lullaby', name: T('자장가'), key: 'E', cd: 11, desc: T('둘레 상대가 3초 동안 크게 느려지고 5 피해를 받아요.') },
       { id: 'chorus', name: T('합창'), key: 'R', cd: 16, desc: T('가까운 아군(나 포함)의 체력을 30 되찾아 주고 4초 동안 피해 18을 막는 보호막을 씌워요.') }
     ],
-    st: [1, 3, 5, 3], atkTxt: T('음표 구슬'),
+    st: [1, 3, 4, 2], atkTxt: T('음표 구슬'),
     role: T('노래로 아군을 빠르게 하고 치유해요. 자장가로 다가오는 상대를 늦춰 시간을 벌어요.')
   },
   spearman: {
-    name: T('창병'), type: T('근접 딜러'), color: '#6a7a8c', hp: 378, speed: 6.6,
-    atk: { kind: 'melee', range: 3.9, arc: 0.5, dmg: 47, cd: 0.6 },
+    name: T('창병'), type: T('근접 딜러'), color: '#6a7a8c', hp: 567, speed: 6.6,
+    atk: { kind: 'melee', range: 3.9, arc: 0.5, dmg: 21, cd: 0.6 },
     skills: [
-      { id: 'lunge', name: T('돌진 찌르기'), key: 'Q', cd: 6, desc: T('앞으로 크게 돌진하며 지나가는 상대를 꿰뚫어요. 40 피해를 주고 1.5초 동안 느리게 해요.') },
-      { id: 'spearthrow', name: T('창 던지기'), key: 'E', cd: 10, desc: T('창을 멀리 던져요. 맞은 상대는 1.5초 동안 느려지고 42 피해를 받아요.') },
-      { id: 'sweep', name: T('휩쓸기'), key: 'R', cd: 14, desc: T('창을 크게 휘둘러 둘레 상대에게 36 피해를 주고 밀어내며 1.5초 동안 느리게 해요.') }
+      { id: 'lunge', name: T('돌진 찌르기'), key: 'Q', cd: 6, desc: T('앞으로 크게 돌진하며 지나가는 상대를 꿰뚫어요. 18 피해를 주고 1.5초 동안 느리게 해요.') },
+      { id: 'spearthrow', name: T('창 던지기'), key: 'E', cd: 10, desc: T('창을 멀리 던져요. 맞은 상대는 1.5초 동안 느려지고 19 피해를 받아요.') },
+      { id: 'sweep', name: T('휩쓸기'), key: 'R', cd: 14, desc: T('창을 크게 휘둘러 둘레 상대에게 16 피해를 주고 밀어내며 1.5초 동안 느리게 해요.') }
     ],
-    st: [3, 3, 3, 3], atkTxt: T('앞으로 길게 찌르기'),
+    st: [4, 4, 3, 3], atkTxt: T('앞으로 길게 찌르기'),
     role: T('긴 창으로 멀리서 찌르고, 다가오는 상대를 돌진과 휩쓸기로 밀어내요.')
   },
   chainer: {
-    name: T('철퇴 병사'), type: T('근접 딜러'), color: '#8a2a24', hp: 350, speed: 6.4,
-    atk: { kind: 'melee', range: 5, w: 0.5, dmg: 48, cd: 0.9 },
+    name: T('철퇴 병사'), type: T('근접 딜러'), color: '#8a2a24', hp: 525, speed: 6.4,
+    atk: { kind: 'melee', range: 5, w: 0.5, dmg: 22, cd: 0.9 },
     skills: [
-      { id: 'chainpull', name: T('사슬 당기기'), key: 'Q', cd: 12, desc: T('사슬을 던져 맞은 상대 한 명을 내 앞까지 끌어와요. 22 피해.') },
-      { id: 'maceslam', name: T('철퇴 내려치기'), key: 'E', cd: 14, desc: T('머리 위에서 철퇴를 돌리다 뛰어올라 내려쳐요. 앞쪽 둘레 상대에게 64 피해를 주고 0.6초 기절시켜요.') },
-      { id: 'maceswirl', name: T('회오리 철퇴'), key: 'R', cd: 28, desc: T('두 손으로 철퇴를 잡고 3초 동안 몸째 빙글빙글 돌아요. 움직일 수 있지만 도는 동안 공격, 기술, 구르기는 못 해요. 맞은 상대는 32 피해를 받고 살짝 밀려나며 잠깐 기절해요.') }
+      { id: 'chainpull', name: T('사슬 당기기'), key: 'Q', cd: 12, desc: T('사슬을 던져 맞은 상대 한 명을 내 앞까지 끌어와요. 10 피해.') },
+      { id: 'maceslam', name: T('철퇴 내려치기'), key: 'E', cd: 14, desc: T('머리 위에서 철퇴를 돌리다 뛰어올라 내려쳐요. 앞쪽 둘레 상대에게 29 피해를 주고 0.6초 기절시켜요.') },
+      { id: 'maceswirl', name: T('회오리 철퇴'), key: 'R', cd: 28, desc: T('두 손으로 철퇴를 잡고 3초 동안 몸째 빙글빙글 돌아요. 움직일 수 있지만 도는 동안 공격, 기술, 구르기는 못 해요. 맞은 상대는 14 피해를 받고 살짝 밀려나며 잠깐 기절해요.') }
     ],
-    st: [4, 3, 4, 4], atkTxt: T('철퇴를 던졌다 거두는 긴 직선 공격'),
+    st: [4, 3, 3, 4], atkTxt: T('철퇴를 던졌다 거두는 긴 직선 공격'),
     role: T('철퇴를 던져 끌어오고, 내려치기와 회오리로 몰아붙이는 근접 딜러예요.')
   },
   court: {
-    name: T('궁정 마법사'), type: T('유틸리티'), color: '#7a4ab8', hp: 165, speed: 6.0,
-    atk: { kind: 'orb', dmg: 10, cd: 0.55, speed: 17 },
+    name: T('궁정 마법사'), type: T('유틸리티'), color: '#7a4ab8', hp: 248, speed: 6.0,
+    atk: { kind: 'orb', dmg: 5, cd: 0.55, speed: 17 },
     skills: [
       { id: 'courtswap', name: T('소환 교환'), key: 'Q', cd: 12, desc: T('가까운 아군과 자리를 맞바꿔요. 위험한 아군을 빼내거나 먼저 깃발로 가요.') },
       { id: 'runetrap', name: T('룬 족쇄'), key: 'E', cd: 14, desc: T('바닥에 룬 원을 3초 동안 놓아요. 안의 상대는 느려지고, 룬 표식이 붙은 상대는 가운데로 끌려와요.') },
       { id: 'courtshift', name: T('궁정 전환'), key: 'R', cd: 22, desc: T('룬 표식이 붙은 상대와 자리를 맞바꾸고 1초 동안 멈추게 해요.') }
     ],
-    st: [1, 2, 5, 3], atkTxt: T('룬 구슬'),
+    st: [1, 2, 4, 4], atkTxt: T('룬 구슬'),
     role: T('룬 구슬로 상대에게 표식을 남겨요. 자리를 맞바꿔 아군을 구하고 상대를 우리 쪽으로 끌어와요.')
   },
   necro: {
-    name: T('네크로멘서'), type: T('서포터'), color: '#8a5ac8', hp: 190, speed: 5.8,
-    atk: { kind: 'melee', range: 6, w: 2.8, arc: 2.7, dmg: 16, cd: 0.7 },
+    name: T('네크로멘서'), type: T('서포터'), color: '#8a5ac8', hp: 285, speed: 5.8,
+    atk: { kind: 'melee', range: 6, w: 2.8, arc: 2.7, dmg: 7, cd: 0.7 },
     skills: [
       { id: 'necroheal', name: T('생명 흡수'), key: 'Q', cd: 12, desc: T('둘레 아군(나 포함)의 체력을 22 되찾아 줘요.') },
       { id: 'necroraise', name: T('해골 소환'), key: 'E', cd: 16, desc: T('둘레에 약한 해골 네 마리를 불러요. 해골은 18초 동안 우리 편으로 싸워요.') },
-      { id: 'necrodoom', name: T('죽음의 영역'), key: 'R', cd: 24, desc: T('넓은 원 안의 상대를 1초 기절시키고 피해를 준 뒤 3초 동안 이동 속도를 50% 느리게 해요.') }
+      { id: 'necrodoom', name: T('죽음의 영역'), key: 'R', cd: 24, desc: T('넓은 원 안의 상대를 1초 기절시키고 16 피해를 준 뒤 3초 동안 이동 속도를 50% 느리게 해요.') }
     ],
     st: [2, 3, 3, 3], atkTxt: T('넓은 직사각형으로 휘두르기'),
     role: T('넓게 휘두르는 공격으로 멀리서 싸워요. 아군을 치유하고 해골을 불러 전선을 만들어요.')
@@ -227,14 +227,37 @@ export const COLORS = [
 export const BOT_NAMES = ['데굴이', '휘청이', '꽈당이', '비틀이', '아슬이', '쿵쾅이', '덜렁이', '허둥이', '깜빡이', '뒤뚱이'];
 export const MAX_PLAYERS = 10;
 export const ROLE_IDS = ['knight', 'priest', 'archer', 'viking', 'mamluk', 'witch', 'skeleton', 'warden', 'assassin', 'crossbow', 'bomber', 'bard', 'spearman', 'court', 'necro', 'streltsy', 'wellington', 'telaris', 'chainer'];
+// 직업 고유 능력(패시브): 직업 고르기 화면과 직업 카드에 보여요
+export const PASSIVES = {
+  knight: { name: T('3단 베기'), desc: T('1초 안에 이어 치면 세 번째 공격은 뛰어올라 둘레(반경 3.2)를 내려찍는 강타가 돼요. 37 피해에 밀쳐 내고 2.5초 동안 절반 속도로 느리게 해요.') },
+  priest: { name: T('축복의 손길'), desc: T('치유나 보호막을 받은 우리 편은 3초 동안 받는 피해가 10% 줄어요. 1초 안에 이어 치면 세 번째 공격은 빛을 모아 꿰뚫는 큰 빛(12 피해)을 쏴요.') },
+  archer: { name: T('모아 쏘기'), desc: T('공격을 꾹 누르면 0.8초에 두 발(발마다 1.3배), 2초에 세 발(발마다 1.7배)을 한 번에 쏴요.') },
+  viking: { name: T('3연타'), desc: T('세 번째 공격(1초 안에 이어 치기)은 1.5배 피해로 더 멀리 휘둘러요.') },
+  mamluk: { name: T('3연타'), desc: T('세 번째 공격(1초 안에 이어 치기)은 1.5배 피해로 더 멀리 휘둘러요.') },
+  witch: { name: T('큰 빛 구슬'), desc: T('1초 안에 이어 치면 세 번째 공격은 빛을 모아 상대를 꿰뚫는 큰 구슬(12 피해)을 쏴요.') },
+  skeleton: { name: T('3연타'), desc: T('세 번째 공격(1초 안에 이어 치기)은 1.5배 피해로 더 멀리 휘둘러요.') },
+  warden: { name: T('3연타'), desc: T('세 번째 공격(1초 안에 이어 치기)은 1.5배 피해로 더 멀리 휘둘러요.') },
+  assassin: { name: T('등 뒤 노리기'), desc: T('상대의 등 뒤에서 때린 공격은 피해가 25% 늘어요.') },
+  crossbow: { name: T('침착한 조준'), desc: T('3초 동안 한 번도 맞지 않았다면 기본 사격 피해가 40% 늘어요.') },
+  bomber: { name: T('마지막 불꽃'), desc: T('쓰러지면 그 자리가 0.6초 뒤 터져 둘레(반경 3) 상대에게 20 피해를 줘요.') },
+  bard: { name: T('흥겨운 가락'), desc: T('나를 포함해 둘레 7 안의 우리 편이 10% 빨라져요.') },
+  spearman: { name: T('창끝 찌르기'), desc: T('기본 공격이 창끝(사거리의 바깥 40%)에 맞으면 피해가 30% 늘어요.') },
+  court: { name: T('룬 표식'), desc: T('기본 공격에 맞은 상대에게 4초 동안 룬 표식이 붙어요. 룬 족쇄와 궁정 전환이 이 표식을 써요. 세 번째 공격은 1.5배 피해의 큰 구슬이에요.') },
+  necro: { name: T('영혼 거두기'), desc: T('둘레 10 안에서 상대가 쓰러질 때마다 체력 15를 되찾아요. 세 번째 공격은 1.5배 피해로 더 멀리 휘둘러요.') },
+  streltsy: { name: T('자리 잡은 사격'), desc: T('멈춰 선 채로 쏜 총알은 피해가 20% 늘어요.') },
+  wellington: { name: T('3연타'), desc: T('세 번째 공격(1초 안에 이어 치기)은 1.5배 피해로 더 멀리 휘둘러요.') },
+  telaris: { name: T('육중한 갑옷'), desc: T('공격에 밀려나는 거리가 절반이에요.') },
+  chainer: { name: T('묵직한 철퇴'), desc: T('기본 공격에 맞은 상대는 0.8초 동안 25% 느려져요.') }
+};
+for (const k in PASSIVES) ROLES[k].passive = PASSIVES[k];
 
 export const ENEMIES = {
-  skel: { name: T('해골 병사'), hp: 130, speed: 4.4, r: 0.6, dmg: 32, range: 1.8, windup: 0.42, cd: 0.9, honor: 1 },
-  archer: { name: T('해골 궁수'), hp: 85, speed: 3.9, r: 0.6, dmg: 25, range: 12, windup: 0.55, cd: 1.6, keep: 7.5, honor: 1 },
-  shield: { name: T('방패 해골'), hp: 230, speed: 3.5, r: 0.7, dmg: 36, range: 1.9, windup: 0.5, cd: 1.3, front: 0.3, honor: 2 },
-  elite: { name: T('해골 근위대장'), hp: 900, speed: 4.2, r: 0.9, dmg: 52, range: 2.5, windup: 0.55, cd: 1.3, charge: true, honor: 6 },
-  mimic: { name: T('미믹'), hp: 760, speed: 5.4, r: 0.9, dmg: 40, range: 2.1, windup: 0.4, cd: 1.0, honor: 8 },
-  boss: { name: T('몰락한 기사단장'), hp: 16000, speed: 3.9, r: 1.4, dmg: 55, honor: 0 }
+  skel: { name: T('해골 병사'), hp: 59, speed: 4.4, r: 0.6, dmg: 32, range: 1.8, windup: 0.42, cd: 0.9, honor: 1 },
+  archer: { name: T('해골 궁수'), hp: 38, speed: 3.9, r: 0.6, dmg: 25, range: 12, windup: 0.55, cd: 1.6, keep: 7.5, honor: 1 },
+  shield: { name: T('방패 해골'), hp: 104, speed: 3.5, r: 0.7, dmg: 36, range: 1.9, windup: 0.5, cd: 1.3, front: 0.3, honor: 2 },
+  elite: { name: T('해골 근위대장'), hp: 405, speed: 4.2, r: 0.9, dmg: 52, range: 2.5, windup: 0.55, cd: 1.3, charge: true, honor: 6 },
+  mimic: { name: T('미믹'), hp: 342, speed: 5.4, r: 0.9, dmg: 40, range: 2.1, windup: 0.4, cd: 1.0, honor: 8 },
+  boss: { name: T('몰락한 기사단장'), hp: 7200, speed: 3.9, r: 1.4, dmg: 55, honor: 0 }
 };
 
 export const BLESSINGS = [
@@ -424,7 +447,7 @@ export function pushTime(n, total, mode) { if (mode === 'duel') return 0; return
 export const BR_UP_T = 40, BR_WARN_T = 4, BR_DOWN_T = 20;   // 무너지는 다리 협곡: 다리가 서 있는 시간·무너지기 전 경고·끊겨 있는 시간(초)
 export const DOOR_OPEN_T = 14, DOOR_SHUT_T = 16, STORM_CALM_T = 30, STORM_T = 12, NIGHT_T = 30;   // 사막 신전: 문이 열려 있는 시간·닫혀 있는 시간, 모래폭풍이 잠잠한 시간·부는 시간(초)
 export const BIG_T = 600;   // 큰 괴물이 나타나는 시각(초)
-export const TEAM_N = 5, FLAG_T = 7, FLAG_R = 6.5, RESP_T = 15, SPAWN_INV = 2, TEAM_HP = 1.5, RECALL_CD = 25, RECALL_T = 3;
+export const TEAM_N = 5, FLAG_T = 7, FLAG_R = 6.5, RESP_T = 15, SPAWN_INV = 2, RECALL_CD = 25, RECALL_T = 3;
 export const TEAMS = [{ name: T('우리 팀'), c: 0x4a8cff }, { name: T('상대 팀'), c: 0xff5a4a }];
 // 전략이 있는 지도 네 개 (모두 180도 돌려도 똑같아서 공평해요). 담은 [x,y,너비,높이] 칸 단위로 한쪽 반만 적고 반대쪽은 돌려서 만들어요.
 // A = 푸른 팀 (왼쪽 아래 진지), 기둥은 [x,y]. fl = 푸른 팀 쪽 깃발 둘 / mid = 가운데 깃발 (첫째는 한가운데, 둘째와 그 맞은편은 자동)
@@ -645,7 +668,9 @@ export const ACHIEVEMENTS = [
   { id: 'blitz3', name: T('번개 같은 승부'), desc: T('블리츠에서 3분 안에 이겨요.') },
   { id: 'duel10', name: T('일대일의 달인'), desc: T('듀얼에서 열 번 이겨요.') },
   { id: 'streak', name: T('연승 행진'), desc: T('대전에서 5연승을 해요.') },
-  { id: 'friends', name: T('함께하는 대전'), desc: T('다른 사람과 같은 방에서 대전해요.') }
+  { id: 'friends', name: T('함께하는 대전'), desc: T('다른 사람과 같은 방에서 대전해요.') },
+  { id: 'fall1', name: T('벼랑 끝 한 수'), desc: T('내가 4초 안에 때린 상대가 무너지는 다리에서 떨어져, 낙사 도움을 처음 얻어요.') },
+  { id: 'fall10', name: T('다리 무너뜨리기 장인'), desc: T('낙사 도움을 합쳐서 열 번 얻어요.') }
 ];
 
 // 갈림길 중간 보스 (장마다 이름이 달라요): 첫째는 돌격형, 둘째는 부하를 부르는 소환형

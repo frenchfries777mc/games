@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <!-- 새 빌드마다 아래 ?v=271 숫자를 BUILD와 같게 올려요 (브라우저가 옛 파일을 쓰지 않게) -->
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","./js/data.js":"./js/data.js?v=325","./js/main.js":"./js/main.js?v=325","./js/map.js":"./js/map.js?v=310","./js/music.js":"./js/music.js?v=310","./js/render.js":"./js/render.js?v=310","./js/sfx.js":"./js/sfx.js?v=310","./js/sim.js":"./js/sim.js?v=310","./js/tr.js":"./js/tr.js?v=310"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","./js/data.js":"./js/data.js?v=326","./js/main.js":"./js/main.js?v=326","./js/map.js":"./js/map.js?v=310","./js/music.js":"./js/music.js?v=310","./js/render.js":"./js/render.js?v=310","./js/sfx.js":"./js/sfx.js?v=310","./js/sim.js":"./js/sim.js?v=326","./js/tr.js":"./js/tr.js?v=310"}}</script>
 <script src="../../ff-presence.js" async></script>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://frenchfries777.com/games/ff-lang.js"></script>
@@ -146,16 +146,17 @@ input[type=range]{width:220px;accent-color:#d9b75a}
 /* 폰: 카드가 잘리지 않게 맞춰요 (세로: 위에서 아래로 한 줄씩, 가로: 글과 그림을 줄이고 넘치면 카드 안에서 밀어 봐요) */
 @media (max-aspect-ratio:1/1){#sMode .rtop{display:flex;align-items:center;gap:10px;padding:10px}#sMode .rtop h2{margin:0;font-size:20px}#sMode #modeCards{top:58px;bottom:0;flex-direction:column;justify-content:flex-start;gap:10px;padding:0 10px 16px;overflow-y:auto}#sMode .mcard{flex:1 0 auto;width:100%;max-width:none;height:auto;min-height:96px;padding:12px 14px}#sMode .mcard:not(.pk){padding-left:84px}#sMode .mcard .lg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:60px;margin:0}#sMode .mcard b{font-size:20px}#sMode .mcard:hover{transform:none}}
 @media (max-height:520px) and (min-aspect-ratio:1/1){#sMode .rtop{display:flex;align-items:center;gap:10px;padding:8px 12px}#sMode .rtop h2{margin:0;font-size:18px}#sMode #modeCards{top:50px;bottom:12px;gap:8px;padding:0 10px}#sMode .mcard{padding:8px 10px;gap:4px}#sMode .mcard:not(.pk){justify-content:flex-start;overflow-y:auto}#sMode .mcard .lg{width:48px;margin:0 auto 2px;flex:none}#sMode .mcard b{font-size:17px;word-break:keep-all}#sMode .mcard small{font-size:11px;line-height:1.3}#sMode .mcard:hover{transform:none}}
-#clsList{position:absolute;left:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 150px);overflow-y:auto;overscroll-behavior:contain}
-#clsList button{display:flex;align-items:center;gap:10px;min-width:150px;background:rgba(14,10,18,.82);border:0;border-left:5px solid #3a3242;padding:9px 14px;font-size:17px;font-weight:700;text-align:left}
+#clsList{position:absolute;left:16px;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(2,minmax(0,auto));align-content:start;gap:5px;max-height:calc(100vh - 150px);overflow-y:auto;overscroll-behavior:contain}
+#clsList button{display:flex;align-items:center;gap:8px;min-width:150px;background:rgba(14,10,18,.82);border:0;border-left:5px solid #3a3242;padding:7px 12px;font-size:16px;font-weight:700;text-align:left}
 .lv{font-size:11px;color:var(--gold);font-weight:700;margin-left:auto}#clsInfo h2 .lv{font-size:14px;margin-left:6px}
 #clsList button i{font-style:normal;color:var(--dim);font-size:12px;width:16px}
 #clsList button.on{border-left-color:var(--gold);background:rgba(70,50,20,.9);color:#ffe9b0}
 #clsList button:hover{border-left-color:#d9b75a}
+@media (min-aspect-ratio:1/1){#clsList button{flex-wrap:wrap;row-gap:1px}#clsList button small.lv{flex-basis:100%;margin-left:24px}}   /* 직업 19개가 두 줄 칸에 다 보이게: 계급·레벨은 이름 아래로 */
 #clsInfo{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:min(320px,34vw);background:rgba(14,10,18,.85);border-top:4px solid var(--gold);padding:14px 16px}
 /* 작은 컴퓨터 화면(가로): 직업 목록·설명 카드가 위쪽 줄과 겹치거나 아래가 잘리지 않게, 위아래를 맞추고 넘치면 카드 안에서 스크롤해요 */
 @media (min-aspect-ratio:1/1) and (min-height:521px) and (max-width:1300px),(min-aspect-ratio:1/1) and (min-height:521px) and (max-height:640px){#sRoom #clsList,#sRoom #clsInfo{top:96px;transform:none;max-height:calc(100vh - 176px);overflow-y:auto}#sRoom #clsInfo{width:min(300px,36vw)}}
-@media (min-aspect-ratio:1/1) and (min-height:521px) and (max-width:1100px){#sRoom .rtop{flex-wrap:wrap;gap:6px 10px}#sRoom #slots{flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}#sRoom .slot{flex:none}#sRoom #clsList{display:flex;flex-direction:column;max-width:calc(100vw - 340px)}#sRoom #clsList button{min-width:0}#sRoom #clsList button small,#sRoom #clsList button em{display:none}#sMode .mcard b{font-size:20px;word-break:keep-all}#sMode .mcard small{font-size:12px}}
+@media (min-aspect-ratio:1/1) and (min-height:521px) and (max-width:1100px){#sRoom .rtop{flex-wrap:wrap;gap:6px 10px}#sRoom #slots{flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}#sRoom .slot{flex:none}#sRoom #clsList{display:grid;grid-template-columns:repeat(2,minmax(0,auto));max-width:calc(100vw - 340px)}#sRoom #clsList button{min-width:0}#sRoom #clsList button small,#sRoom #clsList button em{display:none}#sMode .mcard b{font-size:20px;word-break:keep-all}#sMode .mcard small{font-size:12px}}
 #clsInfo h2{margin:0 0 4px;font-size:26px;color:#ffe08a}#clsInfo p{margin:0 0 8px;font-size:13px;line-height:1.5;color:#e0d6c0}#clsInfo h4{margin:10px 0 3px;font-size:12px;color:var(--gold)}
 #clsInfo .bar{display:flex;align-items:center;gap:8px;font-size:12px;margin:4px 0}#clsInfo .bar span{width:48px;color:var(--dim)}#clsInfo .bar u{display:flex;gap:3px;text-decoration:none}#clsInfo .bar i{width:22px;height:9px;background:#2a2230}#clsInfo .bar i.on{background:#e8b84a}
 #sRoom .rbot{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:12px 16px 16px;background:linear-gradient(rgba(10,8,14,0),rgba(10,8,14,.88))}
@@ -399,7 +400,7 @@ body.touch #exitBtn{top:auto;bottom:auto}
 <div id="touch"><div id="joy"><div id="joyBase"><div id="joyKnob"></div></div></div>
   <div id="tbtns"><button id="tA"><span>공격</span></button><button id="tQ"><i class="cd"></i><span>Q</span></button><button id="tE"><i class="cd"></i><span>E</span></button><button id="tR"><i class="cd"></i><span>R</span></button><button id="tRoll"><i class="cd"></i><span>구르기</span></button><button id="tF"><i class="cd"></i><span>귀환</span></button></div>
 </div>
-<script type="module" src="js/main.js?v=325"></script>
+<script type="module" src="js/main.js?v=326"></script>
 <div id="findBlock" style="position:fixed;inset:0;z-index:60;display:none;cursor:wait"></div>
 </body>
 </html>
