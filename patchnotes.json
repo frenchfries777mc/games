@@ -3,6 +3,108 @@
   {
    "date": "2026-12-12",
    "build": "",
+   "title": "게임 패치노트를 여러 언어로 볼 수 있어요",
+   "items": [
+    "Crown Envoy·Tumble Crown·Gatecrash·Vowkeep·Isleport·Stickseum에 한국어로만 있던 패치노트 593개를 영어·스페인어·프랑스어·독일어·일본어로 옮겼어요. 다른 언어에서는 영어로 보여요",
+    "Crown Envoy 사이트와 Tumble Crown 소개 페이지의 패치노트도 고른 언어로 보여요"
+   ],
+   "tr": {
+    "en": {
+     "title": "Game patch notes in more languages",
+     "items": [
+      "593 patch notes for Crown Envoy, Tumble Crown, Gatecrash, Vowkeep, Isleport and Stickseum that were only in Korean are now in English, Spanish, French, German and Japanese. Other languages show the English text",
+      "Patch notes on the Crown Envoy site and the Tumble Crown intro page now show in your chosen language"
+     ]
+    },
+    "es": {
+     "title": "Notas de parche de los juegos en más idiomas",
+     "items": [
+      "593 notas de parche de Crown Envoy, Tumble Crown, Gatecrash, Vowkeep, Isleport y Stickseum que solo estaban en coreano ya están en inglés, español, francés, alemán y japonés. En los demás idiomas se muestra el texto en inglés",
+      "Las notas de parche del sitio de Crown Envoy y de la página de presentación de Tumble Crown ahora se ven en el idioma elegido"
+     ]
+    },
+    "fr": {
+     "title": "Notes de mise à jour des jeux en plusieurs langues",
+     "items": [
+      "593 notes de mise à jour de Crown Envoy, Tumble Crown, Gatecrash, Vowkeep, Isleport et Stickseum, qui n'existaient qu'en coréen, sont maintenant en anglais, espagnol, français, allemand et japonais. Les autres langues affichent le texte anglais",
+      "Les notes de mise à jour du site de Crown Envoy et de la page de présentation de Tumble Crown s'affichent maintenant dans la langue choisie"
+     ]
+    },
+    "de": {
+     "title": "Spiel-Patchnotes in mehr Sprachen",
+     "items": [
+      "593 Patchnotes von Crown Envoy, Tumble Crown, Gatecrash, Vowkeep, Isleport und Stickseum, die es nur auf Koreanisch gab, gibt es jetzt auf Englisch, Spanisch, Französisch, Deutsch und Japanisch. Andere Sprachen zeigen den englischen Text",
+      "Die Patchnotes auf der Crown-Envoy-Seite und der Tumble-Crown-Vorstellungsseite erscheinen jetzt in der gewählten Sprache"
+     ]
+    },
+    "ja": {
+     "title": "ゲームのパッチノートを多くの言語で読めます",
+     "items": [
+      "Crown Envoy・Tumble Crown・Gatecrash・Vowkeep・Isleport・Stickseum の韓国語だけだったパッチノート593件を、英語・スペイン語・フランス語・ドイツ語・日本語に訳しました。ほかの言語では英語で表示されます",
+      "Crown Envoy のサイトと Tumble Crown の紹介ページのパッチノートも、選んだ言語で表示されます"
+     ]
+    },
+    "pt": {
+     "title": "Notas de atualização dos jogos em mais idiomas",
+     "items": [
+      "593 notas de atualização de Crown Envoy, Tumble Crown, Gatecrash, Vowkeep, Isleport e Stickseum que só existiam em coreano agora estão em inglês, espanhol, francês, alemão e japonês. Os outros idiomas mostram o texto em inglês",
+      "As notas de atualização do site de Crown Envoy e da página de apresentação de Tumble Crown agora aparecem no idioma escolhido"
+     ]
+    },
+    "ru": {
+     "title": "Списки изменений игр на большем числе языков",
+     "items": [
+      "593 списка изменений Crown Envoy, Tumble Crown, Gatecrash, Vowkeep, Isleport и Stickseum, которые были только на корейском, теперь есть на английском, испанском, французском, немецком и японском. На других языках показывается английский текст",
+      "Списки изменений на сайте Crown Envoy и на странице знакомства с Tumble Crown теперь показываются на выбранном языке"
+     ]
+    },
+    "tr": {
+     "title": "Oyun yama notları daha fazla dilde",
+     "items": [
+      "Crown Envoy, Tumble Crown, Gatecrash, Vowkeep, Isleport ve Stickseum'un yalnızca Korece olan 593 yama notu artık İngilizce, İspanyolca, Fransızca, Almanca ve Japonca. Diğer dillerde İngilizce metin görünür",
+      "Crown Envoy sitesindeki ve Tumble Crown tanıtım sayfasındaki yama notları artık seçtiğin dilde görünür"
+     ]
+    },
+    "it": {
+     "title": "Note di aggiornamento dei giochi in più lingue",
+     "items": [
+      "593 note di aggiornamento di Crown Envoy, Tumble Crown, Gatecrash, Vowkeep, Isleport e Stickseum, che erano solo in coreano, ora sono in inglese, spagnolo, francese, tedesco e giapponese. Le altre lingue mostrano il testo inglese",
+      "Le note di aggiornamento del sito di Crown Envoy e della pagina di presentazione di Tumble Crown ora appaiono nella lingua scelta"
+     ]
+    },
+    "pl": {
+     "title": "Informacje o aktualizacjach gier w większej liczbie języków",
+     "items": [
+      "593 informacje o aktualizacjach Crown Envoy, Tumble Crown, Gatecrash, Vowkeep, Isleport i Stickseum, które były tylko po koreańsku, są teraz po angielsku, hiszpańsku, francusku, niemiecku i japońsku. Inne języki pokazują tekst angielski",
+      "Informacje o aktualizacjach na stronie Crown Envoy i na stronie powitalnej Tumble Crown wyświetlają się teraz w wybranym języku"
+     ]
+    },
+    "ar": {
+     "title": "ملاحظات تحديث الألعاب بلغات أكثر",
+     "items": [
+      "593 ملاحظة تحديث لألعاب Crown Envoy وTumble Crown وGatecrash وVowkeep وIsleport وStickseum كانت بالكورية فقط، وأصبحت الآن بالإنجليزية والإسبانية والفرنسية والألمانية واليابانية. تعرض اللغات الأخرى النص الإنجليزي",
+      "تظهر ملاحظات التحديث في موقع Crown Envoy وصفحة تعريف Tumble Crown الآن باللغة التي اخترتها"
+     ]
+    },
+    "nw": {
+     "title": "Gamenotes now plusmany tongues",
+     "items": [
+      "593 Korean-only patchnotes of Crown Envoy, Tumble Crown, Gatecrash, Vowkeep, Isleport and Stickseum now in English, Spanish, French, German and Japanese. Other tongues show English.",
+      "Crown Envoy site and Tumble Crown intro page patchnotes now show in chosen tongue."
+     ]
+    },
+    "gk": {
+     "title": "게임 패치노트 를 여러 언어 로 보다 ㄹ 수 있다 어요",
+     "items": [
+      "Crown Envoy · Tumble Crown · Gatecrash · Vowkeep · Isleport · Stickseum 에 한국어 로 만 있다 던 패치노트 593 개 를 영어 · 스페인어 · 프랑스어 · 독일어 · 일본어 로 옮기다 었어요. 다른 언어 에서 는 영어 로 보이다 어요",
+      "Crown Envoy 사이트 와 Tumble Crown 소개 페이지 의 패치노트 도 고르다 ㄴ 언어 로 보이다 어요"
+     ]
+    }
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "build": "",
    "title": "챗 AI가 Taloric으로 바뀌고 메시지 번역이 생겼어요",
    "items": [
     "AI를 부를 때 @Taloric 으로 불러요. 예전 이름(@프레무스·@렉투스·@타리우스)으로 불러도 Taloric이 답하고, 답 아래에 참고한 사이트 문서가 붙어요",

@@ -20,7 +20,49 @@
     "처음 열 때 로그인 창이 뜨지 않고 바로 메뉴로 가요",
     "로그인은 설정의 로그인 버튼에서 해요",
     "이미 로그인한 계정은 그대로 이어서 들어가요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Start right away without a login window",
+     "items": [
+      "No login window pops up when you first open the game; you go straight to the menu",
+      "Log in with the Login button in Settings",
+      "Accounts that are already logged in continue as before"
+     ]
+    },
+    "es": {
+     "title": "Empieza directamente sin ventana de inicio de sesión",
+     "items": [
+      "Al abrir el juego ya no sale la ventana de inicio de sesión y vas directo al menú",
+      "Inicia sesión con el botón Iniciar sesión de los ajustes",
+      "Si ya tenías la sesión iniciada, sigues dentro como antes"
+     ]
+    },
+    "fr": {
+     "title": "Démarrage direct sans fenêtre de connexion",
+     "items": [
+      "Aucune fenêtre de connexion ne s'ouvre au lancement, vous arrivez directement au menu",
+      "Connectez-vous avec le bouton Connexion dans les paramètres",
+      "Les comptes déjà connectés restent connectés"
+     ]
+    },
+    "de": {
+     "title": "Direkter Start ohne Anmeldefenster",
+     "items": [
+      "Beim ersten Öffnen erscheint kein Anmeldefenster mehr, du landest direkt im Menü",
+      "Angemeldet wird über den Button Anmelden in den Einstellungen",
+      "Bereits angemeldete Konten bleiben angemeldet"
+     ]
+    },
+    "ja": {
+     "title": "起動時にログイン画面なしですぐ開始",
+     "items": [
+      "最初に開いたときにログイン画面が出ず、すぐメニューに進みます",
+      "ログインは設定のログインボタンからできます",
+      "すでにログインしているアカウントはそのまま続けて入れます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-04",

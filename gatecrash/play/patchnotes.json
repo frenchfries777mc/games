@@ -8,7 +8,49 @@
     "결과 화면에 '한 판 더' 버튼이 생겼어요. 봇과 연습은 같은 설정으로 바로 다시 하고, 친구와 대결은 방을 연 사람이, 온라인 대전은 누구든 누르면 방에 남아 있는 사람이 다 같이 다시 시작해요 (나간 자리는 봇이 채워요)",
     "게임패드를 연결하면 바로 쓸 수 있어요. 왼쪽 스틱·십자키로 이동, A 점프(길게 누르면 더 높이), 오른쪽 스틱 조준, RT/RB 무기, X 바꾸기, Y 낙서예요. 메뉴에서는 십자키로 고르고 A로 누르고, B로 뒤로 가요",
     "이모티콘 버튼 옆 🎨 버튼에서 낙서로 남길 그림을 52가지 중에 골라요. T 키와 폰의 낙서 버튼, 게임패드 Y에 모두 쓰이고, 온라인에서 다른 사람에게도 보여요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "One more round, gamepad, doodle picker",
+     "items": [
+      "The results screen now has a 'One more round' button. Practice with bots restarts right away with the same settings; in friend battles the room host presses it, and in online battles anyone can, and everyone still in the room starts again together (bots fill the empty spots)",
+      "Connect a gamepad and it works right away. Left stick or D-pad to move, A to jump (hold to jump higher), right stick to aim, RT/RB for weapons, X to switch, Y to doodle. In menus, choose with the D-pad, press A to select, and B to go back",
+      "Use the 🎨 button next to the emoji button to choose your doodle from 52 pictures. It's used by the T key, the phone doodle button, and gamepad Y, and other players see it online too"
+     ]
+    },
+    "es": {
+     "title": "Otra partida, mando, elegir dibujo de grafiti",
+     "items": [
+      "La pantalla de resultados tiene un botón «Otra partida». En la práctica con bots se repite al momento con la misma configuración; en las batallas con amigos lo pulsa quien abrió la sala, y en las batallas online cualquiera, y todos los que siguen en la sala vuelven a empezar juntos (los bots ocupan los huecos)",
+      "Conecta un mando y funciona al instante. Stick izquierdo o cruceta para moverte, A para saltar (mantén para saltar más alto), stick derecho para apuntar, RT/RB para las armas, X para cambiar e Y para el grafiti. En los menús, elige con la cruceta, pulsa A para aceptar y B para volver",
+      "Con el botón 🎨 junto al de emoticonos eliges entre 52 dibujos el que dejarás como grafiti. Se usa con la tecla T, el botón de grafiti del móvil y la Y del mando, y online también lo ven los demás"
+     ]
+    },
+    "fr": {
+     "title": "Une autre partie, manette, choix du graffiti",
+     "items": [
+      "L'écran des résultats a un bouton « Une autre partie ». L'entraînement avec des bots relance tout de suite avec les mêmes réglages ; en combat entre amis, c'est l'hôte qui appuie, et en combat en ligne, n'importe qui, et tous ceux encore dans le salon recommencent ensemble (les bots prennent les places vides)",
+      "Branchez une manette et elle marche tout de suite. Stick gauche ou croix pour bouger, A pour sauter (maintenir pour sauter plus haut), stick droit pour viser, RT/RB pour les armes, X pour changer, Y pour le graffiti. Dans les menus, choisissez avec la croix, validez avec A et revenez avec B",
+      "Le bouton 🎨 à côté du bouton d'émoticônes permet de choisir son graffiti parmi 52 dessins. Il sert pour la touche T, le bouton graffiti sur téléphone et Y à la manette, et les autres le voient aussi en ligne"
+     ]
+    },
+    "de": {
+     "title": "Noch eine Runde, Gamepad, Graffiti-Auswahl",
+     "items": [
+      "Der Ergebnisbildschirm hat jetzt einen Button „Noch eine Runde“. Mit Bots üben startet sofort mit denselben Einstellungen neu; bei Kämpfen mit Freunden drückt ihn der Raumersteller, im Online-Kampf jeder, und alle, die noch im Raum sind, starten gemeinsam neu (Bots füllen freie Plätze)",
+      "Schließ ein Gamepad an, und es funktioniert sofort. Linker Stick oder Steuerkreuz zum Bewegen, A zum Springen (halten für höher), rechter Stick zum Zielen, RT/RB für Waffen, X zum Wechseln, Y für Graffiti. In Menüs wählst du mit dem Steuerkreuz, bestätigst mit A und gehst mit B zurück",
+      "Über den 🎨-Button neben dem Emoji-Button wählst du aus 52 Bildern dein Graffiti. Es gilt für die T-Taste, den Graffiti-Button am Handy und Gamepad-Y und ist online auch für andere sichtbar"
+     ]
+    },
+    "ja": {
+     "title": "もう1回、ゲームパッド、落書きの絵を選択",
+     "items": [
+      "結果画面に「もう1回」ボタンができました。ボットと練習は同じ設定ですぐにやり直し、フレンドと対決は部屋を開いた人が、オンライン対戦は誰かが押すと、部屋に残っている人がみんなで再スタートします（抜けた枠はボットが埋めます）",
+      "ゲームパッドをつなぐとすぐ使えます。左スティック・十字キーで移動、Aでジャンプ（長押しでより高く）、右スティックで照準、RT/RBで武器、Xで持ち替え、Yで落書きです。メニューでは十字キーで選んでAで決定、Bで戻ります",
+      "絵文字ボタンの隣の🎨ボタンで、落書きに使う絵を52種類から選べます。Tキー、スマホの落書きボタン、ゲームパッドのYすべてで使われ、オンラインではほかの人にも見えます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-12",
@@ -16,7 +58,39 @@
    "title": "로그인 버튼을 더보기 메뉴로 옮겼어요",
    "items": [
     "로비 위쪽에 있던 로그인 버튼을 더보기 메뉴로 옮겼어요. 로그인한 뒤에는 위쪽에 이름이 그대로 보여요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Moved the sign-in button to the More menu",
+     "items": [
+      "Moved the sign-in button from the top of the lobby to the More menu. After you sign in, your name still shows at the top"
+     ]
+    },
+    "es": {
+     "title": "El botón de iniciar sesión pasa al menú Más",
+     "items": [
+      "El botón de iniciar sesión, que estaba arriba en el lobby, pasa al menú Más. Tras iniciar sesión, tu nombre se sigue viendo arriba"
+     ]
+    },
+    "fr": {
+     "title": "Le bouton de connexion passe dans le menu Plus",
+     "items": [
+      "Le bouton de connexion en haut du hall a été déplacé dans le menu Plus. Une fois connecté, votre nom reste affiché en haut"
+     ]
+    },
+    "de": {
+     "title": "Anmelde-Button ins Mehr-Menü verschoben",
+     "items": [
+      "Der Anmelde-Button oben in der Lobby ist jetzt im Mehr-Menü. Nach der Anmeldung steht dein Name weiterhin oben"
+     ]
+    },
+    "ja": {
+     "title": "ログインボタンをその他メニューに移動",
+     "items": [
+      "ロビー上部にあったログインボタンをその他メニューに移しました。ログイン後は上部に名前がそのまま表示されます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-28",
@@ -26,7 +100,49 @@
     "링크로 방 연결 서버를 바꾸는 기능은 믿을 수 있는 주소만 쓰도록 했어요",
     "외부에서 받는 연결 도구(PeerJS)를 변조되지 않았는지 확인하고 불러와요",
     "방장이 이상한 화면 정보를 보내도 게임이 멈추지 않아요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Security check",
+     "items": [
+      "The feature that switches the room connection server via a link now only accepts trusted addresses",
+      "The connection library loaded from outside (PeerJS) is checked for tampering before it loads",
+      "The game no longer freezes even if the host sends strange screen data"
+     ]
+    },
+    "es": {
+     "title": "Revisión de seguridad",
+     "items": [
+      "La función que cambia el servidor de conexión de salas mediante un enlace ahora solo acepta direcciones de confianza",
+      "La herramienta de conexión externa (PeerJS) se comprueba para ver que no esté alterada antes de cargarla",
+      "El juego ya no se bloquea aunque el anfitrión envíe datos de pantalla extraños"
+     ]
+    },
+    "fr": {
+     "title": "Contrôle de sécurité",
+     "items": [
+      "La fonction qui change le serveur de connexion des salons via un lien n'accepte plus que des adresses de confiance",
+      "L'outil de connexion chargé de l'extérieur (PeerJS) est vérifié contre toute altération avant d'être chargé",
+      "Le jeu ne se bloque plus même si l'hôte envoie des données d'écran anormales"
+     ]
+    },
+    "de": {
+     "title": "Sicherheitsprüfung",
+     "items": [
+      "Die Funktion, die per Link den Raumverbindungsserver wechselt, nutzt nur noch vertrauenswürdige Adressen",
+      "Das extern geladene Verbindungstool (PeerJS) wird vor dem Laden auf Manipulation geprüft",
+      "Das Spiel friert nicht mehr ein, auch wenn der Host seltsame Bilddaten schickt"
+     ]
+    },
+    "ja": {
+     "title": "セキュリティ点検",
+     "items": [
+      "リンクで部屋の接続サーバーを変える機能は、信頼できるアドレスだけを使うようにしました",
+      "外部から読み込む接続ツール（PeerJS）が改ざんされていないか確認してから読み込みます",
+      "ホストがおかしな画面情報を送ってきてもゲームが止まりません"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-26",
@@ -34,7 +150,39 @@
    "title": "봇 길찾기 지도를 인트로 동안 나눠서",
    "items": [
     "처음 봇과 할 때 길찾기 지도를 한꺼번에 계산하며 멈추던 것을, 인트로가 도는 동안 조금씩 나눠서 계산하도록 했어요 (폰에서 처음 할 때 특히 덜 끊겨요)"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Bot pathfinding map split up during the intro",
+     "items": [
+      "The first time you play with bots, the game used to freeze while calculating the whole pathfinding map at once. Now it calculates it bit by bit while the intro plays (much less stutter the first time on phones)"
+     ]
+    },
+    "es": {
+     "title": "El mapa de rutas de los bots se calcula por partes durante la intro",
+     "items": [
+      "La primera vez que jugabas con bots, el juego se paraba al calcular de golpe el mapa de rutas. Ahora se calcula poco a poco mientras se reproduce la intro (en el móvil se traba mucho menos la primera vez)"
+     ]
+    },
+    "fr": {
+     "title": "Carte de trajets des bots calculée par morceaux pendant l'intro",
+     "items": [
+      "La première partie avec des bots se figeait pendant le calcul de toute la carte de trajets d'un coup. Désormais, elle est calculée petit à petit pendant l'intro (beaucoup moins de saccades la première fois sur téléphone)"
+     ]
+    },
+    "de": {
+     "title": "Bot-Wegekarte wird während des Intros aufgeteilt",
+     "items": [
+      "Beim ersten Spiel mit Bots stockte das Spiel, weil die ganze Wegekarte auf einmal berechnet wurde. Jetzt wird sie Stück für Stück berechnet, während das Intro läuft (vor allem am Handy beim ersten Mal viel weniger Ruckler)"
+     ]
+    },
+    "ja": {
+     "title": "ボットの経路マップをイントロ中に分割計算",
+     "items": [
+      "初めてボットと遊ぶとき、経路マップを一度に計算して止まっていたのを、イントロが流れている間に少しずつ分けて計算するようにしました（スマホで初めて遊ぶときに特にカクつきにくくなります）"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-26",
@@ -43,7 +191,44 @@
    "items": [
     "로그인하면 레이스 기록·스킨·코인 같은 저장이 계정에도 저장돼요. 브라우저 저장이 지워지거나 주소가 달라져도(github.io · frenchfries777.com) 같은 계정으로 로그인하면 그대로 이어져요",
     "이 기기에 있던 저장은 처음 로그인할 때 자동으로 계정에 올라가요. 로그인하지 않으면 지금처럼 이 기기에만 저장돼요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Game saves are kept on your account",
+     "items": [
+      "When you sign in, saves like race records, skins, and coins are also stored on your account. Even if your browser storage is cleared or the address changes (github.io · frenchfries777.com), signing in with the same account picks up where you left off",
+      "Saves already on this device are uploaded to your account automatically the first time you sign in. If you don't sign in, saves stay only on this device as before"
+     ]
+    },
+    "es": {
+     "title": "Las partidas guardadas se conservan en tu cuenta",
+     "items": [
+      "Al iniciar sesión, los datos guardados como récords de carrera, skins y monedas también se guardan en tu cuenta. Aunque se borre el almacenamiento del navegador o cambie la dirección (github.io · frenchfries777.com), si inicias sesión con la misma cuenta, sigues donde lo dejaste",
+      "Los datos que ya había en este dispositivo se suben solos a tu cuenta la primera vez que inicias sesión. Si no inicias sesión, se siguen guardando solo en este dispositivo como hasta ahora"
+     ]
+    },
+    "fr": {
+     "title": "Les sauvegardes sont conservées sur votre compte",
+     "items": [
+      "Une fois connecté, les sauvegardes comme les records de course, les apparences et les pièces sont aussi enregistrées sur votre compte. Même si le stockage du navigateur est effacé ou que l'adresse change (github.io · frenchfries777.com), il suffit de vous connecter au même compte pour reprendre",
+      "Les sauvegardes déjà présentes sur cet appareil sont envoyées automatiquement sur votre compte à la première connexion. Sans connexion, elles restent sur cet appareil uniquement, comme avant"
+     ]
+    },
+    "de": {
+     "title": "Spielstände werden im Konto gespeichert",
+     "items": [
+      "Wenn du angemeldet bist, werden Spielstände wie Rennrekorde, Skins und Münzen auch in deinem Konto gespeichert. Selbst wenn der Browserspeicher gelöscht wird oder sich die Adresse ändert (github.io · frenchfries777.com), geht es mit demselben Konto nahtlos weiter",
+      "Spielstände auf diesem Gerät werden bei der ersten Anmeldung automatisch ins Konto hochgeladen. Ohne Anmeldung bleiben sie wie bisher nur auf diesem Gerät"
+     ]
+    },
+    "ja": {
+     "title": "ゲームのセーブがアカウントに保管されます",
+     "items": [
+      "ログインすると、レース記録・スキン・コインなどのセーブがアカウントにも保存されます。ブラウザの保存データが消えたりアドレスが変わったり（github.io · frenchfries777.com）しても、同じアカウントでログインすればそのまま続きから遊べます",
+      "この端末にあったセーブは、初めてログインしたときに自動でアカウントにアップロードされます。ログインしなければ、これまでどおりこの端末にだけ保存されます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-22",
@@ -53,7 +238,49 @@
     "폰 세로 로비에서 로고와 부제가 화면 가장자리에 붙고 부제가 글자 중간에서 줄이 바뀌던 것을 고쳤어요",
     "좁은 화면에서 패치노트 검색창의 안내 글자가 잘려 보이던 것을 고쳤어요",
     "작은 화면에서 선수 이름표가 서로 겹치던 것을 겹치지 않게 위로 쌓도록 고쳤어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Fixed overlapping text on different screen sizes",
+     "items": [
+      "Fixed the logo and subtitle touching the screen edges in the portrait phone lobby, and the subtitle breaking in the middle of a word",
+      "Fixed the placeholder text in the patch notes search box being cut off on narrow screens",
+      "Fixed player name tags overlapping on small screens; they now stack upward instead"
+     ]
+    },
+    "es": {
+     "title": "Corregido el texto solapado según el tamaño de pantalla",
+     "items": [
+      "Se corrigió que, en el lobby del móvil en vertical, el logo y el subtítulo quedaran pegados al borde y el subtítulo se partiera a mitad de palabra",
+      "Se corrigió que el texto de ayuda del buscador de notas de parche se viera cortado en pantallas estrechas",
+      "Se corrigió que los nombres de los jugadores se solaparan en pantallas pequeñas; ahora se apilan hacia arriba"
+     ]
+    },
+    "fr": {
+     "title": "Textes qui se chevauchaient selon la taille d'écran corrigés",
+     "items": [
+      "Correction du logo et du sous-titre collés aux bords dans le hall en portrait sur téléphone, et du sous-titre coupé au milieu d'un mot",
+      "Correction du texte indicatif de la recherche dans les notes de mise à jour, tronqué sur les écrans étroits",
+      "Correction des étiquettes de nom des joueurs qui se chevauchaient sur petit écran ; elles s'empilent désormais vers le haut"
+     ]
+    },
+    "de": {
+     "title": "Überlappende Texte je nach Bildschirmgröße behoben",
+     "items": [
+      "Behoben: Im Hochformat am Handy klebten Logo und Untertitel in der Lobby am Rand, und der Untertitel brach mitten im Wort um",
+      "Behoben: Der Platzhaltertext im Patchnotes-Suchfeld wurde auf schmalen Bildschirmen abgeschnitten",
+      "Behoben: Namensschilder der Spieler überlappten sich auf kleinen Bildschirmen; jetzt stapeln sie sich nach oben"
+     ]
+    },
+    "ja": {
+     "title": "画面サイズごとの文字の重なりを修正",
+     "items": [
+      "スマホ縦画面のロビーで、ロゴとサブタイトルが画面の端にくっつき、サブタイトルが単語の途中で改行されていたのを直しました",
+      "狭い画面でパッチノート検索欄の案内文字が切れて見えていたのを直しました",
+      "小さい画面で選手の名札が重なっていたのを、重ならないよう上に積むように直しました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-22",
@@ -73,7 +300,99 @@
     "방송국: 뉴스 세트, 게임쇼 점프대, 조명 구름다리를 지나 송신탑을 올라요",
     "공장: 방향이 번갈아 도는 컨베이어, 쇳물 구덩이 철판, 승강기를 지나 출하장까지 가요",
     "봇이 12개 맵 모두 끝까지 달리는 것을 확인했어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "All 12 maps rebuilt",
+     "items": [
+      "Redesigned all 12 maps from scratch. Every map now has its own shape",
+      "The Office Building and Department Store are vertically stacked buildings. The office is a narrow, tall tower, and the department store has six wide floors",
+      "Airport: go through check-in, security, duty-free, escalators, the gates, and baggage claim, then out on the runway to the plane. There's a pit you cross on top of baggage carts",
+      "Subway Station: go down the stairs from the ticket gates to the platform and cross over the roofs of trains on the tracks. If you fall, climb back up the stairs from the track bed",
+      "Hospital: ride the elevators up through reception, the wards, the exam rooms, and the operating room to the rooftop helipad",
+      "School: go through the entrance, classrooms, science lab, music room, gym trampolines, and the snack shop up to the rooftop field",
+      "Hotel: go through the grand lobby staircase, guest room hallways, elevators, the slippery ballroom floor, and the stepping stones of the rooftop pool",
+      "Library: climb high by hopping between platforms floating among the shelves",
+      "Museum: there's a shortcut over dinosaur bones, an excavation pit, and jump pads in the space hall",
+      "Stadium: go through the tunnel and locker rooms, the stand stairs, and a skybridge above the field to the VIP box",
+      "Broadcast Station: go past the news set, game show jump pads, and lighting skybridges, then climb the transmission tower",
+      "Factory: go past conveyors that switch direction, steel plates over molten metal pits, and elevators to the shipping dock",
+      "Confirmed that bots can run all 12 maps to the finish"
+     ]
+    },
+    "es": {
+     "title": "Los 12 mapas, rehechos por completo",
+     "items": [
+      "Se rediseñaron los 12 mapas desde cero. Ahora cada mapa tiene su propia forma",
+      "El Edificio de oficinas y los Grandes almacenes son edificios apilados en vertical. Las oficinas son una torre estrecha y alta, y los grandes almacenes tienen seis plantas amplias",
+      "Aeropuerto: pasas por facturación, control de seguridad, tiendas libres de impuestos, escaleras mecánicas, puertas de embarque y recogida de equipaje hasta el avión en la pista. Hay un foso que se cruza por encima de los carritos de equipaje",
+      "Estación de metro: bajas las escaleras desde los tornos hasta el andén y cruzas por encima de los trenes de las vías. Si caes, subes por las escaleras desde el fondo de las vías",
+      "Hospital: subes en ascensor por recepción, planta, salas de pruebas y quirófano hasta el helipuerto de la azotea",
+      "Escuela: pasas por la entrada, las aulas, el laboratorio, la sala de música, las camas elásticas del gimnasio y la cafetería hasta el patio de la azotea",
+      "Hotel: pasas por la gran escalera del vestíbulo, los pasillos de habitaciones, los ascensores, el suelo resbaladizo del salón de banquetes y los pasaderos de la piscina de la azotea",
+      "Biblioteca: subes alto saltando entre plataformas que flotan entre las estanterías",
+      "Museo: hay un atajo sobre huesos de dinosaurio, un foso de excavación y plataformas de salto en la sala del espacio",
+      "Estadio: pasas por el túnel y los vestuarios, las escaleras de las gradas y una pasarela sobre el campo hasta el palco VIP",
+      "Estación de televisión: pasas por el plató de noticias, las plataformas de salto del concurso y las pasarelas de iluminación, y subes a la torre de transmisión",
+      "Fábrica: pasas por cintas transportadoras que cambian de sentido, placas de acero sobre fosos de metal fundido y ascensores hasta el muelle de carga",
+      "Se comprobó que los bots llegan a la meta en los 12 mapas"
+     ]
+    },
+    "fr": {
+     "title": "Les 12 cartes entièrement refaites",
+     "items": [
+      "Les 12 cartes ont été redessinées depuis zéro. Chaque carte a désormais sa propre forme",
+      "L'Immeuble de bureaux et le Grand magasin sont des bâtiments empilés en hauteur. Les bureaux forment une tour étroite et haute, le grand magasin compte six étages spacieux",
+      "Aéroport : enregistrement, contrôle de sécurité, boutiques hors taxes, escalators, portes d'embarquement et retrait des bagages, puis la piste jusqu'à l'avion. Une fosse se traverse sur le toit des chariots à bagages",
+      "Station de métro : descendez l'escalier depuis les portiques jusqu'au quai, puis traversez sur le toit des rames sur les voies. En cas de chute, remontez par l'escalier depuis le fond des voies",
+      "Hôpital : montez en ascenseur par l'accueil, les chambres, les salles d'examen et le bloc opératoire jusqu'à l'héliport sur le toit",
+      "École : entrée, salles de classe, labo de sciences, salle de musique, trampolines du gymnase et cafétéria, jusqu'au terrain sur le toit",
+      "Hôtel : grand escalier du hall, couloirs des chambres, ascenseurs, sol glissant de la salle de réception et pas japonais de la piscine sur le toit",
+      "Bibliothèque : grimpez en sautant d'une plateforme flottante à l'autre entre les rayonnages",
+      "Musée : raccourci sur des os de dinosaure, fosse de fouilles et tremplins dans la salle de l'espace",
+      "Stade : tunnel et vestiaires, escaliers des tribunes et passerelle au-dessus du terrain jusqu'à la loge VIP",
+      "Studio de télévision : plateau du journal, tremplins du jeu télévisé et passerelles d'éclairage, puis ascension de la tour d'émission",
+      "Usine : tapis roulants qui changent de sens, plaques d'acier au-dessus de fosses de métal en fusion et ascenseurs jusqu'au quai d'expédition",
+      "Vérifié : les bots vont au bout des 12 cartes"
+     ]
+    },
+    "de": {
+     "title": "Alle 12 Karten neu gebaut",
+     "items": [
+      "Alle 12 Karten von Grund auf neu entworfen. Jede Karte hat jetzt ihre eigene Form",
+      "Bürogebäude und Kaufhaus sind übereinandergestapelte Gebäude. Das Büro ist ein schmaler, hoher Turm, das Kaufhaus hat sechs weite Etagen",
+      "Flughafen: durch Check-in, Sicherheitskontrolle, Duty-free, Rolltreppen, Gates und Gepäckausgabe bis aufs Rollfeld zum Flugzeug. Eine Grube überquerst du auf den Dächern von Gepäckwagen",
+      "U-Bahnhof: von den Sperren die Treppe hinunter zum Bahnsteig und über die Dächer der Züge auf den Gleisen. Wer fällt, kommt vom Gleisbett über die Treppe wieder hoch",
+      "Krankenhaus: mit Aufzügen durch Empfang, Station, Untersuchungsräume und OP hinauf zum Hubschrauberlandeplatz auf dem Dach",
+      "Schule: durch Eingang, Klassenzimmer, Chemieraum, Musikraum, Turnhallen-Trampoline und Kiosk bis zum Sportplatz auf dem Dach",
+      "Hotel: über die große Lobbytreppe, Zimmerflure, Aufzüge, den rutschigen Boden im Festsaal und die Trittsteine im Dachpool",
+      "Bibliothek: hoch hinauf, indem du abwechselnd auf schwebende Plattformen zwischen den Regalen springst",
+      "Museum: mit Abkürzung über Dinosaurierknochen, Ausgrabungsgrube und Sprungfeldern in der Weltraumhalle",
+      "Stadion: durch Tunnel und Umkleiden, Tribünentreppen und eine Hängebrücke über dem Spielfeld bis zur VIP-Loge",
+      "Fernsehsender: vorbei am Nachrichtenstudio, Gameshow-Sprungfeldern und Beleuchtungsbrücken, dann den Sendeturm hinauf",
+      "Fabrik: über Förderbänder mit wechselnder Richtung, Stahlplatten über Gruben mit flüssigem Metall und Aufzüge bis zur Versandrampe",
+      "Geprüft: Bots laufen auf allen 12 Karten bis ins Ziel"
+     ]
+    },
+    "ja": {
+     "title": "マップ12個をすべて作り直しました",
+     "items": [
+      "マップ12個を一から作り直しました。これからはマップごとに形が違います",
+      "オフィスビルと百貨店は縦に積み上げた建物です。オフィスは細くて高い塔、百貨店は広い6フロアです",
+      "空港：チェックイン、保安検査、免税店、エスカレーター、搭乗口、手荷物受取所を通り、滑走路から飛行機まで行きます。手荷物カートの屋根を渡る穴があります",
+      "地下鉄駅：改札から階段を下りてホームへ行き、線路上の電車の屋根を渡ります。落ちたら線路の底から階段で上がってきます",
+      "病院：受付、病棟、検査室、手術室をエレベーターで上がり、屋上のヘリポートまで行きます",
+      "学校：玄関、教室、理科室、音楽室、体育館のトランポリン、売店を通り、屋上の運動場まで行きます",
+      "ホテル：ロビーの大階段、客室の廊下、エレベーター、宴会場の滑る床、屋上プールの飛び石を通ります",
+      "図書館：書架の間に浮かぶ足場を交互に踏んで高く登ります",
+      "博物館：恐竜の骨の上の近道、発掘の穴、宇宙館のジャンプ台があります",
+      "スタジアム：トンネルとロッカールーム、客席の階段、フィールド上の空中通路を通って貴賓席まで行きます",
+      "放送局：ニュースセット、ゲームショーのジャンプ台、照明の空中通路を通って送信塔を登ります",
+      "工場：向きが交互に変わるコンベア、溶けた鉄の穴の上の鉄板、エレベーターを通って出荷場まで行きます",
+      "ボットが12マップすべてを最後まで走れることを確認しました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-16",
@@ -83,7 +402,49 @@
     "폰 가로 화면에서 결과 창의 위아래가 잘려 나가기 버튼이 안 보이던 문제를 고쳤어요",
     "폰 가로 화면에서 뒤로 버튼이 제목을 가리던 것을 고쳤어요",
     "폰 세로 화면에서 버전 글자가 저작권 글자와 메뉴에 겹치던 것을 고쳤어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Fixed cut-off screens on phones",
+     "items": [
+      "Fixed the results window being cut off at the top and bottom in landscape on phones, which hid the Leave button",
+      "Fixed the Back button covering the title in landscape on phones",
+      "Fixed the version text overlapping the copyright text and menu in portrait on phones"
+     ]
+    },
+    "es": {
+     "title": "Corregidas pantallas cortadas en el móvil",
+     "items": [
+      "Se corrigió que, en el móvil en horizontal, la ventana de resultados se cortara por arriba y por abajo y no se viera el botón Salir",
+      "Se corrigió que, en el móvil en horizontal, el botón Atrás tapara el título",
+      "Se corrigió que, en el móvil en vertical, el texto de la versión se solapara con el de derechos de autor y el menú"
+     ]
+    },
+    "fr": {
+     "title": "Écrans coupés sur téléphone corrigés",
+     "items": [
+      "Correction de la fenêtre de résultats coupée en haut et en bas en paysage sur téléphone, qui masquait le bouton Quitter",
+      "Correction du bouton Retour qui cachait le titre en paysage sur téléphone",
+      "Correction du texte de version qui chevauchait le copyright et le menu en portrait sur téléphone"
+     ]
+    },
+    "de": {
+     "title": "Abgeschnittene Bildschirme am Handy behoben",
+     "items": [
+      "Behoben: Im Querformat am Handy wurde das Ergebnisfenster oben und unten abgeschnitten, sodass der Verlassen-Button nicht zu sehen war",
+      "Behoben: Im Querformat am Handy verdeckte der Zurück-Button den Titel",
+      "Behoben: Im Hochformat am Handy überlappte der Versionstext den Copyright-Text und das Menü"
+     ]
+    },
+    "ja": {
+     "title": "スマホの画面切れを修正",
+     "items": [
+      "スマホ横画面で結果ウィンドウの上下が切れて、出るボタンが見えなかった問題を直しました",
+      "スマホ横画面で戻るボタンがタイトルを隠していたのを直しました",
+      "スマホ縦画面でバージョンの文字が著作権の文字やメニューと重なっていたのを直しました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-14",
@@ -94,7 +455,54 @@
     "봇이 실수와 망설임이 줄고 반응이 빨라졌어요",
     "움직이는 상대 앞을 보고 쏘고, 앞서가는 사람을 먼저 노려요",
     "바닥의 함정은 뛰어넘고, 빈손이면 가까운 무기를 주워요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Bots got stronger",
+     "items": [
+      "Bots get lost less. They almost never stand still for ages trying to line up a jump on moving walkways anymore",
+      "Bots make fewer mistakes, hesitate less, and react faster",
+      "They aim ahead of moving opponents and target whoever is in the lead first",
+      "They jump over traps on the floor and pick up a nearby weapon when empty-handed"
+     ]
+    },
+    "es": {
+     "title": "Los bots son más fuertes",
+     "items": [
+      "Los bots se pierden menos. Casi ya no se quedan parados mucho rato intentando cuadrar el salto en las cintas mecánicas",
+      "Los bots cometen menos errores, dudan menos y reaccionan más rápido",
+      "Apuntan por delante de los rivales en movimiento y van primero a por quien va en cabeza",
+      "Saltan las trampas del suelo y, si van con las manos vacías, recogen un arma cercana"
+     ]
+    },
+    "fr": {
+     "title": "Les bots sont plus forts",
+     "items": [
+      "Les bots se perdent moins. Ils ne restent presque plus plantés longtemps à caler un saut sur les tapis roulants",
+      "Les bots font moins d'erreurs, hésitent moins et réagissent plus vite",
+      "Ils visent devant les adversaires en mouvement et ciblent d'abord celui qui est en tête",
+      "Ils sautent par-dessus les pièges au sol et ramassent une arme proche quand ils ont les mains vides"
+     ]
+    },
+    "de": {
+     "title": "Bots sind stärker geworden",
+     "items": [
+      "Bots verirren sich seltener. Dass sie ewig auf Laufbändern stehen, um einen Sprung abzupassen, kommt kaum noch vor",
+      "Bots machen weniger Fehler, zögern weniger und reagieren schneller",
+      "Sie zielen vor bewegliche Gegner und nehmen zuerst den Führenden ins Visier",
+      "Sie springen über Bodenfallen und heben mit leeren Händen eine nahe Waffe auf"
+     ]
+    },
+    "ja": {
+     "title": "ボットが強くなりました",
+     "items": [
+      "ボットが道に迷いにくくなりました。動く歩道の上でジャンプの位置を合わせようと長く止まっていることはほぼなくなりました",
+      "ボットのミスとためらいが減り、反応が速くなりました",
+      "動く相手の先を狙って撃ち、先頭の人を優先して狙います",
+      "床の罠は飛び越え、手ぶらなら近くの武器を拾います"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-13",
@@ -106,7 +514,59 @@
     "온라인 대전 대기실에서 방을 연 사람이 나가면 로비로 돌아와요",
     "경기가 끝난 뒤 방을 연 사람이 먼저 나가도 결과 화면이 사라지지 않아요",
     "속도를 부풀린 입력이나 이상한 방 정보는 받지 않아요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Online connection fixes",
+     "items": [
+      "Fixed signals getting lost when joining a room or when a match starts, which left you stuck alone",
+      "Fixed two tabs in the same browser being merged into one character",
+      "If the room host leaves the online battle waiting room, everyone returns to the lobby",
+      "The results screen no longer disappears if the room host leaves first after a match",
+      "Inputs with inflated speed and invalid room data are rejected"
+     ]
+    },
+    "es": {
+     "title": "Arreglos de la conexión online",
+     "items": [
+      "Se corrigió que se perdiera la señal al entrar en una sala o al empezar la partida y te quedaras parado solo",
+      "Se corrigió que dos pestañas del mismo navegador se fusionaran en un solo personaje",
+      "Si quien abrió la sala sale de la sala de espera de la batalla online, se vuelve al lobby",
+      "La pantalla de resultados ya no desaparece si quien abrió la sala sale primero tras la partida",
+      "Se rechazan las entradas con velocidad inflada y los datos de sala extraños"
+     ]
+    },
+    "fr": {
+     "title": "Corrections de la connexion en ligne",
+     "items": [
+      "Correction de la perte de signal en rejoignant un salon ou au début d'une partie, qui vous laissait bloqué seul",
+      "Correction de deux onglets du même navigateur fusionnés en un seul personnage",
+      "Si l'hôte quitte la salle d'attente du combat en ligne, tout le monde revient au hall",
+      "L'écran des résultats ne disparaît plus si l'hôte part en premier après une partie",
+      "Les entrées à vitesse gonflée et les données de salon anormales sont refusées"
+     ]
+    },
+    "de": {
+     "title": "Online-Verbindung repariert",
+     "items": [
+      "Behoben: Beim Betreten eines Raums oder beim Rundenstart gingen Signale verloren, und man stand allein fest",
+      "Behoben: Zwei Tabs im selben Browser wurden zu einer Figur zusammengelegt",
+      "Verlässt der Raumersteller den Warteraum des Online-Kampfs, kehren alle in die Lobby zurück",
+      "Der Ergebnisbildschirm verschwindet nicht mehr, wenn der Raumersteller nach der Runde zuerst geht",
+      "Eingaben mit aufgeblähter Geschwindigkeit und ungültige Raumdaten werden abgelehnt"
+     ]
+    },
+    "ja": {
+     "title": "オンライン接続を修正",
+     "items": [
+      "部屋に入るときや試合が始まるときに信号が消えて、1人だけ止まっていた問題を直しました",
+      "同じブラウザの2つのタブで入ると1つのキャラクターにまとまっていた問題を直しました",
+      "オンライン対戦の待機室で部屋を開いた人が抜けると、ロビーに戻ります",
+      "試合終了後に部屋を開いた人が先に抜けても、結果画面が消えません",
+      "速度を水増しした入力やおかしな部屋情報は受け付けません"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-13",
@@ -115,7 +575,44 @@
    "items": [
     "경기를 시작하고 처음 몇 초 동안 화면 속도를 재서 느리면 최적화를 자동으로 켜요 (이 기기에서 한 번만)",
     "켜졌다면 로비로 돌아올 때 안내가 나오고, 더보기의 '최적화'에서 끌 수 있어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Automatic optimization for slow screens",
+     "items": [
+      "For the first few seconds of a match, the game measures the frame rate and automatically turns on optimization if it's slow (only once on this device)",
+      "If it was turned on, a notice appears when you return to the lobby, and you can turn it off under 'Optimization' in the More menu"
+     ]
+    },
+    "es": {
+     "title": "Optimización automática si va lento",
+     "items": [
+      "Durante los primeros segundos de la partida se mide la fluidez y, si va lento, se activa sola la optimización (solo una vez en este dispositivo)",
+      "Si se activó, aparece un aviso al volver al lobby, y puedes desactivarla en «Optimización» del menú Más"
+     ]
+    },
+    "fr": {
+     "title": "Optimisation automatique si l'affichage est lent",
+     "items": [
+      "Pendant les premières secondes d'une partie, le jeu mesure la fluidité et active automatiquement l'optimisation s'il est lent (une seule fois sur cet appareil)",
+      "Si elle a été activée, un avis s'affiche au retour dans le hall, et vous pouvez la désactiver dans « Optimisation » du menu Plus"
+     ]
+    },
+    "de": {
+     "title": "Automatische Optimierung bei langsamer Darstellung",
+     "items": [
+      "In den ersten Sekunden einer Runde misst das Spiel die Bildrate und schaltet bei langsamer Darstellung automatisch die Optimierung ein (nur einmal auf diesem Gerät)",
+      "Wurde sie eingeschaltet, erscheint bei der Rückkehr in die Lobby ein Hinweis, und du kannst sie im Mehr-Menü unter „Optimierung“ ausschalten"
+     ]
+    },
+    "ja": {
+     "title": "重い画面の自動最適化",
+     "items": [
+      "試合開始から最初の数秒間、画面の速度を測って重ければ最適化を自動でオンにします（この端末で一度だけ）",
+      "オンになった場合はロビーに戻ったときに案内が出て、その他メニューの「最適化」でオフにできます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-13",
@@ -124,7 +621,44 @@
    "items": [
     "처음 한 번 컴퓨터인지 모바일인지 고르고, 나중에 더보기의 '기기'에서 바꿀 수 있어요",
     "컴퓨터는 그대로예요. 모바일은 30프레임, 작은 그림 크기, 창밖 풍경과 조명을 빼서 아주 가볍게 그려요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Choose computer or mobile",
+     "items": [
+      "The first time, you choose whether you're on a computer or mobile, and you can change it later under 'Device' in the More menu",
+      "Computer is unchanged. Mobile draws very lightly at 30 frames with smaller image size and no window scenery or lighting"
+     ]
+    },
+    "es": {
+     "title": "Elegir ordenador o móvil",
+     "items": [
+      "La primera vez eliges si juegas en ordenador o en móvil, y luego puedes cambiarlo en «Dispositivo» del menú Más",
+      "En ordenador no cambia nada. En móvil se dibuja muy ligero: 30 fotogramas, imagen más pequeña y sin paisaje por las ventanas ni iluminación"
+     ]
+    },
+    "fr": {
+     "title": "Choisir ordinateur ou mobile",
+     "items": [
+      "La première fois, vous choisissez ordinateur ou mobile, et vous pouvez changer plus tard dans « Appareil » du menu Plus",
+      "Sur ordinateur, rien ne change. Sur mobile, l'affichage est très allégé : 30 images par seconde, image plus petite, sans paysage aux fenêtres ni éclairage"
+     ]
+    },
+    "de": {
+     "title": "Computer oder Mobilgerät wählen",
+     "items": [
+      "Beim ersten Mal wählst du Computer oder Mobilgerät und kannst das später im Mehr-Menü unter „Gerät“ ändern",
+      "Am Computer bleibt alles gleich. Mobil wird sehr leicht gezeichnet: 30 Bilder pro Sekunde, kleinere Bildgröße, ohne Aussicht aus den Fenstern und ohne Beleuchtung"
+     ]
+    },
+    "ja": {
+     "title": "パソコン／モバイルを選択",
+     "items": [
+      "最初に一度パソコンかモバイルかを選び、あとでその他メニューの「端末」で変えられます",
+      "パソコンはそのままです。モバイルは30フレーム、小さい描画サイズ、窓の外の景色と照明を省いてとても軽く描きます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-09",
@@ -132,7 +666,39 @@
    "title": "게스트 이름",
    "items": [
     "게스트로 할 때 이름이 '게스트' + 무작위 숫자 6개로 나와요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Guest names",
+     "items": [
+      "When playing as a guest, your name shows as 'Guest' + 6 random digits"
+     ]
+    },
+    "es": {
+     "title": "Nombres de invitado",
+     "items": [
+      "Al jugar como invitado, tu nombre aparece como «Invitado» + 6 cifras al azar"
+     ]
+    },
+    "fr": {
+     "title": "Noms d'invité",
+     "items": [
+      "En jouant en invité, votre nom s'affiche sous la forme « Invité » + 6 chiffres aléatoires"
+     ]
+    },
+    "de": {
+     "title": "Gastnamen",
+     "items": [
+      "Als Gast heißt du „Gast“ + 6 zufällige Ziffern"
+     ]
+    },
+    "ja": {
+     "title": "ゲストの名前",
+     "items": [
+      "ゲストで遊ぶと、名前が「ゲスト」＋ランダムな数字6桁で表示されます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-09",
@@ -141,7 +707,44 @@
    "items": [
     "로그인 없이 온라인 대전을 누르면 로그인 창이 뜨고, 아래의 '게스트 모드로 하기'를 누르면 온라인 대전, 친구와 대결, 코드로 입장을 할 수 있어요",
     "게스트는 기록, gC 보상 등 계정(Supabase)을 쓰는 건 저장되지 않아요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Guest mode",
+     "items": [
+      "Pressing Online battle without signing in opens the sign-in window, and pressing 'Play as guest' at the bottom lets you use Online battle, Friend battle, and Join with code",
+      "Guests don't save anything that uses an account (Supabase), such as records and gC rewards"
+     ]
+    },
+    "es": {
+     "title": "Modo invitado",
+     "items": [
+      "Si pulsas Batalla online sin iniciar sesión, se abre la ventana de inicio de sesión, y con «Jugar como invitado», abajo, puedes usar Batalla online, Batalla con amigos y Entrar con código",
+      "Como invitado no se guarda nada que use la cuenta (Supabase), como los récords o las recompensas de gC"
+     ]
+    },
+    "fr": {
+     "title": "Mode invité",
+     "items": [
+      "Appuyer sur Combat en ligne sans être connecté ouvre la fenêtre de connexion, et « Jouer en invité » en bas donne accès au Combat en ligne, au Combat entre amis et à Rejoindre avec un code",
+      "En invité, rien de ce qui utilise un compte (Supabase) n'est enregistré, comme les records et les récompenses en gC"
+     ]
+    },
+    "de": {
+     "title": "Gastmodus",
+     "items": [
+      "Tippst du ohne Anmeldung auf Online-Kampf, öffnet sich das Anmeldefenster, und mit „Als Gast spielen“ unten kannst du Online-Kampf, Kampf mit Freunden und Mit Code beitreten nutzen",
+      "Als Gast wird nichts gespeichert, was ein Konto (Supabase) nutzt, etwa Rekorde und gC-Belohnungen"
+     ]
+    },
+    "ja": {
+     "title": "ゲストモード",
+     "items": [
+      "ログインせずにオンライン対戦を押すとログインウィンドウが出て、下の「ゲストモードで遊ぶ」を押すと、オンライン対戦、フレンドと対決、コードで入室ができます",
+      "ゲストは記録やgC報酬など、アカウント（Supabase）を使うものは保存されません"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-09",
@@ -150,7 +753,44 @@
    "items": [
     "점프대: 긴 맵에 생겼어요. 밟으면 높이 튀어 올라 상자 위의 높은 길로 질러가요 (봇은 뛰어넘어요)",
     "T 키를 누르면 그 자리 벽에 낙서가 남아요. 이모티콘 버튼으로 고른 그림이 나오고 10초 뒤 사라져요 (폰은 낙서 버튼)"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Jump pads and wall doodles",
+     "items": [
+      "Jump pads: added to long maps. Step on one to bounce high and take a shortcut along the high path on top of the crates (bots jump over them)",
+      "Press T to leave a doodle on the wall where you are. It shows the picture chosen with the emoji button and disappears after 10 seconds (on phones, use the doodle button)"
+     ]
+    },
+    "es": {
+     "title": "Plataformas de salto y grafitis en la pared",
+     "items": [
+      "Plataformas de salto: aparecen en los mapas largos. Al pisarlas sales disparado hacia arriba y atajas por el camino alto sobre las cajas (los bots las saltan)",
+      "Pulsa T para dejar un grafiti en la pared donde estés. Sale el dibujo elegido con el botón de emoticonos y desaparece a los 10 segundos (en el móvil, botón de grafiti)"
+     ]
+    },
+    "fr": {
+     "title": "Tremplins et graffitis muraux",
+     "items": [
+      "Tremplins : ajoutés sur les longues cartes. Marchez dessus pour rebondir haut et couper par le chemin en hauteur au-dessus des caisses (les bots sautent par-dessus)",
+      "Appuyez sur T pour laisser un graffiti sur le mur à votre emplacement. Il affiche le dessin choisi avec le bouton d'émoticônes et disparaît après 10 secondes (sur téléphone, bouton graffiti)"
+     ]
+    },
+    "de": {
+     "title": "Sprungfelder und Wand-Graffiti",
+     "items": [
+      "Sprungfelder: neu auf langen Karten. Tritt darauf, um hochzuspringen und über den hohen Weg auf den Kisten abzukürzen (Bots springen darüber)",
+      "Mit T hinterlässt du an der Wand, wo du stehst, ein Graffiti. Es zeigt das mit dem Emoji-Button gewählte Bild und verschwindet nach 10 Sekunden (am Handy der Graffiti-Button)"
+     ]
+    },
+    "ja": {
+     "title": "ジャンプ台と壁の落書き",
+     "items": [
+      "ジャンプ台：長いマップにできました。踏むと高く跳ね上がり、箱の上の高い道で近道できます（ボットは飛び越えます）",
+      "Tキーを押すと、その場所の壁に落書きが残ります。絵文字ボタンで選んだ絵が出て、10秒後に消えます（スマホは落書きボタン）"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-06",
@@ -159,7 +799,44 @@
    "items": [
     "구덩이 지름길(징검다리/컨베이어 다리)이 올라온 곳과 올라갈 곳 사이, 실제로 지나가는 길에 놓여요",
     "봇은 위험한 징검돌을 밟지 않고 안전한 길로 가요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Elevator and pit path cleanup",
+     "items": [
+      "Pit shortcuts (stepping stones / conveyor bridges) are now placed on the actual path between where you come up and where you go up next",
+      "Bots avoid dangerous stepping stones and take the safe path"
+     ]
+    },
+    "es": {
+     "title": "Ascensores y caminos sobre fosos ordenados",
+     "items": [
+      "Los atajos sobre fosos (pasaderos / puentes de cintas) se colocan en el camino real entre el punto por donde subes y el siguiente punto de subida",
+      "Los bots no pisan los pasaderos peligrosos y van por el camino seguro"
+     ]
+    },
+    "fr": {
+     "title": "Ascenseurs et passages au-dessus des fosses revus",
+     "items": [
+      "Les raccourcis au-dessus des fosses (pas japonais / ponts de tapis roulants) sont placés sur le vrai chemin, entre l'endroit où l'on remonte et celui où l'on monte ensuite",
+      "Les bots évitent les pas japonais dangereux et prennent le chemin sûr"
+     ]
+    },
+    "de": {
+     "title": "Aufzüge und Wege über Gruben aufgeräumt",
+     "items": [
+      "Grubenabkürzungen (Trittsteine / Förderbandbrücken) liegen jetzt auf dem tatsächlichen Weg zwischen der Stelle, an der man hochkommt, und der nächsten Aufstiegsstelle",
+      "Bots betreten keine gefährlichen Trittsteine und nehmen den sicheren Weg"
+     ]
+    },
+    "ja": {
+     "title": "エレベーターと穴の道を整理",
+     "items": [
+      "穴の近道（飛び石／コンベアの橋）が、上がってきた場所と次に上がる場所の間の、実際に通る道に置かれます",
+      "ボットは危ない飛び石を踏まず、安全な道を通ります"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-03",
@@ -169,7 +846,49 @@
     "꼴찌일 때 아이템을 주우면 가끔 로켓 신발이 나와요. 클릭하면 3초 동안 빨라져요",
     "압정: 바닥에 놓으면 밟은 사람이 아파하며 튀어 올라요",
     "끈끈이: 바닥에 놓으면 지나가는 사람이 잠깐 느려져요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Rocket shoes, tacks, sticky goo",
+     "items": [
+      "When you're in last place, picking up an item sometimes gives rocket shoes. Click to speed up for 3 seconds",
+      "Tacks: place them on the floor, and whoever steps on them yelps and bounces up",
+      "Sticky goo: place it on the floor, and anyone passing through is slowed briefly"
+     ]
+    },
+    "es": {
+     "title": "Zapatillas cohete, chinchetas, pegamento",
+     "items": [
+      "Si vas el último, al recoger un objeto a veces salen zapatillas cohete. Haz clic para ir más rápido durante 3 segundos",
+      "Chinchetas: déjalas en el suelo y quien las pise se quejará y saltará",
+      "Pegamento: déjalo en el suelo y quien pase se ralentizará un momento"
+     ]
+    },
+    "fr": {
+     "title": "Chaussures-fusées, punaises, glu",
+     "items": [
+      "Quand vous êtes dernier, ramasser un objet donne parfois des chaussures-fusées. Cliquez pour accélérer pendant 3 secondes",
+      "Punaises : posées au sol, elles font bondir de douleur quiconque marche dessus",
+      "Glu : posée au sol, elle ralentit un instant ceux qui passent dessus"
+     ]
+    },
+    "de": {
+     "title": "Raketenschuhe, Reißzwecken, Klebeschleim",
+     "items": [
+      "Bist du Letzter, gibt ein aufgesammeltes Item manchmal Raketenschuhe. Klicken, um 3 Sekunden schneller zu sein",
+      "Reißzwecken: auf den Boden legen, wer drauftritt, jault auf und springt hoch",
+      "Klebeschleim: auf den Boden legen, wer darüberläuft, wird kurz langsamer"
+     ]
+    },
+    "ja": {
+     "title": "ロケットシューズ、画びょう、ねばねば",
+     "items": [
+      "最下位のときにアイテムを拾うと、ときどきロケットシューズが出ます。クリックすると3秒間速くなります",
+      "画びょう：床に置くと、踏んだ人が痛がって跳び上がります",
+      "ねばねば：床に置くと、通る人が少しの間遅くなります"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-02",
@@ -182,7 +901,64 @@
     "인트로의 시작 안내가 잘 보이도록 바탕을 깔았어요",
     "긴 맵 소개 시간을 최대 8초로 줄였어요",
     "폰 세로 로비에서 버전과 저작권 글자가 겹치지 않아요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Map preview, jump, phone screen cleanup",
+     "items": [
+      "The map select screen now shows a preview of each map's layout",
+      "A short press now clears obstacles 3 blocks high, and holding it jumps higher",
+      "Characters are spaced wider on the starting line, and overlapping name tags stack upward",
+      "Added a backing behind the start prompt in the intro so it is easier to read",
+      "Long map intros now last 8 seconds at most",
+      "The version and copyright text no longer overlap in the portrait phone lobby"
+     ]
+    },
+    "es": {
+     "title": "Vista previa de mapas, salto y pantalla del móvil",
+     "items": [
+      "La pantalla de selección de mapa muestra una vista previa de la forma de cada mapa",
+      "Con una pulsación corta ya superas obstáculos de 3 bloques de alto, y si mantienes pulsado saltas más alto",
+      "Los personajes tienen más espacio en la línea de salida y las etiquetas de nombre que se solapan se apilan hacia arriba",
+      "Se añadió un fondo detrás del aviso de inicio de la intro para que se lea mejor",
+      "La presentación de los mapas largos dura como máximo 8 segundos",
+      "En el lobby del móvil en vertical, la versión y el texto de copyright ya no se solapan"
+     ]
+    },
+    "fr": {
+     "title": "Aperçu des cartes, saut, écran mobile",
+     "items": [
+      "L'écran de choix de carte affiche un aperçu de la forme de chaque carte",
+      "Un appui court suffit pour franchir un obstacle de 3 cases de haut, et un appui long fait sauter plus haut",
+      "Les personnages sont plus espacés sur la ligne de départ, et les étiquettes de nom qui se chevauchent s'empilent vers le haut",
+      "Un fond a été ajouté derrière l'invite de départ de l'intro pour mieux la lire",
+      "La présentation des longues cartes dure 8 secondes au maximum",
+      "Sur mobile en portrait, la version et le texte de copyright ne se chevauchent plus dans le lobby"
+     ]
+    },
+    "de": {
+     "title": "Kartenvorschau, Sprung, Handy-Bildschirm",
+     "items": [
+      "Der Kartenauswahl-Bildschirm zeigt jetzt eine Vorschau der Kartenform",
+      "Schon ein kurzes Drücken überwindet 3 Felder hohe Hindernisse, langes Drücken springt höher",
+      "Die Figuren stehen an der Startlinie weiter auseinander, überlappende Namensschilder stapeln sich nach oben",
+      "Der Starthinweis im Intro hat jetzt einen Hintergrund und ist besser lesbar",
+      "Die Vorstellung langer Karten dauert höchstens 8 Sekunden",
+      "In der Lobby im Hochformat auf dem Handy überlappen sich Version und Copyright-Text nicht mehr"
+     ]
+    },
+    "ja": {
+     "title": "マッププレビュー、ジャンプ、スマホ画面の整理",
+     "items": [
+      "マップ選択画面でマップの形のプレビューが見られます",
+      "短く押しても高さ3マスの障害物を越えられ、長押しするとさらに高く跳びます",
+      "スタートラインでキャラクターの間隔を広げ、名札が重なると上に積み重なります",
+      "イントロの開始案内が見やすいように背景を敷きました",
+      "長いマップの紹介時間を最大8秒に短縮しました",
+      "スマホ縦画面のロビーで、バージョンと著作権の文字が重ならなくなりました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-01",
@@ -190,7 +966,39 @@
    "title": "로비 버튼 정리",
    "items": [
     "로비 버튼을 6개로 줄이고, 무기·조작, 패치노트, 최적화, 사이트로 돌아가기는 더보기 안으로 옮겼어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Lobby button cleanup",
+     "items": [
+      "Cut the lobby down to 6 buttons and moved Weapons & Controls, Patch Notes, Optimize and Back to Site into More"
+     ]
+    },
+    "es": {
+     "title": "Botones del lobby",
+     "items": [
+      "El lobby ahora tiene 6 botones; Armas y controles, Notas del parche, Optimizar y Volver al sitio pasan a Más"
+     ]
+    },
+    "fr": {
+     "title": "Boutons du lobby",
+     "items": [
+      "Le lobby passe à 6 boutons ; Armes et commandes, Notes de mise à jour, Optimisation et Retour au site sont rangés dans Plus"
+     ]
+    },
+    "de": {
+     "title": "Lobby-Buttons aufgeräumt",
+     "items": [
+      "Die Lobby hat nur noch 6 Buttons; Waffen & Steuerung, Patchnotes, Optimierung und Zurück zur Seite sind jetzt unter Mehr"
+     ]
+    },
+    "ja": {
+     "title": "ロビーボタンの整理",
+     "items": [
+      "ロビーのボタンを6つに減らし、武器・操作、パッチノート、最適化、サイトに戻るは「もっと見る」の中に移しました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-01",
@@ -200,7 +1008,49 @@
     "층마다 상자 넘기와 떠 있는 발판 길이 생겼어요",
     "구덩이는 징검다리로 건너면 빠르지만 떨어지면 아래층이고, 위쪽 컨베이어 다리로 가면 안전하지만 느려요",
     "맵 고르는 화면에 랜덤 맵이 생겼어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "More parkour, random map",
+     "items": [
+      "Every floor now has box vaults and floating platform paths",
+      "Stepping stones across pits are fast but a fall drops you a floor, while the upper conveyor bridge is safe but slow",
+      "Added a random map option to the map select screen"
+     ]
+    },
+    "es": {
+     "title": "Más parkour y mapa aleatorio",
+     "items": [
+      "Cada planta tiene ahora saltos de cajas y caminos de plataformas flotantes",
+      "Cruzar los fosos por las piedras es rápido, pero si caes bajas a la planta inferior; el puente de cinta transportadora de arriba es seguro pero lento",
+      "La pantalla de selección de mapa tiene una opción de mapa aleatorio"
+     ]
+    },
+    "fr": {
+     "title": "Plus de parkour, carte aléatoire",
+     "items": [
+      "Chaque étage a maintenant des sauts de caisses et des chemins de plateformes flottantes",
+      "Traverser les fosses par les pierres de gué est rapide, mais une chute vous renvoie à l'étage du dessous ; le pont-tapis roulant du haut est sûr mais lent",
+      "L'écran de choix de carte propose une carte aléatoire"
+     ]
+    },
+    "de": {
+     "title": "Mehr Parkour, zufällige Karte",
+     "items": [
+      "Jede Etage hat jetzt Kistensprünge und Wege über schwebende Plattformen",
+      "Über Trittsteine kommt man schnell über Gruben, fällt aber bei einem Sturz eine Etage tiefer; die obere Förderbandbrücke ist sicher, aber langsam",
+      "Im Kartenauswahl-Bildschirm gibt es jetzt eine zufällige Karte"
+     ]
+    },
+    "ja": {
+     "title": "パルクール追加、ランダムマップ",
+     "items": [
+      "各階に箱越えと浮いた足場の道ができました",
+      "穴は飛び石で渡ると速いけれど落ちると下の階、上のコンベア橋を通ると安全だけど遅いです",
+      "マップ選択画面にランダムマップができました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-11-01",
@@ -210,7 +1060,49 @@
     "백화점이 흰색 고급 분위기로 바뀌었어요",
     "층마다 화장품, 의류, 가구, 식품, 가전 매장으로 진열대와 벽 장식이 달라요",
     "층마다 천장에 층 안내판이 걸려 있어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Department store makeover",
+     "items": [
+      "The department store now has a white, upscale look",
+      "Each floor is a cosmetics, clothing, furniture, food or electronics section with its own shelves and wall decor",
+      "Each floor has a floor sign hanging from the ceiling"
+     ]
+    },
+    "es": {
+     "title": "Renovación de los grandes almacenes",
+     "items": [
+      "Los grandes almacenes tienen ahora un aspecto blanco y elegante",
+      "Cada planta es una sección de cosméticos, ropa, muebles, alimentación o electrónica, con sus propias estanterías y decoración",
+      "Cada planta tiene un cartel de planta colgado del techo"
+     ]
+    },
+    "fr": {
+     "title": "Le grand magasin fait peau neuve",
+     "items": [
+      "Le grand magasin a maintenant un style blanc et chic",
+      "Chaque étage est un rayon cosmétiques, vêtements, meubles, alimentation ou électroménager, avec ses propres étagères et décorations murales",
+      "Chaque étage a un panneau d'étage suspendu au plafond"
+     ]
+    },
+    "de": {
+     "title": "Kaufhaus neu gestaltet",
+     "items": [
+      "Das Kaufhaus hat jetzt einen weißen, edlen Look",
+      "Jede Etage ist eine Abteilung für Kosmetik, Kleidung, Möbel, Lebensmittel oder Elektronik mit eigenen Regalen und Wanddeko",
+      "Auf jeder Etage hängt ein Etagenschild an der Decke"
+     ]
+    },
+    "ja": {
+     "title": "デパートを改装",
+     "items": [
+      "デパートが白い高級な雰囲気に変わりました",
+      "各階が化粧品、衣料品、家具、食品、家電売り場になり、陳列棚と壁の飾りが違います",
+      "各階の天井にフロア案内板が掛かっています"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-31",
@@ -221,7 +1113,54 @@
     "긴 맵은 소개 때 도착 지점까지 더 천천히 보여 줘요",
     "층마다 구덩이 징검다리와 상자 넘기 같은 파쿠르 구간이 생겼어요",
     "층마다 벽 색, 창문, 조명 모양이 달라졌어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Smoother movement, parkour, different backgrounds per floor",
+     "items": [
+      "Characters and the camera move smoothly even on high-refresh-rate screens",
+      "Long maps are shown more slowly up to the finish during the intro",
+      "Every floor now has parkour sections like pit stepping stones and box vaults",
+      "Each floor now has different wall colors, windows and light shapes"
+     ]
+    },
+    "es": {
+     "title": "Movimiento más fluido, parkour y fondos por planta",
+     "items": [
+      "Los personajes y la cámara se mueven sin tirones incluso en pantallas de alta frecuencia",
+      "En la presentación, los mapas largos se muestran más despacio hasta la meta",
+      "Cada planta tiene tramos de parkour, como piedras sobre fosos y saltos de cajas",
+      "Cada planta tiene ahora distintos colores de pared, ventanas y formas de luces"
+     ]
+    },
+    "fr": {
+     "title": "Mouvements plus fluides, parkour, décor différent à chaque étage",
+     "items": [
+      "Les personnages et la caméra restent fluides même sur les écrans à haute fréquence",
+      "Pendant la présentation, les longues cartes défilent plus lentement jusqu'à l'arrivée",
+      "Chaque étage a des passages de parkour, comme des pierres de gué au-dessus des fosses et des sauts de caisses",
+      "Chaque étage a désormais ses propres couleurs de murs, fenêtres et formes de lampes"
+     ]
+    },
+    "de": {
+     "title": "Flüssigere Bewegung, Parkour, eigener Hintergrund pro Etage",
+     "items": [
+      "Figuren und Kamera laufen auch auf Bildschirmen mit hoher Bildrate ohne Ruckeln",
+      "Lange Karten werden bei der Vorstellung langsamer bis zum Ziel gezeigt",
+      "Jede Etage hat Parkour-Abschnitte wie Trittsteine über Gruben und Kistensprünge",
+      "Jede Etage hat jetzt eigene Wandfarben, Fenster und Lampenformen"
+     ]
+    },
+    "ja": {
+     "title": "なめらかな移動、パルクール、階ごとに違う背景",
+     "items": [
+      "リフレッシュレートの高い画面でも、キャラクターとカメラが途切れずなめらかに動きます",
+      "長いマップは紹介のときにゴールまでもっとゆっくり見せます",
+      "各階に穴の飛び石や箱越えのようなパルクール区間ができました",
+      "各階で壁の色、窓、照明の形が変わりました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-31",
@@ -229,7 +1168,39 @@
    "title": "온라인 대전에 방장이 없어요",
    "items": [
     "온라인 대전 대기실에서 방장이라는 말이 없어지고, 누구든 시작 버튼을 눌러 시작할 수 있어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "No more host in online matches",
+     "items": [
+      "The online match waiting room no longer has a host, and anyone can press Start to begin"
+     ]
+    },
+    "es": {
+     "title": "Las partidas online ya no tienen anfitrión",
+     "items": [
+      "La sala de espera de las partidas online ya no tiene anfitrión y cualquiera puede pulsar Empezar"
+     ]
+    },
+    "fr": {
+     "title": "Plus d'hôte en partie en ligne",
+     "items": [
+      "La salle d'attente des parties en ligne n'a plus d'hôte, et n'importe qui peut appuyer sur Démarrer"
+     ]
+    },
+    "de": {
+     "title": "Kein Host mehr in Online-Matches",
+     "items": [
+      "Im Warteraum von Online-Matches gibt es keinen Host mehr, jeder kann auf Start drücken"
+     ]
+    },
+    "ja": {
+     "title": "オンライン対戦にホストがいなくなりました",
+     "items": [
+      "オンライン対戦の待機室から「ホスト」という表示がなくなり、誰でもスタートボタンを押して始められます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-31",
@@ -237,7 +1208,39 @@
    "title": "새 로고",
    "items": [
     "돌 아치 성문 모양의 새 로고를 써요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "New logo",
+     "items": [
+      "New logo shaped like a stone arched castle gate"
+     ]
+    },
+    "es": {
+     "title": "Nuevo logo",
+     "items": [
+      "Nuevo logo con forma de puerta de castillo con arco de piedra"
+     ]
+    },
+    "fr": {
+     "title": "Nouveau logo",
+     "items": [
+      "Nouveau logo en forme de porte de château à arche de pierre"
+     ]
+    },
+    "de": {
+     "title": "Neues Logo",
+     "items": [
+      "Neues Logo in Form eines steinernen Burgtors mit Bogen"
+     ]
+    },
+    "ja": {
+     "title": "新しいロゴ",
+     "items": [
+      "石のアーチの城門をかたどった新しいロゴになりました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-31",
@@ -245,7 +1248,39 @@
    "title": "엘리베이터 높이",
    "items": [
     "엘리베이터가 더 높이 올라가요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Elevator height",
+     "items": [
+      "Elevators now go up higher"
+     ]
+    },
+    "es": {
+     "title": "Altura de los ascensores",
+     "items": [
+      "Los ascensores suben más alto"
+     ]
+    },
+    "fr": {
+     "title": "Hauteur des ascenseurs",
+     "items": [
+      "Les ascenseurs montent plus haut"
+     ]
+    },
+    "de": {
+     "title": "Aufzughöhe",
+     "items": [
+      "Aufzüge fahren jetzt höher"
+     ]
+    },
+    "ja": {
+     "title": "エレベーターの高さ",
+     "items": [
+      "エレベーターがより高く上がります"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-31",
@@ -253,7 +1288,39 @@
    "title": "닉네임을 눌러 프로필 보기",
    "items": [
     "대기실에서 계정으로 들어온 사람의 닉네임을 누르면 그 사람의 Gatecrash 프로필 카드가 열려요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Tap a nickname to see a profile",
+     "items": [
+      "In the waiting room, tapping the nickname of a signed-in player opens their Gatecrash profile card"
+     ]
+    },
+    "es": {
+     "title": "Toca un apodo para ver el perfil",
+     "items": [
+      "En la sala de espera, al tocar el apodo de alguien que entró con su cuenta se abre su tarjeta de perfil de Gatecrash"
+     ]
+    },
+    "fr": {
+     "title": "Touchez un pseudo pour voir le profil",
+     "items": [
+      "Dans la salle d'attente, toucher le pseudo d'un joueur connecté ouvre sa carte de profil Gatecrash"
+     ]
+    },
+    "de": {
+     "title": "Spitznamen antippen für das Profil",
+     "items": [
+      "Im Warteraum öffnet ein Tipp auf den Spitznamen eines angemeldeten Spielers dessen Gatecrash-Profilkarte"
+     ]
+    },
+    "ja": {
+     "title": "ニックネームを押してプロフィールを見る",
+     "items": [
+      "待機室でアカウントで入った人のニックネームを押すと、その人のGatecrashプロフィールカードが開きます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-31",
@@ -263,7 +1330,49 @@
     "로비에 「최적화」 버튼 추가: 켜면 화질을 낮추고 화면을 초당 30번만 그려요",
     "달리는 동안 화면이 계속 느리면 로비로 돌아왔을 때 최적화를 켜 보라고 한 번 알려 줘요",
     "허브 설정의 최적화와 같은 값을 써요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Optimize",
+     "items": [
+      "Added an \"Optimize\" button to the lobby: turning it on lowers graphics quality and draws the screen only 30 times per second",
+      "If the screen stays slow while running, we suggest turning on Optimize once when you return to the lobby",
+      "Uses the same setting as Optimize in the hub settings"
+     ]
+    },
+    "es": {
+     "title": "Optimizar",
+     "items": [
+      "Nuevo botón «Optimizar» en el lobby: al activarlo baja la calidad gráfica y la pantalla se dibuja solo 30 veces por segundo",
+      "Si la pantalla va lenta durante la carrera, al volver al lobby te sugerimos una vez activar Optimizar",
+      "Usa el mismo ajuste que Optimizar en los ajustes del hub"
+     ]
+    },
+    "fr": {
+     "title": "Optimisation",
+     "items": [
+      "Ajout d'un bouton « Optimisation » dans le lobby : activé, il baisse la qualité graphique et n'affiche que 30 images par seconde",
+      "Si l'écran reste lent pendant la course, on vous suggère une fois d'activer l'optimisation au retour dans le lobby",
+      "Utilise le même réglage que l'optimisation des paramètres du hub"
+     ]
+    },
+    "de": {
+     "title": "Optimierung",
+     "items": [
+      "Neuer Button „Optimierung“ in der Lobby: Eingeschaltet senkt er die Grafikqualität und zeichnet nur noch 30 Bilder pro Sekunde",
+      "Bleibt das Bild beim Laufen langsam, schlagen wir bei der Rückkehr in die Lobby einmal vor, die Optimierung einzuschalten",
+      "Nutzt denselben Wert wie die Optimierung in den Hub-Einstellungen"
+     ]
+    },
+    "ja": {
+     "title": "最適化",
+     "items": [
+      "ロビーに「最適化」ボタンを追加：オンにすると画質を下げ、画面を1秒に30回だけ描きます",
+      "走っている間ずっと画面が重いと、ロビーに戻ったときに最適化をオンにするよう一度お知らせします",
+      "ハブ設定の最適化と同じ値を使います"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-31",
@@ -273,7 +1382,49 @@
     "엘리베이터가 더 천천히 올라가요",
     "엘리베이터는 먼저 탄 2명만 올라가고 나머지는 못 타요",
     "이벤트가 시작되기 3초 전에 천장 경고등이 깜빡여요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Elevator capacity, event warning lights",
+     "items": [
+      "Elevators go up more slowly",
+      "Only the first 2 people to board an elevator go up; others cannot get on",
+      "Ceiling warning lights flash 3 seconds before an event starts"
+     ]
+    },
+    "es": {
+     "title": "Capacidad del ascensor y luces de aviso de eventos",
+     "items": [
+      "Los ascensores suben más despacio",
+      "Solo suben las 2 primeras personas que entran en el ascensor; el resto no puede subir",
+      "Las luces de aviso del techo parpadean 3 segundos antes de que empiece un evento"
+     ]
+    },
+    "fr": {
+     "title": "Capacité des ascenseurs, voyants d'événement",
+     "items": [
+      "Les ascenseurs montent plus lentement",
+      "Seules les 2 premières personnes montées dans l'ascenseur partent ; les autres ne peuvent pas monter",
+      "Les voyants du plafond clignotent 3 secondes avant le début d'un événement"
+     ]
+    },
+    "de": {
+     "title": "Aufzugkapazität, Ereignis-Warnlichter",
+     "items": [
+      "Aufzüge fahren langsamer nach oben",
+      "Nur die ersten 2, die einsteigen, fahren mit; alle anderen kommen nicht mehr hinein",
+      "Warnlichter an der Decke blinken 3 Sekunden bevor ein Ereignis beginnt"
+     ]
+    },
+    "ja": {
+     "title": "エレベーターの定員、イベント警告灯",
+     "items": [
+      "エレベーターがよりゆっくり上がります",
+      "エレベーターは先に乗った2人だけが上がり、ほかの人は乗れません",
+      "イベントが始まる3秒前に天井の警告灯が点滅します"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-30",
@@ -285,7 +1436,59 @@
     "점프 높이를 일정하게 고쳐서 장애물을 올라가다 마는 일이 없어졌어요",
     "새 무기 산탄총, 장난감 활, 장난감 기관총",
     "봇과 연습할 때는 gC를 받지 않아요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Map layout changes, new ranged weapons",
+     "items": [
+      "Each map now has the routes to the upper floor in different places and of different kinds",
+      "The subway, museum and stadium are now long horizontal maps where you climb up and down platforms",
+      "Jump height is now consistent, so you no longer stall halfway up obstacles",
+      "New weapons: shotgun, toy bow, toy machine gun",
+      "Practice with bots no longer gives gC"
+     ]
+    },
+    "es": {
+     "title": "Cambios en los mapas y nuevas armas a distancia",
+     "items": [
+      "En cada mapa, los caminos a la planta de arriba cambian de lugar y de tipo",
+      "El metro, el museo y el estadio son ahora mapas largos en horizontal donde subes y bajas de plataformas",
+      "La altura del salto es ahora constante, así que ya no te quedas a medias al subir obstáculos",
+      "Nuevas armas: escopeta, arco de juguete y ametralladora de juguete",
+      "Practicar con bots ya no da gC"
+     ]
+    },
+    "fr": {
+     "title": "Refonte des cartes, nouvelles armes à distance",
+     "items": [
+      "Sur chaque carte, les chemins vers l'étage supérieur changent d'emplacement et de type",
+      "Le métro, le musée et le stade deviennent de longues cartes horizontales où l'on monte et descend des estrades",
+      "La hauteur de saut est maintenant constante, on ne reste plus coincé à mi-hauteur d'un obstacle",
+      "Nouvelles armes : fusil à pompe, arc jouet, mitrailleuse jouet",
+      "L'entraînement contre les bots ne rapporte plus de gC"
+     ]
+    },
+    "de": {
+     "title": "Kartenaufbau geändert, neue Fernkampfwaffen",
+     "items": [
+      "Auf jeder Karte liegen die Wege nach oben jetzt an anderen Stellen und sind von anderer Art",
+      "U-Bahn, Museum und Stadion sind jetzt lange, breite Karten, auf denen man Podeste hinauf- und hinunterläuft",
+      "Die Sprunghöhe ist jetzt gleichmäßig, man bleibt nicht mehr auf halber Höhe an Hindernissen hängen",
+      "Neue Waffen: Schrotflinte, Spielzeugbogen, Spielzeug-Maschinengewehr",
+      "Training gegen Bots gibt kein gC mehr"
+     ]
+    },
+    "ja": {
+     "title": "マップ構造の変更、新しい遠距離武器",
+     "items": [
+      "マップごとに上の階へ行く道の位置と種類が変わりました",
+      "地下鉄、博物館、競技場が横に長く、壇を上り下りするマップに変わりました",
+      "ジャンプの高さを一定にして、障害物を登りきれないことがなくなりました",
+      "新武器：ショットガン、おもちゃの弓、おもちゃのマシンガン",
+      "ボットとの練習ではgCをもらえません"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-30",
@@ -297,7 +1500,59 @@
     "화면 왼쪽 위 이모티콘 버튼 4개로 머리 위에 표정을 띄울 수 있어요",
     "결승선을 통과한 순간의 사진이 결과 화면에 나오고 저장할 수 있어요",
     "엘리베이터 가장자리에 들어간 봇이 끼던 문제를 고쳤어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Traps, events, emotes, photo finish",
+     "items": [
+      "New weapon, banana peel: place it on the floor and whoever steps on it slips and falls",
+      "Map events: elevator maintenance, floor mopping and conveyor reversal sometimes happen during a match",
+      "4 emote buttons at the top left of the screen show an expression above your head",
+      "A photo of the moment you cross the finish line appears on the results screen and can be saved",
+      "Fixed bots getting stuck at the edge of elevators"
+     ]
+    },
+    "es": {
+     "title": "Trampas, eventos, emoticonos y foto finish",
+     "items": [
+      "Nueva arma, cáscara de plátano: colócala en el suelo y quien la pise resbala y se cae",
+      "Eventos de mapa: durante la partida a veces hay mantenimiento de ascensores, limpieza del suelo o cintas transportadoras al revés",
+      "4 botones de emoticonos arriba a la izquierda muestran una expresión sobre tu cabeza",
+      "La foto del momento en que cruzas la meta aparece en la pantalla de resultados y se puede guardar",
+      "Arreglado que los bots se quedaran atascados en el borde de los ascensores"
+     ]
+    },
+    "fr": {
+     "title": "Pièges, événements, émoticônes, photo-finish",
+     "items": [
+      "Nouvelle arme, peau de banane : posez-la au sol et celui qui marche dessus glisse et tombe",
+      "Événements de carte : maintenance d'ascenseur, nettoyage du sol et tapis roulants inversés surviennent parfois pendant la partie",
+      "4 boutons d'émoticônes en haut à gauche affichent une expression au-dessus de votre tête",
+      "La photo du moment où vous franchissez la ligne d'arrivée s'affiche sur l'écran de résultats et peut être enregistrée",
+      "Correction des bots qui restaient coincés au bord des ascenseurs"
+     ]
+    },
+    "de": {
+     "title": "Fallen, Ereignisse, Emotes, Fotofinish",
+     "items": [
+      "Neue Waffe Bananenschale: Leg sie auf den Boden, wer drauftritt, rutscht aus und fällt hin",
+      "Kartenereignisse: Während eines Matches gibt es manchmal Aufzugwartung, Bodenreinigung oder rückwärts laufende Förderbänder",
+      "Mit 4 Emote-Buttons oben links zeigst du einen Gesichtsausdruck über deinem Kopf",
+      "Ein Foto vom Moment des Zieleinlaufs erscheint im Ergebnisbildschirm und kann gespeichert werden",
+      "Bots bleiben nicht mehr am Rand von Aufzügen hängen"
+     ]
+    },
+    "ja": {
+     "title": "罠、イベント、エモート、写真判定",
+     "items": [
+      "新武器バナナの皮：床に置くと、踏んだ人が滑って転びます",
+      "マップイベント：試合中にエレベーター点検、床の水拭き、コンベア逆回転がときどき起こります",
+      "画面左上の4つのエモートボタンで、頭の上に表情を出せます",
+      "ゴールした瞬間の写真が結果画面に出て、保存できます",
+      "エレベーターの端に入ったボットが挟まる問題を修正しました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-30",
@@ -308,7 +1563,54 @@
     "로비에 꾸미기를 만들고 스킨 9종을 넣었어요 (고양이 귀, 토끼 귀, 선글라스, 안전모, 닌자 복면, 붉은 망토, 천사 링, 왕관, 황금 옷)",
     "스킨은 온라인에서 다른 사람에게도 보여요",
     "허브 코인을 gC로 바꿀 수 있게 준비했어요 (1코인 = 20gC)"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "gC and skins",
+     "items": [
+      "Added the gC currency. You earn it based on your rank when a match ends (half in practice with bots)",
+      "Added Customize to the lobby with 9 skins (cat ears, bunny ears, sunglasses, hard hat, ninja mask, red cape, angel halo, crown, golden suit)",
+      "Skins are visible to other players online",
+      "Getting ready to let you exchange Hub Coins for gC (1 coin = 20gC)"
+     ]
+    },
+    "es": {
+     "title": "gC y skins",
+     "items": [
+      "Nueva moneda gC. La recibes al terminar una partida según tu puesto (la mitad al practicar con bots)",
+      "Nueva sección Personalizar en el lobby con 9 skins (orejas de gato, orejas de conejo, gafas de sol, casco de obra, máscara ninja, capa roja, aureola de ángel, corona, traje dorado)",
+      "Las skins también las ven los demás en línea",
+      "Preparado el canje de Hub Coins por gC (1 moneda = 20gC)"
+     ]
+    },
+    "fr": {
+     "title": "gC et skins",
+     "items": [
+      "Ajout de la monnaie gC. Vous en gagnez à la fin d'une partie selon votre classement (moitié en entraînement contre les bots)",
+      "Ajout de Personnalisation dans le lobby avec 9 skins (oreilles de chat, oreilles de lapin, lunettes de soleil, casque de chantier, masque de ninja, cape rouge, auréole d'ange, couronne, tenue dorée)",
+      "Les skins sont visibles par les autres joueurs en ligne",
+      "Préparation de l'échange des Hub Coins contre des gC (1 pièce = 20gC)"
+     ]
+    },
+    "de": {
+     "title": "gC und Skins",
+     "items": [
+      "Neue Währung gC. Du bekommst sie am Ende eines Matches je nach Platzierung (beim Training gegen Bots die Hälfte)",
+      "Neuer Bereich Anpassen in der Lobby mit 9 Skins (Katzenohren, Hasenohren, Sonnenbrille, Schutzhelm, Ninja-Maske, roter Umhang, Engelsring, Krone, goldenes Outfit)",
+      "Skins sind online auch für andere sichtbar",
+      "Der Tausch von Hub Coins gegen gC ist vorbereitet (1 Coin = 20gC)"
+     ]
+    },
+    "ja": {
+     "title": "gCとスキン",
+     "items": [
+      "通貨gCを追加しました。試合を終えると順位に応じてもらえます（ボットとの練習は半分）",
+      "ロビーにカスタマイズを作り、スキン9種を入れました（猫耳、うさ耳、サングラス、ヘルメット、忍者マスク、赤いマント、天使の輪、王冠、黄金の服）",
+      "スキンはオンラインでほかの人にも見えます",
+      "ハブコインをgCに交換できるよう準備しました（1コイン = 20gC）"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-30",
@@ -319,7 +1621,54 @@
     "새 맵 5개: 호텔, 도서관, 박물관, 경기장, 방송국",
     "새 무기 5개: 해머, 대걸레, 새총, 소방 호스, 폭죽 발사기",
     "공항에 면세점 거리와 탑승구 구간을 크게 늘렸어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Bigger maps, new maps, new weapons",
+     "items": [
+      "Maps are about 1.8 times bigger (matches last around 2 minutes)",
+      "5 new maps: hotel, library, museum, stadium, broadcasting station",
+      "5 new weapons: hammer, mop, slingshot, fire hose, firework launcher",
+      "Greatly extended the duty-free street and boarding gate sections of the airport"
+     ]
+    },
+    "es": {
+     "title": "Mapas más grandes, mapas nuevos y armas nuevas",
+     "items": [
+      "Los mapas son unas 1,8 veces más grandes (las partidas duran unos 2 minutos)",
+      "5 mapas nuevos: hotel, biblioteca, museo, estadio y cadena de televisión",
+      "5 armas nuevas: martillo, fregona, tirachinas, manguera de bomberos y lanzafuegos artificiales",
+      "Se ampliaron mucho la calle de tiendas libres de impuestos y la zona de puertas de embarque del aeropuerto"
+     ]
+    },
+    "fr": {
+     "title": "Cartes plus grandes, nouvelles cartes, nouvelles armes",
+     "items": [
+      "Les cartes sont environ 1,8 fois plus grandes (une partie dure environ 2 minutes)",
+      "5 nouvelles cartes : hôtel, bibliothèque, musée, stade, station de télévision",
+      "5 nouvelles armes : marteau, serpillière, lance-pierre, lance à incendie, lance-feux d'artifice",
+      "La galerie duty free et la zone des portes d'embarquement de l'aéroport sont bien plus grandes"
+     ]
+    },
+    "de": {
+     "title": "Größere Karten, neue Karten, neue Waffen",
+     "items": [
+      "Karten sind etwa 1,8-mal so groß (ein Match dauert etwa 2 Minuten)",
+      "5 neue Karten: Hotel, Bibliothek, Museum, Stadion, Fernsehsender",
+      "5 neue Waffen: Hammer, Wischmopp, Steinschleuder, Feuerwehrschlauch, Feuerwerkswerfer",
+      "Duty-free-Straße und Gate-Bereich am Flughafen wurden stark vergrößert"
+     ]
+    },
+    "ja": {
+     "title": "より大きなマップと新マップ、新武器",
+     "items": [
+      "マップの大きさを約1.8倍にしました（試合時間は2分前後）",
+      "新マップ5つ：ホテル、図書館、博物館、競技場、放送局",
+      "新武器5つ：ハンマー、モップ、パチンコ、消防ホース、花火ランチャー",
+      "空港の免税店通りと搭乗口エリアを大きく広げました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-29",
@@ -327,7 +1676,39 @@
    "title": "허브 퀘스트 연결",
    "items": [
     "한 판을 끝까지 마치고 결과 화면에서 나갈 때만 허브 퀘스트에 집계돼요 (들어가기만 하거나 중간에 나가면 세지 않아요)"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Hub quest link",
+     "items": [
+      "A match counts toward hub quests only when you play it to the end and leave from the results screen (just entering or leaving midway does not count)"
+     ]
+    },
+    "es": {
+     "title": "Conexión con las misiones del hub",
+     "items": [
+      "Una partida solo cuenta para las misiones del hub si la terminas y sales desde la pantalla de resultados (entrar o salir a medias no cuenta)"
+     ]
+    },
+    "fr": {
+     "title": "Lien avec les quêtes du hub",
+     "items": [
+      "Une partie compte pour les quêtes du hub seulement si vous la terminez et quittez depuis l'écran de résultats (entrer ou partir en cours de route ne compte pas)"
+     ]
+    },
+    "de": {
+     "title": "Verknüpfung mit Hub-Quests",
+     "items": [
+      "Ein Match zählt nur dann für Hub-Quests, wenn du es zu Ende spielst und über den Ergebnisbildschirm verlässt (nur Beitreten oder vorzeitiges Verlassen zählt nicht)"
+     ]
+    },
+    "ja": {
+     "title": "ハブクエスト連携",
+     "items": [
+      "1試合を最後まで終えて結果画面から出たときだけハブクエストに集計されます（入っただけや途中で抜けた場合は数えません）"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-29",
@@ -335,7 +1716,39 @@
    "title": "허브 퀘스트 연결",
    "items": [
     "한 판을 끝까지 마치고 결과 화면에서 나갈 때만 허브 퀘스트에 집계돼요 (들어가기만 하거나 중간에 나가면 세지 않아요)"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Hub quest link",
+     "items": [
+      "A match counts toward hub quests only when you play it to the end and leave from the results screen (just entering or leaving midway does not count)"
+     ]
+    },
+    "es": {
+     "title": "Conexión con las misiones del hub",
+     "items": [
+      "Una partida solo cuenta para las misiones del hub si la terminas y sales desde la pantalla de resultados (entrar o salir a medias no cuenta)"
+     ]
+    },
+    "fr": {
+     "title": "Lien avec les quêtes du hub",
+     "items": [
+      "Une partie compte pour les quêtes du hub seulement si vous la terminez et quittez depuis l'écran de résultats (entrer ou partir en cours de route ne compte pas)"
+     ]
+    },
+    "de": {
+     "title": "Verknüpfung mit Hub-Quests",
+     "items": [
+      "Ein Match zählt nur dann für Hub-Quests, wenn du es zu Ende spielst und über den Ergebnisbildschirm verlässt (nur Beitreten oder vorzeitiges Verlassen zählt nicht)"
+     ]
+    },
+    "ja": {
+     "title": "ハブクエスト連携",
+     "items": [
+      "1試合を最後まで終えて結果画面から出たときだけハブクエストに集計されます（入っただけや途中で抜けた場合は数えません）"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-29",
@@ -343,7 +1756,39 @@
    "title": "로비 배경",
    "items": [
     "로비 배경을 인트로와 같은 공항 레이스 장면으로 바꿨어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Lobby background",
+     "items": [
+      "The lobby background is now the same airport race scene as the intro"
+     ]
+    },
+    "es": {
+     "title": "Fondo del lobby",
+     "items": [
+      "El fondo del lobby es ahora la misma escena de carrera en el aeropuerto que la intro"
+     ]
+    },
+    "fr": {
+     "title": "Fond du lobby",
+     "items": [
+      "Le fond du lobby est maintenant la même scène de course à l'aéroport que l'intro"
+     ]
+    },
+    "de": {
+     "title": "Lobby-Hintergrund",
+     "items": [
+      "Der Lobby-Hintergrund ist jetzt dieselbe Flughafen-Rennszene wie im Intro"
+     ]
+    },
+    "ja": {
+     "title": "ロビー背景",
+     "items": [
+      "ロビーの背景をイントロと同じ空港レースの場面に変えました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-29",
@@ -353,7 +1798,49 @@
     "모바일에서 화면 버튼으로 이동, 점프, 무기 교체를 할 수 있어요",
     "화면을 누르면 그쪽으로 조준해서 무기를 써요",
     "세로 화면에서는 가로로 돌려 달라고 안내하고, 로비 메뉴를 작은 화면에 맞췄어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Mobile controls",
+     "items": [
+      "On mobile you can move, jump and switch weapons with on-screen buttons",
+      "Tap the screen to aim that way and use your weapon",
+      "In portrait mode you are asked to rotate to landscape, and the lobby menu now fits small screens"
+     ]
+    },
+    "es": {
+     "title": "Controles móviles",
+     "items": [
+      "En el móvil puedes moverte, saltar y cambiar de arma con botones en pantalla",
+      "Toca la pantalla para apuntar hacia ese lado y usar el arma",
+      "En vertical se te pide girar a horizontal, y el menú del lobby se adapta a pantallas pequeñas"
+     ]
+    },
+    "fr": {
+     "title": "Commandes mobiles",
+     "items": [
+      "Sur mobile, vous pouvez vous déplacer, sauter et changer d'arme avec des boutons à l'écran",
+      "Touchez l'écran pour viser dans cette direction et utiliser votre arme",
+      "En mode portrait, on vous demande de passer en paysage, et le menu du lobby s'adapte aux petits écrans"
+     ]
+    },
+    "de": {
+     "title": "Mobile Steuerung",
+     "items": [
+      "Auf dem Handy kannst du mit Bildschirm-Buttons laufen, springen und die Waffe wechseln",
+      "Tippe auf den Bildschirm, um in diese Richtung zu zielen und die Waffe zu benutzen",
+      "Im Hochformat wirst du gebeten, das Gerät zu drehen, und das Lobby-Menü passt jetzt auf kleine Bildschirme"
+     ]
+    },
+    "ja": {
+     "title": "モバイル操作",
+     "items": [
+      "モバイルでは画面のボタンで移動、ジャンプ、武器の切り替えができます",
+      "画面をタップすると、その方向に狙って武器を使います",
+      "縦画面では横にするよう案内し、ロビーメニューを小さな画面に合わせました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-29",
@@ -364,7 +1851,54 @@
     "엘리베이터를 넣었어요. 타면 위층까지 올라가요",
     "미끄러운 바닥, 바닥 구멍, 가구 위 선반 같은 맵 기믹을 층마다 다르게 넣었어요",
     "공항에 면세점과 탑승구 구간을 늘리고 미끄러운 바닥을 넣었어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Longer, more varied maps",
+     "items": [
+      "Building maps are longer, and each floor has a different furniture layout",
+      "Added elevators. Ride one to go up to the next floor",
+      "Added map gimmicks like slippery floors, floor holes and shelves above furniture, different on each floor",
+      "Extended the airport's duty-free and boarding gate sections and added slippery floors"
+     ]
+    },
+    "es": {
+     "title": "Mapas más largos y variados",
+     "items": [
+      "Los mapas de edificios son más largos y cada planta tiene otra distribución de muebles",
+      "Nuevos ascensores. Súbete para llegar a la planta de arriba",
+      "Mecánicas de mapa distintas en cada planta, como suelos resbaladizos, agujeros en el suelo y estantes sobre los muebles",
+      "Se ampliaron las tiendas libres de impuestos y las puertas de embarque del aeropuerto y se añadieron suelos resbaladizos"
+     ]
+    },
+    "fr": {
+     "title": "Cartes plus longues et variées",
+     "items": [
+      "Les cartes de bâtiments sont plus longues, et chaque étage a une disposition de meubles différente",
+      "Ajout d'ascenseurs. Montez dedans pour aller à l'étage supérieur",
+      "Ajout de mécaniques de carte comme des sols glissants, des trous dans le sol et des étagères au-dessus des meubles, différentes à chaque étage",
+      "Agrandissement des zones duty free et des portes d'embarquement de l'aéroport, avec des sols glissants"
+     ]
+    },
+    "de": {
+     "title": "Längere, abwechslungsreichere Karten",
+     "items": [
+      "Gebäudekarten sind länger, und jede Etage hat eine andere Möbelanordnung",
+      "Neue Aufzüge. Steig ein, um in die nächste Etage zu fahren",
+      "Kartenmechaniken wie rutschige Böden, Löcher im Boden und Regale über Möbeln, auf jeder Etage anders",
+      "Duty-free- und Gate-Bereich am Flughafen vergrößert und rutschige Böden hinzugefügt"
+     ]
+    },
+    "ja": {
+     "title": "より長く変化のあるマップ",
+     "items": [
+      "建物マップをより長くし、階ごとに家具の配置が変わるようにしました",
+      "エレベーターを入れました。乗ると上の階まで上がります",
+      "滑る床、床の穴、家具の上の棚のようなマップギミックを階ごとに違えて入れました",
+      "空港の免税店と搭乗口エリアを広げ、滑る床を入れました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-29",
@@ -374,7 +1908,49 @@
     "로비에 코드로 입장 화면을 따로 만들었어요",
     "가구 속에 나와 먹을 수 없던 무기를 가까운 빈 바닥으로 옮겼어요",
     "온라인 대전의 15초 자동 시작을 없앴어요. 방장이 시작을 눌러요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Join by code and weapon spots",
+     "items": [
+      "Added a separate Join by Code screen to the lobby",
+      "Weapons that spawned inside furniture and could not be picked up are moved to the nearest empty floor",
+      "Removed the 15-second auto start in online matches. The host presses Start"
+     ]
+    },
+    "es": {
+     "title": "Entrar con código y posición de armas",
+     "items": [
+      "El lobby tiene ahora una pantalla aparte para Entrar con código",
+      "Las armas que aparecían dentro de muebles y no se podían coger se mueven al suelo libre más cercano",
+      "Se quitó el inicio automático de 15 segundos en las partidas online. El anfitrión pulsa Empezar"
+     ]
+    },
+    "fr": {
+     "title": "Rejoindre par code, emplacement des armes",
+     "items": [
+      "Ajout d'un écran à part Rejoindre par code dans le lobby",
+      "Les armes qui apparaissaient dans les meubles et ne pouvaient pas être ramassées sont déplacées vers le sol libre le plus proche",
+      "Suppression du démarrage automatique après 15 secondes en ligne. L'hôte appuie sur Démarrer"
+     ]
+    },
+    "de": {
+     "title": "Beitritt per Code und Waffenpositionen",
+     "items": [
+      "Die Lobby hat jetzt einen eigenen Bildschirm Mit Code beitreten",
+      "Waffen, die in Möbeln erschienen und nicht aufgehoben werden konnten, liegen jetzt auf dem nächsten freien Boden",
+      "Der automatische Start nach 15 Sekunden in Online-Matches wurde entfernt. Der Host drückt Start"
+     ]
+    },
+    "ja": {
+     "title": "コード入室と武器の位置",
+     "items": [
+      "ロビーにコードで入室する画面を別に作りました",
+      "家具の中に出て拾えなかった武器を、近くの空いた床に移しました",
+      "オンライン対戦の15秒自動開始をなくしました。ホストがスタートを押します"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-29",
@@ -383,7 +1959,44 @@
    "items": [
     "인트로 곡이 클릭 없이 자동으로 나오게 했어요 (브라우저가 막으면 화면을 누르면 시작해요)",
     "인트로 문구를 다른 게임과 같게 Made by Frenchfries777, With Claude AI로 바꿨어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Intro",
+     "items": [
+      "The intro song now plays automatically without a click (if the browser blocks it, tap the screen to start)",
+      "Changed the intro text to Made by Frenchfries777, With Claude AI, the same as our other games"
+     ]
+    },
+    "es": {
+     "title": "Intro",
+     "items": [
+      "La canción de la intro suena sola sin hacer clic (si el navegador la bloquea, toca la pantalla para empezar)",
+      "El texto de la intro es ahora Made by Frenchfries777, With Claude AI, igual que en los otros juegos"
+     ]
+    },
+    "fr": {
+     "title": "Intro",
+     "items": [
+      "La musique de l'intro se lance automatiquement sans clic (si le navigateur la bloque, touchez l'écran pour démarrer)",
+      "Le texte de l'intro devient Made by Frenchfries777, With Claude AI, comme dans nos autres jeux"
+     ]
+    },
+    "de": {
+     "title": "Intro",
+     "items": [
+      "Das Intro-Lied startet jetzt automatisch ohne Klick (blockiert der Browser es, tippe auf den Bildschirm)",
+      "Der Intro-Text lautet jetzt wie in den anderen Spielen Made by Frenchfries777, With Claude AI"
+     ]
+    },
+    "ja": {
+     "title": "イントロ",
+     "items": [
+      "イントロ曲がクリックなしで自動的に流れるようにしました（ブラウザが止めた場合は画面を押すと始まります）",
+      "イントロの文言をほかのゲームと同じ Made by Frenchfries777, With Claude AI に変えました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-29",
@@ -392,7 +2005,44 @@
    "items": [
     "창밖 풍경을 맵마다 다르게, 창마다 이어지는 파노라마로 그렸어요 (도시, 공항 활주로, 거리, 광장, 공원, 운동장, 공장 굴뚝)",
     "로비 오른쪽 위의 허브 메뉴(알림, 투표, 계정 상자)를 없애고 이름과 로그인만 남겼어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "View outside the windows",
+     "items": [
+      "The view outside the windows is different on each map and drawn as a panorama that continues across windows (city, airport runway, street, plaza, park, sports field, factory chimneys)",
+      "Removed the hub menu (notifications, votes, account box) from the top right of the lobby, leaving only your name and login"
+     ]
+    },
+    "es": {
+     "title": "Vistas por las ventanas",
+     "items": [
+      "Las vistas por las ventanas cambian según el mapa y se dibujan como un panorama que sigue de una ventana a otra (ciudad, pista del aeropuerto, calle, plaza, parque, campo de deportes, chimeneas de fábrica)",
+      "Se quitó el menú del hub (avisos, votaciones, cuadro de cuenta) de arriba a la derecha del lobby; solo quedan el nombre y el inicio de sesión"
+     ]
+    },
+    "fr": {
+     "title": "Vue par les fenêtres",
+     "items": [
+      "La vue par les fenêtres change selon la carte et forme un panorama continu d'une fenêtre à l'autre (ville, piste d'aéroport, rue, place, parc, terrain de sport, cheminées d'usine)",
+      "Suppression du menu du hub (notifications, votes, encadré du compte) en haut à droite du lobby ; il ne reste que le nom et la connexion"
+     ]
+    },
+    "de": {
+     "title": "Aussicht aus den Fenstern",
+     "items": [
+      "Die Aussicht aus den Fenstern ist auf jeder Karte anders und als durchgehendes Panorama über alle Fenster gezeichnet (Stadt, Flughafen-Rollbahn, Straße, Platz, Park, Sportplatz, Fabrikschornsteine)",
+      "Das Hub-Menü (Benachrichtigungen, Abstimmungen, Kontofeld) oben rechts in der Lobby wurde entfernt; nur Name und Anmeldung bleiben"
+     ]
+    },
+    "ja": {
+     "title": "窓の外の景色",
+     "items": [
+      "窓の外の景色をマップごとに変え、窓から窓へつながるパノラマで描きました（都市、空港の滑走路、通り、広場、公園、運動場、工場の煙突）",
+      "ロビー右上のハブメニュー（お知らせ、投票、アカウント欄）をなくし、名前とログインだけ残しました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-29",
@@ -401,7 +2051,44 @@
    "items": [
     "인트로에 기존 인트로 곡을 넣었어요 (인트로 길이도 곡에 맞췄어요)",
     "봇이 실수를 덜해요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Intro song and bots",
+     "items": [
+      "Added the existing intro song to the intro (the intro length now matches the song)",
+      "Bots make fewer mistakes"
+     ]
+    },
+    "es": {
+     "title": "Canción de la intro y bots",
+     "items": [
+      "La intro tiene ahora la canción de intro de siempre (y su duración se ajusta a la canción)",
+      "Los bots cometen menos errores"
+     ]
+    },
+    "fr": {
+     "title": "Musique d'intro et bots",
+     "items": [
+      "Ajout de la musique d'intro existante à l'intro (la durée de l'intro suit la musique)",
+      "Les bots font moins d'erreurs"
+     ]
+    },
+    "de": {
+     "title": "Intro-Lied und Bots",
+     "items": [
+      "Das bestehende Intro-Lied läuft jetzt im Intro (die Intro-Länge passt zum Lied)",
+      "Bots machen weniger Fehler"
+     ]
+    },
+    "ja": {
+     "title": "イントロ曲とボット",
+     "items": [
+      "イントロに既存のイントロ曲を入れました（イントロの長さも曲に合わせました）",
+      "ボットのミスが減りました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-29",
@@ -411,7 +2098,49 @@
     "장애물에 테두리와 그림자를 넣어 배경과 구분이 잘 되게 했어요",
     "봇과 연습에서는 맵을 직접 골라요 (온라인과 친구 대결은 무작위)",
     "경기 중 '나가기' 버튼으로 중간에 나갈 수 있어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Obstacles and bot matches",
+     "items": [
+      "Obstacles now have outlines and shadows so they stand out from the background",
+      "In practice with bots you choose the map yourself (online and friend matches are random)",
+      "You can leave mid-match with the \"Leave\" button"
+     ]
+    },
+    "es": {
+     "title": "Obstáculos y partidas con bots",
+     "items": [
+      "Los obstáculos tienen borde y sombra para distinguirse bien del fondo",
+      "Al practicar con bots eliges tú el mapa (online y contra amigos es aleatorio)",
+      "Puedes salir a mitad de partida con el botón «Salir»"
+     ]
+    },
+    "fr": {
+     "title": "Obstacles et parties contre les bots",
+     "items": [
+      "Les obstacles ont un contour et une ombre pour mieux se distinguer du fond",
+      "En entraînement contre les bots, vous choisissez la carte (en ligne et entre amis, elle est aléatoire)",
+      "Vous pouvez quitter en cours de partie avec le bouton « Quitter »"
+     ]
+    },
+    "de": {
+     "title": "Hindernisse und Bot-Matches",
+     "items": [
+      "Hindernisse haben jetzt Umrisse und Schatten und heben sich besser vom Hintergrund ab",
+      "Beim Training gegen Bots wählst du die Karte selbst (online und gegen Freunde zufällig)",
+      "Mit dem Button „Verlassen“ kannst du ein Match mittendrin verlassen"
+     ]
+    },
+    "ja": {
+     "title": "障害物とボット戦",
+     "items": [
+      "障害物に縁取りと影を入れて、背景と見分けやすくしました",
+      "ボットとの練習ではマップを自分で選べます（オンラインとフレンド対戦はランダム）",
+      "試合中に「退出」ボタンで途中で抜けられます"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-29",
@@ -420,7 +2149,44 @@
    "items": [
     "처음 열 때 인트로 추가: 네 명이 달리고 부딪치는 장면 위에 제목이 나와요 (건너뛸 수 없어요)",
     "무기를 마우스 방향으로 직접 조준해서 쏴요 (조준선 표시)"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Intro and manual aiming",
+     "items": [
+      "Added an intro when you first open the game: the title appears over a scene of four runners racing and bumping into each other (cannot be skipped)",
+      "You now aim weapons directly toward the mouse (with an aiming line)"
+     ]
+    },
+    "es": {
+     "title": "Intro y apuntado manual",
+     "items": [
+      "Nueva intro al abrir el juego: el título aparece sobre una escena de cuatro corredores que corren y chocan (no se puede saltar)",
+      "Ahora apuntas las armas directamente hacia el ratón (con línea de mira)"
+     ]
+    },
+    "fr": {
+     "title": "Intro et visée manuelle",
+     "items": [
+      "Ajout d'une intro à la première ouverture : le titre apparaît sur une scène de quatre coureurs qui courent et se bousculent (impossible à passer)",
+      "Vous visez désormais directement vers la souris (avec une ligne de visée)"
+     ]
+    },
+    "de": {
+     "title": "Intro und direktes Zielen",
+     "items": [
+      "Neues Intro beim ersten Öffnen: Der Titel erscheint über einer Szene, in der vier Läufer rennen und zusammenstoßen (nicht überspringbar)",
+      "Du zielst mit Waffen jetzt direkt in Richtung Maus (mit Ziellinie)"
+     ]
+    },
+    "ja": {
+     "title": "イントロと手動照準",
+     "items": [
+      "初めて開いたときのイントロを追加：4人が走ってぶつかり合う場面の上にタイトルが出ます（スキップできません）",
+      "武器をマウスの方向に直接狙って撃ちます（照準線を表示）"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-29",
@@ -429,7 +2195,44 @@
    "items": [
     "로비 음악 Top of the Leaderboard 추가 (경기 중에는 Pixel Sprint)",
     "두 곡과 효과음의 소리 크기를 맞췄어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Lobby music",
+     "items": [
+      "Added lobby music Top of the Leaderboard (Pixel Sprint plays during matches)",
+      "Balanced the volume of both songs and the sound effects"
+     ]
+    },
+    "es": {
+     "title": "Música del lobby",
+     "items": [
+      "Nueva música del lobby: Top of the Leaderboard (en las partidas suena Pixel Sprint)",
+      "Se igualó el volumen de las dos canciones y los efectos de sonido"
+     ]
+    },
+    "fr": {
+     "title": "Musique du lobby",
+     "items": [
+      "Ajout de la musique du lobby Top of the Leaderboard (Pixel Sprint pendant les parties)",
+      "Volume des deux musiques et des effets sonores harmonisé"
+     ]
+    },
+    "de": {
+     "title": "Lobby-Musik",
+     "items": [
+      "Neue Lobby-Musik Top of the Leaderboard (im Match läuft Pixel Sprint)",
+      "Lautstärke der beiden Lieder und der Soundeffekte angeglichen"
+     ]
+    },
+    "ja": {
+     "title": "ロビー音楽",
+     "items": [
+      "ロビー音楽 Top of the Leaderboard を追加（試合中は Pixel Sprint）",
+      "2曲と効果音の音量をそろえました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-29",
@@ -442,7 +2245,64 @@
     "스페이스나 W를 꾹 누르면 계속 점프해요",
     "봇이 가끔 실수해요 (망설이기, 점프 타이밍 놓치기, 엉뚱한 길)",
     "결과 창의 '다시 하기' 버튼 삭제"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Map intro and replay",
+     "items": [
+      "All maps are now picked at random (bot matches, online matches and friend matches)",
+      "Before the start, the camera shows the map from the starting point to the goal",
+      "When someone finishes, a replay is shown from the winner's view",
+      "Hold Space or W to keep jumping",
+      "Bots sometimes make mistakes (hesitating, missing jump timing, taking the wrong path)",
+      "Removed the \"Play Again\" button from the results window"
+     ]
+    },
+    "es": {
+     "title": "Presentación del mapa y repetición",
+     "items": [
+      "Todos los mapas se eligen al azar (con bots, online y contra amigos)",
+      "Antes de empezar, la cámara presenta el mapa desde la salida hasta la meta",
+      "Cuando alguien llega, se muestra una repetición desde la vista del ganador",
+      "Mantén pulsado Espacio o W para saltar sin parar",
+      "Los bots a veces fallan (dudan, no aciertan el momento del salto o toman un camino equivocado)",
+      "Se quitó el botón «Jugar otra vez» de la ventana de resultados"
+     ]
+    },
+    "fr": {
+     "title": "Présentation de la carte et replay",
+     "items": [
+      "Toutes les cartes sont tirées au sort (contre les bots, en ligne et entre amis)",
+      "Avant le départ, la caméra présente la carte du point de départ jusqu'à l'arrivée",
+      "Quand quelqu'un arrive, un replay est montré du point de vue du gagnant",
+      "Maintenez Espace ou W pour sauter en continu",
+      "Les bots font parfois des erreurs (hésitation, saut mal synchronisé, mauvais chemin)",
+      "Suppression du bouton « Rejouer » de la fenêtre de résultats"
+     ]
+    },
+    "de": {
+     "title": "Kartenvorstellung und Wiederholung",
+     "items": [
+      "Alle Karten werden zufällig gewählt (Bot-Matches, Online-Matches und gegen Freunde)",
+      "Vor dem Start zeigt die Kamera die Karte vom Start bis zum Ziel",
+      "Wenn jemand ankommt, gibt es eine Wiederholung aus Sicht des Siegers",
+      "Halte Leertaste oder W gedrückt, um durchgehend zu springen",
+      "Bots machen manchmal Fehler (zögern, verpassen den Sprung, nehmen den falschen Weg)",
+      "Der Button „Nochmal spielen“ im Ergebnisfenster wurde entfernt"
+     ]
+    },
+    "ja": {
+     "title": "マップ紹介とリプレイ",
+     "items": [
+      "マップはすべてランダムで決まります（ボット戦、オンライン対戦、フレンド対戦）",
+      "スタート前にカメラがスタート地点からゴールまでマップを紹介します",
+      "誰かがゴールすると、優勝者の視点でリプレイを見せます",
+      "スペースかWを長押しすると連続でジャンプします",
+      "ボットがときどきミスをします（ためらう、ジャンプのタイミングを逃す、違う道に行く）",
+      "結果ウィンドウの「もう一度」ボタンを削除"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-29",
@@ -451,7 +2311,44 @@
    "items": [
     "새 맵 5개: 지하철역, 백화점, 병원, 학교, 공장 (공장은 반대로 움직이는 컨베이어 벨트)",
     "배경음악 Pixel Sprint 추가, 효과음과 소리 크기를 맞췄어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "5 maps and music",
+     "items": [
+      "5 new maps: subway station, department store, hospital, school, factory (the factory has conveyor belts moving the opposite way)",
+      "Added the background music Pixel Sprint and balanced sound effects and volume"
+     ]
+    },
+    "es": {
+     "title": "5 mapas y música",
+     "items": [
+      "5 mapas nuevos: estación de metro, grandes almacenes, hospital, escuela y fábrica (la fábrica tiene cintas transportadoras que van en sentido contrario)",
+      "Nueva música de fondo Pixel Sprint y volumen ajustado con los efectos de sonido"
+     ]
+    },
+    "fr": {
+     "title": "5 cartes et musique",
+     "items": [
+      "5 nouvelles cartes : station de métro, grand magasin, hôpital, école, usine (l'usine a des tapis roulants qui vont dans l'autre sens)",
+      "Ajout de la musique de fond Pixel Sprint, volume harmonisé avec les effets sonores"
+     ]
+    },
+    "de": {
+     "title": "5 Karten und Musik",
+     "items": [
+      "5 neue Karten: U-Bahn-Station, Kaufhaus, Krankenhaus, Schule, Fabrik (die Fabrik hat Förderbänder, die in Gegenrichtung laufen)",
+      "Hintergrundmusik Pixel Sprint hinzugefügt, Soundeffekte und Lautstärke angeglichen"
+     ]
+    },
+    "ja": {
+     "title": "マップ5つと音楽",
+     "items": [
+      "新マップ5つ：地下鉄駅、デパート、病院、学校、工場（工場は逆向きに動くベルトコンベア）",
+      "BGM Pixel Sprint を追加し、効果音と音量をそろえました"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-29",
@@ -463,7 +2360,59 @@
     "효과음 추가: 점프, 타격, 총, 폭발, 줍기, 카운트다운, 도착",
     "점프가 가끔 씹히던 문제 수정",
     "그래픽: 창밖 도시와 먼 풍경, 천장 조명, 벽 장식, 방마다 다른 무늬, 그림자"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Font, map select, sound, jump",
+     "items": [
+      "Switched to a pixel font (Galmuri)",
+      "You choose the map yourself (online matches also match players who picked the same map, no random)",
+      "Added sound effects: jump, hit, gun, explosion, pickup, countdown, finish",
+      "Fixed jumps sometimes not registering",
+      "Graphics: city and distant scenery outside the windows, ceiling lights, wall decorations, different patterns in each room, shadows"
+     ]
+    },
+    "es": {
+     "title": "Fuente, elegir mapa, sonido y salto",
+     "items": [
+      "Cambio a una fuente pixel (Galmuri)",
+      "Eliges tú el mapa (online también te empareja con quien eligió el mismo mapa, sin aleatorio)",
+      "Nuevos efectos de sonido: salto, golpe, disparo, explosión, recoger, cuenta atrás y llegada",
+      "Arreglado que a veces el salto no respondiera",
+      "Gráficos: ciudad y paisaje lejano por las ventanas, luces de techo, decoración de paredes, motivos distintos en cada sala y sombras"
+     ]
+    },
+    "fr": {
+     "title": "Police, choix de carte, son, saut",
+     "items": [
+      "Passage à une police pixel (Galmuri)",
+      "Vous choisissez la carte (en ligne, vous êtes associé à ceux qui ont choisi la même carte, sans tirage au sort)",
+      "Ajout d'effets sonores : saut, coup, tir, explosion, ramassage, compte à rebours, arrivée",
+      "Correction des sauts qui ne se déclenchaient parfois pas",
+      "Graphismes : ville et paysage lointain par les fenêtres, lampes au plafond, décorations murales, motifs différents dans chaque pièce, ombres"
+     ]
+    },
+    "de": {
+     "title": "Schrift, Kartenwahl, Sound, Sprung",
+     "items": [
+      "Umstellung auf eine Pixelschrift (Galmuri)",
+      "Du wählst die Karte selbst (online wirst du mit Spielern derselben Karte gepaart, kein Zufall)",
+      "Neue Soundeffekte: Sprung, Treffer, Schuss, Explosion, Aufheben, Countdown, Zieleinlauf",
+      "Behoben, dass Sprünge manchmal nicht ausgelöst wurden",
+      "Grafik: Stadt und ferne Landschaft vor den Fenstern, Deckenlampen, Wanddeko, eigene Muster in jedem Raum, Schatten"
+     ]
+    },
+    "ja": {
+     "title": "フォント・マップ選択・音・ジャンプ",
+     "items": [
+      "ピクセルフォント（Galmuri）に変えました",
+      "マップを自分で選べます（オンライン対戦も同じマップを選んだ人同士でマッチング、ランダムなし）",
+      "効果音を追加：ジャンプ、打撃、銃、爆発、拾う、カウントダウン、ゴール",
+      "ジャンプがときどき反応しない問題を修正",
+      "グラフィック：窓の外の街と遠くの景色、天井の照明、壁の飾り、部屋ごとに違う模様、影"
+     ]
+    }
+   }
   },
   {
    "date": "2026-10-29",
@@ -473,7 +2422,49 @@
     "오피스 빌딩과 공항 두 맵",
     "무기 5종: 방망이, 프라이팬, 고무탄 권총, 소화기, 바주카",
     "봇과 연습, 온라인 대전, 친구와 대결"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "First release",
+     "items": [
+      "Two maps: office building and airport",
+      "5 weapons: bat, frying pan, rubber bullet pistol, fire extinguisher, bazooka",
+      "Practice with bots, online matches, play with friends"
+     ]
+    },
+    "es": {
+     "title": "Primera versión",
+     "items": [
+      "Dos mapas: edificio de oficinas y aeropuerto",
+      "5 armas: bate, sartén, pistola de balas de goma, extintor y bazuca",
+      "Práctica con bots, partidas online y partidas con amigos"
+     ]
+    },
+    "fr": {
+     "title": "Première version",
+     "items": [
+      "Deux cartes : immeuble de bureaux et aéroport",
+      "5 armes : batte, poêle, pistolet à balles en caoutchouc, extincteur, bazooka",
+      "Entraînement contre les bots, parties en ligne, parties entre amis"
+     ]
+    },
+    "de": {
+     "title": "Erste Veröffentlichung",
+     "items": [
+      "Zwei Karten: Bürogebäude und Flughafen",
+      "5 Waffen: Schläger, Bratpfanne, Gummigeschoss-Pistole, Feuerlöscher, Bazooka",
+      "Training gegen Bots, Online-Matches, gegen Freunde"
+     ]
+    },
+    "ja": {
+     "title": "初公開",
+     "items": [
+      "オフィスビルと空港の2マップ",
+      "武器5種：バット、フライパン、ゴム弾ピストル、消火器、バズーカ",
+      "ボットと練習、オンライン対戦、フレンド対戦"
+     ]
+    }
+   }
   }
  ]
 }
