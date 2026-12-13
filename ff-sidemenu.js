@@ -18,9 +18,13 @@
   'aside[style*="flex:0 0 232px"] a.ffsm{border-radius:999px!important;padding:10px 16px!important;gap:11px!important;color:#9a9a9a!important;background:transparent!important}'+
   'aside[style*="flex:0 0 232px"] a.ffsm:hover{background:#0d0d0d!important;color:#fff!important}'+
   'aside[style*="flex:0 0 232px"] a.ffsm.on,aside[style*="flex:0 0 232px"] a.ffsm.on:hover{background:#ffd54a!important;color:#000!important;font-weight:700!important}'+
-  /* the light theme flips the whole page with a filter, so these colours are what comes out as amber with dark text */
-  'html[data-ff-theme=light] aside[style*="flex:0 0 232px"] a.ffsm.on,html[data-ff-theme=light] aside[style*="flex:0 0 232px"] a.ffsm.on:hover{background:#965a00!important;color:#fff!important}'+
-  'html[data-ff-theme=light] aside[style*="flex:0 0 232px"]>a:first-child span:nth-child(3){color:#965a00!important}'+
+  /* light theme: real light colours (nothing is filtered); gold text is the darker #9a7300 so it reads on white, a gold fill stays bright with dark text */
+  'html[data-ff-theme=light] aside[style*="flex:0 0 232px"]{background:#fff!important;border-right-color:#e4dfd2!important}'+
+  'html[data-ff-theme=light] aside[style*="flex:0 0 232px"]>a:first-child{color:#111}'+
+  'html[data-ff-theme=light] aside[style*="flex:0 0 232px"]>a:first-child span:nth-child(3){color:#9a7300!important}'+
+  'html[data-ff-theme=light] aside[style*="flex:0 0 232px"] a.ffsm{color:#4b4b4b!important}'+
+  'html[data-ff-theme=light] aside[style*="flex:0 0 232px"] a.ffsm:hover{background:#f2efe6!important;color:#111!important}'+
+  'html[data-ff-theme=light] aside[style*="flex:0 0 232px"] a.ffsm.on,html[data-ff-theme=light] aside[style*="flex:0 0 232px"] a.ffsm.on:hover{background:#ffd54a!important;color:#000!important}'+
   'a.ffsm svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}'+
   '#onlineBar .on-dot{flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:#3fe0c5}html[data-ff-theme=light] #onlineBar .on-dot{background:#0f9e88}'+
   /* touch: bigger tap area for the small logo and footer links (no layout change) */
@@ -79,6 +83,11 @@
   '#ffnTop #ffTop .tb{flex:none;display:flex;align-items:center;width:auto!important;min-width:0}#ffnTop #ffTop .srx-btn{background:rgba(14,14,14,.6);border:1px solid #262626;color:#fff;border-radius:10px;cursor:pointer;padding:0}'+
   '#ffnTop #onlineBar .on-c{display:none!important}#ffnTop #ffTop .srx-btn{width:40px;height:40px}#ffnTop #ffTop .tb{margin:0}'+
   '#ffnTop [data-ff-account] .ffa-btn{width:auto;min-width:84px;height:40px;padding:0 18px;border-radius:99px;background:#ffd54a;color:#1c1405;font-size:14px;font-weight:700;gap:0}#ffnTop [data-ff-account] .ffa-btn .ffa-ic{display:none}'+
+  'html[data-ff-theme=light] #ffnTop{background:rgba(255,255,255,.94);border-bottom-color:rgba(154,115,0,.3);color:#111}'+
+  'html[data-ff-theme=light] #ffnTop .fn-logo{color:#111}html[data-ff-theme=light] #ffnTop .fn-logo b{color:#9a7300}'+
+  'html[data-ff-theme=light] #ffnTop .fn-nav a{color:#555}html[data-ff-theme=light] #ffnTop .fn-nav a:hover{color:#111}html[data-ff-theme=light] #ffnTop .fn-nav a.on{color:#9a7300;border-bottom-color:#9a7300}'+
+  'html[data-ff-theme=light] #ffnTop .fn-ar{color:#9a7300}'+
+  'html[data-ff-theme=light] #ffnTop #ffTop .srx-btn{background:#f7f5ef;border-color:#e4dfd2;color:#111}'+
   '@media(max-width:760px){#ffnTop{gap:10px}#ffnTop #onlineBar{display:none!important}#ffnTop .fn-nav{gap:18px}}'+
   '@media(max-width:520px){#ffnTop .fn-logo span{display:none}}';
   function topBar(side){
