@@ -127,18 +127,19 @@ function barCss(){ if(document.getElementById('ff-bar')) return; var n=siteName(
   var css=(BAR.all||'')+(BAR[n]||''); var st=document.createElement('style'); st.id='ff-bar'; st.textContent=css; (document.head||document.documentElement).appendChild(st); }
 function lightCss(){ var k=sitePage(); if(!k||document.getElementById('ff-light')) return; var css=(LIGHT[k.split('/')[0]]||'')+(LIGHT[k]||''); if(!css) return;
   var st=document.createElement('style'); st.id='ff-light'; st.textContent=css; (document.head||document.documentElement).appendChild(st); }      // a page's own html[data-ff-theme=light] rules can still override these
-function tget(){ var t='dark', z='m'; try{ var tv=localStorage.getItem(TK); if(THEMES.indexOf(tv)>=0) t=tv; else if(tv) localStorage.setItem(TK,'dark');   /* 없어진 노랑·빨강·파랑을 골라 둔 사람은 다크로 */ var v=localStorage.getItem(SK); if(ZOOM[v]) z=v; }catch(e){} return {theme:t, size:z}; }
+function tck(){ try{ if(!/(^|\.)frenchfries777\.com$/.test(location.hostname)) return ''; var m=document.cookie.match(/(?:^|; )ffth=([a-z]+)/); return m&&THEMES.indexOf(m[1])>=0?m[1]:''; }catch(e){ return ''; } }   /* frenchfries777.com 과 chat. 같은 하위 주소는 저장소가 따로라서, 함께 쓰는 쿠키 ffth 가 고른 테마예요 */
+function tget(){ var t='dark', z='m'; try{ var tv=localStorage.getItem(TK), c=tck(); if(c&&c!==tv){ localStorage.setItem(TK,c); tv=c; } if(THEMES.indexOf(tv)>=0) t=tv; else if(tv) localStorage.setItem(TK,'dark');   /* 없어진 노랑·빨강·파랑을 골라 둔 사람은 다크로 */ var v=localStorage.getItem(SK); if(ZOOM[v]) z=v; }catch(e){} return {theme:t, size:z}; }
 function tapply(){ var st=tget(), h=document.documentElement; h.setAttribute('data-ff-theme',st.theme==='light'?'light':'dark'); h.removeAttribute('data-ff-accent'); h.setAttribute('data-ff-size',st.size); if(isSite()) h.style.zoom=ZOOM[st.size]===1?'':String(ZOOM[st.size]); try{ if(/(^|\.)frenchfries777\.com$/.test(location.hostname)) document.cookie='ffth='+st.theme+';domain=.frenchfries777.com;path=/;max-age=31536000;samesite=lax;secure'; }catch(e){} }
 /* 새 디자인(2026-11-06): 검정/흰색 바탕 + 황금 포인트. 허브·게임 첫 화면·교육·도구가 같은 변수(--bg --panel --line --text --dim --fry --fry2)를 읽어요. 게임 사이트 안쪽 화면은 자기 색을 써요. */
 function skinCss(){ if(document.getElementById('ff-skin')) return; if(/\/(stickseum|crownenvoy|beaconfall|isleport|vowkeep|tumblecrown|dummyparty|gatecrash|kitchendefense)\//i.test(location.pathname||'')) return;
   var D='html[data-ff-theme=dark]:root', W='html[data-ff-theme=light]:root';
   var css=D+'{--bg:#0e0e0e;--panel:#171717;--panel2:#121212;--line:#2e2b25;--text:#ece6d8;--dim:#a39c8c;--fry:#ffd54a;--fry2:#b8923a;color-scheme:dark}'+
-    W+'{--bg:#ffffff;--panel:#f7f5ef;--panel2:#fbfaf6;--line:#e4dfd2;--text:#111111;--dim:#4b4b4b;--fry:#c8a02a;--fry2:#d4a62a;color-scheme:light}'+
+    W+'{--bg:#ffffff;--panel:#f7f5ef;--panel2:#fbfaf6;--line:#e4dfd2;--text:#111111;--dim:#4b4b4b;--fry:#9a7300;--fry2:#8a6516;--fry-fill:#ffd54a;--fry2-fill:#b8923a;color-scheme:light}'+
     'html[data-ff-theme] .logo .fry,html[data-ff-theme] .ffhb-logo i{background:linear-gradient(135deg,#ffc93c,#ff8a3d)!important;box-shadow:0 6px 18px rgba(255,160,60,.25)!important}';   // 왼쪽 위 로고 칸은 예전 주황 색
   var st=document.createElement('style'); st.id='ff-skin'; st.textContent=css; (document.head||document.documentElement).appendChild(st); }
 tapply(); try{ skinCss(); }catch(e){} try{ lightCss(); }catch(e){} try{ barCss(); }catch(e){}
 window.addEventListener('storage',function(e){ if(e.key===TK||e.key===SK){ tapply(); try{ window.dispatchEvent(new Event('fftheme')); }catch(x){} } });
-window.FFTheme={ get:tget, sizes:Object.keys(ZOOM), set:function(t,z){ try{ if(THEMES.indexOf(t)>=0) localStorage.setItem(TK,t); if(ZOOM[z]) localStorage.setItem(SK,z); }catch(e){} tapply(); try{ window.dispatchEvent(new Event('fftheme')); }catch(e){} } };
+window.FFTheme={ get:tget, sizes:Object.keys(ZOOM), set:function(t,z){ try{ if(THEMES.indexOf(t)>=0){ localStorage.setItem(TK,t); if(/(^|\.)frenchfries777\.com$/.test(location.hostname)) document.cookie='ffth='+t+';domain=.frenchfries777.com;path=/;max-age=31536000;samesite=lax;secure'; } if(ZOOM[z]) localStorage.setItem(SK,z); }catch(e){} tapply(); try{ window.dispatchEvent(new Event('fftheme')); }catch(e){} } };
 /* 최적화 설정: 모든 사이트와 게임이 같은 값을 읽어요. 키 ff_perf = {low:bool, fx:'high'|'mid'|'low', fps:0|30|60}.
    FFPerf.get() 값 읽기, FFPerf.set({...}) 저장, 바뀌면 window 'ffperf' 이벤트. <html>에 class ff-low, data-ffx, data-ffps가 붙어요. */
 (function(){ var K='ff_perf', FX=['high','mid','low'];
