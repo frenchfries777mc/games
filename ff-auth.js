@@ -519,21 +519,53 @@ CSS+=
  W+'#ffaAcct .pv{background:transparent;border-color:var(--fry,#d9b45f)}'+
  W+'#ffaToast{background:var(--bg,#0e0e0e);border:1px solid var(--fry,#d9b45f);border-left:8px solid var(--fry,#d9b45f);border-radius:16px;box-shadow:none}'+
  W+'#ffaToast button{background:var(--fry,#d9b45f);color:var(--bg,#0e0e0e);border-radius:99px}';
+/* 로그인 창 새 디자인 (2026-12-14, 시안 'Login'): 위 공통 창 모양보다 앞서요. 밝은 테마에서도 맞도록 --bg/--text 를 섞어 써요 */
+CSS+=
+ 'html body #ffaModal .b.v2{--va:#ffd54a;--vat:#1a1405;--vc:color-mix(in srgb,var(--text,#ECEEF2) 4%,var(--bg,#0e0f12));--vi:color-mix(in srgb,var(--text,#ECEEF2) 8%,var(--bg,#0e0f12));--vl:color-mix(in srgb,var(--text,#ECEEF2) 14%,var(--bg,#0e0f12));--vh:color-mix(in srgb,var(--text,#ECEEF2) 11%,var(--bg,#0e0f12));--vd:var(--dim,#8F96A3);--vt:var(--text,#ECEEF2);'+
+   'max-width:420px!important;display:flex;flex-direction:column;gap:14px;padding:26px 26px 24px!important;border-radius:22px!important;border:1px solid var(--vl)!important;border-left:1px solid var(--vl)!important;background:var(--vc)!important;color:var(--vt);box-shadow:0 24px 60px rgba(0,0,0,.45)!important;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif!important}'+
+ 'html body #ffaModal .b.v2:before,html body #ffaModal .b.v2:after{display:none!important}'+
+ 'html body #ffaModal .b.v2 .hd{display:flex;align-items:center;gap:10px}html body #ffaModal .b.v2 .mk{width:34px;height:34px;border-radius:10px;background:var(--va);color:var(--vat);display:flex;align-items:center;justify-content:center;flex:none}'+
+ 'html body #ffaModal .b.v2 .hd b{flex:1;font-size:16px;font-weight:700;letter-spacing:-.01em;color:var(--vt)}'+
+ 'html body #ffaModal .b.v2 .x{float:none!important;width:32px!important;height:32px!important;margin:0!important;border-radius:9px!important;display:flex!important;align-items:center;justify-content:center;color:var(--vd)!important;background:none!important}html body #ffaModal .b.v2 .x:hover{background:var(--vh)!important;color:var(--vt)!important}'+
+ 'html body #ffaModal .b.v2 h3{margin:4px 0 0!important;font:700 22px/1.3 system-ui,-apple-system,"Noto Sans KR",sans-serif!important;letter-spacing:-.01em!important;text-transform:none!important;color:var(--vt)!important}'+
+ 'html body #ffaModal .b.v2 p{margin:-8px 0 0!important;font-size:14px!important;line-height:1.6!important;color:var(--vd)!important}html body #ffaModal .b.v2 p a.more{font-weight:600!important;text-decoration:none!important;color:var(--va)!important;font-size:13px}'+
+ 'html body #ffaModal .b.v2 .seg{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--vi)}'+
+ 'html body #ffaModal .b.v2 .seg button{flex:1;height:36px;border:0;border-radius:9px;background:transparent;color:var(--vd);font:inherit;font-size:14px;font-weight:500;cursor:pointer}html body #ffaModal .b.v2 .seg button.on{background:var(--vl);color:var(--vt);font-weight:600}'+
+ 'html body #ffaModal .b.v2 .fld{display:flex;align-items:center;gap:10px;height:48px;padding:0 6px 0 14px;border-radius:12px;background:var(--vi);border:1px solid var(--vl);color:var(--vd);box-sizing:border-box;margin:-4px 0 0;position:relative}'+
+ 'html body #ffaModal .b.v2 .fld:focus-within{border-color:var(--va)}html body #ffaModal .b.v2 .fld svg{flex:none}'+
+ 'html body #ffaModal .b.v2 .fld input{flex:1;min-width:0;margin:0!important;padding:0 8px 0 0!important;height:100%;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--vt)!important;font:inherit;font-size:15px!important;outline:none}'+
+ 'html body #ffaModal .b.v2 .fld .eye{position:static!important;width:36px!important;height:36px!important;flex:none;display:flex;align-items:center;justify-content:center;border-radius:9px;color:var(--vd);opacity:1!important}html body #ffaModal .b.v2 .fld .eye:hover{background:var(--vh);color:var(--vt)}'+
+ 'html body #ffaModal .b.v2 .m{margin:-6px 0!important;min-height:0!important;font-size:13px}html body #ffaModal .b.v2 .m:empty{display:none}'+
+ 'html body #ffaModal .b.v2 .ffa-btn.go{width:100%;height:48px;padding:0!important;border:0;border-radius:12px!important;background:var(--va)!important;color:var(--vat)!important;font:700 15px system-ui,-apple-system,"Noto Sans KR",sans-serif!important;letter-spacing:0!important;text-transform:none!important;cursor:pointer}html body #ffaModal .b.v2 .ffa-btn.go:hover{filter:brightness(1.06)}html body #ffaModal .b.v2 .ffa-btn.go:disabled{opacity:.6}'+
+ 'html body #ffaModal .b.v2 .or{margin:2px 0 0!important;font-size:12.5px!important;color:var(--vd)!important}html body #ffaModal .b.v2 .or:before,html body #ffaModal .b.v2 .or:after{background:var(--vl)!important}'+
+ 'html body #ffaModal .b.v2 .oas{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:left!important}'+
+ 'html body #ffaModal .b.v2 .ffa-oa{display:flex!important;width:auto!important;height:46px!important;margin:0!important;padding:0 10px!important;gap:9px;align-items:center;justify-content:center;border-radius:12px!important;border:1px solid var(--vl)!important;background:transparent!important;color:var(--vt)!important;font:500 14px system-ui,-apple-system,"Noto Sans KR",sans-serif!important;letter-spacing:0!important;text-transform:none!important;transform:none!important;min-width:0}'+
+ 'html body #ffaModal .b.v2 .ffa-oa:hover{background:var(--vh)!important}html body #ffaModal .b.v2 .ffa-oa span{display:inline!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html body #ffaModal .b.v2 .ffa-oa svg{flex:none}html body #ffaModal .b.v2 .ffa-oa[data-p=google]{grid-column:1/-1;order:-1}'+
+ 'html body #ffaModal .b.v2 .sw{margin:2px 0 0!important;text-align:center;font-size:13.5px!important}html body #ffaModal .b.v2 .sw span{color:var(--vd)!important}html body #ffaModal .b.v2 .sw a{margin-left:6px;color:var(--va)!important;font-weight:700!important;text-transform:none!important;letter-spacing:0!important;text-decoration:none;cursor:pointer}'+
+ '@media(max-width:440px){html body #ffaModal .b.v2{padding:22px 18px 20px!important;border-radius:18px!important}}';
 function css(){ if(document.getElementById('ffaCss')) return; var s=document.createElement('style'); s.id='ffaCss'; s.textContent=CSS; document.head.appendChild(s); }
 
+/* 로그인 창 새 디자인 (2026-12-14) 문구: 없는 언어는 원래 문구(T)를 써요 */
+var NVL={ko:{hi:'다시 오셨네요',mk:'계정 만들기',subIn:'한 계정으로 게임, 챗, 허브에 모두 로그인해요.',subUp:'처음부터 모두 무료예요. 로그인하면 게임 기록이 저장되고 허브 코인과 친구 기능을 쓸 수 있어요.',tab:'회원가입',go:'가입하기'},
+ en:{hi:'Welcome back',mk:'Create an account',subIn:'One account signs you in to games, chat and the hub.',subUp:'It is all free. Signed-in players keep their game records and can use Hub Coins and friends.',tab:'Sign up',go:'Sign up'}};
+function NV(){ return NVL[lang()]||{}; }
 var mode='in';
 function modal(){
   css(); var el=document.getElementById('ffaModal'); if(el) return el;
   el=document.createElement('div'); el.id='ffaModal'; el.setAttribute('data-notr','');
-  el.innerHTML='<form class="b" autocomplete="on"><button type="button" class="x" aria-label="'+esc(T.close)+'">×</button><h3></h3><p>'+esc(T.sub)+' <a class="more" href="https://frenchfries777.com/help/account/" target="_blank" rel="noopener">'+esc(T.more||'Learn more')+'</a></p>'+
-    '<input name="username" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="16" placeholder="'+esc(T.id)+'">'+
-    '<div class="pwr"><input name="password" type="password" placeholder="'+esc(T.pw)+'"><button type="button" class="eye" aria-label="'+esc(AL().show)+'">👁</button></div>'+
+  var I=function(d){ return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'; };
+  el.innerHTML='<form class="b v2" autocomplete="on"><div class="hd"><span class="mk"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 9l1 11h8l1-11M8 9V4M11 9V3M14 9V4M17 9V5"/></svg></span><b>Frenchfries777</b><button type="button" class="x" aria-label="'+esc(T.close)+'">'+I('M6 6l12 12M18 6L6 18')+'</button></div>'+
+    '<h3></h3><p><span class="sb"></span> <a class="more" href="https://frenchfries777.com/help/account/" target="_blank" rel="noopener">'+esc(T.more||'Learn more')+'</a></p>'+
+    '<div class="seg" role="tablist"><button type="button" role="tab" data-m="in">'+esc(T.login)+'</button><button type="button" role="tab" data-m="up">'+esc(NV().tab||T.signup)+'</button></div>'+
+    '<label class="fld">'+I('M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM4 21a8 8 0 0 1 16 0')+'<input name="username" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="16" placeholder="'+esc(T.id)+'"></label>'+
+    '<label class="fld pwr">'+I('M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5z')+'<input name="password" type="password" placeholder="'+esc(T.pw)+'"><button type="button" class="eye" aria-label="'+esc(AL().show)+'">'+I('M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z')+'</button></label>'+
     '<div class="m"></div><button type="submit" class="ffa-btn go"></button><div class="or">'+esc(OA().or)+'</div>'+'<div class="oas">'+oaBtns()+'</div><div class="sw"><span></span><a></a></div></form>';
   document.body.appendChild(el);
   /* 로그인 창은 바깥을 눌러도, Esc 를 눌러도 닫히지 않아요. X 버튼으로만 닫아요 */
   el.querySelector('.x').onclick=close;
   el.querySelector('.eye').onclick=function(){ var i=el.querySelector('input[name=password]'); i.type=i.type==='password'?'text':'password'; };
   el.querySelector('.sw a').onclick=function(){ mode=mode==='in'?'up':'in'; fill(); };
+  el.querySelectorAll('.seg button').forEach(function(b){ b.onclick=function(){ mode=b.getAttribute('data-m'); fill(); }; });
   el.querySelectorAll('.ffa-oa').forEach(function(b){ b.onclick=function(){ oauth(b.getAttribute('data-p'), el.querySelector('.m')); }; });
   el.querySelector('form').onsubmit=async function(e){
     e.preventDefault(); var f=e.target, m=el.querySelector('.m'), go=el.querySelector('.go');
@@ -550,7 +582,9 @@ function modal(){
   };
   return el;
 }
-function fill(){ var el=modal(); el.querySelector('h3').textContent=mode==='in'?T.title:T.signup; el.querySelector('.go').textContent=mode==='in'?T.login:T.signup;
+function fill(){ var el=modal(), N=NV(); el.querySelector('h3').textContent=mode==='in'?(N.hi||T.title):(N.mk||T.signup); el.querySelector('.go').textContent=mode==='in'?T.login:(N.go||T.signup);
+  el.querySelector('.sb').textContent=mode==='in'?(N.subIn||T.sub):(N.subUp||T.sub);
+  el.querySelectorAll('.seg button').forEach(function(b){ var on=b.getAttribute('data-m')===mode; b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false'); });
   el.querySelector('.sw span').textContent=mode==='in'?T.noAcc:T.hasAcc; el.querySelector('.sw a').textContent=mode==='in'?T.signup:T.login;
   el.querySelector('input[name=password]').setAttribute('autocomplete',mode==='in'?'current-password':'new-password'); el.querySelector('.m').textContent='';
   el.querySelector('form').classList.toggle('ffa-in',mode==='in'); }
