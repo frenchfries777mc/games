@@ -1786,7 +1786,7 @@ function playUI(dt){
     txt(win?'주방 수호 성공!':'냉장고가 털렸다...',W/2,128,64,win?'#ffe27a':'#ff9a9a','center','#3b1d0a',11);
     txt('웨이브 '+G.cleared+' 클리어  ·  처치 '+G.kills,W/2,194,24,'#fff',undefined,'');
     txt('획득 PT  +'+G.pt,W/2,236,32,'#ffe27a',undefined,'');
-    txt(G.cleared>(G.bestAt||0)?'★ 새 최고 기록!':'최고 웨이브 '+Math.max(save.best,G.cleared),W/2,274,18,G.cleared>(G.bestAt||0)?'#8dff8d':'#d9c3a0',undefined,'');
+    {const nb=G.cleared>(G.mb0||0);txt(nb?'★ 이 맵 새 최고 기록!':MAPS[G.map].n+' 최고 웨이브 '+Math.max(save.mapBest[G.map]||0,G.cleared),W/2,274,18,nb?'#8dff8d':'#d9c3a0',undefined,'')}
     g.fillStyle='rgba(255,220,170,.16)';g.fillRect(W/2-240,298,480,1);
     resultStats(322);
     if(NET.mode==='client'){
