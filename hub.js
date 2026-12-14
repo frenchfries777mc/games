@@ -655,6 +655,11 @@ function openPolls(){
   el.style.display='flex'; polls();
 }
 function pollCheck(){ try{ if(window.FFAuth&&FFAuth.pollCheck) FFAuth.pollCheck(); }catch(e){} }
+var pollPend=[];
+function addPollPend(fs){ var m=$('.cm-p[data-p=poll] .po-pv ~ .cm-m'); fs.forEach(function(f){ if(pollPend.length>=4){ if(m) m.textContent='사진은 4장까지 넣을 수 있어요.'; return; } if(!/^image\//.test(f.type)) return; pollPend.push({f:f, u:URL.createObjectURL(f)}); }); paintPollPend(); }
+function paintPollPend(){ var v=$('.cm-p[data-p=poll] .po-pv'); if(!v) return; v.innerHTML='';
+  pollPend.forEach(function(x,i){ var d=document.createElement('div'); d.className='cm-pi'; d.innerHTML='<img alt=""><button type="button" title="빼기">×</button>'; d.querySelector('img').src=x.u;
+    d.querySelector('button').onclick=function(){ URL.revokeObjectURL(x.u); pollPend.splice(i,1); paintPollPend(); }; v.appendChild(d); }); }
 async function polls(){
   var p=$('.cm-p[data-p=poll]'); if(!p) return;
   if(!p.dataset.ready){ p.dataset.ready='1'; p.innerHTML='<div class="pls"></div><div class="cm-pa"></div>'; }
@@ -670,6 +675,7 @@ async function polls(){
     var d=document.createElement('div'); d.className='pl'+(open?'':' closed');
     d.innerHTML=(x.kind==='update'?'<div class="cm-meta"><span>🛠️ 다음 업데이트 투표</span></div>':'')+'<h4 data-notr></h4><div class="cm-meta">'+esc(F('{0}명 참여',tot))+(x.ends_at?' · <span>'+esc(open?F('{0}까지',String(x.ends_at).slice(5,10).replace('-','/')):'마감')+'</span>':(open?'':' · <span>마감</span>'))+(my==null&&open?' · <span>눌러서 투표하세요</span>':'')+'</div>';
     d.querySelector('h4').textContent=x.question;
+    if(x.images&&x.images.length){ d.querySelector('h4').insertAdjacentHTML('afterend',imgsHtml(x.images,'cm-gal')); }
     x.options.forEach(function(o,i){ var n=C[i]||0, pc=tot?Math.round(100*n/tot):0, b=document.createElement('button'); b.type='button'; b.className='po'+(my===i?' mine':''); b.disabled=!open;
       b.innerHTML=(show?'<i class="fill" style="width:'+pc+'%"></i>':'')+'<span data-notr></span>'+(show?'<span class="pv" data-notr>'+pc+'% · '+n+'</span>':''); b.querySelector('span').textContent=(my===i?'✓ ':'')+o;
       b.onclick=async function(){ if(!me) return login(); if(my===i) return; b.disabled=true; var q=await sb.rpc('ff_vote',{p_poll:x.id, p_choice:i}); if(q.error){ b.disabled=false; d.querySelector('.cm-meta').textContent=errText(q.error); return; } hubSync(); polls(); pollCheck(); };
@@ -682,11 +688,14 @@ async function polls(){
     Lst.appendChild(d); });
   if(!admin&&!isDev){ A.innerHTML=''; return; }
   if(!A.dataset.ready){ A.dataset.ready='1';
-    A.innerHTML='<h4 class="cm-ph4">'+(admin?'📊 투표 올리기 (관리자)':'🛠️ 다음 업데이트 투표 올리기')+'</h4><form class="cm-w"><input name="q" maxlength="200" placeholder="질문" required><textarea name="o" rows="4" placeholder="보기를 한 줄에 하나씩 (2~6개)"></textarea>'+(admin?'<select name="k" title="종류"><option value="poll">종류: 일반 투표</option><option value="update">종류: 다음 업데이트 투표</option></select>':'')+'<select name="e" title="끝나는 때"><option value="">끝나는 때: 계속 열어 두기</option><option value="1">1일 뒤에 끝나요</option><option value="7">1주 뒤에 끝나요</option></select><div class="cm-m"></div><div class="cm-acts"><button class="cm-btn">올리기</button></div></form>';
+    A.innerHTML='<h4 class="cm-ph4">'+(admin?'📊 투표 올리기 (관리자)':'🛠️ 다음 업데이트 투표 올리기')+'</h4><form class="cm-w"><input name="q" maxlength="200" placeholder="질문" required><textarea name="o" rows="4" placeholder="보기를 한 줄에 하나씩 (2~6개)"></textarea>'+(admin?'<select name="k" title="종류"><option value="poll">종류: 일반 투표</option><option value="update">종류: 다음 업데이트 투표</option></select>':'')+'<select name="e" title="끝나는 때"><option value="">끝나는 때: 계속 열어 두기</option><option value="1">1일 뒤에 끝나요</option><option value="7">1주 뒤에 끝나요</option></select><div class="cm-pv po-pv"></div><div class="cm-m"></div><div class="cm-acts"><label class="cm-btn2 cm-pick">사진<input type="file" accept="image/*" multiple hidden></label><span class="cm-sp"></span><button class="cm-btn">올리기</button></div></form>';
+    var fi=A.querySelector('input[type=file]'); fi.onchange=function(){ addPollPend([].slice.call(fi.files)); fi.value=''; };
     A.querySelector('form').onsubmit=async function(e){ e.preventDefault(); var f=this, m=f.querySelector('.cm-m'), q=f.q.value.trim(), o=f.o.value.split('\n').map(function(x){ return x.trim().slice(0,80); }).filter(Boolean);
       if(!q) return; if(o.length<2||o.length>6){ m.textContent='보기는 2~6개로 적어 주세요.'; return; }
-      var r2=await sb.from('ff_polls').insert({question:q, options:o, kind:(admin?(f.k&&f.k.value==='update'?'update':'poll'):'update'), ends_at:f.e.value?new Date(Date.now()+f.e.value*864e5).toISOString():null}); if(r2.error){ m.textContent=errText(r2.error); return; }
-      f.reset(); m.textContent='올렸어요.'; polls(); pollCheck(); };
+      var urls=[]; if(pollPend.length){ m.textContent='사진 올리는 중...'; try{ for(var pi=0;pi<pollPend.length;pi++) urls.push(await upload(pollPend[pi].f)); }catch(x2){ m.textContent=imgErr(x2); return; } }
+      var prow={question:q, options:o, kind:(admin?(f.k&&f.k.value==='update'?'update':'poll'):'update'), ends_at:f.e.value?new Date(Date.now()+f.e.value*864e5).toISOString():null}; if(urls.length) prow.images=urls;
+      var r2=await sb.from('ff_polls').insert(prow); if(r2.error){ m.textContent=(urls.length&&/images/.test(String(r2.error.message||'')))?'투표 사진은 아직 준비 중이에요. (관리자가 Supabase에 SQL을 실행하면 열려요)':errText(r2.error); return; }
+      f.reset(); pollPend.forEach(function(z){ URL.revokeObjectURL(z.u); }); pollPend=[]; paintPollPend(); m.textContent='올렸어요.'; polls(); pollCheck(); };
   }
 }
 
