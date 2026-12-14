@@ -20,7 +20,7 @@ async function launchBrowser(args) {
 
 async function runRoom(i) {
   const ctx = await browser.newContext({ viewport: { width: 480, height: 320 } });
-  const page = await ctx.newPage(); let startedAt = 0, endedAt = 0, ok = false;
+  const page = await ctx.newPage(); let startedAt = 0, endedAt = 0, ok = false, emptySince = 0;
   // 서버 방장은 로그인 페이지가 필요 없어요: 어떤 이유로든 거기로 가려 하면 막고 기록해 둬요 (Cloudflare에서 이 서버 IP가 /log-in/ 을 계속 불러서, 누가 부르는지 알아내려고)
   await ctx.route(/\/log-in\//, r => { log('로그인 페이지 요청을 막았어요', r.request().resourceType(), r.request().url().slice(0, 120), '← 화면', page.url().slice(0, 100)); r.abort(); });
   page.on('framenavigated', f => { if (f === page.mainFrame()) log('화면 이동', f.url().slice(0, 140)); });
@@ -40,6 +40,8 @@ async function runRoom(i) {
       // 새 빌드가 올라오면, 기다리는 방에 아무도 없을 때 스스로 닫고 새 빌드로 다시 열어요
       if (!st.started && !st.humans && Date.now() - chk > 30000) { chk = Date.now(); const b1 = await getBuild(); if (b0 && b1 && b1 !== b0) { log('새 빌드 b' + b1); await close('새 빌드로 다시 열기'); break; } }
       if (st.started && !startedAt) { startedAt = Date.now(); log('경기 시작'); }
+      // 경기 중에 사람이 다 나가면 봇끼리 계속 돌지 않게 10초 뒤 닫고 새 방을 열어요 (st.conns 는 b327부터. 옛 빌드에는 없어서 숫자일 때만 봐요)
+      if (st.started && !st.ended && typeof st.conns === 'number') { if (st.conns > 0) emptySince = 0; else if (!emptySince) emptySince = Date.now(); else if (Date.now() - emptySince > 10000) { await close('사람이 다 나감'); break; } } else emptySince = 0;
       if (st.ended) { if (!endedAt) { endedAt = Date.now(); log('경기 끝'); } if (Date.now() - endedAt > 15000) { await close('경기 끝남'); break; } }
       if (startedAt && Date.now() - startedAt > 30 * 60 * 1000) { await close('너무 오래 진행됨'); break; }
     }
