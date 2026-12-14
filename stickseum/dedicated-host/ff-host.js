@@ -64,7 +64,7 @@ async function openRoom(spec){
 
 const live=[];        // {page, close, key, started, endedAt}
 async function watch(h){
-  let startedAt=0, lastHumans=0, emptySince=0;
+  let startedAt=0, lastHumans=0, emptySince=0, emptyMatchSince=0;
   try{
     h.page.on('crash', ()=>h.close('탭 충돌'));
     while(!stopping){
@@ -73,6 +73,8 @@ async function watch(h){
       if(st.err){ await h.close('오류 '+st.err); break; }
       if(st.started && !startedAt){ startedAt=Date.now(); h.started=true; log('경기 시작', h.key); }
       if(st.ended){ if(!h.endedAt){ h.endedAt=Date.now(); log('경기 끝', h.key); } if(Date.now()-h.endedAt>15000){ await h.close('경기 끝남'); break; } }
+      // 경기 중에 연결된 사람이 10초 내내 0명이면 봇끼리 계속 돌지 않게 닫아요 (conns 는 b889부터 있어요. 옛 빌드에는 없어서 숫자일 때만 봐요)
+      if(st.started && !st.ended && typeof st.conns==='number'){ if(st.conns>0) emptyMatchSince=0; else if(!emptyMatchSince) emptyMatchSince=Date.now(); else if(Date.now()-emptyMatchSince>10000){ await h.close('사람이 다 나감'); break; } } else emptyMatchSince=0;
       if(startedAt && Date.now()-startedAt>25*60*1000){ await h.close('너무 오래 진행됨'); break; }
       // 부탁받아 연 방인데 5분이 지나도 시작도 안 하고 사람도 없으면 닫아요 (빈 방으로 자리를 채우는 걸 막아요)
       if(h.dispatched && !st.started && !st.humans){ if(!emptySince) emptySince=Date.now(); else if(Date.now()-emptySince>5*60*1000){ await h.close('부탁한 사람이 안 와서 닫음'); break; } } else emptySince=0;
