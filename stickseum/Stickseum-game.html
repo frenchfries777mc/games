@@ -6615,7 +6615,7 @@ function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.
 /* ===== the version of this file =====
    Different BUILDS of one version meet and play together (room names online-v<ver>-<mode>-<map>-<slot>); different VERSIONS (the 0.x part) never do - the host refuses them (verNo) and the dispatcher answers busy.
    The build is only sent along with the join message and the lobby (for information); the corner of the screen shows it. */
-const GAME_BUILD='build 2026-12-12-v888';
+const GAME_BUILD='build 2026-12-14-v889';
 const GAME_VERSION='1.1', GAME_VERSION_NAME='Shadows of London';   // 게임 버전 이름: versions.json의 title과 같게 (빌드마다 바꾸지 않음)
 /* version (the 0.x part) vs build: different BUILDS of one version meet and play together, different VERSIONS never do (rooms, quick match, ranked, friend invites, dispatcher).
    Builds before 470 do not send a version, so it is read from the build number (0.9 started at build 458). */
@@ -11573,7 +11573,7 @@ if(DED_HOST){
     dispatch(cb){ const dp=new Peer('ff-dispatch', Object.assign({debug:0}, PEERJS_ICE_CONFIG)); dp.on('error', e=>{ dedState.dispErr=String(e&&e.type||e); }); dp.on('open', ()=>{ dedState.dispOpen=true; }); dp.on('disconnected', ()=>{ dedState.dispOpen=false; try{ dp.reconnect(); }catch(e){} });
       dp.on('connection', c=>{ c.on('data', async d=>{ if(!d || d.t!=='want') return; let r=null; if(verOf(d)!==GAME_VERSION){ try{ c.send({t:'busy'}); }catch(e){} setTimeout(()=>{ try{c.close();}catch(e){} }, 1000); return; } try{ r=await window.__ffdWant(d); }catch(e){} try{ c.send(r ? {t:'ready', roomId:r} : {t:'busy'}); }catch(e){} setTimeout(()=>{ try{c.close();}catch(e){} }, 3000); }); }); },
     dispState(){ return {open:!!dedState.dispOpen, err:dedState.dispErr||''}; },
-    status(){ return {live:!!hostRoomLive, humans:Object.keys(players).length, started:!!started, ended:!!matchEnded, err:dedState.err, mapId:currentMapId||'', id:myId||'', user:sbUser?sbUser.username:''}; },
+    status(){ return {live:!!hostRoomLive, humans:Object.keys(players).length, conns:Object.keys(conns).length, started:!!started, ended:!!matchEnded, err:dedState.err, mapId:currentMapId||'', id:myId||'', user:sbUser?sbUser.username:''}; },
     maps(){ return onlineMapPoolFor('duel'); },
     async login(u, pw){ try{ const r=await sbSignIn(u, pw, false); return (r && r.ok) ? 'ok' : String((r&&r.error)||'fail'); }catch(e){ return String(e&&e.message||e); } },
     async signup(u, pw){ try{ const r=await sbSignUp(u, pw, false); return (r && r.ok) ? 'ok' : String((r&&r.error)||'fail'); }catch(e){ return String(e&&e.message||e); } }
