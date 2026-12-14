@@ -157,7 +157,48 @@ var ready=(async function(){
   return sb;
 })();
 
+/* 2단계 인증 (허브 로그인): 계정에 2단계 인증이 켜져 있으면 이 기기에서 처음 로그인할 때 이메일 코드나 백업 코드를 확인해요.
+   한 번 통과하면 이 기기에서 30일 동안 다시 묻지 않고, 로그아웃하면 다시 물어요. (supabase-ff-hub-mfa-2026-12-14.sql)
+   상태를 못 읽거나 SQL이 아직 없으면 막지 않고 그대로 들어가요. */
+var mfaBusy=null;
+function mfaKey(id){ return 'ff.mfa.ok.'+id; }
+function mfaFresh(id){ try{ var t=+localStorage.getItem(mfaKey(id)); return !!t&&Date.now()-t<30*864e5; }catch(e){ return false; } }
+async function mfaGate(u){
+  if(/^chat\./.test(location.hostname)&&/^\/auth(\/|$)/.test(location.pathname)) return true;
+  var st=null; try{ var r=await Promise.race([sb.rpc('ff_mfa_status'),new Promise(function(x){ setTimeout(function(){ x(null); },6000); })]); st=r&&!r.error?r.data:null; }catch(e){}
+  if(!st||!st.enabled) return true;
+  return new Promise(function(done){
+    var el=document.createElement('div'); el.id='ffMfaGate'; el.setAttribute('data-notr','');
+    el.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:18px;font-family:inherit';
+    var box=document.createElement('div'); box.style.cssText='max-width:380px;width:100%;background:#171717;color:#ece6d8;border:1px solid #d9b45f;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;line-height:1.6;font-size:15px';
+    function mk(t,x,css){ var e=document.createElement(t); if(x!=null) e.textContent=x; if(css) e.style.cssText=css; return e; }
+    var BTN='height:44px;border-radius:10px;border:0;background:#d9b45f;color:#1c1405;font:700 15px/1 inherit;cursor:pointer', GHO='height:42px;border-radius:10px;border:1px solid #444;background:transparent;color:#ece6d8;font:600 14px/1 inherit;cursor:pointer';
+    var inp=mk('input',null,'height:46px;border-radius:10px;border:1px solid #444;background:#0f0f0f;color:#ece6d8;font:600 18px/1 ui-monospace,monospace;text-align:center;padding:0 10px;width:100%;box-sizing:border-box'); inp.placeholder='이메일 코드 6자리 또는 백업 코드'; inp.autocomplete='off';
+    var go=mk('button','확인',BTN), ask=mk('button','이메일로 코드 받기',GHO), out=mk('button','취소하고 로그아웃',GHO), msg=mk('div','','min-height:20px;font-size:13px;color:#ff8a8a');
+    ask.style.display=st.email_ok?'':'none'; ask.type=go.type=out.type='button';
+    box.appendChild(mk('div','2단계 인증','font-size:19px;font-weight:800;color:#d9b45f')); box.appendChild(mk('div','이 계정은 2단계 인증이 켜져 있어요. 이메일로 받은 코드 또는 백업 코드로 본인 확인을 해 주세요.','color:#b9b3a4;font-size:14px'));
+    [inp,go,ask,msg,out].forEach(function(x){ box.appendChild(x); }); el.appendChild(box); document.body.appendChild(el);
+    var fin=false; function end(ok){ if(fin) return; fin=true; try{ guard.disconnect(); }catch(e){} el.remove(); done(ok); }
+    var guard=new MutationObserver(function(){ if(!fin&&!document.getElementById('ffMfaGate')) document.body.appendChild(el); }); guard.observe(document.body,{childList:true});
+    var ERR={wait:'조금 뒤에 다시 보내 주세요.',limit:'요청이 너무 많아요. 1시간 뒤에 다시 해 주세요.',expired:'코드가 만료됐어요. 새 코드를 받아 주세요.',locked:'틀린 횟수가 넘었어요. 잠시 뒤에 다시 해 주세요.',nocode:'먼저 이메일로 코드를 받아 주세요.',noemail:'등록된 이메일이 없어요.',nokey:'메일 보내기가 아직 준비되지 않았어요.',send:'메일을 보내지 못했어요. 잠시 뒤에 다시 해 주세요.'};
+    function why(e){ var x=String((e&&(e.message||e.error))||e||''); for(var k in ERR) if(x.indexOf(k)>=0) return ERR[k]; return '지금은 확인할 수 없어요. 잠시 뒤에 다시 해 주세요.'; }
+    ask.onclick=async function(){ ask.disabled=true; msg.style.color='#ff8a8a'; msg.textContent='';
+      try{ var s=(await sb.auth.getSession()).data.session; var f=await fetch(sb.supabaseUrl+'/functions/v1/ff-mail',{method:'POST',headers:{Authorization:'Bearer '+s.access_token,apikey:sb.supabaseKey,'content-type':'application/json'},body:JSON.stringify({purpose:'change'})});
+        var j=await f.json().catch(function(){ return {}; }); if(!f.ok||!j.ok) throw {message:j.error||'send'}; msg.style.color='#7be0a0'; msg.textContent='코드를 보냈어요. 메일함을 확인해 주세요.'; setTimeout(function(){ ask.disabled=false; },30000); }
+      catch(e){ msg.textContent=why(e); ask.disabled=false; } };
+    go.onclick=async function(){ var v=inp.value.trim(); if(!v) return; go.disabled=true; msg.style.color='#ff8a8a'; msg.textContent='';
+      var r=await sb.rpc('ff_hub_mfa_check',{proof:v});
+      if(r.error){ if(/could not find|does not exist|PGRST202/i.test(String(r.error.message||'')+String(r.error.code||''))){ end(true); return; } msg.textContent=why(r.error); go.disabled=false; return; }
+      if(r.data!==true){ msg.textContent='코드가 달라요.'; go.disabled=false; inp.select(); return; }
+      try{ localStorage.setItem(mfaKey(u.id),String(Date.now())); }catch(e){} end(true); };
+    inp.onkeydown=function(e){ if(e.key==='Enter') go.click(); };
+    out.onclick=async function(){ end(false); try{ await sb.auth.signOut({scope:'local'}); }catch(e){} };
+    document.addEventListener('keydown',function k(e){ if(fin){ document.removeEventListener('keydown',k,true); return; } if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); } },true);
+    inp.focus();
+  });
+}
 async function setUser(u){
+  if(u&&sb&&!mfaFresh(u.id)){ if(!mfaBusy) mfaBusy=mfaGate(u); var okm=await mfaBusy; mfaBusy=null; if(!okm){ u=null; } }
   user=u||null; prof=null;
   if(user){ try{ var r=await sb.from('profiles').select('username,display_name').eq('id',user.id).single(); prof=(r&&r.data)||null; }catch(e){} }
   paint(); subs.forEach(function(f){ try{ f(user, prof); }catch(e){} });
@@ -434,7 +475,7 @@ function welcome(skipNick){
       box.innerHTML='<label class="nl"><input type="checkbox" name="ffNewsletter"><span><b>'+esc(nl)+'</b><span>'+esc(fmt(nlD,d.email||''))+'</span></span></label>'; }).catch(function(){}); }
   if(skipNick) s2(); else s1();
 }
-async function signOut(){ pwClear(); if(ssoSub){ try{ localStorage.setItem('ffSsoOff','1'); }catch(e){} } try{ if(sb&&user) await Promise.race([sb.rpc('ff_leave'),new Promise(function(r){ setTimeout(r,1500); })]); }catch(e){}   /* 로그아웃하면 '지금 접속 중'에서 바로 빠져요 */
+async function signOut(){ try{ if(user) localStorage.removeItem(mfaKey(user.id)); }catch(e){} pwClear(); if(ssoSub){ try{ localStorage.setItem('ffSsoOff','1'); }catch(e){} } try{ if(sb&&user) await Promise.race([sb.rpc('ff_leave'),new Promise(function(r){ setTimeout(r,1500); })]); }catch(e){}   /* 로그아웃하면 '지금 접속 중'에서 바로 빠져요 */
   try{ if(sb) await sb.auth.signOut({scope:'local'}); }catch(e){} await setUser(null); }   // 'local': only this browser, other devices stay logged in
 
 /* ---- UI ---- */
