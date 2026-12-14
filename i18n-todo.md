@@ -1041,3 +1041,6 @@ beaconfall/versions.json | 0.8 title/summary/highlights | 철길 위의 봉화 (
 beaconfall/BEACONFALL-v0.8.html | 로딩 문구·기차 안내·BeaconScript 오류 문구·체력 막대 | 주변 땅을 그리는 중… / 지도를 만드는 중… 등 새 한국어 문구 | build b274 | 2026-12-12
 
 ff-auth.js | 2단계 인증 확인 창 | 2단계 인증|이 계정은 2단계 인증이 켜져 있어요. 이메일로 받은 코드 또는 백업 코드로 본인 확인을 해 주세요.|취소하고 로그아웃 등 | - | 2026-12-14
+
+## Crown Envoy b210 (2026-12-14)
+- 새 문구(한국어만): 패치노트 b210
