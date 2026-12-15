@@ -167,6 +167,9 @@ async function mfaGate(u){
   if(/^chat\./.test(location.hostname)&&/^\/auth(\/|$)/.test(location.pathname)) return true;
   var st=null; try{ var r=await Promise.race([sb.rpc('ff_mfa_status'),new Promise(function(x){ setTimeout(function(){ x(null); },6000); })]); st=r&&!r.error?r.data:null; }catch(e){}
   if(!st||!st.enabled) return true;
+  /* 서버에 확인 함수가 없거나 오류면 막지 않고 들어가요 (로그인 불가 방지) */
+  try{ var pr=await Promise.race([sb.rpc('ff_hub_mfa_check',{proof:''}),new Promise(function(x){ setTimeout(function(){ x(null); },6000); })]);
+    if(!pr||pr.error) return true; } catch(e){ return true; }
   return new Promise(function(done){
     var el=document.createElement('div'); el.id='ffMfaGate'; el.setAttribute('data-notr','');
     el.style.cssText='position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:18px;font-family:inherit';
