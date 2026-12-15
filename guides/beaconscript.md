@@ -68,6 +68,10 @@ define mob|item|ore|structure|world|biome "이름":
 |---|---|
 | `on world generate:` | 월드가 새로 만들어졌을 때만. 같은 모드로 이미 한 번 돌았거나, 플레이한 시간이 1초 이상 기록됐거나, 월드 시계가 게임 속 3일(2160초)을 넘은 월드에서는 돌지 않아요(b248). |
 | `on game load:` | 게임을 켤 때마다. |
+| `on sleep:` | 침대에 누울 때 (0.8, 대상 없음). |
+| `on ride:` | 말을 탈 때 (0.8, 대상 없음). |
+| `on open 설치물:` | 설치물(상자, 작업대 등)을 열 때 (0.8). |
+| `on throw 아이템:` · `on shoot 아이템:` · `on pickup 아이템:` · `on smelt 아이템:` | 던질 때 · 쏠 때 · 주울 때 · 용광로 결과물을 꺼낼 때 (0.8). |
 | `on world load:` | 월드를 불러올 때마다. 방장·혼자일 때만(주석). |
 | `on join:` | 접속. |
 | `on click:` / `on left_click:` / `on right_click:` | 클릭(`left click` 처럼 공백도 됨). |
@@ -124,6 +128,9 @@ define mob|item|ore|structure|world|biome "이름":
 - **and**: `if has iron and has gold:`. 최대 6개. 한 줄에서 `and` 와 `or` 를 섞으면 오류예요(`you can't mix and with or. Put an if under an if`). `else if` 에서도 같아요.
 - 숫자 값에 `dimension` 은 `deep_void`(또는 `deepvoid`)만 쓸 수 있어요(다른 차원은 `else:` 로 처리).
 - 알 수 없는 조건은 `I don't understand the condition '...'`.
+
+- **전기 조건 (0.8)**: `if power is on within 10 from player:` 또는 `power is off`. 기준(`player`, 플레이어 이름, 몹 이름, 설치물 이름) 둘레 0~99999 안에 전기가 오는 전선·발전기가 있는지 봐요.
+- **거리로 대상 고르기 (0.8)**: 명령의 `to` 대상에 `monster on distance 1...100 from player` 처럼 쓰면 기준에서 그 거리 안의 대상만 골라요(숫자는 100000까지).
 
 ## 6. 명령(동작) 전체 목록
 
@@ -230,6 +237,16 @@ define mob|item|ore|structure|world|biome "이름":
 
 - `signal send "이름" ["값"|변수] to mod "모드이름"` 또는 `to mod back`(보낸 모드로 되돌려 보냄). 이름 1~40자, 값 0~60자.
 - `if signal receive "이름" into n run text replace "a" to m` 한 줄 형태.
+
+### 6.8 화면 효과·카메라·스킨 (0.8)
+
+- `show particles <종류> [개수] [to 대상]` 종류는 fire smoke spark heart snow magic leaf blood, 개수 1~100(기본 20).
+- `shake screen <세기 1~10> [N seconds]` 흔들기. 초는 생략하면 0.5, 최대 10.
+- `tint screen "#rrggbb" [N seconds]` 화면에 색 덮기. 0.2~30초(기본 2).
+- `shoot projectile [fire|ice|venom|plain] [damage 0.5~100] [speed 60~600] [range 20~1000] [color "#rrggbb"]` 마우스 쪽(없으면 바라보는 쪽)으로 공격 발사. 기본 피해 5, 속도 240, 사거리 160. 이 형태가 아니면 `write it like  shoot projectile fire damage 6 speed 240 range 160 color "#ff6a3a"` 오류.
+- `camera zoom <2~8> <N seconds>` · `camera look at <대상> <N seconds>` · `camera reset` 시간은 최대 60초.
+- `set skin "이름"` / `set skin default` 모드가 정의한 스킨 입기(저장 안 됨).
+- `heal <1~100> to 대상` · `damage <1~100> to 대상` 대상을 지정한 회복·피해.
 
 ## 7. 변수와 글 안에 넣는 값
 
@@ -349,6 +366,10 @@ defined window "Shop":
 | `effect <효과>` | `speed strength defense regen haste breath night` |
 | `structure "이름" [개수]` | 개수 1~50, 최대 50줄 |
 | `size N` | 200~3000 |
+
+### 10.x `define skin` (0.8)
+
+`define skin "이름":` 아래에 `body: "#rrggbb"`(필수), `light`, `dark`, `hair`, `legs`, `skin_tone`(`"#rrggbb"`), `accessory: 이름`을 적어요. 이름 1~20자, 한 모드에 30개까지, 같은 이름 두 번은 오류. `light`·`dark`를 빼면 몸 색을 따라요. 장신구: bandana bearears cap catears chef crown feather flame goggles hardhat helm hood horns icecrown mask ninja smith straw tricorn turban wings wizhat. 입는 법은 `set skin "이름"`.
 
 ## 11. 자주 하는 실수와 고쳐 쓰는 법
 
