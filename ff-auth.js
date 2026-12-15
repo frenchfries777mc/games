@@ -173,10 +173,10 @@ async function mfaGate(u){
     var box=document.createElement('div'); box.style.cssText='max-width:380px;width:100%;background:#171717;color:#ece6d8;border:1px solid #d9b45f;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;line-height:1.6;font-size:15px';
     function mk(t,x,css){ var e=document.createElement(t); if(x!=null) e.textContent=x; if(css) e.style.cssText=css; return e; }
     var BTN='height:44px;border-radius:10px;border:0;background:#d9b45f;color:#1c1405;font:700 15px/1 inherit;cursor:pointer', GHO='height:42px;border-radius:10px;border:1px solid #444;background:transparent;color:#ece6d8;font:600 14px/1 inherit;cursor:pointer';
-    var inp=mk('input',null,'height:46px;border-radius:10px;border:1px solid #444;background:#0f0f0f;color:#ece6d8;font:600 18px/1 ui-monospace,monospace;text-align:center;padding:0 10px;width:100%;box-sizing:border-box'); inp.placeholder='이메일 코드 6자리 또는 백업 코드'; inp.autocomplete='off';
+    var inp=mk('input',null,'height:46px;border-radius:10px;border:1px solid #444;background:#0f0f0f;color:#ece6d8;font:600 18px/1 ui-monospace,monospace;text-align:center;padding:0 10px;width:100%;box-sizing:border-box'); inp.placeholder=st.email_ok?'이메일 코드 6자리 또는 백업 코드':'백업 코드 (xxxxx-xxxxx)'; inp.autocomplete='off';
     var go=mk('button','확인',BTN), ask=mk('button','이메일로 코드 받기',GHO), out=mk('button','취소하고 로그아웃',GHO), msg=mk('div','','min-height:20px;font-size:13px;color:#ff8a8a');
     ask.style.display=st.email_ok?'':'none'; ask.type=go.type=out.type='button';
-    box.appendChild(mk('div','2단계 인증','font-size:19px;font-weight:800;color:#d9b45f')); box.appendChild(mk('div','이 계정은 2단계 인증이 켜져 있어요. 이메일로 받은 코드 또는 백업 코드로 본인 확인을 해 주세요.','color:#b9b3a4;font-size:14px'));
+    box.appendChild(mk('div','2단계 인증','font-size:19px;font-weight:800;color:#d9b45f')); box.appendChild(mk('div',st.email_ok?'이 계정은 2단계 인증이 켜져 있어요. 이메일로 받은 코드 또는 백업 코드로 본인 확인을 해 주세요.':'이 계정은 2단계 인증이 켜져 있어요. 백업 코드로 본인 확인을 해 주세요. 이메일 코드를 쓰려면 로그인한 뒤 계정 설정의 2단계 인증에서 이메일을 등록해 주세요.','color:#b9b3a4;font-size:14px'));
     [inp,go,ask,msg,out].forEach(function(x){ box.appendChild(x); }); el.appendChild(box); document.body.appendChild(el);
     var fin=false; function end(ok){ if(fin) return; fin=true; try{ guard.disconnect(); }catch(e){} el.remove(); done(ok); }
     var guard=new MutationObserver(function(){ if(!fin&&!document.getElementById('ffMfaGate')) document.body.appendChild(el); }); guard.observe(document.body,{childList:true});
