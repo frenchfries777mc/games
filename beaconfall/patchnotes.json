@@ -15,7 +15,174 @@
     "노을·밤 하늘 지평선 줄무늬와 안개 경계 수정, 먼 나무 그리기 최적화로 3D 시점 프레임 개선",
     "BeaconScript 창 색(background·border·title·text color) 지정 추가, 리소스팩 UI 모양 키(stamina_bar, stamina_fill, hp_panel, window, script_window, slot_selected, recipe_row) 추가",
     "싱글 플레이 월드 목록 버튼 글자색 수정"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Update 0.8 · b274",
+     "items": [
+      "Build your own train. Add fuel, speed it up with wires, and decorate the tracks with switches and signal blocks",
+      "Trains stay on the rails when you get off",
+      "Refreshed screens and interface — navy and gold lobby HUD, borderless HUD, translucent hotbar, and the selected item's name is shown",
+      "Added a stamina bar for running — Ctrl sprint lasts about 8 seconds, rolling uses 34, eating restores +40",
+      "Horses redrawn smaller",
+      "Monsters and animals now appear from a set distance away from the player",
+      "When a world opens, the land around your saved spot is drawn first, so stutter right after starting is reduced (new loading text added)",
+      "Fixed horizon stripes and fog edges in the sunset and night sky, and optimized drawing distant trees to improve frame rate in the 3D view",
+      "Added BeaconScript window colors (background, border, title, and text color), and new resource pack UI shape keys (stamina_bar, stamina_fill, hp_panel, window, script_window, slot_selected, recipe_row)",
+      "Fixed the text color of the world list button in single player"
+     ]
+    },
+    "es": {
+     "title": "Actualización 0.8 · b274",
+     "items": [
+      "Construye tu propio tren: añade combustible, acelera con cables y decora las vías con desvíos y bloques de señal",
+      "El tren se queda en las vías aunque te bajes",
+      "Pantallas e interfaz renovadas: HUD de lobby en azul marino y dorado, HUD sin bordes, barra de atajos translúcida y nombre del objeto seleccionado visible",
+      "Nueva barra de resistencia para correr: Ctrl para correr dura unos 8 segundos, rodar gasta 34 y comer recupera +40",
+      "Caballos redibujados más pequeños",
+      "Monstruos y animales aparecen a una distancia fija del jugador",
+      "Al abrir un mundo se dibuja primero la tierra alrededor del lugar guardado, así hay menos tirones al empezar (texto de carga nuevo)",
+      "Corregidas las franjas del horizonte y los bordes de niebla en el cielo de atardecer y de noche; los árboles lejanos se dibujan más rápido, mejorando la tasa de fotogramas en vista 3D",
+      "Añadidos colores de ventana de BeaconScript (background, border, title y text color) y nuevas claves de forma de UI para packs de recursos (stamina_bar, stamina_fill, hp_panel, window, script_window, slot_selected, recipe_row)",
+      "Corregido el color del texto del botón de lista de mundos en un jugador"
+     ]
+    },
+    "fr": {
+     "title": "Mise à jour 0.8 · b274",
+     "items": [
+      "Construisez votre propre train : ajoutez du carburant, accélérez avec des fils et décorez les rails avec des aiguillages et des blocs de signalisation",
+      "Le train reste sur les rails même si vous descendez",
+      "Écrans et interface repensés : HUD du lobby en bleu marine et or, HUD sans bordures, barre rapide translucide et nom de l'objet sélectionné affiché",
+      "Ajout d'une barre d'endurance pour courir : Ctrl pour courir dure environ 8 secondes, la roulade coûte 34, manger rend +40",
+      "Chevaux redessinés plus petits",
+      "Monstres et animaux apparaissent à une distance fixe du joueur",
+      "À l'ouverture d'un monde, le terrain autour de la position sauvegardée est dessiné en premier, ce qui réduit les saccades au départ (nouveau texte de chargement)",
+      "Correction des bandes à l'horizon et des bords de brume dans le ciel du couchant et de la nuit ; dessin des arbres lointains optimisé pour une meilleure fluidité en vue 3D",
+      "Ajout des couleurs de fenêtre BeaconScript (background, border, title, text color) et de nouvelles clés de forme d'interface pour les packs de ressources (stamina_bar, stamina_fill, hp_panel, window, script_window, slot_selected, recipe_row)",
+      "Correction de la couleur du texte du bouton de liste des mondes en solo"
+     ]
+    },
+    "de": {
+     "title": "Update 0.8 · b274",
+     "items": [
+      "Baue dir deinen eigenen Zug: Brennstoff einfüllen, mit Kabeln beschleunigen und die Gleise mit Weichen und Signalblöcken gestalten",
+      "Der Zug bleibt auf den Gleisen, auch wenn du aussteigst",
+      "Neu gestaltete Oberfläche: HUD im Lobby-Stil in Marineblau und Gold, HUD ohne Rahmen, halbtransparente Schnellleiste und Anzeige des Namens des gewählten Gegenstands",
+      "Neue Ausdauerleiste zum Rennen: Strg-Sprint hält etwa 8 Sekunden, Rollen kostet 34, Essen gibt +40",
+      "Pferde kleiner neu gezeichnet",
+      "Monster und Tiere erscheinen in einem festen Abstand vom Spieler",
+      "Beim Öffnen einer Welt wird zuerst das Land um den gespeicherten Ort gezeichnet, dadurch ruckelt es direkt nach dem Start weniger (neuer Ladetext)",
+      "Horizontstreifen und Nebelkanten am Abend- und Nachthimmel behoben; das Zeichnen ferner Bäume ist optimiert, für flüssigere Bilder in der 3D-Ansicht",
+      "BeaconScript-Fensterfarben hinzugefügt (background, border, title, text color) und neue UI-Formschlüssel für Ressourcenpakete (stamina_bar, stamina_fill, hp_panel, window, script_window, slot_selected, recipe_row)",
+      "Textfarbe des Weltenlisten-Knopfs im Einzelspieler korrigiert"
+     ]
+    },
+    "ja": {
+     "title": "アップデート 0.8 · b274",
+     "items": [
+      "自分で列車を作れます。燃料を入れ、電線で加速し、分岐点や信号ブロックで線路を飾れます",
+      "列車から降りても線路の上にそのまま残ります",
+      "画面とインターフェースを一新：ロビーは紺と金のHUD、枠のないHUD、半透明のショートカットバー、選択中アイテムの名前表示",
+      "走るためのスタミナバーを追加：Ctrlダッシュは約8秒、転がると34消費、食べると+40回復",
+      "馬を小さく描き直しました",
+      "モンスターと動物はプレイヤーから一定の距離の外に現れます",
+      "ワールドを開くとき、保存された位置の周りの土地を先に描くので、開始直後のカクつきが減りました（読み込み文言を追加）",
+      "夕焼けと夜空の地平線の縞模様・霧の境界を修正し、遠くの木の描画を最適化して3D視点のフレームレートを改善",
+      "BeaconScriptのウィンドウ色（background・border・title・text color）を指定できるようにし、リソースパックのUI形状キー（stamina_bar, stamina_fill, hp_panel, window, script_window, slot_selected, recipe_row）を追加",
+      "シングルプレイのワールド一覧ボタンの文字色を修正"
+     ]
+    },
+    "pt": {
+     "title": "Atualização 0.8 · b274",
+     "items": [
+      "Construa seu próprio trem: coloque combustível, acelere com fios e decore os trilhos com desvios e blocos de sinal",
+      "O trem continua nos trilhos mesmo quando você desce",
+      "Telas e interface renovadas: HUD do lobby em azul-marinho e dourado, HUD sem bordas, barra de atalhos translúcida e nome do item selecionado",
+      "Nova barra de stamina para correr: Ctrl corre por cerca de 8 segundos, rolar gasta 34 e comer recupera +40",
+      "Cavalos redesenhados menores",
+      "Monstros e animais aparecem a uma distância fixa do jogador",
+      "Ao abrir um mundo, a terra ao redor do ponto salvo é desenhada primeiro, reduzindo travadas logo no início (texto de carregamento novo)",
+      "Corrigidas as faixas no horizonte e as bordas de névoa no céu do pôr do sol e da noite; árvores distantes desenhadas de forma otimizada, melhorando a taxa de quadros na visão 3D",
+      "Adicionadas cores de janela do BeaconScript (background, border, title e text color) e novas chaves de forma de UI para pacotes de recursos (stamina_bar, stamina_fill, hp_panel, window, script_window, slot_selected, recipe_row)",
+      "Corrigida a cor do texto do botão da lista de mundos no single player"
+     ]
+    },
+    "ru": {
+     "title": "Обновление 0.8 · b274",
+     "items": [
+      "Постройте свой поезд: добавляйте топливо, разгоняйте его проводами и украшайте пути стрелками и блоками сигналов",
+      "Поезд остаётся на рельсах, даже если вы вышли",
+      "Обновлены экраны и интерфейс: HUD лобби в тёмно-синем и золотом, HUD без рамок, полупрозрачная панель быстрого доступа и название выбранного предмета",
+      "Добавлена полоса выносливости для бега: рывок по Ctrl длится около 8 секунд, кувырок тратит 34, еда восстанавливает +40",
+      "Лошади перерисованы и стали меньше",
+      "Монстры и животные появляются на определённом расстоянии от игрока",
+      "При открытии мира сначала рисуется земля вокруг сохранённого места, поэтому рывки сразу после старта стали меньше (добавлен новый текст загрузки)",
+      "Исправлены полосы на горизонте и края тумана на закатном и ночном небе; оптимизирована отрисовка далёких деревьев — в 3D-виде стало плавнее",
+      "Добавлено задание цветов окон BeaconScript (background, border, title, text color) и новые ключи формы интерфейса для ресурспаков (stamina_bar, stamina_fill, hp_panel, window, script_window, slot_selected, recipe_row)",
+      "Исправлен цвет текста кнопки списка миров в одиночной игре"
+     ]
+    },
+    "tr": {
+     "title": "Güncelleme 0.8 · b274",
+     "items": [
+      "Kendi trenini yap: yakıt koy, kablolarla hızlandır ve rayları makaslar ile sinyal bloklarıyla süsle",
+      "Trenden inince tren rayların üstünde kalır",
+      "Ekranlar ve arayüz yenilendi: lobide lacivert ve altın HUD, çerçevesiz HUD, yarı saydam kısayol çubuğu ve seçili eşyanın adı gösteriliyor",
+      "Koşmak için dayanıklılık çubuğu eklendi — Ctrl ile koşu yaklaşık 8 saniye sürer, yuvarlanma 34 harcar, yemek +40 yeniler",
+      "Atlar daha küçük yeniden çizildi",
+      "Canavarlar ve hayvanlar oyuncudan belli bir mesafe uzakta görünür",
+      "Bir dünya açılırken kayıtlı konumun çevresindeki arazi önce çizilir, böylece başlangıçtaki takılmalar azalır (yeni yükleme metni eklendi)",
+      "Gün batımı ve gece gökyüzünde ufuk çizgileri ile sis sınırları düzeltildi; uzaktaki ağaçların çizimi iyileştirildi, 3D görünümde kare hızı arttı",
+      "BeaconScript pencere renkleri eklendi (background, border, title, text color) ve kaynak paketleri için yeni UI şekil anahtarları eklendi (stamina_bar, stamina_fill, hp_panel, window, script_window, slot_selected, recipe_row)",
+      "Tek oyuncuda dünya listesi düğmesinin yazı rengi düzeltildi"
+     ]
+    },
+    "it": {
+     "title": "Aggiornamento 0.8 · b274",
+     "items": [
+      "Costruisci il tuo treno: aggiungi carburante, accelera con i cavi e decora i binari con scambi e blocchi di segnale",
+      "Il treno resta sui binari anche quando scendi",
+      "Schermate e interfaccia rinnovate: HUD della lobby blu notte e oro, HUD senza bordi, barra rapida semitrasparente e nome dell'oggetto selezionato",
+      "Aggiunta la barra della resistenza per correre: Ctrl corre per circa 8 secondi, la schivata costa 34, mangiare ridà +40",
+      "Cavalli ridisegnati più piccoli",
+      "Mostri e animali compaiono a una distanza fissa dal giocatore",
+      "All'apertura di un mondo viene disegnato per primo il terreno attorno al punto salvato, così calano gli scatti appena si inizia (aggiunto un nuovo testo di caricamento)",
+      "Corretti le strisce all'orizzonte e i bordi della nebbia nel cielo del tramonto e della notte; disegno degli alberi lontani ottimizzato per più fotogrammi in vista 3D",
+      "Aggiunti i colori delle finestre BeaconScript (background, border, title, text color) e nuove chiavi di forma dell'interfaccia per i pacchetti risorse (stamina_bar, stamina_fill, hp_panel, window, script_window, slot_selected, recipe_row)",
+      "Corretto il colore del testo del pulsante elenco mondi in singolo giocatore"
+     ]
+    },
+    "pl": {
+     "title": "Aktualizacja 0.8 · b274",
+     "items": [
+      "Zbuduj własny pociąg: dolej paliwa, przyspieszaj przewodami i ozdabiaj tory zwrotnicami oraz blokami sygnałowymi",
+      "Pociąg zostaje na torach, nawet gdy wysiądziesz",
+      "Odświeżone ekrany i interfejs: HUD w lobby w granatowo-złotej kolorystyce, HUD bez obramowania, półprzezroczysty pasek skrótów i nazwa wybranego przedmiotu",
+      "Dodano pasek wytrzymałości do biegania — bieg Ctrl trwa ok. 8 sekund, unik zużywa 34, jedzenie przywraca +40",
+      "Konie narysowane od nowa, mniejsze",
+      "Potwory i zwierzęta pojawiają się w określonej odległości od gracza",
+      "Po otwarciu świata najpierw rysowany jest teren wokół zapisanego miejsca, więc przycięcia tuż po starcie są mniejsze (dodano tekst ładowania)",
+      "Poprawiono pasy na horyzoncie i krawędzie mgły na niebie o zachodzie i w nocy; dalekie drzewa rysowane szybciej, co poprawia płynność w widoku 3D",
+      "Dodano kolory okien BeaconScript (background, border, title, text color) oraz nowe klucze kształtów interfejsu dla paczek zasobów (stamina_bar, stamina_fill, hp_panel, window, script_window, slot_selected, recipe_row)",
+      "Poprawiono kolor tekstu przycisku listy światów w grze jednoosobowej"
+     ]
+    },
+    "ar": {
+     "title": "تحديث 0.8 · b274",
+     "items": [
+      "ابنِ قطارك بنفسك: أضف الوقود، وسرّعه بالأسلاك، وزيّن السكك بالمفارق وكتل الإشارات",
+      "يبقى القطار على السكة حتى بعد أن تنزل منه",
+      "تحديث الشاشات والواجهة: واجهة اللوبي بالكحلي والذهبي، وواجهة بلا حدود، وشريط اختصارات شفاف، وعرض اسم العنصر المختار",
+      "أُضيف شريط التحمل للجري: الجري بـ Ctrl يدوم نحو 8 ثوانٍ، والتدحرج يستهلك 34، والأكل يعيد +40",
+      "أُعيد رسم الخيول وبحجم أصغر",
+      "تظهر الوحوش والحيوانات من مسافة محددة بعيدًا عن اللاعب",
+      "يُرسم أولًا الأرض حول مكانك المحفوظ عند فتح العالم، فيقل التقطع مباشرةً بعد البدء (أُضيف نص تحميل جديد)",
+      "إصلاح خطوط الأفق وحواف الضباب في سماء الغروب والليل، وتحسين رسم الأشجار البعيدة لزيادة سلاسة الإطارات في منظور 3D",
+      "أُضيفت ألوان نوافذ BeaconScript (background وborder وtitle وtext color) ومفاتيح أشكال واجهة جديدة لحزم الموارد (stamina_bar, stamina_fill, hp_panel, window, script_window, slot_selected, recipe_row)",
+      "تصحيح لون نص زر قائمة العوالم في اللعب الفردي"
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-06",
