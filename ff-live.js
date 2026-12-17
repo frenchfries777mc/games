@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: CC-BY-NC-ND-4.0
    © 2026 Frenchfries777. CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/)
    판 실시간 알림(FFLive): 내가 하는 판의 지금 상태와 장면(킬, 죽음, 웨이브 같은 것)을 내 Taloric(taloric.frenchfries777.com)에게 알려 줘요.
-   - 기본은 꺼짐이에요. Taloric 설정의 「내 활동」을 켠 사람만 보내요(DB 함수 taloric_live_push 가 서버에서 한 번 더 확인해요). 꺼져 있으면 이 파일은 아무것도 보내지 않고 게임 상태를 읽지도 않아요.
-   - 로그인했을 때만, 내 계정 것만 보내요. 사진이나 화면은 보내지 않고 숫자와 짧은 글만 보내요(이름은 한글·영문·숫자 12자, 글은 16자).
+   - 기본은 꺼짐이에요. Taloric 설정의 「내 활동」을 켰거나, 지금 Taloric 에서 「게임 곁에 두기」를 켜 둔 사람만 보내요(DB 함수 taloric_live_ok 로 묻고, taloric_live_push 가 서버에서 한 번 더 확인해요). 꺼져 있으면 이 파일은 아무것도 보내지 않고 게임 상태를 읽지도 않아요.
+   - 로그인했을 때만, 내 계정 것만 보내요. 사진이나 화면은 보내지 않고 숫자와 짧은 글만 보내요(상태는 40개까지, 이름은 한글·영문·숫자 16자, 글은 24자).
    - 게임은 판마다 FFLive.watch({game, read}) 를 한 번 불러 두면 돼요. read() 는 1초마다 불리고 아래 모양을 돌려줘요(판이 아니면 null):
        { state:{킬:3, 체력:'80%'}, ev:{kill:3, death:1, wave:4}, label:{wave:'웨이브'}, over:null|'win'|'lose'|'end' }
      ev 의 숫자가 늘 때마다 장면 하나(예: 「킬 3」)가 생기고, over 가 오면 그 판이 끝나요. 판이 아닐 때(null)에서 판으로 바뀌면 새 판이에요.
@@ -34,10 +34,15 @@ function rpc(name,body,keep){
 function enabled(force){
   var now=Date.now();
   if(!force&&ST.on!==null&&now-ST.onAt<5*60*1000) return Promise.resolve(ST.on);
-  return rpc('taloric_activity_get',{}).then(function(r){
-    if(r.noauth){ ST.on=false; ST.onAt=now; return false; }
-    if(r.ok){ ST.on=r.data===true; ST.onAt=now; } else if(ST.on===null){ ST.on=false; ST.onAt=now-4*60*1000; }
+  /* 「내 활동」이 켜져 있거나 게임 곁이 켜져 있으면 true(taloric_live_ok). 서버에 아직 없으면 예전 방식(taloric_activity_get)으로 물어요. 꺼져 있는 동안은 30초마다 다시 물어서, 게임 곁을 켜면 바로 알아채요 */
+  function fin(r){
+    if(r.noauth){ ST.on=false; ST.onAt=now-(5*60*1000-25000); return false; }
+    if(r.ok){ ST.on=r.data===true; ST.onAt=ST.on?now:now-(5*60*1000-25000); } else if(ST.on===null){ ST.on=false; ST.onAt=now-4*60*1000; }
     return ST.on;
+  }
+  return rpc('taloric_live_ok',{}).then(function(r){
+    if(r.ok||r.noauth) return fin(r);
+    return rpc('taloric_activity_get',{}).then(fin);
   });
 }
 function rid(){ var s='', a='abcdefghijklmnopqrstuvwxyz0123456789'; for(var i=0;i<8;i++) s+=a.charAt(Math.floor(Math.random()*a.length)); return s; }

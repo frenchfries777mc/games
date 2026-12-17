@@ -9200,6 +9200,24 @@ try{FFSave.init({game:'stickseum',match:['arenaClashSettings','arenaClashKeybind
   var mx=0; try{ mx=maxHpFor(me); }catch(e){}
   var st={킬:me.kills||0, 죽음:me.deaths||0}; if(mx>0&&typeof me.hp==='number') st.체력=Math.max(0,Math.round(me.hp/mx*100))+'%';
   try{ if(MODES[gameMode]&&MODES[gameMode].name) st.모드=String(MODES[gameMode].name).replace(/[^가-힣A-Za-z0-9 ]/g,'').slice(0,12); }catch(e){}
+  try{   // 훈수가 쓸 수 있게 알고 있는 것을 최대한 보낸다(덧붙이는 정보가 틀려도 기본 정보는 그대로 가게 따로 감싼다)
+    var nm=function(x){ return String(x==null?'':x).replace(/[^가-힣A-Za-z0-9 ]/g,'').slice(0,24); };
+    if(me.weapon&&WEAPONS[me.weapon]) st.캐릭터=nm(WEAPONS[me.weapon].name);
+    if(typeof me.alive==='boolean') st.상태=me.alive?'살아 있음':'죽어 있음';
+    var all=Object.keys(players).map(function(k){ return players[k]; }).filter(function(p){ return p&&!p.isBoss&&!p.isGuard&&!p.isMinion&&!p.isClone&&!p.isVault; });
+    st.인원=all.length; st.생존=all.filter(function(p){ return p.alive; }).length;
+    if(me.team!==null&&me.team!==undefined){ st.우리생존=all.filter(function(p){ return p.alive&&p.team===me.team; }).length; st.상대생존=all.filter(function(p){ return p.alive&&p.team!==null&&p.team!==undefined&&p.team!==me.team; }).length; }
+    if(gameMode==='team'&&teamRoundScores&&me.team!==null&&me.team!==undefined){ st.우리라운드=teamRoundScores[me.team]||0; st.상대라운드=teamRoundScores[1-me.team]||0; }
+    if(matchTimerEndsAt) st.남은초=Math.max(0,Math.ceil((matchTimerEndsAt-Date.now())/1000));
+    var tS=performance.now()/1000, r1=function(v){ return Math.ceil(Math.max(0,v)*10)/10; };
+    st.스킬쿨=r1(isHost?skillCdOf(me)-(tS-(me.lastSkill===undefined?-9999:me.lastSkill)):(me.skillCdRemain||0));
+    st.궁극기쿨=r1(isHost?ultCdOf(me)-(tS-(me.lastUlt===undefined?-9999:me.lastUlt)):(me.ultCdRemain||0));
+    if(typeof me.x==='number'&&typeof me.y==='number'){
+      st.x=Math.round(me.x); st.y=Math.round(me.y);
+      var near=null, nd=1e9; all.forEach(function(p){ if(p===me||!p.alive||typeof p.x!=='number') return; if(me.team!==null&&me.team!==undefined&&p.team===me.team) return; var d=Math.hypot(p.x-me.x,p.y-me.y); if(d<nd){ nd=d; near=p; } });
+      if(near){ st.가까운적거리=Math.round(nd); var nmx=maxHpFor(near); if(nmx>0) st.가까운적체력=Math.max(0,Math.round(near.hp/nmx*100))+'%'; }
+    }
+  }catch(e){}
   var r={state:st, ev:{kill:me.kills||0, death:me.deaths||0}, over:null};
   if(matchEnded&&!practiceMode) r.over=(lastWinnerIds&&lastWinnerIds.indexOf(myId)!==-1)?'win':'lose';
   return r; } }); }catch(e){} } else if(++n<80) setTimeout(w,500); })(); })();

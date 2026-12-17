@@ -7923,7 +7923,17 @@ var G = {
   if (G.phase === 'idle' || G.phase === 'lobby') return null;
   var me = null, top = -1e9; G.players.forEach(function (p) { if (p.id === G.me) me = p; if ((p.score | 0) > top) top = p.score | 0; });
   if (!me) return null;
-  var rd = (G.round | 0) + 1, r = { state: { 점수: me.score | 0, 라운드: rd, 우승: me.wins | 0 }, ev: { round: rd }, label: { round: '라운드' }, over: null };
+  var rd = (G.round | 0) + 1, st = { 점수: me.score | 0, 라운드: rd, 우승: me.wins | 0 };
+  try {   // 훈수가 쓸 수 있게 알고 있는 것을 최대한 보낸다(덧붙이는 정보가 틀려도 기본 정보는 그대로 가게 따로 감싼다)
+    var mg = DP.MG[G.mgId]; if (mg && mg.name) st.미니게임 = String(mg.name).replace(/[^가-힣A-Za-z0-9 ]/g, '').slice(0, 24);
+    st.전체라운드 = G.order.length | 0; st.단계 = String(G.phase || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 12);
+    if (G.tl > 0) st.남은초 = Math.ceil(G.tl);
+    var sorted = G.players.slice().sort(function (a, b) { return (b.score | 0) - (a.score | 0); });
+    st.인원 = G.players.length; st.순위 = sorted.findIndex(function (q) { return q.id === G.me; }) + 1;
+    st.일등점수 = top | 0; st.일등과차이 = (top | 0) - (me.score | 0);
+    if (sorted.length > 1) { var o2 = sorted.filter(function (q) { return q.id !== G.me; })[0]; st.상대최고점수 = o2.score | 0; }
+  } catch (e) { /* 덧붙이는 정보가 틀려도 기본 정보는 간다 */ }
+  var r = { state: st, ev: { round: rd }, label: { round: '라운드' }, over: null };
   if (G.phase === 'final') r.over = (me.score | 0) >= top ? 'win' : 'lose';
   return r; } }); } catch (e) { /* 알림 실패가 게임을 막지 않게 */ } } else if (++n < 80) setTimeout(w, 500); })(); })();
 /* ---------- 연결 ---------- */
