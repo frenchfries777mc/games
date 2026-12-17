@@ -1,7 +1,7 @@
 // Tumblecrown · © 2026 Frenchfries777 · CC BY-NC-ND 4.0
 // 리플레이: 한 판의 시작 조건(씨앗·지도·모드·참가자)과 사람들이 낸 입력만 저장했다가, 같은 규칙으로 다시 돌려서 보여 줘요.
 // 규칙은 일정한 간격(1/30초)으로 정해진 대로만 움직이므로 같은 입력을 넣으면 똑같이 다시 일어나요 (봇도 같은 씨앗을 써요).
-import { createGame, step, koPlayer, callBots, surVote, chooseBless } from './sim.js';
+import { createGame, step, koPlayer, callBots, surVote } from './sim.js';
 import { BUILD } from './data.js';
 
 const MAX_KEEP = 6;
@@ -30,7 +30,7 @@ export function recPre(G, rin) {
     if (s !== R.last[p.id]) { R.last[p.id] = s; R.ops.push([k, 'i', p.id, JSON.parse(s)]); }
   }
 }
-// 입력이 아닌 방식으로 규칙에 닿는 일들 (봇 부르기 'c', 항복 투표 's', 축복 고르기 'z')
+// 입력이 아닌 방식으로 규칙에 닿는 일들 (봇 부르기 'c', 항복 투표 's')
 export function recOp(G, ...a) { if (R && R.G === G) R.ops.push([R.k, ...a]); }
 export function recFinish(G, snap) {
   if (!R || R.G !== G) return null;
@@ -111,7 +111,6 @@ export function playPre(P) {
     else if (o[1] === 'g') { const p = G.players.find(q => q.id === o[2]); if (p && !p.gone) { p.gone = true; if (!p.dead) koPlayer(G, p, null); p.respT = 1e9; } }
     else if (o[1] === 'c') callBots(G, o[2], o[3], o[4]);
     else if (o[1] === 's') { const p = G.players.find(q => q.id === o[2]); if (p) surVote(G, p); }
-    else if (o[1] === 'z') chooseBless(G, o[2], o[3]);
   }
   P.k++;
   const inp = {};

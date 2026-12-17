@@ -3,7 +3,7 @@
 
 import { T } from './tr.js';
 
-export const VERSION = 'v0.2', BUILD = 327;
+export const VERSION = 'v0.2', BUILD = 328;
 
 export const ROLES = {
   knight: {
@@ -253,196 +253,24 @@ for (const k in PASSIVES) ROLES[k].passive = PASSIVES[k];
 
 export const ENEMIES = {
   skel: { name: T('해골 병사'), hp: 59, speed: 4.4, r: 0.6, dmg: 32, range: 1.8, windup: 0.42, cd: 0.9, honor: 1 },
-  archer: { name: T('해골 궁수'), hp: 38, speed: 3.9, r: 0.6, dmg: 25, range: 12, windup: 0.55, cd: 1.6, keep: 7.5, honor: 1 },
-  shield: { name: T('방패 해골'), hp: 104, speed: 3.5, r: 0.7, dmg: 36, range: 1.9, windup: 0.5, cd: 1.3, front: 0.3, honor: 2 },
-  elite: { name: T('해골 근위대장'), hp: 405, speed: 4.2, r: 0.9, dmg: 52, range: 2.5, windup: 0.55, cd: 1.3, charge: true, honor: 6 },
-  mimic: { name: T('미믹'), hp: 342, speed: 5.4, r: 0.9, dmg: 40, range: 2.1, windup: 0.4, cd: 1.0, honor: 8 },
-  boss: { name: T('몰락한 기사단장'), hp: 7200, speed: 3.9, r: 1.4, dmg: 55, honor: 0 }
+  elite: { name: T('해골 근위대장'), hp: 405, speed: 4.2, r: 0.9, dmg: 52, range: 2.5, windup: 0.55, cd: 1.3, charge: true, honor: 6 }
 };
 
-export const BLESSINGS = [
-  { id: 'blade', name: T('날카로운 칼날'), desc: T('공격 피해 +15%') },
-  { id: 'feet', name: T('가벼운 발'), desc: T('이동 속도 +12%') },
-  { id: 'armor', name: T('단단한 갑옷'), desc: T('최대 체력 +25') },
-  { id: 'hands', name: T('빠른 손'), desc: T('기본 공격 간격 -15%') },
-  { id: 'focus', name: T('기술 숙련'), desc: T('기술 대기 시간 -15%') },
-  { id: 'leech', name: T('피의 서약'), desc: T('적을 맞힐 때마다 체력 1 회복') },
-  { id: 'roll', name: T('구르기 달인'), desc: T('구르기 대기 시간 -40%') },
-  { id: 'fire', name: T('불꽃 무기'), desc: T('기본 공격이 적을 태워요') },
-  { id: 'thorn', name: T('가시 갑옷'), desc: T('맞으면 때린 적에게 8 피해') },
-  { id: 'bond', name: T('전우애'), desc: T('동료를 두 배 빨리 일으켜요') },
-  { id: 'last', name: T('마지막 버팀'), desc: T('체력이 30% 아래면 받는 피해 -25%') },
-  { id: 'honor', name: T('명예의 길'), desc: T('이번 원정에서 받는 명예 +25%') }
-];
-
-// 장마다 적의 이름·모습·능력치가 달라요 (규칙은 해골 병사·궁수·방패·근위대장 네 가지를 같이 써요)
-// skin: 화면에 그릴 모습, proj: 원거리 적이 쏘는 것
+// 장마다 괴물의 이름·모습·능력치가 달라요 (규칙은 해골 병사·근위대장 두 가지를 같이 써요)
+// skin: 화면에 그릴 모습
 export const FOES = [
-  { skel: { name: T('해골 병사'), skin: 'skel' }, archer: { name: T('해골 궁수'), skin: 'skel' }, shield: { name: T('방패 해골'), skin: 'skel' }, elite: { name: T('해골 근위대장'), skin: 'skel' } },
-  { skel: { name: T('잿빛 늑대'), skin: 'wolf', hp: 0.8, speed: 1.3, r: 0.75 }, archer: { name: T('재 사냥꾼'), skin: 'hunter', proj: 'spear' }, shield: { name: T('껍질 거인'), skin: 'treant', hp: 1.2, speed: 0.85, r: 0.9 }, elite: { name: T('늑대 우두머리'), skin: 'wolf', speed: 1.15 } },
-  { skel: { name: T('익사한 수도사'), skin: 'monk', hp: 1.15, speed: 0.9 }, archer: { name: T('물의 시종'), skin: 'acolyte', proj: 'eorb', psp: 12 }, shield: { name: T('종지기'), skin: 'bellman' }, elite: { name: T('수도원 파수꾼'), skin: 'monkw' } },
-  { skel: { name: T('재의 기사'), skin: 'ashknight', hp: 1.1 }, archer: { name: T('재 석궁병'), skin: 'xbow', proj: 'bolt', psp: 22 }, shield: { name: T('탑 방패병'), skin: 'ashshield' }, elite: { name: T('왕의 근위 기사'), skin: 'royal' } },
-  { skel: { name: T('얼어붙은 형제'), skin: 'frostk', hp: 1.1 }, archer: { name: T('서리 궁수'), skin: 'frostb', proj: 'eorb', psp: 15 }, shield: { name: T('얼음 방패병'), skin: 'frosts' }, elite: { name: T('서리 형제단장'), skin: 'frostl' } },
-  { skel: { name: T('해골 광부'), skin: 'skel', hp: 1.05 }, archer: { name: T('곡괭이 투척꾼'), skin: 'miner', proj: 'spear', psp: 16 }, shield: { name: T('바위 거인'), skin: 'golem', hp: 1.25, speed: 0.85, r: 0.9 }, elite: { name: T('광산 감독'), skin: 'golemk' } },
-  { skel: { name: T('불꽃 신도'), skin: 'zealot', speed: 1.1 }, archer: { name: T('재 사제'), skin: 'pyro', proj: 'ember', psp: 13 }, shield: { name: T('향로지기'), skin: 'censer' }, elite: { name: T('사원 수호기사'), skin: 'templar' } },
-  { skel: { name: T('깨진 서약의 기사'), skin: 'voidk', hp: 1.15 }, archer: { name: T('심연 석궁병'), skin: 'voidb', proj: 'vorb', psp: 18 }, shield: { name: T('심연 방패병'), skin: 'voids' }, elite: { name: T('심연의 맹세자'), skin: 'voidl' } }
+  { skel: { name: T('해골 병사'), skin: 'skel' }, elite: { name: T('해골 근위대장'), skin: 'skel' } },
+  { skel: { name: T('잿빛 늑대'), skin: 'wolf', hp: 0.8, speed: 1.3, r: 0.75 }, elite: { name: T('늑대 우두머리'), skin: 'wolf', speed: 1.15 } },
+  { skel: { name: T('익사한 수도사'), skin: 'monk', hp: 1.15, speed: 0.9 }, elite: { name: T('수도원 파수꾼'), skin: 'monkw' } },
+  { skel: { name: T('재의 기사'), skin: 'ashknight', hp: 1.1 }, elite: { name: T('왕의 근위 기사'), skin: 'royal' } },
+  { skel: { name: T('얼어붙은 형제'), skin: 'frostk', hp: 1.1 }, elite: { name: T('서리 형제단장'), skin: 'frostl' } },
+  { skel: { name: T('해골 광부'), skin: 'skel', hp: 1.05 }, elite: { name: T('광산 감독'), skin: 'golemk' } },
+  { skel: { name: T('불꽃 신도'), skin: 'zealot', speed: 1.1 }, elite: { name: T('사원 수호기사'), skin: 'templar' } },
+  { skel: { name: T('깨진 서약의 기사'), skin: 'voidk', hp: 1.15 }, elite: { name: T('심연의 맹세자'), skin: 'voidl' } }
 ];
 
-// 큰 지도 만들기: 방 12개를 네 줄로 지그재그 이어 붙여요. 같은 씨앗이면 늘 같은 지도예요
-// 방 종류: foes(적), rest(모닥불), boss, puz(수수께끼 방: plates·braziers·statues), dark(어둠의 방)
-function genMap(seed, rooms, opt = {}) {
-  let sd = seed; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-  // 양옆에 10칸씩 여유를 둬서 바깥쪽 방 옆에 비밀 방을 붙여요
-  // 장마다 다른 지도 짜임 (st): cols 열 수, cw 통로 너비, jit 방 위치 흔들기, zig 꺾인 통로, round 방 모서리 깎기
-  const st = opt.st || rooms.st || {}, cols = st.cols || 3, cwd = st.cw || 4, gw = Math.max(4, cwd + (cwd % 2)), jit = st.jit || 0,
-    sc = st.sc || 1, SW = Math.max(26, Math.round(30 * sc)), SH = Math.max(24, Math.round(26 * sc)), X0 = 10, rowsN = Math.ceil(rooms.length / cols), w = SW * cols + X0 * 2, h = SH * rowsN + 2;
-  const m = { w, h, cs: 2, floors: [], water: [], areas: [], spawns: [], pillars: [], traps: [], fires: [], altars: [], chests: [], route: [], secrets: [], puzzles: [], darks: [], pits: [], lifts: [], mimic: -1 };
-  const R = rooms.map((r, i) => {
-    const row = Math.floor(i / cols), c0 = row % 2 ? cols - 1 - (i % cols) : i % cols, col = opt.flip ? cols - 1 - c0 : c0, sy = (rowsN - 1 - row) * SH + 1;
-    const rw = r.boss ? Math.min(26, SW - 2) : r.w ? r.w + 3 : Math.min(SW - 4, Math.round((15 + Math.floor(rnd() * 8)) * sc)), rh = r.boss ? Math.min(22, SH - 2) : r.h ? r.h + 2 : Math.min(SH - 4, Math.round((13 + Math.floor(rnd() * 7)) * sc));
-    const jx = Math.max(0, Math.min(jit, Math.floor((SW - rw) / 2) - 2)), jy = Math.max(0, Math.min(jit, Math.floor((SH - rh) / 2) - 2));
-    const x = X0 + col * SW + Math.floor((SW - rw) / 2) + (jx ? Math.round((rnd() * 2 - 1) * jx) : 0), y = sy + Math.floor((SH - rh) / 2) + (jy ? Math.round((rnd() * 2 - 1) * jy) : 0);
-    return Object.assign({ x, y, rw, rh, col, row, cx: x + Math.floor(rw / 2), cy: y + Math.floor(rh / 2) }, r);
-  });
-  const chestRooms = [];
-  R.forEach((r, i) => {
-    const rd = st.round && !r.boss && !r.cut ? st.round : 0, rr = rd ? [[r.x + rd, r.y, r.rw - rd * 2, r.rh], [r.x, r.y + rd, r.rw, r.rh - rd * 2]] : [[r.x, r.y, r.rw, r.rh]];
-    m.floors.push(...rr);
-    if (r.water) m.water.push([r.x, r.y, r.rw, r.rh]);
-    if (r.pool) m.water.push([r.x + 1, r.y + r.rh - 5, 4, 4]);
-    m.areas.push({ name: r.name, line: r.line, r: rr, rest: r.rest ? 1 : undefined, boss: r.boss ? 1 : undefined, t: r.t != null ? r.t : i, puz: r.puz, dark: r.dark ? 1 : undefined, cut: r.cut });
-    // 통로: 같은 줄이면 가로로, 다음 줄이면 세로로 나가요. zig면 가운데에서 한 번 꺾여요
-    if (i < R.length - 1) {
-      const n = R[i + 1], hw = Math.floor(cwd / 2), pts = [[r.cx, r.cy]];
-      if (n.row === r.row) { if (st.zig || n.cy !== r.cy) { const mx = Math.round((r.cx + n.cx) / 2 + (st.zig ? (rnd() - 0.5) * 4 : 0)); pts.push([mx, r.cy], [mx, n.cy]); } }
-      else { const my = Math.round((r.cy + n.cy) / 2 + (st.zig ? (rnd() - 0.5) * 3 : 0)); if (n.cx !== r.cx) pts.push([r.cx, my], [n.cx, my]); }
-      pts.push([n.cx, n.cy]); r.mid = pts.slice(1, -1);
-      for (let k = 0; k < pts.length - 1; k++) { const [ax, ay] = pts[k], [bx, by] = pts[k + 1], rc = [Math.min(ax, bx) - hw, Math.min(ay, by) - hw, Math.abs(bx - ax) + cwd, Math.abs(by - ay) + cwd]; m.floors.push(rc); if (r.water && n.water) m.water.push(rc); }
-      // 회랑: 넓은 통로 양옆에 기둥
-      if (st.colon) for (let k = 0; k < pts.length - 1; k++) { const [ax, ay] = pts[k], [bx, by] = pts[k + 1], L = Math.abs(bx - ax) + Math.abs(by - ay); if (L < 10) continue; for (let d = 4; d < L - 3; d += 5) { const t2 = d / L, px = Math.round(ax + (bx - ax) * t2), py = Math.round(ay + (by - ay) * t2); const inRoom = R.some(o => px >= o.x - 1 && px <= o.x + o.rw && py >= o.y - 1 && py <= o.y + o.rh); if (inRoom) continue; if (ax === bx) m.pillars.push([px - hw + 0.5, py], [px + hw - 1.5, py]); else m.pillars.push([px, py - hw + 0.5], [px, py + hw - 1.5]); } }
-    }
-    // 기둥
-    if (r.pil || r.boss) for (const [u, v] of [[0.22, 0.28], [0.78, 0.28], [0.22, 0.72], [0.78, 0.72]]) m.pillars.push([r.x + Math.round(r.rw * u), r.y + Math.round(r.rh * v)]);
-    const free = (px, py) => !m.pillars.some(([a, b]) => Math.abs(a - px) < 2 && Math.abs(b - py) < 2) && Math.abs(px - r.cx) + Math.abs(py - r.cy) > 1.5;
-    const spot = (pad = 2) => { for (let k = 0; k < 40; k++) { const px = r.x + pad + Math.floor(rnd() * (r.rw - pad * 2)), py = r.y + pad + Math.floor(rnd() * (r.rh - pad * 2)); if (free(px, py)) return [px, py]; } return [r.cx + 2, r.cy]; };
-    for (const [k, n0] of Object.entries(r.foes || {})) for (let q = 0, n = k === 'elite' ? n0 : Math.round(n0 * 1.5); q < n; q++) { const [px, py] = spot(); m.spawns.push([k, px, py]); }
-    for (let q = 0; q < (r.traps || 0); q++) m.traps.push(spot(3));
-    if (r.rest) m.fires.push([r.cx, r.cy]);
-    if (r.altar) m.altars.push([r.x + 2.5, r.y + 2]);
-    if (r.chest) { chestRooms.push(m.chests.length); m.chests.push([r.x + r.rw - 3, r.y + 2]); }
-    if (r.boss) { m.boss = [r.cx, r.y + Math.round(r.rh * 0.35)]; m.bossTrig = [r.x + 2, r.y + 2, r.rw - 4, r.rh - 4]; }
-    if (i === 0) m.start = [r.cx, r.y + r.rh - 3];
-    // 수수께끼 방: 나가는 길목에 창살문이 내려와 있어요. 풀면 올라가요
-    if (r.puz && i < R.length - 1) {
-      const n = R[i + 1], gate = n.row === r.row ? [n.cx > r.cx ? r.x + r.rw : r.x - 1, r.cy - gw / 2, 1, gw] : [r.cx - gw / 2, r.y - 1, gw, 1];
-      const c4 = [[r.x + 3, r.y + 3], [r.x + r.rw - 4, r.y + 3], [r.x + r.rw - 4, r.y + r.rh - 4], [r.x + 3, r.y + r.rh - 4]];
-      const q = { k: r.puz, area: i, gate, c: [r.cx, r.cy] };
-      if (r.puz === 'plates') q.items = c4;
-      else if (r.puz === 'braziers') { q.items = c4; const o = [0, 1, 2, 3]; for (let k = 3; k > 0; k--) { const j = Math.floor(rnd() * (k + 1)); [o[k], o[j]] = [o[j], o[k]]; } q.order = o; }
-      else if (r.puz === 'oath') q.items = [[r.cx - 4, r.cy], [r.cx, r.cy], [r.cx + 4, r.cy]];
-      else if (r.puz === 'targets') q.items = [[r.x + 2, r.y], [r.x + 4, r.y], [r.x + r.rw - 3, r.y]];
-      else if (r.puz === 'basins') q.items = c4;
-      else if (r.puz === 'vines') q.items = [[r.x + 3, r.cy], [r.cx, r.y + 3], [r.x + r.rw - 4, r.cy]];
-      else if (r.puz === 'levers') { q.items = [-6, -2, 2, 6].map(d => [r.cx + d, r.cy + 2]); const o = [1, 0, 0, 0].map((_, k) => rnd() < 0.5 ? 1 : 0); if (o.every(v => v) || o.every(v => !v)) o[1] = 1 - o[0]; q.lit0 = o; }
-      else if (r.puz === 'sigils') { q.items = []; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) q.items.push([r.cx + a * 3, r.cy + b * 3]); }
-      else if (r.puz === 'crystals') q.items = [[r.cx - 4, r.cy - 3], [r.cx + 4, r.cy - 3], [r.cx + 4, r.cy + 3], [r.cx - 4, r.cy + 3]];
-      else if (r.puz === 'mirrors') { q.items = [[r.x + 3, r.cy + 3], [r.cx, r.cy - 3], [r.x + r.rw - 4, r.cy + 3]]; q.src = [r.x + 1, r.y + r.rh - 3]; q.ok = [0, 0, 0]; q.rot0 = q.items.map(() => 1 + Math.floor(rnd() * 3)); }
-      else if (r.puz === 'embers') q.items = [[r.cx, r.cy], [r.x + 3, r.y + 3], [r.x + r.rw - 4, r.y + 3], [r.cx, r.y + r.rh - 3]];
-      else if (r.puz === 'icecrys') q.items = [[r.cx - 5, r.cy], [r.cx, r.cy - 3], [r.cx + 5, r.cy]];
-      else if (r.puz === 'lanterns') q.items = [[r.cx - 3, r.cy - 2], [r.cx, r.cy - 2], [r.cx + 3, r.cy - 2]];
-      else if (r.puz === 'vigil') q.items = [[r.x + 3, r.cy], [r.cx, r.y + 3], [r.x + r.rw - 4, r.cy]];
-      else if (r.puz === 'blackfire') q.items = [[r.x + 3, r.y + 3], [r.cx, r.cy], [r.x + r.rw - 4, r.y + 3]];
-      else { q.items = [[r.cx, r.cy - 4], [r.cx + 5, r.cy], [r.cx, r.cy + 4], [r.cx - 5, r.cy]]; q.rot0 = q.items.map((_, k) => (k + 1 + Math.floor(rnd() * 3)) % 4); }
-      m.puzzles.push(q);
-    }
-    // 어둠의 방: 들어오는 쪽에 횃불 걸이가 있어요
-    if (r.dark && i > 0) {
-      const p = R[i - 1], st = p.row === r.row ? [p.cx > r.cx ? r.x + r.rw - 2 : r.x + 1, r.cy + 3] : [r.cx + 4, r.y + r.rh - 2];
-      m.darks.push({ area: i, room: [r.x, r.y, r.rw, r.rh], stand: st });
-    }
-    // 끊어진 길(pit)·도르래 승강기(lift): 방을 가로지르는 세 칸 너비 띠가 들어오는 쪽(가까운 쪽)과 나가는 쪽(먼 쪽)을 갈라요
-    // 띠가 가로(h)면 먼 쪽은 늘 위(북쪽), 세로(v)면 나가는 쪽(far = 1 오른쪽, -1 왼쪽)
-    if (r.cut && i > 0 && i < R.length - 1) {
-      const p = R[i - 1], n = R[i + 1], out = n.row !== r.row ? 'T' : n.cx > r.cx ? 'R' : 'L', inB = p.row !== r.row;
-      let ax, far, band;
-      if (out === 'T') { ax = 'h'; far = -1; band = [r.x, r.y + 3, r.rw, 3]; }
-      else if (inB) { ax = 'h'; far = -1; band = [r.x, r.cy + 3, r.rw, 3]; }
-      else { ax = 'v'; far = out === 'R' ? 1 : -1; band = [out === 'R' ? r.cx + 2 : r.cx - 4, r.y, 3, r.rh]; }
-      const [bx, by] = band, c = ax === 'h' ? r.cx : r.cy;
-      // 가까운 쪽·먼 쪽으로 d칸 떨어진 곳 (띠에서), 옆으로 l번째 칸
-      const nearAt = (d, l) => ax === 'h' ? [l, by + 2 + d] : far > 0 ? [bx - d, l] : [bx + 2 + d, l];
-      const farAt = (d, l) => ax === 'h' ? [l, by - d] : far > 0 ? [bx + 2 + d, l] : [bx - d, l];
-      const o = { area: i, band, ax, far };
-      if (r.cut === 'pit') {
-        // 금 간 기둥: 가까운 쪽 띠 앞에 서 있다가 쓰러지면 띠를 가로지르는 두 칸 너비 다리가 돼요
-        const q = nearAt(2, c + 4); o.pil = ax === 'h' ? [c + 5, q[1] + 0.5] : [q[0] + 0.5, c + 5];
-        o.bridge = ax === 'h' ? [c + 4, by, 2, 3] : [bx, c + 4, 3, 2];
-        m.pits.push(o);
-      } else {
-        // 승강기: 띠 안 3×3 칸이 오르내리는 발판, 손잡이는 아래(가까운 쪽)와 위(먼 쪽)에 하나씩
-        o.plat = ax === 'h' ? [c - 1, by, 3, 3] : [bx, c - 1, 3, 3];
-        o.cb = nearAt(2, c + 3); o.ct = farAt(2, c + 3);
-        o.ledge = ax === 'h' ? [r.x, r.y, r.rw, by - r.y] : far > 0 ? [bx + 3, r.y, r.x + r.rw - bx - 3, r.rh] : [r.x, r.y, bx - r.x, r.rh];
-        // 위층에서 다음 방으로 내려가는 계단 두 칸
-        const g2 = gw / 2; o.stairs = out === 'T' ? [[r.cx - g2, r.y - 1, gw, 1, 2 / 3], [r.cx - g2, r.y - 2, gw, 1, 1 / 3]] : out === 'R' ? [[r.x + r.rw, r.cy - g2, 1, gw, 2 / 3], [r.x + r.rw + 1, r.cy - g2, 1, gw, 1 / 3]] : [[r.x - 1, r.cy - g2, 1, gw, 2 / 3], [r.x - 2, r.cy - g2, 1, gw, 1 / 3]];
-        m.lifts.push(o);
-      }
-    }
-    // 봇이 따라갈 길: 방 가운데 → 꺾이는 곳
-    m.route.push([r.cx, r.cy]); if (r.mid) m.route.push(...r.mid);
-  });
-  m.route.push(m.boss);
-  // 미믹: 모닥불 방 상자 하나는 상자인 척하는 괴물이에요
-  if (!opt.noMimic && chestRooms.length) m.mimic = chestRooms[seed % chestRooms.length];
-  // 무너지는 성: 보스를 쓰러뜨리면 세 방 앞 출구까지 달려요
-  const ex = R[Math.max(0, R.length - 4)]; m.exit = [ex.cx, ex.cy]; m.exitA = Math.max(0, R.length - 4);
-  // 비밀 방 두 곳: 앞쪽 절반과 뒤쪽 절반에서 하나씩 (바깥쪽 벽 너머, 수수께끼·어둠의 방은 빼고)
-  if (!opt.noSecret) for (const [a, b] of [[1, 5], [6, 10]]) {
-    const cand = R.filter((r, i) => i >= a && i <= b && !r.boss && !r.puz && !r.dark && !r.cut && (r.col === 0 || r.col === cols - 1)); if (!cand.length) continue;
-    const r = cand[(seed >> (a === 1 ? 1 : 2)) % cand.length];
-    const left = r.col === 0, py = r.cy - 1, px = left ? r.x - 3 : r.x + r.rw, rx = left ? r.x - 10 : r.x + r.rw + 3, ry = r.cy - 3;
-    m.secrets.push({ pass: [px, py, 3, 2], room: [rx, ry, 7, 7], face: [left ? r.x - 1 : r.x + r.rw, py, 1, 2], chest: [rx + (left ? 1 : 5), ry + 1], lore: [rx + 3, ry + 4], flag: [rx + (left ? 1 : 5), ry + 5] });
-  }
-  // 깃발을 숨길 작은 벽감: 어둠의 방 뒤쪽 구석(횃불 없이는 안 보여요)과 마지막 수수께끼 방 뒤쪽 구석(풀면 깃발이 솟아요)
-  // 벽감은 통로나 다른 방에 닿지 않는 구석을 골라요 (닿으면 창살문을 돌아가는 샛길이 생겨요)
-  const touch = (a, b) => a[0] - 1 < b[0] + b[2] && b[0] < a[0] + a[2] + 1 && a[1] - 1 < b[1] + b[3] && b[1] < a[1] + a[3] + 1;
-  const nich = (i, right) => {
-    const r = R[i], rd = st.round && !r.boss && !r.cut ? st.round : 0, own = m.areas[i].r.slice(), xs = right ? [r.x + r.rw - rd - 4, r.x + rd + 1] : [r.x + rd + 1, r.x + r.rw - rd - 4];
-    for (const [x0, y0, fy] of [[xs[0], r.y - 2, r.y - 1], [xs[1], r.y - 2, r.y - 1], [xs[0], r.y + r.rh, r.y + r.rh], [xs[1], r.y + r.rh, r.y + r.rh]]) {
-      const rc = [x0, y0, 3, 2]; if (m.floors.some(f => !own.some(o => o === f || (o[0] === f[0] && o[1] === f[1] && o[2] === f[2] && o[3] === f[3])) && touch(rc, f))) continue;
-      m.floors.push(rc); m.areas[i].r.push(rc); return [x0 + 1, fy];
-    }
-    return null;
-  };
-  const di = R.findIndex(r => r.dark), pis = R.map((r, i) => r.puz ? i : -1).filter(i => i >= 0), pi = pis[pis.length - 1];
-  // 갈림길: 가운데쯤 싸움 방 하나에 비석 둘이 서 있어요. 하나를 골라 꾹 누르면 그 길의 중간 보스가 나와요
-  m.fork = null;
-  if (!opt.noSecret) {
-    const cand = R.map((r, i) => i).filter(i => { const r = R[i]; return i >= 4 && i <= R.length - 6 && !r.boss && !r.puz && !r.dark && !r.cut && !r.rest && r.rw >= 9 && r.rh >= 9; });
-    if (cand.length) { const i = cand[(seed >> 3) % cand.length], r = R[i]; m.fork = { area: i, a: [r.x + 3, r.cy], b: [r.x + r.rw - 4, r.cy], c: [r.cx, r.cy] }; }
-  }
-  m.niches = {}; if (!opt.noSecret) { if (di >= 0) m.niches.d = nich(di, false); const np = pi != null && nich(pi, true); if (np) m.niches.p = [...np, m.puzzles.findIndex(q => q.area === pi)]; }
-  return m;
-}
-// 역할 전용 수수께끼: 장마다 두 번째 수수께끼 방은 한 역할만 풀 수 있어요 (1장 기사, 2장 궁수, 3장 사제, 4장 종자, 5장부터 다시)
-export const ROLE_PUZ = {
-  oath: { role: 'knight', name: T('방패 맹세의 방'), line: T('기사만 풀 수 있어요. 방패 석판 셋 위에서 각각 막기(Q)를 쓰면 창살문이 열려요.') },
-  targets: { role: 'archer', name: T('높은 과녁의 방'), line: T('궁수만 풀 수 있어요. 벽 높이 걸린 과녁 셋을 10초 안에 모두 화살로 맞혀요.') },
-  basins: { role: 'priest', name: T('성수반의 방'), line: T('사제만 풀 수 있어요. 빛 구슬이나 치유로 성수반 넷에 모두 빛을 채워요.') },
-  vines: { role: 'squire', name: T('가시덩굴 방'), line: T('종자만 풀 수 있어요. 횃불 든 공격으로 가시덩굴 셋을 모두 태워요.') }
-};
-// 5장부터는 역할 수수께끼도 새것이에요
-Object.assign(ROLE_PUZ, {
-  icecrys: { role: 'knight', name: T('얼음 수정 방'), line: T('기사만 풀 수 있어요. 강타(공격·공격·강타)로 얼음 수정 셋을 깨요.') },
-  lanterns: { role: 'archer', name: T('일렬 등불 갱도'), line: T('궁수만 풀 수 있어요. 한 줄로 선 등불 셋을 관통 화살(Q) 한 발로 모두 켜요.') },
-  vigil: { role: 'priest', name: T('기도의 원'), line: T('사제만 풀 수 있어요. 빛의 원 셋에 각각 2초씩 서서 기도해요.') },
-  blackfire: { role: 'squire', name: T('검은 불꽃 제단'), line: T('종자만 풀 수 있어요. 물약(Q)을 던져 검은 불꽃 셋을 꺼요.') }
-});
-
-// 장: 이야기, 지도, 보스, 색
-// 투기장: 보우킵 보스 방을 크게 키운 한 방 (적도 이야기도 없이 마지막 한 명이 남을 때까지)
+// 투기장: 방 하나를 크게 키운 지도 (깃발 점령전)
 // 5대5 깃발 점령전 지도: 아주 넓은 벌판에 돌담과 기둥이 흩어져 있어요 (180도 돌려도 똑같아서 두 팀이 공평해요)
-export const PUSH_N = 6, PUSH_T = 10;
 export function pushTime(n, total, mode) { if (mode === 'duel') return 0; return n >= total - 1 ? 15 : n >= total - 2 ? 10 : 0; }   // 깃발을 (전체-2)개 가진 팀이 몰아붙이면 상대 부활 +10초, (전체-1)개면 +15초 (5대5는 5·6개, 3대3은 3·4개)   // 깃발을 이만큼 가진 팀이 몰아붙이면 상대 부활이 이만큼(초) 늘어요
 export const BR_UP_T = 40, BR_WARN_T = 4, BR_DOWN_T = 20;   // 무너지는 다리 협곡: 다리가 서 있는 시간·무너지기 전 경고·끊겨 있는 시간(초)
 export const DOOR_OPEN_T = 14, DOOR_SHUT_T = 16, STORM_CALM_T = 30, STORM_T = 12, NIGHT_T = 30;   // 사막 신전: 문이 열려 있는 시간·닫혀 있는 시간, 모래폭풍이 잠잠한 시간·부는 시간(초)
@@ -520,7 +348,7 @@ const ARENAS = [
     fl: [[10, 40], [36, 60]], mid: [[56, 36], [30, 18]], pil: [[16, 10], [28, 34], [10, 28], [34, 50]] }
 ];
 function arenaMap(def) {
-  const m = genMap(777, [{ name: T('전장'), line: T(def.line), boss: 1 }], { noSecret: 1, noMimic: 1, st: { cols: 1 } });
+  const m = { w: 0, h: 0, cs: 2, floors: [], areas: [{ name: T('전장'), line: T(def.line), boss: 1, t: 0 }], pillars: [] };
   // 아래 도면은 112×72칸 기준이고, 가로세로 2.5배로 키워서 깃발 사이를 멀리 벌려요 (담 두께는 그대로)
   const AW = 280, AH = 182, ox = 6, oy = 6, SX = AW / 112, SY = AH / 72;
   m.w = AW + ox * 2; m.h = AH + oy * 2;
@@ -550,12 +378,12 @@ function arenaMap(def) {
   m.tflags = fl.map(([x, y, o]) => [ox + Math.round(x), oy + Math.round(y), o]);
   if (def.c3) m.tflags.c3 = 1;
   if (def.night) m.tflags.night = 1;   // 밤낮이 바뀌는 지도   // 중앙 깃발이 셋인 지도 (끝 세 개가 중앙): 점령 순서가 달라요
-  m.boss = [ox + (AW >> 1), oy + (AH >> 1)]; m.bossTrig = [0, 0, 0, 0]; m.start = m.tspawn[0]; m.route = [m.boss];
+  m.boss = [ox + (AW >> 1), oy + (AH >> 1)]; m.start = m.tspawn[0];
   m.doors = (def.gates || []).flatMap(([t, k]) => { const [x, y, w, h] = def.walls[k]; return t === 'h' ? [[x + w, y, AW - 2 * x - 2 * w, h], [x + w, AH - y - h, AW - 2 * x - 2 * w, h]] : [[x, y + h, w, AH - 2 * y - 2 * h], [AW - x - w, y + h, w, AH - 2 * y - 2 * h]]; }).map(([x, y, w, h]) => [ox + x, oy + y, w, h]);   // 신전 문: 닫히면 막히고 열리면 지나가요
-  m.spawns = []; m.traps = []; m.fires = []; m.altars = []; m.chests = []; m.secrets = []; m.puzzles = []; m.darks = []; m.pits = []; m.lifts = []; m.chasms = chasm.map(([x, y, w, h]) => [ox + x, oy + y, w, h]); m.bridges = bridges.map(([x, y, w, h]) => [ox + x, oy + y, w, h]); m.fork = null; m.niches = {}; m.mimic = -1;
+  m.chasms = chasm.map(([x, y, w, h]) => [ox + x, oy + y, w, h]); m.bridges = bridges.map(([x, y, w, h]) => [ox + x, oy + y, w, h]);
   return m;
 }
-export const CHAPTERS = ARENAS.map((d, i) => ({ id: i + 1, pvp: 1, title: T(d.name), place: T(d.name), diff: 1, introT: 3.5, boss: {}, theme: d.theme, map: arenaMap(d) }));
+export const CHAPTERS = ARENAS.map((d, i) => ({ id: i + 1, pvp: 1, title: T(d.name), place: T(d.name), diff: 1, introT: 3.5, theme: d.theme, map: arenaMap(d) }));
 // 투기장 분위기: 판마다 고르거나 무작위 (바닥·벽·하늘 색이 달라져요)
 export const ARENA_THEMES = [{ id: 'dungeon', name: T('지하 투기장') }, { id: 'forest', name: T('숲') }, { id: 'frost', name: T('얼음 성') }, { id: 'temple', name: T('불의 사원') }, { id: 'abyss', name: T('심연') }, { id: 'deep', name: T('끝없는 심연') }, { id: 'harbor', name: T('해적 항구') }, { id: 'tower', name: T('시계탑') }, { id: 'sewer', name: T('지하 수로') }, { id: 'desert', name: T('사막 신전') }];
 // 합동기: 두 동료가 1초 안에 짝이 맞는 기술을 같이 쓰면 터져요
@@ -567,65 +395,14 @@ export const COMBOS = [
   { id: 'net', name: T('사냥꾼의 그물'), a: 'mark', b: 'trap', desc: T('궁수 약점 표시 + 종자 덫: 표시한 적 둘레를 모두 묶어요') }
 ];
 
-// 끝없는 심연: 8장을 깨면 열려요. 층마다 무작위 구역과 저주가 하나씩 쌓여요
-export const DEEP = { floor: 1, seed: 1, curses: [] };
-const DEEP_NAMES = [[T('무너진 계단'), T('뼈의 방'), T('녹슨 제단'), T('꺼진 화로'), T('함정 회랑'), T('수호자의 방')], [T('잿빛 오솔길'), T('늑대 굴'), T('사냥꾼 야영지'), T('버려진 오두막'), T('가시밭'), T('수호자의 숲')], [T('물에 잠긴 문'), T('기도실'), T('종탑 아래'), T('젖은 서고'), T('납골당'), T('수호자의 성당')], [T('탑 계단'), T('병영'), T('무기 창고'), T('맹세의 방'), T('불타는 복도'), T('수호자의 왕좌')], [T('눈 덮인 문'), T('얼음 연병장'), T('서리 성벽'), T('얼음 식당'), T('서리 회랑'), T('수호자의 얼음 방')], [T('광산 입구'), T('갱도'), T('수레 선로'), T('광부 쉼터'), T('무너진 채굴장'), T('수호자의 갱도')], [T('모래 계단'), T('순례자의 뜰'), T('향로의 방'), T('사제 숙소'), T('타오르는 회랑'), T('수호자의 성소')], [T('끝없는 계단'), T('서약의 무덤'), T('떠 있는 다리'), T('불씨 쉼터'), T('불타는 강'), T('수호자의 바닥')]];
-// 층 하나 만들기: 모양은 층마다 바뀌는 장(1~8장)을 빌려 와요. 같은 층·씨앗이면 늘 같은 지도예요
-// 끝없는 심연만의 지도 짜임: 둥근 방이 구불구불한 좁은 다리로 이어져요
-const DEEP_ST = { cols: 3, cw: 3, round: 3, jit: 3, zig: 1, sc: 1.05 };
-export function makeDeep(d) {
-  Object.assign(DEEP, d); const f = DEEP.floor, src = (f - 1 + (DEEP.seed % 8)) % 8, C = CHAPTERS[src], n = c => DEEP.curses.filter(x => x === c).length, N = DEEP_NAMES[src];
-  const line = T('심연 {0}층 · 저주 {1}개', f, DEEP.curses.length);
-  const map = genMap(DEEP.seed * 31 + f * 977, [
-    { name: N[0], line, w: 12, h: 12 },
-    { name: N[1], line, foes: { skel: 5, archer: 2 } },
-    { name: N[6] || T('떠도는 돌길'), line, foes: { skel: 4, archer: 2, shield: 1 }, traps: 2 },
-    { name: N[2], line: f % 2 ? line : T('불빛 하나 없는 방이에요. 입구의 횃불을 들어야 앞이 보여요.'), foes: { skel: 4, archer: 3, shield: 2 }, altar: 1, pil: 1, dark: f % 2 ? 0 : 1, t: f % 2 ? undefined : 'dark' },
-    { name: N[3], line: T('꺼진 모닥불이 있어요. 불을 붙이면 쓰러졌을 때 여기서 다시 시작해요.'), rest: 1, chest: 1, w: 12, h: 11 },
-    { name: N[4], line, foes: { elite: 1 + n('elite'), skel: 4, archer: 2, shield: 2 }, traps: 3 },
-    { name: N[5], line: T('"더 내려가고 싶다면, 나를 넘어라."'), boss: 1 }
-  ], { noSecret: 1, flip: f % 2, st: DEEP_ST });
-  const B = C.boss;
-  return {
-    id: 9, deep: 1, src, title: T('끝없는 심연 · {0}층', f), place: T('끝없는 심연'), diff: 1.2 + 0.06 * (f - 1), introT: 7,
-    intro: [f === 1 ? T('불씨가 꺼진 심연 아래로, 아무도 끝을 본 적 없는 계단이 이어져 있었다.') : T('네 사람은 더 깊이 내려갔다.'), T('심연 {0}층. 쌓인 저주: {1}', f, DEEP.curses.length ? DEEP.curses.map(c => CURSES.find(x => x.id === c).name).join(', ') : T('없음'))],
-    outro: [T('{0}층을 지났다.', f), T('아래에서 더 차가운 바람이 올라왔다.')],
-    boss: Object.assign({}, B, { name: T('심연의 {0}', B.name), hp: Math.round(B.hp * 0.45 * (1 + 0.1 * (f - 1)) * (1 + 0.3 * n('boss'))) }),
-    curse: { hp: 1 + 0.2 * n('hp'), dmg: 1 + 0.15 * n('dmg'), spd: 1 + 0.1 * n('spd'), heal: Math.pow(0.75, n('heal')), cd: 1 + 0.15 * n('cd') },
-    theme: 'deep', map
-  };
-}
-export const DEEP_I = 20;
-// 주간 원정: 이번 주(한국 시간 기준 월요일 시작) 모두 같은 장, 같은 저주 둘로 달려요. 끝까지 걸린 시간을 겨뤄요
-export const WEEKLY = { on: false, id: '', curses: [] };
-export function cursesObj(ids) { const n = c => ids.filter(x => x === c).length; return { hp: 1 + 0.2 * n('hp'), dmg: 1 + 0.15 * n('dmg'), spd: 1 + 0.1 * n('spd'), heal: Math.pow(0.75, n('heal')), cd: 1 + 0.15 * n('cd') }; }
-export function weekInfo(now = Date.now()) {
-  const k = new Date(now + 9 * 3600e3), day = (k.getUTCDay() + 6) % 7, mon = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate() - day), th = new Date(mon + 3 * 86400e3), y = th.getUTCFullYear();
-  const w1 = new Date(Date.UTC(y, 0, 4)), n = 1 + Math.round((th - w1 + ((w1.getUTCDay() + 6) % 7 - 3) * 86400e3) / (7 * 86400e3)), seed = y * 100 + n;
-  const pool = ['hp', 'dmg', 'spd', 'heal', 'cd'], a = seed % 5, b = (a + 1 + Math.floor(seed / 5) % 4) % 5;
-  return { id: y + '년 ' + n + '주', ch: seed % 8, curses: [pool[a], pool[b]], end: mon + 7 * 86400e3 - 9 * 3600e3 };
-}
-// 깃발이 드러났는지: 비밀 방이 열렸거나, 수수께끼를 풀었거나, 어둠의 방이면 늘 (sc = 비밀 방 열림 목록, pd = 수수께끼 풀림 목록)
-export function flagShown(sc, pd) { const F = MAP.flag; if (!F) return false; return F[2] === 'd' ? true : F[2] === 'p' ? !!pd[F[3]] : !!sc[F[3]]; }
-
 // 지금 고른 장의 지도. map.js의 useChapter로 바꿔요
 export const MAP = {};
 export const WALK = { f: null };   // 지도 파일이 걸을 수 있는 칸인지 알려 주는 함수를 여기에 걸어 둬요
 export let CH = CHAPTERS[0];
 export function setChapterData(i) {
-  if (i === DEEP_I) { CH = makeDeep({}); FOES[DEEP_I] = FOES[CH.src]; }
-  else if (WEEKLY.on) { const C0 = CHAPTERS[i] || CHAPTERS[0]; CH = Object.assign({}, C0, { title: T('주간 원정 · {0}', C0.title), curse: cursesObj(WEEKLY.curses) }); }
-  else CH = CHAPTERS[i] || CHAPTERS[0];
+  CH = CHAPTERS[i] || CHAPTERS[0];
   for (const k of Object.keys(MAP)) delete MAP[k];
   Object.assign(MAP, CH.map);
-  // 비밀 방 상자는 상자 목록 끝에 붙여요 (세 번째 값 = 비밀 방 번호 + 1), 옛 기록 돌
-  MAP.secrets = MAP.secrets || [];
-  MAP.chests = MAP.chests.concat(MAP.secrets.map((q, k) => [q.chest[0], q.chest[1], k + 1]));
-  MAP.lores = MAP.secrets.map((q, k) => [q.lore[0], q.lore[1], k]);
-  // 기사단 깃발 (심연에는 없어요). 장마다 숨은 곳이 달라요: 금 간 벽 뒤 비밀 방 / 수수께끼를 풀면 솟는 벽감 / 어둠의 방 구석 벽감
-  // [x, y, 종류, 번호] 종류 's' = 비밀 방 번호, 'p' = 수수께끼 번호, 'd' = 어둠의 방 (늘 열려 있어요)
-  const fq = !CH.deep && MAP.secrets.length > 1 && MAP.secrets[MAP.secrets.length - 1], NI = MAP.niches || {}, fk = ['s', 'p', 'd'][i % 3];
-  MAP.flag = CH.deep ? null : fk === 'p' && NI.p && NI.p[2] >= 0 ? [NI.p[0], NI.p[1], 'p', NI.p[2]] : fk === 'd' && NI.d ? [NI.d[0], NI.d[1], 'd', 0] : fq && fq.flag ? [fq.flag[0], fq.flag[1], 's', MAP.secrets.length - 1] : null;
   return CH;
 }
 setChapterData(0);
