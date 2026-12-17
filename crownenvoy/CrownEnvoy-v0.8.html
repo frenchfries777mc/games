@@ -9642,7 +9642,16 @@ function endGame(win,why){const sp=R.spd;R.over=true;R.won=!!win;R.spd=0;let tai
   if(typeof R==='undefined'||!R||!R.on||R.picking){ prevMine=-1; lost=0; return null; }
   var me=R.me, mine=terrCount(me), land=R.v.terr.filter(function(t){return TDEF[t.id].kind!=='sea';}).length;
   if(prevMine>=0&&mine<prevMine) lost+=prevMine-mine; prevMine=mine;
-  var r={state:{영토:mine+'/'+land, 잃은영토:lost}, ev:{level:mine, death:lost}, label:{level:'영토', death:'영토 잃음'}, over:null};
+  var st={영토:mine+'/'+land, 잃은영토:lost};
+  try{   // 훈수가 쓸 수 있게 알고 있는 것을 최대한 보낸다(덧붙이는 정보가 틀려도 기본 정보는 그대로 가게 따로 감싼다)
+    var N=R.nat[me]; st.경과초=Math.floor(R.t||0); st.땅비율=Math.round(mine/Math.max(1,land)*100)+'%';
+    if(N){ st.금=Math.round(N.gold); st.초당수입=Math.round((N.inc||0)*10)/10; st.인력=Math.round(N.mp); st.최대인력=Math.round(N.mpMax||0); }
+    var mine_d=R.divs.filter(function(d){ return d.owner===me; }); st.사단=mine_d.length; st.전투력=Math.round(power(me)); st.싸우는사단=mine_d.filter(function(d){ return d.fightT>0; }).length;
+    st.전쟁중=NWAR(me); st.살아남은나라=R.nat.filter(function(n){ return n.alive; }).length;
+    var top=0; R.nat.forEach(function(n){ if(n.alive&&n.i!==me){ var c=terrCount(n.i); if(c>top) top=c; } }); st.최대적영토=top;
+    var eg=0; R.nat.forEach(function(n){ if(n.alive&&n.i!==me&&atWar(me,n.i)) eg+=power(n.i); }); st.적전투력=Math.round(eg);
+  }catch(e){}
+  var r={state:st, ev:{level:mine, death:lost}, label:{level:'영토', death:'영토 잃음'}, over:null};
   if(R.over) r.over=R.won?'win':'lose';
   return r; } }); }catch(e){} } else if(++n<80) setTimeout(w,500); })(); })();
 const fmtT=t=>{t=Math.floor(t);return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');};

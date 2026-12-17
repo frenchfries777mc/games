@@ -289,7 +289,23 @@ let G = null, myId = UID, cam = { x: 0, y: 0 }, view = { x: 0, y: 0 }, baked = n
 (function () { let n = 0; (function w() { if (window.FFLive) { try { FFLive.watch({ game: 'gatecrash', read() {
   const me = G && G.racers && G.racers.find(r => r.id === myId);
   if (!me) return null;
-  const r = { state: { 쓰러짐: me.ko | 0, 체력: Math.max(0, me.hp | 0) }, ev: { death: me.ko | 0 }, label: { death: '쓰러짐' }, over: null };
+  const st = { 쓰러짐: me.ko | 0, 체력: Math.max(0, me.hp | 0) };
+  try {   // 훈수가 쓸 수 있게 알고 있는 것을 최대한 보낸다(덧붙이는 정보가 틀려도 기본 정보는 그대로 가게 따로 감싼다)
+    const nm = (x) => String(x == null ? '' : x).replace(/[^가-힣A-Za-z0-9 ]/g, '').slice(0, 24);
+    const rs = G.racers;
+    st.단계 = nm(G.phase); st.경과초 = Math.floor(G.clock || 0);
+    if (MAPS[G.W.id] && MAPS[G.W.id].name) st.맵 = nm(MAPS[G.W.id].name);
+    st.인원 = rs.length;
+    st.순위 = 1 + rs.filter((o) => o !== me && (o.fin ? (!me.fin || o.finT < me.finT) : (!me.fin && o.prog < me.prog))).length;
+    st.남은거리 = Math.max(0, Math.round(me.prog)); st.완주 = me.fin ? '예' : '아니오';
+    const ahead = rs.filter((o) => o !== me && !o.fin && o.prog < me.prog).sort((a, b) => b.prog - a.prog)[0], behind = rs.filter((o) => o !== me && !o.fin && o.prog > me.prog).sort((a, b) => a.prog - b.prog)[0];
+    if (ahead && !me.fin) st.앞사람과거리 = Math.round(me.prog - ahead.prog);
+    if (behind && !me.fin) st.뒷사람과거리 = Math.round(behind.prog - me.prog);
+    if (me.wep && WEAPONS[me.wep.k]) { st.무기 = nm(WEAPONS[me.wep.k].name); st.무기횟수 = me.wep.u | 0; } else st.무기 = '없음';
+    if (me.stun > 0) st.기절초 = Math.ceil(me.stun * 10) / 10;
+    st.x = Math.round(me.x); st.y = Math.round(me.y);
+  } catch (e) { /* 덧붙이는 정보가 틀려도 기본 정보는 간다 */ }
+  const r = { state: st, ev: { death: me.ko | 0 }, label: { death: '쓰러짐' }, over: null };
   if (G.phase === 'end') r.over = G.rank && G.rank[0] === myId ? 'win' : 'lose';
   return r; } }); } catch (e) { /* 알림 실패가 게임을 막지 않게 */ } } else if (++n < 80) setTimeout(w, 500); })(); })();
 const keys = {}, mouse = { x: 0, y: 0, down: false }, pend = { jp: false, swap: false, emo: 0, spr: false };

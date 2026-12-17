@@ -59,6 +59,21 @@ const S = {
   if (!G || !me || (G.phase === 'intro' && !G.won)) return null;
   const hp = me.maxhp > 0 ? Math.max(0, Math.round(me.hp / me.maxhp * 100)) : 0, fl = G.deep && G.deep.floor | 0, dn = G.stats ? G.stats.downs | 0 : 0;
   const st = { 처치: G.stats ? G.stats.kills | 0 : 0, 쓰러짐: dn, 체력: hp + '%' }, ev = { death: dn };
+  try {   // 훈수가 쓸 수 있게 알고 있는 것을 최대한 보낸다(덧붙이는 정보가 틀려도 기본 정보는 그대로 가게 따로 감싼다)
+    const nm = (x) => String(x == null ? '' : x).replace(/[^가-힣A-Za-z0-9 ]/g, '').slice(0, 24);
+    const R = ROLES[me.role]; if (R && R.name) st.직업 = nm(R.name);
+    if (G.CH && G.CH.title) st.장 = nm(G.CH.title);
+    st.단계 = nm(G.phase); st.경과초 = Math.floor(G.t || 0);
+    st.최대체력 = Math.round(me.maxhp || 0); if (me.shield > 0) st.방어막 = Math.round(me.shield);
+    if (me.cd) { st.공격쿨 = Math.ceil(me.cd.atk * 10) / 10; st.스킬1쿨 = Math.ceil(me.cd.s0 * 10) / 10; st.스킬2쿨 = Math.ceil(me.cd.s1 * 10) / 10; st.스킬3쿨 = Math.ceil(me.cd.s2 * 10) / 10; }
+    st.상태 = me.dead ? '죽어 있음' : me.down ? '쓰러져 있음' : me.bleed > 0 ? '출혈 중' : '보통'; if (me.dead) st.부활초 = Math.ceil(me.respT || 0);
+    const mates = G.players.filter((q) => q !== me); st.동료 = mates.length; st.동료생존 = mates.filter((q) => !q.dead && !q.down).length;
+    if (mates.length) st.동료최저체력 = Math.min.apply(null, mates.map((q) => (q.maxhp > 0 ? Math.max(0, Math.round(q.hp / q.maxhp * 100)) : 0))) + '%';
+    const foes = G.enemies.filter((e) => e.hp > 0 && e.k !== 'dummy'); st.남은적 = foes.length;
+    const boss = foes.find((e) => e.k === 'boss'); if (boss) { st.보스체력 = Math.max(0, Math.round(boss.hp / boss.maxhp * 100)) + '%'; st.보스단계 = boss.phase | 0; }
+    let nd = 1e9; foes.forEach((e) => { nd = Math.min(nd, Math.hypot(me.x - e.x, me.z - e.z)); }); if (nd < 1e9) st.가까운적거리 = Math.round(nd);
+    st.x = Math.round(me.x); st.z = Math.round(me.z);
+  } catch (e) { /* 덧붙이는 정보가 틀려도 기본 정보는 간다 */ }
   if (fl) { st.층 = fl; ev.level = fl; }
   const r = { state: st, ev, label: { level: '층', death: '쓰러짐' }, over: null };
   if (G.won) r.over = 'win'; else if (G.phase === 'over') r.over = 'lose';

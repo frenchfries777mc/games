@@ -104,7 +104,40 @@ const S = {
   const G = S.G, me = G && G.players && G.players.find(q => q.id === S.me);
   if (!G || !me || (G.phase === 'intro' && !G.won)) return null;
   const hp = me.maxhp > 0 ? Math.max(0, Math.round(me.hp / me.maxhp * 100)) : 0;
-  const r = { state: { 킬: me.kills | 0, 쓰러짐: me.deaths | 0, 체력: hp + '%' }, ev: { kill: me.kills | 0, death: me.deaths | 0 }, over: null };
+  const st = { 킬: me.kills | 0, 쓰러짐: me.deaths | 0, 체력: hp + '%' }, ev = { kill: me.kills | 0, death: me.deaths | 0 }, lab = {};
+  try {   // 훈수가 쓸 수 있게 알고 있는 것을 최대한 보낸다(하나가 틀려도 나머지는 그대로 가게 따로 감싼다)
+    const nm = (x) => String(x == null ? '' : x).replace(/[^가-힣A-Za-z0-9 ]/g, '').slice(0, 24);
+    const R = ROLES[me.role], MD = MODES[G.mode];
+    if (MD && MD.name) st.모드 = nm(MD.name);
+    if (R && R.name) st.직업 = nm(R.name);
+    if (R && R.type) st.역할 = nm(R.type);
+    st.진행초 = Math.floor(G.mt || 0);
+    if (G.limit) st.남은초 = Math.max(0, Math.ceil(G.limit - (G.mt || 0)));
+    st.마나 = me.mp | 0;
+    if (me.shield > 0) st.방어막 = Math.round(me.shield);
+    if (me.cd) { st.공격쿨 = Math.ceil(me.cd.atk * 10) / 10; st.스킬1쿨 = Math.ceil(me.cd.s0 * 10) / 10; st.스킬2쿨 = Math.ceil(me.cd.s1 * 10) / 10; st.스킬3쿨 = Math.ceil(me.cd.s2 * 10) / 10; }
+    st.구르기쿨 = Math.ceil((me.rollCd || 0) * 10) / 10;
+    if (me.dead) st.부활초 = Math.ceil(me.respT || 0);
+    if (me.down) st.상태 = '쓰러져 있음';
+    else if (me.dead) st.상태 = '죽어 있음';
+    else if (me.bleed > 0) st.상태 = '출혈 중';
+    const mine = G.players.filter((q) => q.team === me.team), foe = G.players.filter((q) => q.team !== me.team && !q.gone);
+    st.아군 = mine.length; st.적 = foe.length;
+    st.아군생존 = mine.filter((q) => !q.dead && !q.down).length; st.적생존 = foe.filter((q) => !q.dead && !q.down).length;
+    st.우리킬 = mine.reduce((a, q) => a + (q.kills | 0), 0); st.상대킬 = foe.reduce((a, q) => a + (q.kills | 0), 0);
+    if (G.fl && G.fl.length) {
+      const my = G.fl.filter((f) => f.own === me.team).length, op = G.fl.filter((f) => f.own === 1 - me.team).length;
+      st.깃발 = G.fl.length; st.우리깃발 = my; st.상대깃발 = op; st.중립깃발 = G.fl.length - my - op;
+      ev.level = my; lab.level = '우리 깃발';
+      st.점령중 = me.inFl ? '예' : '아니오';
+      let best = null, bd = 1e9; G.fl.forEach((f, i) => { const d = Math.hypot(me.x - f.x, me.z - f.z); if (d < bd) { bd = d; best = { f, i }; } });
+      if (best) { st.가까운깃발 = (best.i + 1) + '번 ' + (best.f.own === me.team ? '우리' : best.f.own === 1 - me.team ? '상대' : '중립'); st.깃발거리 = Math.round(bd); }
+    }
+    st.x = Math.round(me.x); st.z = Math.round(me.z);
+    let nd = 1e9; foe.forEach((q) => { if (!q.dead && !q.down) nd = Math.min(nd, Math.hypot(me.x - q.x, me.z - q.z)); });
+    if (nd < 1e9) st.가까운적거리 = Math.round(nd);
+  } catch (e) { /* 덧붙이는 정보가 틀려도 기본 정보는 간다 */ }
+  const r = { state: st, ev, label: lab, over: null };
   if (G.won) r.over = G.winTeam != null ? (me.team === G.winTeam ? 'win' : 'lose') : 'win';
   else if (G.phase === 'over') r.over = 'lose';
   return r; } }); } catch (e) { /* 알림 실패가 게임을 막지 않게 */ } } else if (++n < 80) setTimeout(w, 500); })(); })();
