@@ -7,7 +7,75 @@
    "title": "시작 화면과 실시간 전투 선택창의 불편을 고쳤어요",
    "items": [
     "컴퓨터 시작 화면에서 왼쪽 아래 튜토리얼 버튼이 언어 선택과 겹치던 것을 고쳤어요. 실시간 전투의 시대 고르는 창은 화면 높이가 낮으면 아래쪽 '게임 시작' 버튼이 화면 밖으로 밀려 스크롤해야 보였는데, 이제 창 아래에 항상 붙어 보여요."
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "Fixed the start screen and the real-time battle selection window",
+     "items": [
+      "On the PC start screen, the Tutorial button at the bottom left overlapped the language selector; fixed. In the real-time battle era picker, the 'Start Game' button at the bottom was pushed off screen on short displays and you had to scroll to see it; now it stays pinned to the bottom of the window."
+     ]
+    },
+    "es": {
+     "title": "Se arreglaron la pantalla de inicio y la ventana de selección de batalla en tiempo real",
+     "items": [
+      "En la pantalla de inicio del PC, el botón de Tutorial de la esquina inferior izquierda se superponía con el selector de idioma; ya está corregido. En la ventana de elección de era de la batalla en tiempo real, el botón 'Iniciar partida' de abajo se salía de la pantalla en pantallas bajas y había que desplazarse para verlo; ahora siempre se ve pegado a la parte inferior de la ventana."
+     ]
+    },
+    "fr": {
+     "title": "Corrections de l'écran d'accueil et de la fenêtre de choix des batailles en temps réel",
+     "items": [
+      "Sur l'écran d'accueil PC, le bouton Tutoriel en bas à gauche chevauchait le choix de la langue ; c'est corrigé. Dans la fenêtre de choix de l'ère de la bataille en temps réel, le bouton « Commencer la partie » sortait de l'écran sur les écrans peu hauts et il fallait faire défiler ; il reste désormais toujours en bas de la fenêtre."
+     ]
+    },
+    "de": {
+     "title": "Startbildschirm und Auswahlfenster für Echtzeit-Schlachten verbessert",
+     "items": [
+      "Auf dem PC-Startbildschirm überlappte der Tutorial-Knopf unten links die Sprachauswahl; das ist behoben. Im Zeitalter-Auswahlfenster der Echtzeit-Schlacht wurde der Knopf „Spiel starten“ bei niedrigen Bildschirmen aus dem Bild gedrückt und man musste scrollen; jetzt bleibt er immer unten am Fenster sichtbar."
+     ]
+    },
+    "ja": {
+     "title": "スタート画面と実時間戦闘の選択画面の不具合を直しました",
+     "items": [
+      "PCのスタート画面で、左下のチュートリアルボタンが言語選択と重なっていた問題を直しました。実時間戦闘の時代選択画面は、画面の高さが低いと下の「ゲーム開始」ボタンが画面外に押し出されてスクロールしないと見えなかったため、今は画面の下に常に固定して表示されます。"
+     ]
+    },
+    "pt": {
+     "title": "Corrigidos a tela inicial e a janela de seleção da batalha em tempo real",
+     "items": [
+      "Na tela inicial do PC, o botão Tutorial no canto inferior esquerdo se sobrepunha à escolha de idioma; corrigido. Na janela de escolha da era da batalha em tempo real, o botão 'Iniciar jogo' ficava fora da tela em telas baixas e era preciso rolar para vê-lo; agora ele fica sempre fixo na parte de baixo da janela."
+     ]
+    },
+    "ru": {
+     "title": "Исправлены стартовый экран и окно выбора режима боя в реальном времени",
+     "items": [
+      "На стартовом экране ПК кнопка «Обучение» в левом нижнем углу перекрывала выбор языка; исправлено. В окне выбора эпохи боя в реальном времени кнопка «Начать игру» на низких экранах уезжала за пределы экрана, и её приходилось искать прокруткой; теперь она всегда видна внизу окна."
+     ]
+    },
+    "tr": {
+     "title": "Başlangıç ekranı ve gerçek zamanlı savaş seçme penceresi düzeltildi",
+     "items": [
+      "PC başlangıç ekranında sol alttaki Eğitim düğmesi dil seçimiyle üst üste biniyordu; düzeltildi. Gerçek zamanlı savaşın çağ seçme penceresinde, ekran yüksekliği düşükse alttaki 'Oyunu başlat' düğmesi ekran dışına kayıyor ve görmek için kaydırmak gerekiyordu; artık pencerenin altına her zaman sabitlenmiş görünüyor."
+     ]
+    },
+    "it": {
+     "title": "Sistemati la schermata iniziale e la finestra di scelta della battaglia in tempo reale",
+     "items": [
+      "Nella schermata iniziale del PC, il pulsante Tutorial in basso a sinistra si sovrapponeva alla scelta della lingua; corretto. Nella finestra di scelta dell'era della battaglia in tempo reale, con schermi bassi il pulsante 'Inizia partita' in fondo finiva fuori schermo e bisognava scorrere; ora resta sempre visibile in fondo alla finestra."
+     ]
+    },
+    "pl": {
+     "title": "Poprawiono ekran startowy i okno wyboru bitwy w czasie rzeczywistym",
+     "items": [
+      "Na ekranie startowym PC przycisk Samouczek w lewym dolnym rogu nachodził na wybór języka; naprawiono. W oknie wyboru epoki bitwy w czasie rzeczywistym przycisk „Rozpocznij grę” na niskich ekranach wypadał poza ekran i trzeba było przewijać; teraz zawsze jest widoczny na dole okna."
+     ]
+    },
+    "ar": {
+     "title": "تم إصلاح شاشة البداية ونافذة اختيار المعركة الفورية",
+     "items": [
+      "في شاشة البداية على الكمبيوتر، كان زر البرنامج التعليمي في الزاوية اليسرى السفلى يتداخل مع اختيار اللغة؛ تم إصلاحه. وفي نافذة اختيار عصر المعركة الفورية، كان زر «بدء اللعبة» يخرج عن الشاشة إذا كان ارتفاع الشاشة صغيرًا فيلزم التمرير لرؤيته؛ أصبح الآن ثابتًا دائمًا أسفل النافذة."
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-12",

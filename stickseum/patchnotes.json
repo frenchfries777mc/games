@@ -6,7 +6,75 @@
    "title": "경기 중 사람이 모두 나가면 서버 방이 닫혀요",
    "items": [
     "전용 서버 방에서 경기가 시작된 뒤 사람이 전부 나가면, 봇끼리 계속 돌지 않고 10초 뒤 방을 닫고 새 방을 열어요"
-   ]
+   ],
+   "tr": {
+    "en": {
+     "title": "The server room closes when everyone leaves a match",
+     "items": [
+      "In a dedicated server room, once a match has started and everyone leaves, the room closes after 10 seconds instead of the bots carrying on, and a new room opens."
+     ]
+    },
+    "es": {
+     "title": "La sala del servidor se cierra cuando todos salen de una partida",
+     "items": [
+      "En una sala de servidor dedicado, si todos salen después de empezar la partida, la sala se cierra a los 10 segundos en lugar de seguir con bots, y se abre una nueva."
+     ]
+    },
+    "fr": {
+     "title": "La salle serveur se ferme quand tout le monde quitte une partie",
+     "items": [
+      "Dans une salle serveur dédiée, si tout le monde quitte après le début de la partie, la salle se ferme au bout de 10 secondes au lieu de continuer avec les bots, et une nouvelle salle s'ouvre."
+     ]
+    },
+    "de": {
+     "title": "Der Serverraum schließt sich, wenn alle Spieler ein Spiel verlassen",
+     "items": [
+      "Verlassen nach Spielbeginn alle Spieler einen dedizierten Serverraum, schließt sich der Raum nach 10 Sekunden, statt dass die Bots weiterspielen, und ein neuer Raum öffnet sich."
+     ]
+    },
+    "ja": {
+     "title": "試合中に全員が抜けると、サーバールームを閉じます",
+     "items": [
+      "専用サーバールームで試合が始まった後に全員が抜けた場合、ボット同士で動き続けず、10秒後にルームを閉じて新しいルームを開きます。"
+     ]
+    },
+    "pt": {
+     "title": "A sala do servidor fecha quando todos saem de uma partida",
+     "items": [
+      "Numa sala de servidor dedicado, se todos saírem depois que a partida começar, a sala fecha após 10 segundos em vez de os bots continuarem jogando, e uma nova sala é aberta."
+     ]
+    },
+    "ru": {
+     "title": "Серверная комната закрывается, когда все выходят из матча",
+     "items": [
+      "В выделенной серверной комнате, если после начала матча все игроки выходят, комната закрывается через 10 секунд вместо того, чтобы боты продолжали играть, и открывается новая."
+     ]
+    },
+    "tr": {
+     "title": "Herkes maçtan çıkınca sunucu odası kapanır",
+     "items": [
+      "Özel sunucu odasında maç başladıktan sonra herkes çıkarsa, botlar kendi başına oynamaya devam etmek yerine oda 10 saniye sonra kapanır ve yeni bir oda açılır."
+     ]
+    },
+    "it": {
+     "title": "La sala server si chiude quando tutti escono da una partita",
+     "items": [
+      "In una sala server dedicata, se tutti escono dopo l'inizio della partita, la sala si chiude dopo 10 secondi invece di far continuare i bot, e ne apre una nuova."
+     ]
+    },
+    "pl": {
+     "title": "Pokój serwera zamyka się, gdy wszyscy wyjdą z meczu",
+     "items": [
+      "W dedykowanym pokoju serwera, jeśli po rozpoczęciu meczu wszyscy wyjdą, pokój zamyka się po 10 sekundach zamiast tego, by boty grały dalej, i otwiera się nowy."
+     ]
+    },
+    "ar": {
+     "title": "تُغلق غرفة الخادم عندما يغادر الجميع المباراة",
+     "items": [
+      "في غرفة الخادم المخصصة، إذا غادر الجميع بعد بدء المباراة، تُغلق الغرفة بعد 10 ثوانٍ بدلًا من أن تستمر الروبوتات في اللعب، وتُفتح غرفة جديدة."
+     ]
+    }
+   }
   },
   {
    "date": "2026-12-12",

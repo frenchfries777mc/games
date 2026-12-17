@@ -15,5 +15,3 @@ patchnotes.json | v887 title | 시작할 때 로그인 창 없이 바로 시작 
 patchnotes.json | v887 items[0] | 처음 열 때 로그인 창이 뜨지 않고 바로 메뉴로 가요 | build v887 | 2026-12-12
 patchnotes.json | v887 items[1] | 로그인은 설정의 로그인 버튼에서 해요 | build v887 | 2026-12-12
 patchnotes.json | v887 items[2] | 이미 로그인한 계정은 그대로 이어서 들어가요 | build v887 | 2026-12-12
-patchnotes.json | v889 title | 경기 중 사람이 모두 나가면 서버 방이 닫혀요 | build v889 | 2026-12-14
-patchnotes.json | v889 items[0] | 전용 서버 방에서 경기가 시작된 뒤 사람이 전부 나가면, 봇끼리 계속 돌지 않고 10초 뒤 방을 닫고 새 방을 열어요 | build v889 | 2026-12-14
