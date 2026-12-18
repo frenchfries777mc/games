@@ -223,7 +223,7 @@
    "build": "",
    "title": "챗 AI가 Taloric으로 바뀌고 메시지 번역이 생겼어요",
    "items": [
-    "AI를 부를 때 @Taloric 으로 불러요. 예전 이름(@프레무스·@렉투스·@타리우스)으로 불러도 Taloric이 답하고, 답 아래에 참고한 사이트 문서가 붙어요",
+    "AI를 부를 때 @Taloric 으로 불러요",
     "메시지 메뉴에서 🌐 번역을 고르면 내 언어로 옮긴 글이 메시지 아래에 보여요",
     "길게 쓴 메시지는 접혀 보이고 '더 보기'로 펼쳐요",
     "대화 목록을 불러오지 못하면 빈 화면 대신 안내와 '다시 불러오기' 버튼이 보여요",
@@ -233,7 +233,7 @@
     "en": {
      "title": "Chat AI is now Taloric, plus message translation",
      "items": [
-      "Call the AI with @Taloric. Calling it by its old names (@프레무스 (@Premus), @렉투스 (@Lectus), @타리우스 (@Tarius)) still gets a reply from Taloric, with the site pages it used listed below the answer.",
+      "Call the AI with @Taloric. ",
       "Choose 🌐 Translate in the message menu to see the message in your language below it.",
       "Long messages are collapsed. Expand them with \"Show more\".",
       "If the chat list fails to load, you see a notice and a \"Reload\" button instead of a blank screen.",
@@ -243,7 +243,7 @@
     "es": {
      "title": "La IA del chat ahora es Taloric y llega la traducción de mensajes",
      "items": [
-      "Llama a la IA con @Taloric. Si la llamas por sus nombres antiguos (@프레무스 (@Premus), @렉투스 (@Lectus), @타리우스 (@Tarius)), responde Taloric, con las páginas del sitio que consultó debajo de la respuesta.",
+      "Llama a la IA con @Taloric. ",
       "Elige 🌐 Traducir en el menú del mensaje para ver el texto en tu idioma debajo del mensaje.",
       "Los mensajes largos aparecen contraídos y se despliegan con «Ver más».",
       "Si la lista de chats no carga, verás un aviso y un botón «Volver a cargar» en lugar de una pantalla vacía.",
@@ -253,7 +253,7 @@
     "fr": {
      "title": "L'IA du chat devient Taloric, et la traduction des messages arrive",
      "items": [
-      "Appelez l'IA avec @Taloric. Avec ses anciens noms (@프레무스 (@Premus), @렉투스 (@Lectus), @타리우스 (@Tarius)), c'est Taloric qui répond, avec les pages du site consultées sous la réponse.",
+      "Appelez l'IA avec @Taloric. ",
       "Choisissez 🌐 Traduire dans le menu d'un message pour voir sa traduction dans votre langue en dessous.",
       "Les longs messages sont repliés et se déplient avec « Voir plus ».",
       "Si la liste des conversations ne se charge pas, un message et un bouton « Recharger » s'affichent au lieu d'un écran vide.",
@@ -263,7 +263,7 @@
     "de": {
      "title": "Die Chat-KI heißt jetzt Taloric, dazu Nachrichtenübersetzung",
      "items": [
-      "Ruf die KI mit @Taloric. Auch mit den alten Namen (@프레무스 (@Premus), @렉투스 (@Lectus), @타리우스 (@Tarius)) antwortet Taloric, und unter der Antwort stehen die genutzten Seiten der Website.",
+      "Ruf die KI mit @Taloric. ",
       "Wähle im Nachrichtenmenü 🌐 Übersetzen, um die Nachricht in deiner Sprache darunter zu sehen.",
       "Lange Nachrichten werden eingeklappt und lassen sich mit „Mehr anzeigen“ aufklappen.",
       "Lässt sich die Chatliste nicht laden, siehst du statt eines leeren Bildschirms einen Hinweis und einen Button „Neu laden“.",
@@ -273,7 +273,7 @@
     "ja": {
      "title": "チャットAIが Taloric になり、メッセージ翻訳ができました",
      "items": [
-      "AIを呼ぶときは @Taloric で呼びます。昔の名前（@프레무스 (@Premus)・@렉투스 (@Lectus)・@타리우스 (@Tarius)）で呼んでも Taloric が答え、回答の下に参考にしたサイトの記事が付きます。",
+      "AIを呼ぶときは @Taloric で呼びます。",
       "メッセージメニューで 🌐 翻訳を選ぶと、自分の言語に訳した文がメッセージの下に表示されます。",
       "長いメッセージは折りたたまれ、「もっと見る」で広げられます。",
       "会話リストを読み込めないときは、空の画面の代わりに案内と「再読み込み」ボタンが表示されます。",
@@ -283,7 +283,7 @@
     "pt": {
      "title": "A IA do chat agora é Taloric, e chegou a tradução de mensagens",
      "items": [
-      "Chame a IA com @Taloric. Se chamar pelos nomes antigos (@프레무스 (@Premus), @렉투스 (@Lectus), @타리우스 (@Tarius)), quem responde é Taloric, com as páginas do site consultadas embaixo da resposta.",
+      "Chame a IA com @Taloric. ",
       "Escolha 🌐 Traduzir no menu da mensagem para ver o texto no seu idioma embaixo dela.",
       "Mensagens longas aparecem recolhidas e abrem com \"Ver mais\".",
       "Se a lista de conversas não carregar, aparece um aviso e um botão \"Recarregar\" em vez de uma tela vazia.",
@@ -293,7 +293,7 @@
     "ru": {
      "title": "ИИ в чате теперь Taloric, появился перевод сообщений",
      "items": [
-      "ИИ теперь зовут через @Taloric. Если позвать по старым именам (@프레무스 (@Premus), @렉투스 (@Rectus), @타리우스 (@Tarius)), тоже ответит Taloric, а под ответом будут статьи сайта, на которые он опирался.",
+      "ИИ теперь зовут через @Taloric. ",
       "Если выбрать 🌐 Перевести в меню сообщения, перевод на ваш язык появится под сообщением.",
       "Длинные сообщения показываются свёрнутыми и раскрываются кнопкой «Ещё».",
       "Если список чатов не загрузился, вместо пустого экрана появляются подсказка и кнопка «Загрузить снова».",
@@ -303,7 +303,7 @@
     "tr": {
      "title": "Sohbet yapay zekâsı Taloric oldu, mesaj çevirisi geldi",
      "items": [
-      "Yapay zekâyı @Taloric ile çağırırsın. Eski adlarla (@프레무스 (@Premus)·@렉투스 (@Rectus)·@타리우스 (@Tarius)) çağırsan da Taloric cevap verir ve cevabın altında yararlandığı site belgeleri yer alır.",
+      "Yapay zekâyı @Taloric ile çağırırsın. ",
       "Mesaj menüsünden 🌐 Çevir'i seçince kendi dilindeki çeviri mesajın altında görünür.",
       "Uzun mesajlar katlanmış görünür ve 'Devamını gör' ile açılır.",
       "Sohbet listesi yüklenemezse boş ekran yerine bir açıklama ve 'Yeniden yükle' düğmesi görünür.",
@@ -313,7 +313,7 @@
     "it": {
      "title": "L'IA della chat ora è Taloric e arriva la traduzione dei messaggi",
      "items": [
-      "L'IA si chiama con @Taloric. Anche usando i vecchi nomi (@프레무스 (@Premus)·@렉투스 (@Rectus)·@타리우스 (@Tarius)) risponde Taloric, e sotto la risposta compaiono i documenti del sito consultati.",
+      "L'IA si chiama con @Taloric. ",
       "Scegliendo 🌐 Traduci nel menu del messaggio, la traduzione nella tua lingua appare sotto il messaggio.",
       "I messaggi lunghi appaiono compressi e si espandono con 'Mostra altro'.",
       "Se l'elenco delle conversazioni non si carica, al posto della schermata vuota compaiono un avviso e il pulsante 'Ricarica'.",
@@ -323,7 +323,7 @@
     "pl": {
      "title": "AI czatu to teraz Taloric, doszło tłumaczenie wiadomości",
      "items": [
-      "AI wołasz przez @Taloric. Nawet pod starymi nazwami (@프레무스 (@Premus)·@렉투스 (@Rectus)·@타리우스 (@Tarius)) odpowiada Taloric, a pod odpowiedzią widać artykuły strony, z których skorzystał.",
+      "AI wołasz przez @Taloric. ",
       "Po wybraniu 🌐 Przetłumacz w menu wiadomości pod wiadomością pojawia się tłumaczenie na twój język.",
       "Długie wiadomości są zwinięte i rozwijają się przyciskiem „Pokaż więcej”.",
       "Jeśli lista rozmów się nie wczyta, zamiast pustego ekranu pojawia się komunikat i przycisk „Wczytaj ponownie”.",
@@ -333,7 +333,7 @@
     "ar": {
      "title": "أصبح ذكاء الدردشة الاصطناعي Taloric ووصلت ترجمة الرسائل",
      "items": [
-      "تنادي الذكاء الاصطناعي الآن بـ @Taloric. وحتى إن ناديته بالأسماء القديمة (@프레무스 (@Premus)·@렉투스 (@Rectus)·@타리우스 (@Tarius)) يجيب Taloric، وتظهر تحت الإجابة مستندات الموقع التي استند إليها.",
+      "تنادي الذكاء الاصطناعي الآن بـ @Taloric. ",
       "عند اختيار 🌐 ترجمة من قائمة الرسالة تظهر ترجمتها بلغتك أسفل الرسالة.",
       "تظهر الرسائل الطويلة مطويّة وتُفتح بزر «عرض المزيد».",
       "إذا تعذّر تحميل قائمة المحادثات تظهر رسالة توضيحية وزر «إعادة التحميل» بدلًا من شاشة فارغة.",
@@ -343,7 +343,7 @@
     "nw": {
      "title": "Chat AI now Taloric; message translating arrives",
      "items": [
-      "Call the AI with @Taloric. Calling by oldnames (@프레무스 (@Premus)·@렉투스 (@Rectus)·@타리우스 (@Tarius)) still gets Taloric, with the site docs it consulted attached below the answer.",
+      "Call the AI with @Taloric. ",
       "Choose 🌐 Translate in the message menu and a translation into your language shows below the message.",
       "Doubleplus long messages show folded and unfold with 'Show more'.",
       "If the chat list fails to load, a notice and 'Reload' button show instead of an ungood blank screen.",
@@ -353,7 +353,7 @@
     "gk": {
      "title": "채팅 AI 가 Taloric 으로 바뀌다 고 메시지 번역 이 생기다 었어요",
      "items": [
-      "AI 를 부르다 때 @Taloric 으로 부르다 어요. 예전 이름 (@프레무스 · @렉투스 · @타리우스) 으로 부르다 어도 Taloric 이 대답 하다 고, 대답 아래 에 참고 하다 사이트 문서 가 붙다 어요",
+      "AI 를 부르다 때 @Taloric 으로 부르다 어요.",
       "메시지 메뉴 에서 🌐 번역 하다 를 고르다 면 내 언어 로 옮기다 글 이 메시지 아래 에 보이다 어요",
       "길다 게 쓰다 메시지 는 접다 혀 보이다 고 '더 보이다' 로 펼치다 어요",
       "대화 목록 을 불러오다 지 못하다 면 비다 화면 대신 안내 와 '다시 불러오다' 단추 가 보이다 어요",
@@ -19428,92 +19428,79 @@
    "build": "",
    "title": "위키 로고와 아이콘",
    "items": [
-    "위키 로고를 궤도 지구본과 책 그림으로 교체",
-    "라운지 문서와 FF777 모델 문서에 아이콘 추가"
+    "위키 로고를 궤도 지구본과 책 그림으로 교체"
    ],
    "tr": {
     "en": {
      "title": "Wiki logo and icons",
      "items": [
-      "Replaced the wiki logo with an orbiting globe and a book",
-      "Added icons to the lounge and FF777 model articles"
+      "Replaced the wiki logo with an orbiting globe and a book"
      ]
     },
     "es": {
      "title": "Logo e iconos de la wiki",
      "items": [
-      "Nuevo logo de la wiki: un globo con órbita y un libro",
-      "Iconos en los artículos de la sala y del modelo FF777"
+      "Nuevo logo de la wiki: un globo con órbita y un libro"
      ]
     },
     "fr": {
      "title": "Logo et icônes du wiki",
      "items": [
-      "Nouveau logo du wiki : un globe en orbite et un livre",
-      "Icônes ajoutées aux articles du salon et du modèle FF777"
+      "Nouveau logo du wiki : un globe en orbite et un livre"
      ]
     },
     "de": {
      "title": "Wiki-Logo und Symbole",
      "items": [
-      "Wiki-Logo durch Globus mit Umlaufbahn und Buch ersetzt",
-      "Symbole für die Artikel zur Lounge und zum FF777-Modell"
+      "Wiki-Logo durch Globus mit Umlaufbahn und Buch ersetzt"
      ]
     },
     "ja": {
      "title": "Wikiのロゴとアイコン",
      "items": [
-      "Wikiのロゴを軌道付き地球儀と本の絵に変更",
-      "ラウンジとFF777モデルの記事にアイコンを追加"
+      "Wikiのロゴを軌道付き地球儀と本の絵に変更"
      ]
     },
     "zh": {
      "title": "维基标志和图标",
      "items": [
-      "维基标志换成带轨道的地球仪和书本图案",
-      "休息室和 FF777 模型条目加入图标"
+      "维基标志换成带轨道的地球仪和书本图案"
      ]
     },
     "pt": {
      "title": "Logo e ícones da wiki",
      "items": [
-      "Novo logo da wiki: um globo com órbita e um livro",
-      "Ícones nos artigos do lounge e do modelo FF777"
+      "Novo logo da wiki: um globo com órbita e um livro"
      ]
     },
     "ru": {
      "title": "Логотип и значки вики",
      "items": [
-      "Логотип вики заменён на глобус с орбитой и книгу",
-      "Добавлены значки к статьям о лаунже и модели FF777"
+      "Логотип вики заменён на глобус с орбитой и книгу"
      ]
     },
     "tr": {
      "title": "Viki logosu ve simgeleri",
      "items": [
-      "Viki logosu yörüngeli küre ve kitap çizimiyle değiştirildi",
-      "Salon ve FF777 modeli makalelerine simge eklendi"
+      "Viki logosu yörüngeli küre ve kitap çizimiyle değiştirildi"
      ]
     },
     "it": {
      "title": "Logo e icone della wiki",
      "items": [
-      "Nuovo logo della wiki: un globo con orbita e un libro",
-      "Icone negli articoli della lounge e del modello FF777"
+      "Nuovo logo della wiki: un globo con orbita e un libro"
      ]
     },
     "pl": {
      "title": "Logo i ikony wiki",
      "items": [
-      "Nowe logo wiki: globus z orbitą i książka",
-      "Dodano ikony do artykułów o salonie i modelu FF777"
+      "Nowe logo wiki: globus z orbitą i książka"
      ]
     },
     "ar": {
      "title": "شعار الويكي وأيقوناتها",
      "items": [
-      "استُبدل شعار الويكي بكرة أرضية بمدار وكتاب",
-      "أُضيفت أيقونات إلى مقالتي الاستراحة ونموذج FF777"
+      "استُبدل شعار الويكي بكرة أرضية بمدار وكتاب"
      ]
     }
    }
@@ -22239,42 +22226,42 @@
    "build": "",
    "title": "위키 Tools·Stickseum 변경 반영",
    "items": [
-    "위키 Tools 문서 반영 (Fry Lab 실험 갤러리와 약 182가지 실험, Fry Sheet 엑셀 호환, FF777 모델 1.2, Block HTML AI 변환)",
+    "위키 Tools 문서 반영 (Fry Lab 실험 갤러리와 약 182가지 실험, Fry Sheet 엑셀 호환, Block HTML AI 변환)",
     "위키 Stickseum 문서 반영 (깃발 뺏기 봇, 클랜 이름·태그 변경, 닉네임 통일, 연습 모드 피해 표시, build 266~268)"
    ],
    "tr": {
     "en": {
      "title": "Wiki update for Tools and Stickseum",
      "items": [
-      "Wiki Tools pages updated (Fry Lab gallery with about 182 experiments, Fry Sheet Excel compatibility, FF777 1.2, Block HTML AI conversion)",
+      "Wiki Tools pages updated (Fry Lab gallery with about 182 experiments, Fry Sheet Excel compatibility, Block HTML AI conversion)",
       "Wiki Stickseum pages updated (Capture the Flag bots, clan name and tag editing, unified nicknames, practice mode damage display, builds 266-268)"
      ]
     },
     "es": {
      "title": "Wiki actualizada: Tools y Stickseum",
      "items": [
-      "Páginas de Tools actualizadas (galería de Fry Lab con unos 182 experimentos, compatibilidad de Fry Sheet con Excel, FF777 1.2, conversión de IA en Block HTML)",
+      "Páginas de Tools actualizadas (galería de Fry Lab con unos 182 experimentos, compatibilidad de Fry Sheet con Excel, conversión de IA en Block HTML)",
       "Páginas de Stickseum actualizadas (bots de Captura la bandera, nombre y etiqueta del clan, apodos unificados, daño en modo práctica, builds 266-268)"
      ]
     },
     "fr": {
      "title": "Wiki mis à jour : Tools et Stickseum",
      "items": [
-      "Pages Tools mises à jour (galerie Fry Lab avec environ 182 expériences, compatibilité Excel de Fry Sheet, FF777 1.2, conversion IA de Block HTML)",
+      "Pages Tools mises à jour (galerie Fry Lab avec environ 182 expériences, compatibilité Excel de Fry Sheet, conversion IA de Block HTML)",
       "Pages Stickseum mises à jour (bots de Capture du drapeau, nom et tag du clan, pseudos unifiés, dégâts en mode entraînement, builds 266-268)"
      ]
     },
     "de": {
      "title": "Wiki-Update für Tools und Stickseum",
      "items": [
-      "Tools-Seiten aktualisiert (Fry-Lab-Galerie mit etwa 182 Experimenten, Excel-Kompatibilität von Fry Sheet, FF777 1.2, KI-Umwandlung in Block HTML)",
+      "Tools-Seiten aktualisiert (Fry-Lab-Galerie mit etwa 182 Experimenten, Excel-Kompatibilität von Fry Sheet, KI-Umwandlung in Block HTML)",
       "Stickseum-Seiten aktualisiert (Flaggenraub-Bots, Clanname und Tag, einheitliche Spitznamen, Schadensanzeige im Übungsmodus, builds 266-268)"
      ]
     },
     "ja": {
      "title": "ウィキにToolsとStickseumの変更を反映",
      "items": [
-      "ウィキのTools文書を更新（Fry Labのギャラリーと約182種類の実験、Fry SheetのExcel互換、FF777 1.2、Block HTMLのAI変換）",
+      "ウィキのTools文書を更新（Fry Labのギャラリーと約182種類の実験、Fry SheetのExcel互換、Block HTMLのAI変換）",
       "ウィキのStickseum文書を更新（旗取りのボット、クラン名・タグの変更、ニックネームの統一、練習モードのダメージ表示、build 266〜268）"
      ]
     }
@@ -23155,7 +23142,6 @@
    "build": "",
    "title": "Tools 내장 AI v11·Stickseum build 262 위키 갱신",
    "items": [
-    "FF777 모델 문서에 3차 학습 자료 증가와 tarius 1.2 개명 예정 추가",
     "Stickseum 온라인 방 봇 즉시 채우기 설명 수정",
     "Stickseum 패치 기록에 build 262 추가"
    ],
@@ -23163,7 +23149,6 @@
     "en": {
      "title": "Tools built-in AI v11 and Stickseum build 262 wiki update",
      "items": [
-      "Added the larger third-round training material and the planned tarius 1.2 rename to the FF777 models page",
       "Updated how bots fill online rooms immediately in Stickseum",
       "Added build 262 to the Stickseum patch history"
      ]
@@ -23171,7 +23156,6 @@
     "es": {
      "title": "Wiki: IA integrada v11 de Tools y Stickseum build 262",
      "items": [
-      "Se añadió a la página de modelos FF777 el mayor material de la tercera ronda y el cambio de nombre previsto de tarius a 1.2",
       "Se actualizó cómo los bots llenan de inmediato las salas en línea en Stickseum",
       "Se añadió la build 262 al historial de parches de Stickseum"
      ]
@@ -23179,7 +23163,6 @@
     "fr": {
      "title": "Wiki : IA intégrée v11 de Tools et Stickseum build 262",
      "items": [
-      "Ajout à la page des modèles FF777 du matériel plus riche de la troisième phase et du renommage prévu de tarius en 1.2",
       "Mise à jour du remplissage immédiat des salles en ligne par des bots dans Stickseum",
       "Ajout de la build 262 à l'historique des patchs de Stickseum"
      ]
@@ -23187,7 +23170,6 @@
     "de": {
      "title": "Wiki: Tools-KI v11 und Stickseum build 262",
      "items": [
-      "Größeres Material der dritten Runde und die geplante Umbenennung von tarius in 1.2 auf der FF777-Modellseite ergänzt",
       "Sofortiges Auffüllen von Online-Räumen mit Bots in Stickseum aktualisiert",
       "build 262 in die Patch-Historie von Stickseum aufgenommen"
      ]
@@ -23195,7 +23177,6 @@
     "ja": {
      "title": "Tools内蔵AI v11とStickseum build 262のウィキ更新",
      "items": [
-      "FF777モデルの文書に3回目の学習資料の増加とtarius 1.2への改名予定を追加",
       "Stickseumのオンラインの部屋でボットがすぐ埋める説明を更新",
       "Stickseumのパッチ履歴にbuild 262を追加"
      ]
@@ -24751,85 +24732,39 @@
   {
    "date": "2026-10-17",
    "build": "",
-   "title": "FF777 모델 위키 갱신",
-   "items": [
-    "FF777 모델 문서에 3차 학습 자료와 학습 저장 방식 추가"
-   ],
-   "tr": {
-    "en": {
-     "title": "FF777 models wiki update",
-     "items": [
-      "Added the third-round training material and how training is saved to the FF777 models page"
-     ]
-    },
-    "es": {
-     "title": "Actualización de la wiki de modelos FF777",
-     "items": [
-      "Añadidos a la página de modelos FF777 el material de la tercera ronda de entrenamiento y cómo se guarda el entrenamiento"
-     ]
-    },
-    "fr": {
-     "title": "Mise à jour du wiki des modèles FF777",
-     "items": [
-      "Ajout à la page des modèles FF777 des données de la troisième phase d'entraînement et de la façon dont l'entraînement est sauvegardé"
-     ]
-    },
-    "de": {
-     "title": "FF777-Modelle-Wiki aktualisiert",
-     "items": [
-      "Auf der FF777-Modellseite das Material der dritten Trainingsrunde und die Art der Trainingsspeicherung ergänzt"
-     ]
-    },
-    "ja": {
-     "title": "FF777モデルのWiki更新",
-     "items": [
-      "FF777モデルのページに、3回目の学習資料と学習の保存方法を追加"
-     ]
-    }
-   }
-  },
-  {
-   "date": "2026-10-17",
-   "build": "",
    "title": "Tools 위키 갱신",
    "items": [
-    "Block HTML 위키에 움직이기·커서 따라다니기·닿았나·가두기 블록과 AI 잘못된 블록 처리 추가",
-    "FF777 모델 문서에 tarius 1.1과 모델 이름 표시 반영"
+    "Block HTML 위키에 움직이기·커서 따라다니기·닿았나·가두기 블록과 AI 잘못된 블록 처리 추가"
    ],
    "tr": {
     "en": {
      "title": "Tools wiki update",
      "items": [
-      "Added move, follow-cursor, touching and keep-inside blocks and invalid-block handling to the Block HTML wiki",
-      "Reflected tarius 1.1 and the model name display on the FF777 models page"
+      "Added move, follow-cursor, touching and keep-inside blocks and invalid-block handling to the Block HTML wiki"
      ]
     },
     "es": {
      "title": "Actualización de la wiki de Tools",
      "items": [
-      "Añadidos a la wiki de Block HTML los bloques de mover, seguir el cursor, tocar y mantener dentro, y el tratamiento de bloques no válidos de la IA",
-      "Reflejados tarius 1.1 y la visualización del nombre del modelo en la página de modelos FF777"
+      "Añadidos a la wiki de Block HTML los bloques de mover, seguir el cursor, tocar y mantener dentro, y el tratamiento de bloques no válidos de la IA"
      ]
     },
     "fr": {
      "title": "Mise à jour du wiki Tools",
      "items": [
-      "Ajout au wiki Block HTML des blocs déplacer, suivre le curseur, toucher et garder dans l'écran, et du traitement des blocs invalides de l'IA",
-      "tarius 1.1 et l'affichage du nom du modèle reflétés sur la page des modèles FF777"
+      "Ajout au wiki Block HTML des blocs déplacer, suivre le curseur, toucher et garder dans l'écran, et du traitement des blocs invalides de l'IA"
      ]
     },
     "de": {
      "title": "Tools-Wiki aktualisiert",
      "items": [
-      "Im Block-HTML-Wiki Bewegen-, Cursor-folgen-, Berührt- und Einsperren-Blöcke sowie den Umgang mit ungültigen KI-Blöcken ergänzt",
-      "tarius 1.1 und die Anzeige des Modellnamens auf der FF777-Modellseite übernommen"
+      "Im Block-HTML-Wiki Bewegen-, Cursor-folgen-, Berührt- und Einsperren-Blöcke sowie den Umgang mit ungültigen KI-Blöcken ergänzt"
      ]
     },
     "ja": {
      "title": "Tools Wiki更新",
      "items": [
-      "Block HTML Wikiに、動かす・カーソルを追いかける・触れた・閉じ込めるブロックと、AIの誤ったブロックの扱いを追加",
-      "FF777モデルのページにtarius 1.1とモデル名の表示を反映"
+      "Block HTML Wikiに、動かす・カーソルを追いかける・触れた・閉じ込めるブロックと、AIの誤ったブロックの扱いを追加"
      ]
     }
    }
@@ -24977,42 +24912,36 @@
    "build": "",
    "title": "Tools · Crown Envoy 위키 갱신",
    "items": [
-    "Tools 위키에 tarius 2차 학습, 패치노트 페이지 안내 추가",
     "Crown Envoy 위키에 0.3 버전 안내 추가"
    ],
    "tr": {
     "en": {
      "title": "Tools · Crown Envoy wiki update",
      "items": [
-      "Added tarius second-round training and the patch notes page to the Tools wiki",
       "Added the 0.3 version info to the Crown Envoy wiki"
      ]
     },
     "es": {
      "title": "Actualización de la wiki de Tools y Crown Envoy",
      "items": [
-      "Añadidos el segundo entrenamiento de tarius y la página de notas de versión a la wiki de Tools",
       "Añadida la información de la versión 0.3 a la wiki de Crown Envoy"
      ]
     },
     "fr": {
      "title": "Mise à jour du wiki Tools et Crown Envoy",
      "items": [
-      "Ajout du deuxième entraînement de tarius et de la page des notes de version au wiki Tools",
       "Ajout des informations sur la version 0.3 au wiki Crown Envoy"
      ]
     },
     "de": {
      "title": "Tools- und Crown-Envoy-Wiki aktualisiert",
      "items": [
-      "Zweite Trainingsrunde von tarius und Patchnotes-Seite im Tools-Wiki ergänzt",
       "Infos zur Version 0.3 im Crown-Envoy-Wiki ergänzt"
      ]
     },
     "ja": {
      "title": "ToolsとCrown EnvoyのWiki更新",
      "items": [
-      "Tools Wikiにtariusの2回目の学習とパッチノートページの案内を追加",
       "Crown Envoy Wikiに0.3バージョンの案内を追加"
      ]
     }
