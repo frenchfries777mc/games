@@ -75,7 +75,7 @@ function latestFile() {
   const BK = { spd: '이동 속도', atk: '공격력', def: '방어력', reg: '재생', work: '작업 속도', breath: '숨결', night: '야시' };
   for (const [id] of Object.entries(I)) {
     if (/^ar_/.test(id)) add(id, '갑옷제작대에서 단조(위 "갑옷 단조" 참고)');
-    else if (id.includes('~')) add(id, '룬 제단에서 룬 1개(rune_' + id.split('~')[1] + ')를 써서 새김(칼·단검·도끼만 가능)');
+    else if (id.includes('~')) add(id, '룬 제단에서 룬 1개(rune_' + id.split('~')[1] + ')를 써서 새김(칼·단검·도끼·활만 가능)');
     else if (/^(feller|miner)_/.test(id)) add(id, '제작(작업대 · 기계, 넣은 ' + (id[0] === 'f' ? '도끼' : '곡괭이') + '의 재질에 따라 결과가 정해짐)');
   }
   const MAN = { coral: '산호초 보물상자', raw_meat: '덫의 기본 산출 / 일꾼 직업 사냥꾼의 산출', feather: '덫의 기본 산출 / 일꾼 직업 사냥꾼의 산출', gunpowder: '몬스터 처치 시 20% 확률로 1~2개', coal: '석탄 광석을 캠', dino_bone: '섬 땅속에 묻힌 뼈를 파서 얻음(발굴 보상)', bucket_w: '양동이를 들고 물가에서 사용해 채움', void_fruit: '공허나무를 벨 때 35% 확률로 추가' };
