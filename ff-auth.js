@@ -128,7 +128,7 @@ async function ssoIn(u){ if(/[?&]dedicated=1(&|$)/.test(location.search||'')) re
   if(m){ try{ history.replaceState(null,'',location.pathname+location.search); sessionStorage.setItem('ffSsoTried','1'); }catch(e){} }
   if(u&&(m||!gh)) return u;
   if(m){ if(m[1]&&m[1]!=='0'&&stOk&&!(auto&&off)){ try{ var r=await sb.auth.verifyOtp({token_hash:m[1],type:'magiclink'}); if(r.error) r=await sb.auth.verifyOtp({token_hash:m[1],type:'email'});
-      if(r.data&&r.data.session){ try{ localStorage.removeItem('ffSsoOff'); }catch(e){} return r.data.session.user; } }catch(e){} }
+      if(r.data&&r.data.session){ try{ localStorage.removeItem('ffSsoOff'); localStorage.setItem(mfaKey(r.data.session.user.id),String(Date.now())); }catch(e){} return r.data.session.user; }   /* 허브에서 2단계 인증을 통과해야 받는 표라서, 이 서브도메인에서는 다시 묻지 않아요 */ }catch(e){} }
     return null; }
   /* github.io 는 로그인돼 있거나 일부러 로그아웃했어도 탭마다 한 번은 다녀와요 (기기 저장 맞추기). 그때는 로그인 표를 새로 받지 않거나, 받아도 쓰지 않아요 */
   try{ if(sessionStorage.getItem('ffSsoTried')||(off&&!gh)) return u||null; sessionStorage.setItem('ffSsoTried','1'); sessionStorage.setItem('ffSsoAuto','1'); }catch(e){ return u||null; }
