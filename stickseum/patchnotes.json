@@ -137,6 +137,54 @@
       "ログインは設定のログインボタンからできます",
       "すでにログインしているアカウントはそのまま続けて入れます"
      ]
+    },
+    "pt": {
+     "title": "Começa direto, sem janela de login",
+     "items": [
+      "Ao abrir o jogo pela primeira vez, a janela de login não aparece e você vai direto ao menu",
+      "Entre pelo botão Entrar nas configurações",
+      "Contas que já estavam conectadas continuam como antes"
+     ]
+    },
+    "ru": {
+     "title": "Запуск сразу, без окна входа",
+     "items": [
+      "При первом открытии окно входа не появляется, сразу открывается меню",
+      "Войти можно кнопкой «Войти» в настройках",
+      "Аккаунт, в который уже вошли, продолжает работать как раньше"
+     ]
+    },
+    "tr": {
+     "title": "Giriş penceresi olmadan hemen başla",
+     "items": [
+      "Oyunu ilk açtığında giriş penceresi çıkmaz, doğrudan menüye geçersin",
+      "Giriş yapmak için ayarlardaki Giriş butonunu kullan",
+      "Zaten giriş yapılmış hesaplar kaldığı yerden devam eder"
+     ]
+    },
+    "it": {
+     "title": "Avvio diretto senza finestra di accesso",
+     "items": [
+      "Alla prima apertura non compare la finestra di accesso e si va subito al menu",
+      "L'accesso si fa con il pulsante Accedi nelle impostazioni",
+      "Gli account già connessi restano connessi come prima"
+     ]
+    },
+    "pl": {
+     "title": "Start od razu, bez okna logowania",
+     "items": [
+      "Przy pierwszym otwarciu nie pojawia się okno logowania, od razu trafiasz do menu",
+      "Logowanie działa przyciskiem Zaloguj w ustawieniach",
+      "Konta, które są już zalogowane, działają jak dotąd"
+     ]
+    },
+    "ar": {
+     "title": "البدء مباشرة دون نافذة تسجيل الدخول",
+     "items": [
+      "لا تظهر نافذة تسجيل الدخول عند أول فتح، وتنتقل مباشرة إلى القائمة",
+      "سجّل الدخول من زر تسجيل الدخول في الإعدادات",
+      "الحسابات المسجّلة دخولها مسبقاً تبقى كما كانت"
+     ]
     }
    }
   },

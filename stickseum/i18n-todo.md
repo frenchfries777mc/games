@@ -3,15 +3,3 @@
 
 
 
-Stickseum-v1.0.html | 로그인 화면 | 게스트 모드로 하기 | build 756 | 2026-11-09
-Stickseum-v1.0.html | 로그인 화면 | 계정 없이 온라인 게임은 할 수 있어요. 랭크·친구·클랜·파티 같은 계정 기능은 쓸 수 없어요. | build 756 | 2026-11-09
-Stickseum-v1.0.1.html | 1111킬 챌린지 배너 | 🔥 1111킬 챌린지 · 로그인하면 참여할 수 있어요 | build 759 | 2026-11-09
-Stickseum-v1.0.1.html | 1111킬 챌린지 배너 | 🎉 1111킬 챌린지 달성! ( | build 759 | 2026-11-09
-Stickseum-v1.0.1.html | 1111킬 챌린지 배너 | 킬) · 내  | build 759 | 2026-11-09
-Stickseum-v1.0.1.html | 1111킬 챌린지 배너 | 🔥 1111킬 챌린지 · 모두 합쳐  | build 759 | 2026-11-09
-Stickseum-v1.0.1.html | 1111킬 챌린지 배너 | 일 남음 | build 759 | 2026-11-09
-Stickseum-v1.0.1.html | 1111킬 챌린지 배너 | 🔥 1111킬 챌린지 · 11/15까지 · 불러오는 중 | build 762 | 2026-11-10
-patchnotes.json | v887 title | 시작할 때 로그인 창 없이 바로 시작 | build v887 | 2026-12-12
-patchnotes.json | v887 items[0] | 처음 열 때 로그인 창이 뜨지 않고 바로 메뉴로 가요 | build v887 | 2026-12-12
-patchnotes.json | v887 items[1] | 로그인은 설정의 로그인 버튼에서 해요 | build v887 | 2026-12-12
-patchnotes.json | v887 items[2] | 이미 로그인한 계정은 그대로 이어서 들어가요 | build v887 | 2026-12-12
