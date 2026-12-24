@@ -2,6 +2,7 @@
 """guides/*.md 의 자동 구간 두 곳을 다시 만든다.
   <!-- AUTO:ELEMENTS --> ... <!-- /AUTO:ELEMENTS -->  게임의 모든 요소 (hub 위키 wiki/pages.json 에서)
   <!-- AUTO:HISTORY --> ... <!-- /AUTO:HISTORY -->    버전별 변천사 (패치노트 json, 더미 파티 템플릿, git 기록에서)
+  <!-- AUTO:NEWCHARS --> ... <!-- /AUTO:NEWCHARS -->  스틱세움만: 캐릭터가 추가된 버전 표 (versions.json 과 패치노트에서). 앞부분에 표식이 있어야 채운다
 사용: python3 guides/gen.py --hub ../hub --games . --gitgames ../games-full --protos ../prototypes --tools ../tools
 git 기록이 필요해서 games, prototypes, tools 는 `git clone --filter=blob:none` (전체 기록) 으로 받는다.
 수치와 문장은 원본 그대로 옮기고 새로 지어내지 않는다."""
@@ -96,6 +97,48 @@ def history(game):
             body = body + '\n' + '\n'.join(extra); n += len(extra)
         return (body, n, a, b) + ('git 기록: 커밋 제목에 BeaconScript 가 들어간 것(번역·Fry 도구 커밋 제외)와 Beaconfall 패치노트에서 BeaconScript 를 말하는 항목. BeaconScript 는 자기 패치노트나 빌드 번호를 쓰지 않는다',)
 
+# ---------- 스틱세움: 어느 캐릭터가 어느 버전에서 들어왔나 (새 캐릭터 질문에 현재 버전 것만 답하게 하려는 표)
+STICK_EXTRA = ['역병 의사', '에드워드', '영매사', '탐정']   # chars.json 에 아직 없는 이름
+def stick_newchars():
+    d0 = os.path.join(G, 'stickseum')
+    vs = sorted(json.load(open(os.path.join(d0, 'versions.json'), encoding='utf-8'))['versions'], key=lambda v: v['date'])
+    notes = json.load(open(os.path.join(d0, 'patchnotes.json'), encoding='utf-8'))['notes']
+    names = [v[0] for v in json.load(open(os.path.join(d0, 'chars.json'), encoding='utf-8')).values()] + STICK_EXTRA
+    names = sorted(set(names), key=lambda n: -len(n))
+    rows = []
+    for i, v in enumerate(vs):
+        end = vs[i + 1]['date'] if i + 1 < len(vs) else '9999'
+        found = []
+        for x in notes:
+            if not (v['date'] <= x['date'] < end): continue
+            for it in x.get('items', []):
+                if '새 캐릭터' not in it: continue
+                seg = re.split(r'들어|추가|\(', it.split('새 캐릭터', 1)[1])[0]   # 새 캐릭터 이름만 (뒤 문장에 나오는 다른 캐릭터는 제외)
+                for n in names:
+                    if n in seg:
+                        seg = seg.replace(n, ' ')
+                        if n not in found: found.append(n)
+        if not found:
+            for ln in v['summary'].split('\n'):
+                if ln.startswith('새 캐릭터'):
+                    seg = re.split(r'들어|추가|\(', ln.split('새 캐릭터', 1)[1])[0]
+                    found = []
+                    for n in names:
+                        if n in seg: seg = seg.replace(n, ' '); found.append(n)
+        if found: rows.append((v, found))
+    if not rows: return None
+    cur = max(vs, key=lambda v: v['date'])
+    cur_row = [f for v, f in rows if v is cur]
+    out = ['스틱세움에서 「새 캐릭터」「최신 캐릭터」「이번 업데이트 캐릭터」는 지금 버전(최신 버전)에서 새로 들어온 캐릭터만 뜻한다. 아래 표에서 가장 위 줄이 지금 버전이다. 이전 버전에서 들어온 캐릭터는 한참 전에 나온 것이라 새 캐릭터로 소개하면 안 된다.', '']
+    out.append('- 지금 버전: %s %s (%s 출시)' % (cur['version'], cur['title'], cur['date']))
+    if cur_row: out.append('- 지금 버전에서 새로 들어온 캐릭터(%d명): %s' % (len(cur_row[0]), ', '.join(cur_row[0])))
+    else: out.append('- 지금 버전에서는 새로 들어온 캐릭터가 없다. 가장 최근에 캐릭터가 들어온 버전은 아래 표의 맨 위 줄이다.')
+    out += ['', '| 버전 | 출시일 | 그 버전에서 새로 들어온 캐릭터 |', '|---|---|---|']
+    for v, f in sorted(rows, key=lambda r: r[0]['date'], reverse=True):
+        out.append('| %s %s%s | %s | %s |' % (v['version'], v['title'], ' (지금 버전)' if v is cur else '', v['date'], ', '.join(f)))
+    out += ['', '표에 없는 나머지 캐릭터는 0.7 이전 초기 버전부터 있던 캐릭터라서 새 캐릭터가 아니다. 표는 versions.json 과 패치노트에서 만들었다.']
+    return '\n'.join(out)
+
 WIKI = {'stickseum': 'stickseum', 'crownenvoy': 'crownenvoy', 'beaconfall': 'beaconfall', 'vowkeep': 'vowkeep', 'gatecrash': 'gatecrash',
         'isleport': 'isleport', 'dummyparty': 'dummyparty', 'tumblecrown': 'tumblecrown', 'seumarena': 'seumarena'}
 NOWIKI = {'kitchendefense': '이 게임은 위키 문서가 아직 없어서 모든 요소를 위의 자료에서만 확인했다.',
@@ -118,6 +161,9 @@ for game in list(WIKI) + list(NOWIKI):
         if w: t = put(t, 'ELEMENTS', '## 게임의 모든 요소 (위키 기준)\n\n' + w)
     else:
         t = put(t, 'ELEMENTS', '## 게임의 모든 요소\n\n' + NOWIKI[game])
+    if game == 'stickseum' and '<!-- AUTO:NEWCHARS -->' in t:
+        nc = stick_newchars()
+        if nc: t = put(t, 'NEWCHARS', '## 캐릭터가 추가된 버전 (새 캐릭터는 이 표로 판단)\n\n' + nc)
     h = history(game)
     if h and h[1]:
         body, n, first, last, src = h
