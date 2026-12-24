@@ -129,7 +129,7 @@ def stick_newchars():
     if not rows: return None
     cur = max(vs, key=lambda v: v['date'])
     cur_row = [f for v, f in rows if v is cur]
-    out = ['스틱세움에서 「새 캐릭터」「최신 캐릭터」「이번 업데이트 캐릭터」는 지금 버전(최신 버전)에서 새로 들어온 캐릭터만 뜻한다. 아래 표에서 가장 위 줄이 지금 버전이다. 이전 버전에서 들어온 캐릭터는 한참 전에 나온 것이라 새 캐릭터로 소개하면 안 된다.', '']
+    out = ['스틱세움에서 「새 캐릭터」「신캐」「신규 캐릭터」「뉴 캐릭터」「최신 캐릭터」「이번 업데이트 캐릭터」「최근에 나온·추가된·들어온 캐릭터」는 지금 버전(최신 버전)에서 새로 들어온 캐릭터만 뜻한다(new characters). 아래 표에서 가장 위 줄이 지금 버전이다. 이전 버전에서 들어온 캐릭터는 한참 전에 나온 것이라 새 캐릭터로 소개하면 안 된다.', '']
     out.append('- 지금 버전: %s %s (%s 출시)' % (cur['version'], cur['title'], cur['date']))
     if cur_row: out.append('- 지금 버전에서 새로 들어온 캐릭터(%d명): %s' % (len(cur_row[0]), ', '.join(cur_row[0])))
     else: out.append('- 지금 버전에서는 새로 들어온 캐릭터가 없다. 가장 최근에 캐릭터가 들어온 버전은 아래 표의 맨 위 줄이다.')
@@ -163,7 +163,7 @@ for game in list(WIKI) + list(NOWIKI):
         t = put(t, 'ELEMENTS', '## 게임의 모든 요소\n\n' + NOWIKI[game])
     if game == 'stickseum' and '<!-- AUTO:NEWCHARS -->' in t:
         nc = stick_newchars()
-        if nc: t = put(t, 'NEWCHARS', '## 캐릭터가 추가된 버전 (새 캐릭터는 이 표로 판단)\n\n' + nc)
+        if nc: t = put(t, 'NEWCHARS', '## 새 캐릭터·신캐·최신 캐릭터: 캐릭터가 추가된 버전 (이 표로 판단)\n\n' + nc)
     h = history(game)
     if h and h[1]:
         body, n, first, last, src = h
