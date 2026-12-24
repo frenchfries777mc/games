@@ -129,15 +129,17 @@ def stick_newchars():
     if not rows: return None
     cur = max(vs, key=lambda v: v['date'])
     cur_row = [f for v, f in rows if v is cur]
-    out = ['스틱세움에서 「새 캐릭터」「신캐」「신규 캐릭터」「뉴 캐릭터」「최신 캐릭터」「이번 업데이트 캐릭터」「최근에 나온·추가된·들어온 캐릭터」는 지금 버전(최신 버전)에서 새로 들어온 캐릭터만 뜻한다(new characters). 아래 표에서 가장 위 줄이 지금 버전이다. 이전 버전에서 들어온 캐릭터는 한참 전에 나온 것이라 새 캐릭터로 소개하면 안 된다.', '']
-    out.append('- 지금 버전: %s %s (%s 출시)' % (cur['version'], cur['title'], cur['date']))
-    if cur_row: out.append('- 지금 버전에서 새로 들어온 캐릭터(%d명): %s' % (len(cur_row[0]), ', '.join(cur_row[0])))
-    else: out.append('- 지금 버전에서는 새로 들어온 캐릭터가 없다. 가장 최근에 캐릭터가 들어온 버전은 아래 표의 맨 위 줄이다.')
-    out += ['', '| 버전 | 출시일 | 그 버전에서 새로 들어온 캐릭터 |', '|---|---|---|']
-    for v, f in sorted(rows, key=lambda r: r[0]['date'], reverse=True):
-        out.append('| %s %s%s | %s | %s |' % (v['version'], v['title'], ' (지금 버전)' if v is cur else '', v['date'], ', '.join(f)))
-    out += ['', '표에 없는 나머지 캐릭터는 0.7 이전 초기 버전부터 있던 캐릭터라서 새 캐릭터가 아니다. 표는 versions.json 과 패치노트에서 만들었다.']
-    return '\n'.join(out)
+    old_rows = [(v, f) for v, f in sorted(rows, key=lambda r: r[0]['date'], reverse=True) if v is not cur]
+    A = ['스틱세움에서 「새 캐릭터」「신캐」「신규 캐릭터」「뉴 캐릭터」「최신 캐릭터」「이번 업데이트 캐릭터」「최근에 나온·추가된·들어온 캐릭터」(new characters)는 지금 버전에서 새로 들어온 캐릭터만 뜻한다.', '']
+    A.append('- 지금 버전: %s %s (%s 출시)' % (cur['version'], cur['title'], cur['date']))
+    if cur_row: A.append('- 지금 버전에서 새로 들어온 캐릭터(%d명): %s' % (len(cur_row[0]), ', '.join(cur_row[0])))
+    else: A.append('- 지금 버전에서는 새로 들어온 캐릭터가 없다. 가장 최근에 캐릭터가 들어온 버전은 %s 이다.' % (old_rows[0][0]['version'] if old_rows else '모름'))
+    A += ['', '새 캐릭터를 물으면 위 캐릭터만 답한다. 이전 버전에서 들어온 캐릭터는 한참 전에 나온 것이라 새 캐릭터로 소개하지 않는다.']
+    B = ['아래는 이전 버전에서 들어온 캐릭터이다. 지금은 새 캐릭터가 아니다. 어느 캐릭터가 언제 들어왔는지 물을 때만 쓴다.', '', '| 버전 | 출시일 | 그 버전에서 들어온 캐릭터 |', '|---|---|---|']
+    for v, f in old_rows:
+        B.append('| %s %s | %s | %s |' % (v['version'], v['title'], v['date'], ', '.join(f)))
+    B += ['', '표에 없는 나머지 캐릭터는 0.7 이전 초기 버전부터 있던 캐릭터이다. 표는 versions.json 과 패치노트에서 만들었다.']
+    return '\n'.join(A), '\n'.join(B)
 
 WIKI = {'stickseum': 'stickseum', 'crownenvoy': 'crownenvoy', 'beaconfall': 'beaconfall', 'vowkeep': 'vowkeep', 'gatecrash': 'gatecrash',
         'isleport': 'isleport', 'dummyparty': 'dummyparty', 'tumblecrown': 'tumblecrown', 'seumarena': 'seumarena'}
@@ -163,7 +165,7 @@ for game in list(WIKI) + list(NOWIKI):
         t = put(t, 'ELEMENTS', '## 게임의 모든 요소\n\n' + NOWIKI[game])
     if game == 'stickseum' and '<!-- AUTO:NEWCHARS -->' in t:
         nc = stick_newchars()
-        if nc: t = put(t, 'NEWCHARS', '## 새 캐릭터·신캐·최신 캐릭터: 캐릭터가 추가된 버전 (이 표로 판단)\n\n' + nc)
+        if nc: t = put(t, 'NEWCHARS', '## 스틱세움 새 캐릭터·신캐·최신 캐릭터 (지금 버전에서 새로 들어온 캐릭터)\n\n' + nc[0] + '\n\n## 스틱세움 이전 버전에서 들어온 캐릭터 (캐릭터가 추가된 버전 표)\n\n' + nc[1])
     h = history(game)
     if h and h[1]:
         body, n, first, last, src = h
