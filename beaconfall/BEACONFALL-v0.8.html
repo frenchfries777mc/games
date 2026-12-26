@@ -524,7 +524,7 @@ window.bfIntro=function(){if(run)return;run=1;window.__bfIon=1;t0=Date.now();el.
     <button class="btn" data-act="skins"><span class="arrow">▶</span>스킨 상점<span class="en">SKIN SHOP</span></button>
     <button class="btn" data-act="stats"><span class="arrow">▶</span>통계<span class="en">STATS</span></button>
     <button class="btn" data-act="settings"><span class="arrow">▶</span>설정<span class="en">SETTINGS</span></button>
-    <p class="foot">v0.8<br>build 274</p>
+    <p class="foot">v0.8<br>build 275</p>
   </nav>
 </div>
 
@@ -18020,8 +18020,6 @@ body .wbtn .btn:disabled,body #menu .btn:disabled{opacity:1;background:rgba(255,
 <div id="authgate">
 <h1>BEACONFALL</h1>
 <div id="authtitle">시작하려면 로그인하세요</div>
-<input id="auser" placeholder="아이디" maxlength="16" autocomplete="username" autocapitalize="off" spellcheck="false">
-<input id="apass" type="password" placeholder="비밀번호" autocomplete="current-password">
 <button class="main" id="alogin">로그인</button>
 <button id="asign">회원가입</button>
 <button id="aguest">게스트 모드로 하기</button>
@@ -18043,7 +18041,7 @@ window.bfAchPush=(done,total,ids)=>{try{if(window.FFProfile&&FFProfile.setAchiev
 function markOnce(){try{if(!marked&&window.FFProfile&&sb&&window.bfUid){marked=true;FFProfile.markPlayed(sb,'beaconfall');}}catch(e){}}
 window.addEventListener('load',()=>{profShow();markOnce();try{achSync();}catch(e){}});
 let sb=null;try{if(window.supabase)sb=window.supabase.createClient(URL_,KEY);}catch(e){}
-window.bfSb=sb;
+window.bfSb=sb;if(sb)window.FFAuthClient=sb;
 /* 계정 저장: 이 브라우저의 진행을 Frenchfries777 계정(beaconfall_saves)에 올려서 다른 기기에서도 이어 해요 */
 const CS_T='stranded.cloud.t',CS_U='stranded.cloud.uid',CS_TB='beaconfall_saves';
 /* 모드 해제 기록(bf.mods.off): 해제한 모드가 서버·다른 기기의 옛 저장과 합쳐질 때 되살아나지 않게 해요. 다시 적용하면 모드의 at 시각이 해제 시각보다 늦어져서 살아나요 */
@@ -18562,8 +18560,7 @@ window.bfFrRender=frRender;
 setInterval(()=>{const b=document.getElementById('frbox');if(b&&!(document.activeElement&&document.activeElement.id==='fradd'))frRender();},5000);
 setInterval(()=>{if(window.bfUid&&!document.hidden)frLoad();},60000);
 window.bfUser=null;
-const ID_DOM='frenchfries777.com',ID_DOM_OLD='arenaclash.local';   // 계정 도메인: 가입·로그인은 ID_DOM, 안전망으로 로그인 실패 시 옛 ID_DOM_OLD로 다시 시도
-const emailFor=(u,d)=>u.toLowerCase().replace(/[^a-z0-9_]/g,'')+'@'+(d||ID_DOM);
+function hubLogin(m){try{if(window.FFAuth&&FFAuth.openLogin){FFAuth.openLogin(m);return;}}catch(e){}location.href='https://frenchfries777.com/log-in/?next='+encodeURIComponent(location.href)+(m==='up'?'&m=up':'');}
 const say=(t,ok)=>{msg.textContent=t||'';msg.className=ok?'ok':'';};
 const busy=b=>{bl.disabled=bs.disabled=b;};
 /* 설치한 모드 되살리기: 이 브라우저에 설치한 모드 기록이 비어 있으면(주소를 옮겼거나 브라우저 저장이 지워졌을 때), 로그인한 계정이 예전에 적용한 모드를 서버에서 한 번 다시 받아와요 */
@@ -18588,42 +18585,9 @@ function enter(name,uid){window.bfUser=name;window.bfUid=uid||null;try{bfNickPul
   if(!/^[a-zA-Z0-9_-]{3,24}$/.test(a))return;
   window.addEventListener('bf-login',()=>{setTimeout(()=>{try{history.replaceState(null,'',location.pathname);}catch(e){}showMulti();joinRoom(a);},900);},{once:true});
 })();
-function errText(e){const m=String(e&&e.message||''),c=String(e&&(e.code||e.error_code)||''),s=e&&e.status||0;
- if(c==='invalid_credentials'||/invalid login/i.test(m))return '아이디 또는 비밀번호가 틀렸어요.';
- if(s===429||/rate limit|too many/i.test(m))return '로그인을 너무 많이 시도했어요. 몇 분 뒤에 다시 해 주세요.';
- if(!s||/fetch|network|failed to|load failed/i.test(m))return '서버에 연결하지 못했어요. 인터넷을 확인하고 다시 시도해 주세요.';
- return '로그인하지 못했어요.';}
-function check(u,p,sign){
- if(!u)return '아이디를 입력해 주세요.';
- if(!/^[a-zA-Z0-9_]{3,16}$/.test(u))return '아이디는 영문/숫자/밑줄 3~16자로 해주세요.';
- if(sign&&(!p||p.length<6))return '비밀번호는 6자 이상으로 해주세요.';return '';}
-async function login(){
- if(!sb)return say('서버에 연결하지 못했어요. 인터넷을 확인하고 다시 시도해 주세요.');
- const u=$g('auser').value.trim(),p=$g('apass').value,er=check(u,p,false);if(er)return say(er);
- busy(true);say('로그인 중…',true);
- try{
-  let r=await sb.auth.signInWithPassword({email:emailFor(u),password:p});
-  if(r.error&&(r.error.code==='invalid_credentials'||/invalid login/i.test(String(r.error.message||'')))){const r2=await sb.auth.signInWithPassword({email:emailFor(u,ID_DOM_OLD),password:p});if(!r2.error)r=r2;}
-  if(r.error){say(errText(r.error));busy(false);return;}
-  let name=u;try{const q=await sb.from('profiles').select('username').eq('id',r.data.user.id).single();if(q.data&&q.data.username)name=q.data.username;}catch(e){}
-  say('');busy(false);enter(name,r.data.user.id);
- }catch(e){say(errText(e));busy(false);}
-}
-async function sign(){
- if(!sb)return say('서버에 연결하지 못했어요. 인터넷을 확인하고 다시 시도해 주세요.');
- const u=$g('auser').value.trim(),p=$g('apass').value,er=check(u,p,true);if(er)return say(er);
- busy(true);
- try{
-  const r=await sb.auth.signUp({email:emailFor(u),password:p});
-  if(r.error){say(/already|registered/i.test(r.error.message)?'이미 있는 아이디예요.':errText(r.error));busy(false);return;}
-  const q=await sb.from('profiles').insert({id:r.data.user.id,username:u});
-  if(q.error){say('이미 있는 아이디예요.');busy(false);return;}
-  say('계정을 만들었어요!',true);busy(false);setTimeout(()=>enter(u,r.data.user.id),600);
- }catch(e){say(errText(e));busy(false);}
-}
-bl.onclick=login;bs.onclick=sign;
+bl.onclick=()=>hubLogin();bs.onclick=()=>hubLogin('up');
 $g('aguest').onclick=()=>{window.bfTrial=true;enter('체험',null);};   // 로그인 없이 시작: 계정 기록·클라우드 저장·친구는 꺼져요
-gate.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')login();},true);
+gate.addEventListener('keydown',e=>{e.stopPropagation();},true);
 gate.addEventListener('keyup',e=>e.stopPropagation(),true);
 me.onclick=async()=>{try{if(csOn&&csDirty)await csPush();}catch(e){}csUid=null;csOn=false;csState='';frStop();try{await sb.auth.signOut({scope:'local'});}catch(e){}   /* 이 브라우저만 로그아웃 (허브·다른 게임과 같은 로그인 칸을 써요) */window.bfUser=null;window.bfUid=null;marked=false;me.classList.remove('show');prof.classList.remove('show');$g('apass').value='';say('');gate.classList.add('show');};
 (async()=>{
@@ -18683,5 +18647,6 @@ me.onclick=async()=>{try{if(csOn&&csDirty)await csPush();}catch(e){}csUid=null;c
 })();
 </script>
 <script src="https://frenchfries777.com/games/ff-profile.js"></script>
+<script src="https://frenchfries777.com/games/ff-auth.js?v=20261204a"></script>
 </body>
 </html>

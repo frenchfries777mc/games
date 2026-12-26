@@ -2,7 +2,7 @@
  "name": "Crown Envoy",
  "latest": "0.8",
  "latestFile": "CrownEnvoy-v0.8.html",
- "updated": "2026-12-14",
+ "updated": "2026-12-26",
  "versions": [
   {
    "version": "0.8",
@@ -13,7 +13,7 @@
    "latest": true,
    "size": 8548655,
    "sha256": "9925a803e045",
-   "build": "b210"
+   "build": "b211"
   },
   {
    "version": "0.7",

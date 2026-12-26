@@ -7840,7 +7840,7 @@ function whenFF(cb){if(window.FFProfile){cb();return;}let n=0;const t=setInterva
 async function mark(){if(marked||!S||!S.user)return;marked=true;whenFF(async()=>{paint();try{const sb=await ensureSb();await window.FFProfile.markPlayed(sb,'crownenvoy');}catch(e){}});}
 pbtn.onclick=async()=>{if(!window.FFProfile||!S||!S.user)return;try{const sb=await ensureSb();window.FFProfile.open(sb,S.user.id);}catch(e){}};
 function close(){const o=$('#authOv');if(o)o.remove();}
-function open(){close();const o=document.createElement('div');o.id='authOv';document.body.appendChild(o);
+function open(){if(!(S&&S.user)){try{if(window.FFAuth&&FFAuth.openLogin){FFAuth.openLogin();return;}}catch(e){}location.href='https://frenchfries777.com/log-in/?next='+encodeURIComponent(location.href);return;}close();const o=document.createElement('div');o.id='authOv';document.body.appendChild(o);
   o.onclick=e=>{if(e.target===o)close();};draw();}
 function draw(){const o=$('#authOv');if(!o)return;const keepId=(($('#aEm')||{}).value)||'';
   if(S&&S.user){o.innerHTML='<div class="ab"><h2>Frenchfries777 계정</h2><div class="as"></div><div style="font-size:16px;font-weight:800" class="un"></div><div class="as" style="margin-top:2px"></div><div class="ar"><button class="btn" data-a="close">닫기</button><button class="btn danger" data-a="out">로그아웃</button></div></div>';
