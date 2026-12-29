@@ -250,3 +250,7 @@ window.FFLang={ get:function(){ return now; }, script:function(){ return scr(); 
   if(/(^|\/)(log-in|oauth|itch-login|store|claude-key|play)(\/|$)/.test(location.pathname)||/\/[^\/]*(Stickseum|BEACONFALL|CrownEnvoy)-v?[\w.]+\.html$/i.test(location.pathname)) return;
   window.__ffTaloric=1; var s=document.createElement('script'); s.src='https://taloric.frenchfries777.com/embed/ask-taloric.js'; s.defer=true; (document.head||document.documentElement).appendChild(s);
 }catch(e){} })();
+/* Cloudflare Web Analytics: frenchfries777.com 쿠키 없는 방문 집계 (자동 삽입이 Worker 응답에는 안 붙어서 직접 불러와요) */
+(function(){ try{ var h=location.hostname; if(!/(^|\.)frenchfries777\.com$/.test(h)||/^apps\./.test(h)||window.__ffCfa) return; window.__ffCfa=1;
+  var s=document.createElement('script'); s.type='module'; s.defer=true; s.src='https://static.cloudflareinsights.com/beacon.min.js'; s.setAttribute('data-cf-beacon','{"token": "acd7786abc6d466a828f9017f46c3aad"}'); (document.head||document.documentElement).appendChild(s);
+}catch(e){} })();
