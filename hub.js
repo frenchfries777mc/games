@@ -797,6 +797,13 @@ async function coinClaim(){
 var coinDay='';
 function kstNow(){ return new Date(Date.now()+9*3600e3).toISOString().slice(0,10); }
 function coinWatch(){ var chk=function(){ if(me&&sb&&coinDay&&coinDay!==kstNow()) coinDaily(); }; setInterval(chk,30000); document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') chk(); }); }
+/* 새 위쪽 바에는 코인 칩이 없어서 로그인해도 허브 코인이 안 보였어요: 바의 .tb 안에 칩을 만들어 넣어요 */
+function coinChipEnsure(){
+  if($('#coinChip')) return; var tb=document.querySelector('#ffnTop .tb')||document.querySelector('.ffhb-strip .tb')||document.querySelector('#ffTop .tb')||document.querySelector('.tb'); if(!tb) return;
+  var w=document.createElement('span'); w.className='cchip'; w.style.display='none';
+  w.innerHTML='<button type="button" class="cc-b" id="coinChip" title="Hub Coin" aria-haspopup="true"><span aria-hidden="true">🪙</span><b id="coinChipN" data-notr>0</b></button><div class="cc-dd" id="coinDd" hidden><div class="coinbar" id="coinBar"></div></div>';
+  tb.insertBefore(w,tb.firstChild); try{ hCoinSwap(w); }catch(e){} paintCoin();
+}
 function coinChip(){
   var c=$('#coinChip'), d=$('#coinDd'); if(!c||!d) return;
   c.onclick=function(e){ e.stopPropagation(); var o=d.hidden; d.hidden=!o; c.setAttribute('aria-expanded',o?'true':'false'); };
@@ -1206,7 +1213,7 @@ function searchInit(){
 
 function start(){
   if(!CMP&&(/[?&]post=\d+/.test(location.search)||/^#(feedback|lfg|gallery|friends|chat|community)$/.test(location.hash))){ location.replace(CMURL+location.search+(location.hash==='#community'?'':location.hash)); return; }
-  coinChip(); coinWatch(); banner(); searchInit();
+  coinChipEnsure(); coinChip(); coinWatch(); banner(); searchInit();
   fromUrl(); loadNews(); toPN();
   if(location.hash==='#poll') setTimeout(openPolls,400);
   if(tab==='fb'){ setTimeout(scrollToCm,300); }
