@@ -1148,7 +1148,27 @@ async function sxApps(){
     SX.apps=out.map(function(x){ return {name:String(x.name), tag:String(x.tagline||''), url:String(x.url), sec:String(x.section||''), dev:String(x.dev||''), txt:(x.name+' '+(x.tagline||'')+' '+(x.tags||[]).join(' ')+' '+(SECW[x.section]||'')+' '+(x.dev||'')).toLowerCase()}; });
   }catch(e){}
 }
+function openBarSearch(nt){
+  var sb=nt.querySelector('.fn-sb'), inp;
+  var go=function(e){ var el=$('#srxBox'); if(!el) return; var rs=el.querySelectorAll('.sr'); if(e.key==='Escape'){ closeSearch(); return; } if(!rs.length) return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); SX.sel=(SX.sel+(e.key==='ArrowDown'?1:-1)+rs.length)%rs.length; [].forEach.call(rs,function(r,i){ r.classList.toggle('sel',i===SX.sel); }); rs[SX.sel].scrollIntoView({block:'nearest'}); }
+    else if(e.key==='Enter'){ e.preventDefault(); (rs[SX.sel<0?0:SX.sel]).click(); } };
+  if(!sb){ sb=document.createElement('div'); sb.className='fn-sb';
+    sb.innerHTML='<span class="fn-si">🔍</span><input type="search" autocomplete="off" placeholder="'+esc(F('게임, 교육, 도구, 앱, 위키, 게시판 글 검색'))+'"><button type="button" class="fn-sx" aria-label="'+esc(F('닫기'))+'">×</button>';
+    nt.appendChild(sb); inp=sb.querySelector('input'); var qt=null;
+    inp.addEventListener('input',function(){ clearTimeout(qt); qt=setTimeout(function(){ runSearch(inp.value); },180); });
+    inp.addEventListener('keydown',go); sb.querySelector('.fn-sx').addEventListener('click',closeSearch); }
+  inp=sb.querySelector('input');
+  var el=$('#srxBox'); if(el&&!el.classList.contains('srx-bar')){ el.remove(); el=null; }
+  if(!el){ el=document.createElement('div'); el.id='srxBox'; el.className='hn-bg srx srx-bar'; document.body.appendChild(el);
+    el.innerHTML='<div class="hn-b"><div class="srs"></div></div>';
+    el.addEventListener('click',function(e){ if(e.target===el) closeSearch(); var a=e.target.closest('[data-post]'); if(a){ e.preventDefault(); closeSearch(); if(window.FFHub) FFHub.openPost(+a.getAttribute('data-post')); } }); }
+  var r=nt.getBoundingClientRect(); if(r.top<0) window.scrollBy(0,r.top); r=nt.getBoundingClientRect();
+  el.style.top=Math.max(0,Math.round(r.bottom))+'px'; nt.classList.add('fn-sch'); el.style.display='flex';
+  inp.focus(); inp.select(); sxLoad().then(function(){ if(inp.value) runSearch(inp.value); }); sxApps().then(function(){ if(inp.value) runSearch(inp.value); });
+}
 function openSearch(){
+  var nt=document.getElementById('ffnTop'); if(nt&&nt.querySelector('.fn-rt')) return openBarSearch(nt);
   var el=$('#srxBox'); if(!el){ el=document.createElement('div'); el.id='srxBox'; el.className='hn-bg srx'; document.body.appendChild(el);
     el.innerHTML='<div class="hn-b"><div class="hn-h"><b>🔍 '+esc(F('검색'))+'</b><button type="button" class="hn-x" aria-label="'+esc(F('닫기'))+'">×</button></div><input type="search" autocomplete="off" placeholder="'+esc(F('게임, 교육, 도구, 앱, 위키, 게시판 글 검색'))+'"><div class="srs"></div></div>';
     el.addEventListener('click',function(e){ if(e.target===el||e.target.closest('.hn-x')) closeSearch(); var a=e.target.closest('[data-post]'); if(a){ e.preventDefault(); closeSearch(); if(window.FFHub) FFHub.openPost(+a.getAttribute('data-post')); } });
@@ -1159,7 +1179,7 @@ function openSearch(){
       else if(e.key==='Enter'){ e.preventDefault(); (rs[SX.sel<0?0:SX.sel]).click(); } }); }
   el.style.display='flex'; var i=el.querySelector('input'); i.focus(); i.select(); sxLoad().then(function(){ if(i.value) runSearch(i.value); }); sxApps().then(function(){ if(i.value) runSearch(i.value); });
 }
-function closeSearch(){ var el=$('#srxBox'); if(el&&el.style.display!=='none'){ el.style.display='none'; var i=el.querySelector('input'); if(i) i.blur(); } }
+function closeSearch(){ var nt=document.getElementById('ffnTop'); if(nt&&nt.classList.contains('fn-sch')){ nt.classList.remove('fn-sch'); var bi=nt.querySelector('.fn-sb input'); if(bi) bi.blur(); } var el=$('#srxBox'); if(el&&el.style.display!=='none'){ el.style.display='none'; var i=el.querySelector('input'); if(i) i.blur(); } }
 async function runSearch(v){
   var el=$('#srxBox'), R=el&&el.querySelector('.srs'); if(!R) return; var q=String(v||'').trim(), my=++SX.seq; SX.sel=-1;
   if(!q){ R.innerHTML=''; return; } var ql=q.toLowerCase(), h='';
