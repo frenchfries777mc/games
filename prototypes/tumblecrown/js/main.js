@@ -14,6 +14,10 @@ trDom(document.body);
 const $ = id => document.getElementById(id);
 { const ab = $('achBtnImg'); if (ab) ab.src = 'item/ui-ach.svg?v=' + BUILD; }   // 도전과제 단추 로고도 새 빌드마다 새로 받아요
 const qs = new URLSearchParams(location.search);
+// 클라우드플레어 방 서버 (시험 중): 주소에 ?ws=1 을 붙이면 켜지고 ?ws=0 이면 꺼져요. 연결이 안 되거나 버전이 다르면 자동으로 기존 방(서버 방장·친구 방장)으로 가요
+const WS_BASE = 'wss://tc-rooms.frenchfries777mc.workers.dev';
+let WSON = false, WSB = WS_BASE, pgTimer = 0;
+try { const w = qs.get('ws'); if (w === '1') localStorage.setItem('tc_ws', '1'); else if (w === '0') localStorage.removeItem('tc_ws'); WSON = localStorage.getItem('tc_ws') === '1'; const b = qs.get('wsb'); if (b && /^ws:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(b) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) WSB = b; } catch (e) { }
 const DEV_CH = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && qs.has("ch");
 const PUB_CAP = 10, PICK_T = 25, PREFIX = 'ff-tumblecrown-', CODE_CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', SNAP_HZ = 20;
 const TOUCH = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
@@ -642,6 +646,8 @@ function leaveNet() {
   S.ph = null; S.pub = false; S.rdy = {}; S.bans = null; S.mg = (S.mg | 0) + 1;
   hubRoom(false); cancelInvites();
   if (S.peer) { try { S.peer.destroy(); } catch (e) { } }
+  if (S.wsc) { try { S.wsc.close(); } catch (e) { } S.wsc = null; }
+  S.viaWs = 0; S.rtt = null; S.gap = null; S.lastS = 0; clearInterval(pgTimer);
   S.peer = null; S.conn = null; S.conns = {}; S.net = null; S.code = '';
 }
 function send(d) { if (S.conn && S.conn.open) try { S.conn.send(d); } catch (e) { } }
@@ -666,7 +672,29 @@ if (qs.get('dedicated') === '1') {
 function paintModes() { seasonRoll(); seaNotice(); $('modeCards').innerHTML = Object.keys(MODES).map(k => '<button class="mcard" data-m="' + k + '" style="background-image:url(mode-' + k + '.jpg?v=' + BUILD + '),url(mode-normal.jpg?v=' + BUILD + ')"><img class="lg" alt="" src="mode-' + k + '-logo.png?v=' + BUILD + '" onerror="this.onerror=null;this.src=\'mode-normal-logo.png\'"><b>' + MODES[k].name + '</b><small>' + MODES[k].desc + (k === 'rank' ? '<br>' + T('내 랭킹 {0}점 · {1}', SAVE.rating | 0, charRankFor(SAVE.rating | 0).name) : '') + '</small></button>').join(''); $('modeCards').querySelectorAll('button').forEach(b => b.onclick = () => { SFX.play('click'); S.mode = b.dataset.m; startMatch(); }); }
 function startMatch(n) {
   if (!window.Peer) { homeMsg(T('연결 도구를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.')); return; }
-  leaveNet(); homeMsg(T('같이 할 사람을 찾는 중...')); matchTry(n || 1, S.mg);
+  leaveNet(); homeMsg(T('같이 할 사람을 찾는 중...'));
+  if (WSON && !S.srv) { wsMatch(1, S.mg); return; }   // 클라우드플레어 방이 켜져 있으면 먼저 거기로, 안 되면 아래 기존 방으로 가요
+  matchTry(n || 1, S.mg);
+}
+function startPing() { clearInterval(pgTimer); pgTimer = setInterval(() => { if (S.net === 'guest' && S.conn && S.conn.open) send({ t: 'pg', c: performance.now() }); else clearInterval(pgTimer); }, 2000); }
+function wsMatch(n, gen) {
+  if (S.mg !== gen) return;
+  if (n > 12) { matchTry(1, gen); return; }
+  let ws, joined = false, closed = false, wrap = null;
+  const fall = to => { if (closed) return; closed = true; clearTimeout(tm); try { ws.close(); } catch (e) { } if (S.mg === gen) to(); };
+  const tm = setTimeout(() => { if (!joined) fall(() => matchTry(1, gen)); }, 5000);
+  try { ws = new WebSocket(WSB + '/ws/' + MODES[S.mode || 'normal'].key + n); } catch (e) { clearTimeout(tm); matchTry(1, gen); return; }
+  wrap = { open: false, send(d) { if (ws.readyState === 1) ws.send(JSON.stringify(d)); }, close() { try { ws.close(); } catch (e) { } } };
+  ws.onopen = () => { wrap.open = true; wrap.send({ t: 'hello', ver: VERSION, bld: BUILD, uid: UID, aid: myAid(), name: myName(), role: SAVE.role, col: SAVE.col | 0, cos: myCos(), mp: mastOf(SAVE.role).mp, rl: mastOf(SAVE.role).rl, ti: (myTitle() || {}).id || '', tk: (myTitle() || {}).tk | 0 }); };
+  ws.onmessage = e => {
+    if (S.mg !== gen) return; let d; try { d = JSON.parse(e.data); } catch (x) { return; }
+    if (joined) { guestMsg(d); return; }
+    if (d && d.t === 'deny') { fall(() => d.bld ? matchTry(1, gen) : wsMatch(n + 1, gen)); return; }   // 가득 찼거나 이미 시작했으면 다음 방, 버전이 다르면 기존 방
+    if (d && d.t === 'welcome') { joined = true; clearTimeout(tm); S.net = 'guest'; S.conn = wrap; S.wsc = wrap; S.viaWs = 1; S.pub = true; startPing(); }
+    guestMsg(d);
+  };
+  ws.onclose = () => { if (!joined) { fall(() => matchTry(1, gen)); return; } wrap.open = false; if (S.conn !== wrap) return; const wasGame = inGame(); endToLobby(wasGame ? T('방장이 나가서 대전이 끝났어요.') : T('방이 닫혔어요.')); };
+  ws.onerror = () => { };
 }
 function matchGone(p) { if (p) try { p.destroy(); } catch (e) { } }
 function matchTry(n, gen) {
@@ -700,7 +728,7 @@ function matchJoin(n, gen) {
       if (done) { guestMsg(d); return; }
       if (d && d.t === 'deny') { try { c.close(); } catch (e) { } next(); return; }
       if (d && d.t === 'welcome' && d.ver && d.ver !== VERSION) { try { c.close(); } catch (e) { } next(); return; }
-      if (d && d.t === 'welcome') { done = true; clearTimeout(tm); S.net = 'guest'; S.conn = c; S.pub = true; c.on('close', () => { if (S.conn !== c) return; const wasGame = inGame(); endToLobby(wasGame ? T('방장이 나가서 대전이 끝났어요.') : T('방이 닫혔어요.')); }); }
+      if (d && d.t === 'welcome') { done = true; clearTimeout(tm); S.net = 'guest'; S.conn = c; S.pub = true; startPing(); c.on('close', () => { if (S.conn !== c) return; const wasGame = inGame(); endToLobby(wasGame ? T('방장이 나가서 대전이 끝났어요.') : T('방이 닫혔어요.')); }); }
       guestMsg(d);
     });
     c.on('close', () => { if (!done) next(); });
@@ -736,6 +764,7 @@ function hostMsg(c, d) {
     c.send({ t: 'welcome', ver: VERSION, uid }); hostLobby(); if (S.scr === 'sRoom') paintRoom(); SFX.play('click');
     return;
   }
+  if (d.t === 'pg') { try { c.send({ t: 'pg', c: d.c }); } catch (e) { } return; }
   const uid = c._uid; if (!uid) return;
   if (d.t === 'rdy' && !S.G && S.ph === 'pick') { S.rdy[uid] = !S.rdy[uid]; hostLobby(); if (S.scr === 'sRoom') paintRoom(); }
   else if (d.t === 'ping' && S.G) { const p = S.G.players.find(q => q.uid === uid); if (p && !p.dead && (p.pgT || 0) < S.G.t && isFinite(d.x) && isFinite(d.z)) { p.pgT = S.G.t + 2; S.G.ev.push({ k: 'ping', id: p.id, tm: p.team, x: +d.x, z: +d.z, pk: PINGK[d.pk] ? d.pk : 'go' }); if (!PINGK[d.pk] || d.pk === 'go') goBots(S.G, p.team, +d.x, +d.z); } }
@@ -830,8 +859,10 @@ function guestMsg(d) {
   else if (d.t === 'lobby') { S.slots = d.slots; S.ph = d.ph; S.cap = d.cap || PUB_CAP; S.pub = !!d.pub; S.priv = !!d.priv; S.pickT = d.pt; S.bans = d.bn || null; S.ft = d.ft; if (S.scr === 'sRoom') paintRoom(); }
   else if (d.t === 'deny') { homeMsg(d.ver ? T('버전이 달라요. 이 방은 {0} 버전이에요.', d.ver) : T(d.why || '들어갈 수 없어요.')); leaveNet(); }
   else if (d.t === 'start') { S.back = 0; S.bans = null; S.me = d.pid; { useChapter(safeCh(d.ch)); if (d.md) S.mode = d.md; useMode(d.md || 'normal'); if (d.th) CH.theme = d.th; } startClient(); }
+  else if (d.t === 'pg') { const r = performance.now() - d.c; S.rtt = S.rtt == null ? r : S.rtt * 0.7 + r * 0.3; }
   else if (d.t === 's') {
     if (S.back) return;
+    { const nw = performance.now(); if (S.lastS) { const g = nw - S.lastS; S.gap = S.gap == null ? g : S.gap * 0.9 + g * 0.1; if (g > (S.gapW || 0)) S.gapW = g; } S.lastS = nw; }
     if (d.S && d.S.c != null && d.S.c !== chapterIndex()) { useChapter(d.S.c, true); S.built = false; }
     S.snap = d.S; if (d.ev) for (const e of d.ev) S.evq.push(e);
   }
@@ -1763,7 +1794,7 @@ function frame(now) {
   requestAnimationFrame(frame);
   // 최적화를 켜면 1초에 30번만 그려요 (휴대폰 발열·배터리)
   if (FPS_CAP && now - lastF < 1000 / FPS_CAP - 2) return; lastF = now;
-  { const fb = $('fpsBox'); if (SAVE.set.fps) { fpsN++; if (now - fpsT >= 500) { fb.textContent = Math.round(fpsN * 1000 / (now - fpsT)) + ' FPS'; fpsN = 0; fpsT = now; } if (fb.style.display !== 'block') fb.style.display = 'block'; } else if (fb.style.display !== 'none') fb.style.display = 'none'; }   // 설정에서 켜면 오른쪽 위에 FPS를 보여줘요
+  { const fb = $('fpsBox'); if (SAVE.set.fps) { fpsN++; if (now - fpsT >= 500) { fb.textContent = Math.round(fpsN * 1000 / (now - fpsT)) + ' FPS' + (S.net === 'guest' && S.rtt != null ? ' · ' + T('핑') + ' ' + Math.round(S.rtt) + ' · ' + T('틱') + ' ' + Math.round(S.gap || 0) + '/' + Math.round(S.gapW || 0) + (S.viaWs ? ' · CF' : ' · P2P') : ''); S.gapW = 0; fpsN = 0; fpsT = now; } if (fb.style.display !== 'block') fb.style.display = 'block'; } else if (fb.style.display !== 'none') fb.style.display = 'none'; }   // 설정에서 켜면 오른쪽 위에 FPS를 보여줘요
   const raw = now - lastT; lastT = now; const dt = Math.min(0.05, raw / 1000);
   if (now - (S.ambN || 0) > 1000) { S.ambN = now; SFX.ambient(inGame() && S.scr === '' && S.snap && S.snap.ph === 'play' ? CH.theme : ''); }
   // 방장 컴퓨터가 느리면(화면 간격이 길게 이어지면) 스스로 가벼운 모드로 바꿔요: 전송 줄이기, 봇 판단 줄이기, 가벼운 화질 (규칙은 그대로)
