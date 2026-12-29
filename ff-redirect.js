@@ -5,7 +5,7 @@ var OLD='frenchfries777mc.github.io';
 if(location.hostname!==OLD||window.__ffRedir)return;window.__ffRedir=1;
 /* github.io 주소는 검색에 나오지 않게 해요 (검색에는 frenchfries777.com 과 taloric.frenchfries777.com 만) */
 try{var rb=document.createElement('meta');rb.name='robots';rb.content='noindex';document.head.appendChild(rb)}catch(e){}
-var SAME=(window.FF_NAV&&FF_NAV.repos)||['games','educations','tools','seumarena'],SUB={'chat.frenchfries777.com':'/hub/chat','apps.frenchfries777.com':'/app'};
+var SAME=((window.FF_NAV&&FF_NAV.repos)||['games','educations','tools','seumarena']).concat(['chat']),SUB={'chat.frenchfries777.com':'/chat','apps.frenchfries777.com':'/app'}; /* 챗은 github.io/chat/ 에 따로 올라가 있어서 /hub/chat/ 으로 보내면 404 예요 */
 function map(href){try{var u=new URL(href,location.href),h=u.hostname.replace(/^www\./,''),p=u.pathname,s=p.split('/')[1],np=null;
 if(!/^https?:$/.test(u.protocol))return null;
 if(h==='frenchfries777.com'){if(/^\/log-in(\/|$)/.test(p))return null;np=SAME.indexOf(s)>-1?p:'/hub'+p}
