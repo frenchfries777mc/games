@@ -1,0 +1,11 @@
+name = "tc-rooms"
+main = "tc-rooms.js"
+compatibility_date = "2026-11-01"
+
+[[durable_objects.bindings]]
+name = "TC_ROOM"
+class_name = "TcRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TcRoom"]
