@@ -80,7 +80,7 @@ export function lineClear(ax, az, bx, bz) {
 }
 
 // 길찾기: 목표 칸에서 퍼져 나가는 거리 지도를 만들어 두고 재사용해요
-let QB = new Int32Array(0);
+let HK = new Float64Array(0), HV = new Int32Array(0);
 function field(ti, tj, now) {
   // 목표가 조금씩 움직여도 같은 지도를 쓰도록 목표 칸을 두 칸 단위로 맞춰요 (맞춘 칸이 벽이면 그대로 써요)
   const qi = ti & ~1, qj = tj & ~1; if ((qi !== ti || qj !== tj) && floorCell(qi, qj)) { ti = qi; tj = qj; }
@@ -88,11 +88,14 @@ function field(ti, tj, now) {
   if (f) return f.d;   // 한 칸에서 퍼진 거리 지도는 지도가 바뀌지 않는 한 늘 맞아요 (바뀌면 FIELDS를 비워요)
   const N = MW * MH, d = new Float32Array(N).fill(1e9), g = GRID;
   if (!floorCell(ti, tj)) return d;
-  // 같은 칸이 여러 번 들어올 수 있어서 큐는 돌아가는 고리로 둬요
-  let cap = 1; while (cap < N * 2) cap <<= 1; if (QB.length !== cap) QB = new Int32Array(cap); const m = cap - 1, q = QB; let h = 0, t = 0;
-  d[tj * MW + ti] = 0; q[t++ & m] = tj * MW + ti;
-  while (h < t) {
-    const c = q[h++ & m], i = c % MW, j = (c / MW) | 0, cd = d[c];
+  // 가까운 칸부터 확정해 나가는 길찾기예요 (같은 칸을 여러 번 다시 계산하지 않아서 빨라요. 만들어지는 거리 지도는 같아요)
+  if (HK.length < N * 3) { HK = new Float64Array(N * 3); HV = new Int32Array(N * 3); }
+  let hk = HK, hv = HV, hn = 1; hk[0] = 0; hv[0] = tj * MW + ti; d[tj * MW + ti] = 0;
+  while (hn > 0) {
+    const k0 = hk[0], c = hv[0];
+    { hn--; const lk = hk[hn], lv = hv[hn]; let p = 0; for (; ;) { let ch = 2 * p + 1; if (ch >= hn) break; if (ch + 1 < hn && hk[ch + 1] < hk[ch]) ch++; if (hk[ch] >= lk) break; hk[p] = hk[ch]; hv[p] = hv[ch]; p = ch; } hk[p] = lk; hv[p] = lv; }
+    const cd = d[c]; if (k0 > cd + 1e-3) continue;   // 이미 더 짧은 길로 처리한 칸이에요
+    const i = c % MW, j = (c / MW) | 0;
     for (let dj = -1; dj <= 1; dj++) {
       const nj = j + dj; if (nj < 0 || nj >= MH) continue;
       for (let di = -1; di <= 1; di++) {
@@ -100,7 +103,11 @@ function field(ti, tj, now) {
         const nc = nj * MW + ni; if (g[nc] !== 1) continue;
         if (di && dj && (g[j * MW + ni] !== 1 || g[nj * MW + i] !== 1)) continue;
         const nd = cd + (di && dj ? 1.414 : 1);
-        if (nd < d[nc]) { d[nc] = nd; q[t++ & m] = nc; }
+        if (nd < d[nc]) {
+          d[nc] = nd;
+          if (hn >= hk.length) { const k2 = new Float64Array(hk.length * 2), v2 = new Int32Array(hv.length * 2); k2.set(hk); v2.set(hv); hk = HK = k2; hv = HV = v2; }
+          let p = hn++; while (p > 0) { const pp = (p - 1) >> 1; if (hk[pp] <= nd) break; hk[p] = hk[pp]; hv[p] = hv[pp]; p = pp; } hk[p] = nd; hv[p] = nc;
+        }
       }
     }
   }
