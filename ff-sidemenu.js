@@ -90,6 +90,7 @@
   'html[data-ff-theme=light] #ffnTop #ffTop .srx-btn{background:#f7f5ef;border-color:#e4dfd2;color:#111}'+
   '#ffnTop .cchip{position:relative;display:inline-block;margin:0}#ffnTop .cc-b{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:10px;border:1px solid #262626;background:rgba(14,14,14,.6);color:#fff;font:inherit;font-size:14px;cursor:pointer;line-height:1}#ffnTop .cc-b b{color:#ffd54a;font-family:Oswald,sans-serif;font-size:15.5px;font-weight:600}#ffnTop .cc-b:hover,#ffnTop .cc-b[aria-expanded=true]{border-color:#ffd54a}#ffnTop .cc-dd{position:absolute;right:0;top:calc(100% + 8px);z-index:2147480000;width:min(440px,calc(100vw - 24px))}'+
   'html[data-ff-theme=light] #ffnTop .cc-b{background:#f7f5ef;border-color:#e4dfd2;color:#111}html[data-ff-theme=light] #ffnTop .cc-b b{color:#9a7300}'+
+  '#ffnTop .cc-b .hci{width:18px;height:18px;margin:0;display:block;flex:none;vertical-align:middle}#ffnTop .cc-b span[aria-hidden]{display:inline-flex;align-items:center}'+
   '#ffnTop .fn-sb{display:none;flex:1 1 auto;min-width:0;align-items:center;gap:10px}#ffnTop.fn-sch .fn-logo,#ffnTop.fn-sch .fn-nw,#ffnTop.fn-sch .fn-rt{display:none!important}#ffnTop.fn-sch .fn-sb{display:flex}'+
   '#ffnTop .fn-si{flex:none;font-size:16px}#ffnTop .fn-sb input{flex:1 1 auto;min-width:0;height:42px;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:17px;padding:0 4px;-webkit-appearance:none;appearance:none}#ffnTop .fn-sb input::-webkit-search-cancel-button{display:none}'+
   '#ffnTop .fn-sx{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid #262626;background:rgba(14,14,14,.6);color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:0}'+
@@ -117,7 +118,7 @@
       sb.style.cssText='flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:rgba(14,14,14,.6);border:1px solid #262626;color:#fff;font-size:16px;cursor:pointer;padding:0';
       top.appendChild(sb);
       sb.addEventListener('click',function f(e){ if(sb.onclick) return; sb.removeEventListener('click',f); e.stopImmediatePropagation(); e.preventDefault(); if(window.__ffHubJs||document.querySelector('script[src*="/hub.js"]')){ setTimeout(function(){ if(sb.onclick) sb.click(); },500); return; }   /* hub.js 를 이미 불렀으면 또 부르지 않아요 (리스너·타이머가 두 번 걸리지 않게) */
-      window.__ffHubJs=1; var sc=document.createElement('script'); sc.src='https://frenchfries777.com/games/hub.js?v=20261229b'; sc.onload=function(){ setTimeout(function(){ if(sb.onclick) sb.click(); },500); }; document.head.appendChild(sc); },true);
+      window.__ffHubJs=1; var sc=document.createElement('script'); sc.src='https://frenchfries777.com/games/hub.js?v=20261230a'; sc.onload=function(){ setTimeout(function(){ if(sb.onclick) sb.click(); },500); }; document.head.appendChild(sc); },true);
       var ac=document.querySelector('[data-ff-account]'); if(ac){ var tb=document.createElement('div'); tb.className='tb'; tb.appendChild(ac); top.appendChild(tb); }
     }
     rt.appendChild(top);
