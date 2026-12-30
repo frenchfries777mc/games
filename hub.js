@@ -803,6 +803,20 @@ function coinChipEnsure(){
   var w=document.createElement('span'); w.className='cchip'; w.style.display='none';
   w.innerHTML='<button type="button" class="cc-b" id="coinChip" title="Hub Coin" aria-haspopup="true"><span aria-hidden="true">🪙</span><b id="coinChipN" data-notr>0</b></button><div class="cc-dd" id="coinDd" hidden><div class="coinbar" id="coinBar"></div></div>';
   tb.insertBefore(w,tb.firstChild); try{ hCoinSwap(w); }catch(e){} paintCoin();
+  /* 칩은 바 안의 알림·투표 버튼과 똑같은 모양(테두리, 모서리, 바탕, 높이, 글자 크기)으로 맞춰요: 페이지마다 달라서 옆 버튼의 실제 값을 읽어 와요 */
+  var tm=null, look=function(){ clearTimeout(tm); tm=setTimeout(coinChipLook,60); };
+  try{ new MutationObserver(look).observe(tb,{childList:true,subtree:true}); new MutationObserver(look).observe(document.documentElement,{attributes:true,attributeFilter:['data-ff-theme']}); }catch(e){}
+  window.addEventListener('resize',look); setTimeout(coinChipLook,400); setTimeout(coinChipLook,1800);
+}
+function coinChipLook(){
+  var c=$('#coinChip'); if(!c||!c.offsetParent) return; var tb=c.closest('.tb')||document, ref=null, sel=['.ffa-bell','.ffa-vote','.ffa-set','.srx-btn'];
+  for(var i=0;i<sel.length&&!ref;i++){ var e=tb.querySelector(sel[i])||document.querySelector('#ffnTop '+sel[i]); if(e&&e.offsetParent&&e.getBoundingClientRect().height>0) ref=e; }
+  if(!ref) return; var cs=getComputedStyle(ref), P=function(k,v){ c.style.setProperty(k,v,'important'); };
+  var bw=cs.borderTopWidth, bd=(parseFloat(bw)>0)?(bw+' '+cs.borderTopStyle+' '+cs.borderTopColor):'0 none transparent';
+  P('border',bd); P('border-radius',cs.borderRadius); P('background-color',cs.backgroundColor); P('background-image','none'); P('color',cs.color);
+  P('height',Math.round(ref.getBoundingClientRect().height)+'px'); P('box-sizing','border-box'); P('padding','0 '+(parseFloat(cs.paddingLeft)||10)+'px'); P('margin','0'); P('gap','6px');
+  P('font-size',cs.fontSize); P('line-height','1');
+  var n=c.querySelector('b'); if(n){ n.style.setProperty('color','var(--fry,#ffd54a)','important'); n.style.setProperty('font-size','15px','important'); }
 }
 function coinChip(){
   var c=$('#coinChip'), d=$('#coinDd'); if(!c||!d) return;
