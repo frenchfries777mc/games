@@ -6582,9 +6582,9 @@ function deviceChoosePanel(){
   if(document.getElementById('deviceChoose')) return;
   const rec=isTouchDevice()?'mobile':'pc';
   const el=document.createElement('div'); el.id='deviceChoose';
-  el.innerHTML='<div class="dcBox"><h2>어떤 기기로 하고 있어요?</h2><p>처음 한 번만 물어봐요. 나중에 설정의 「기기」에서 바꿀 수 있어요.</p><div class="dcRow">'+
-    '<button type="button" data-k="mobile"'+(rec==='mobile'?' class="rec"':'')+'><b>📱 모바일</b><span>효과를 줄여서 가볍게 (30프레임)</span></button>'+
-    '<button type="button" data-k="pc"'+(rec==='pc'?' class="rec"':'')+'><b>🖥️ 컴퓨터</b><span>기존 그대로</span></button></div></div>';
+  el.innerHTML='<div class="dcBox"><h2>어떤 기기로 하고 있어요?</h2><div class="dcRow">'+
+    '<button type="button" data-k="mobile"'+(rec==='mobile'?' class="rec"':'')+'><b>📱 모바일</b></button>'+
+    '<button type="button" data-k="pc"'+(rec==='pc'?' class="rec"':'')+'><b>🖥️ 컴퓨터</b></button></div></div>';
   el.querySelectorAll('button').forEach(b=>{ b.onclick=()=>{ deviceSet(b.getAttribute('data-k')); el.remove(); try{ renderSettingsScreen(); }catch(e){} }; });
   document.body.appendChild(el);
 }

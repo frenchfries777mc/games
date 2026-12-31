@@ -699,7 +699,7 @@ if (qs.get('test')) { if (qs.get('auto') === 'solo') { setTimeout(() => { menu('
     if (document.getElementById('intro') || scr !== 'sLobby') return; clearInterval(t);
     const w = document.createElement('div'); w.id = 'devWin';
     w.style.cssText = 'position:fixed;inset:0;z-index:99;background:rgba(5,6,10,.78);display:flex;align-items:center;justify-content:center;padding:16px';
-    w.innerHTML = '<div style="width:100%;max-width:340px;background:#14203d;border:2px solid #ffd9a0;border-radius:12px;padding:20px;text-align:center"><h2 style="margin:0 0 6px">어떤 기기로 하나요?</h2><div class="note" style="margin-bottom:14px">나중에 더보기의 \'기기\'에서 바꿀 수 있어요</div><button class="btn go" data-d="pc" style="width:100%;text-align:center">컴퓨터</button><button class="btn" data-d="mobile" style="width:100%;text-align:center;margin-top:10px">모바일</button></div>';
+    w.innerHTML = '<div style="width:100%;max-width:340px;background:#14203d;border:2px solid #ffd9a0;border-radius:12px;padding:20px;text-align:center"><h2 style="margin:0 0 6px">어떤 기기로 하나요?</h2><button class="btn go" data-d="pc" style="width:100%;text-align:center">컴퓨터</button><button class="btn" data-d="mobile" style="width:100%;text-align:center;margin-top:10px">모바일</button></div>';
     document.body.appendChild(w);
     w.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { SAVE.dev = b.dataset.d; save(); w.remove(); perfRead(); });
   }, 300);

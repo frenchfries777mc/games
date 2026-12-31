@@ -649,8 +649,8 @@ var D={get:get,mobile:function(){return get()==='mobile';},lite:lite,perf:perf,a
   set:function(v){if(v!=='mobile'&&v!=='pc')return;ss(K,v);apply();fire();if(v==='pc')setTimeout(probe,1500);},
   dpr:function(max){var d=window.devicePixelRatio||1;return lite()?1:Math.min(max||2,d);},
   ask:function(){if(get()||document.getElementById('devPick'))return;var g=guess(),o=document.createElement('div');o.id='devPick';o.setAttribute('data-notr','');
-    var card=function(v,ic,t,d){return '<button data-dev="'+v+'"><span class="di">'+ic+'</span><b>'+t+(g===v?' <i>추천</i>':'')+'</b><small>'+d+'</small></button>';};
-    o.innerHTML='<div class="db"><h2>어떤 기기로 하고 있어요?</h2><p>기기에 맞게 화면을 맞춰 줄게요. 나중에 설정에서 언제든 바꿀 수 있어요.</p><div class="dc">'+card('mobile','📱','모바일','그래픽을 최대한 줄여서 가볍게 돌아가요')+card('pc','💻','컴퓨터','기본 화질 그대로예요')+'</div></div>';
+    var card=function(v,ic,t,d){return '<button data-dev="'+v+'"><span class="di">'+ic+'</span><b>'+t+(g===v?' <i>추천</i>':'')+'</b>'+(d?'<small>'+d+'</small>':'')+'</button>';};
+    o.innerHTML='<div class="db"><h2>어떤 기기로 하고 있어요?</h2><div class="dc">'+card('mobile','📱','모바일','')+card('pc','💻','컴퓨터','')+'</div></div>';
     o.addEventListener('click',function(e){var b=e.target.closest('[data-dev]');if(!b)return;D.set(b.dataset.dev);o.remove();});document.body.appendChild(o);}};
 window.Dev=D;apply();
 function arm(){if(!get()){if(H.classList.contains('introDone'))setTimeout(D.ask,200);else window.addEventListener('introdone',function(){setTimeout(D.ask,300);},{once:true});return;}
