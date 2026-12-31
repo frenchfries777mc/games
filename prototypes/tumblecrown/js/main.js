@@ -269,14 +269,14 @@ document.querySelectorAll('#menu button').forEach(b => b.addEventListener('click
 document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => { SFX.play('click'); if (S.scr === 'sRoom' || S.info) leaveNet(); show('sLobby'); paintWho(); }));
 // 로비 버튼 3개: 누르면 모드 선택처럼 카드를 골라요
 const PICKS = {
-  play: ['플레이', [['match', '온라인 게임', '다른 플레이어와 대결해요'], ['solo', '봇과 연습', '봇과 함께 해봐요'], ['range', '연습장', '혼자 마음껏 연습해요'], ['replay', '리플레이', '저장된 경기를 다시 봐요']]],
+  play: ['플레이', [['match', '온라인 게임', '다른 플레이어와 대결해요'], ['solo', '봇과 연습', '봇과 함께 해봐요'], ['range', '연습장', ''], ['replay', '리플레이', '저장된 경기를 다시 봐요']]],
   chars: ['캐릭터', [['weps', '직업·조작', '직업 정보와 조작 방법'], ['ward', '치장·스킨', '스킨과 치장 아이템'], ['daily', '일일 임무', '오늘의 임무'], ['season', '시즌 기록', '랭킹 시즌과 칭호']]],
   conf: ['설정', [['settings', '설정', '소리·화면 설정'], ['notes', '패치노트', '바뀐 점 보기'], ['site', '사이트로 돌아가기', '사이트로 나가요']]]
 };
 const PKIMG = { season: 'daily', replay: 'notes', match: 'online', solo: 'bots', range: 'range', daily: 'daily', weps: 'weps', ward: 'ward', settings: 'conf', notes: 'notes', site: 'site' };
 function paintPick(k) {
   const p = PICKS[k]; document.querySelector('#sMode h2').textContent = T(p[0]);
-  $('modeCards').innerHTML = p[1].map(c => '<button class="mcard pk" data-g="' + c[0] + '" style="background-image:url(pk-' + PKIMG[c[0]] + '.jpg)"><b>' + T(c[1]) + '</b><small>' + T(c[2]) + '</small></button>').join('');
+  $('modeCards').innerHTML = p[1].map(c => '<button class="mcard pk" data-g="' + c[0] + '" style="background-image:url(pk-' + PKIMG[c[0]] + '.jpg)"><b>' + T(c[1]) + '</b>' + (c[2] ? '<small>' + T(c[2]) + '</small>' : '') + '</button>').join('');
   $('modeCards').querySelectorAll('button').forEach(b => b.onclick = () => { SFX.play('click'); menu(b.dataset.g); });
   show('sMode');
 }

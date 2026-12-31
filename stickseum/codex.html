@@ -98,7 +98,6 @@
   <div class="topbar"><a class="wordmark" href="index.html">STICK<b>SEUM</b></a><div class="right"><nav><a href="index.html#play">플레이</a><a class="on" href="codex.html">캐릭터 도감</a><a href="ranking.html">순위표</a><a href="balance.html">밸런스</a><a href="index.html#notes">패치노트</a><a href="index.html#help">도움말</a></nav><span data-lang-slot></span><span data-ff-account></span></div></div>
   <div class="head">
     <h1>캐릭터 도감</h1>
-    <p id="sub"></p>
   </div>
   <div class="chips" id="chips"></div>
   <div class="grid" id="grid"></div>
@@ -111,7 +110,6 @@ const BAL = {"build":"build 2026-11-17-v867","prevBuild":"build 2026-11-08-v754"
 const byId = {}; CODEX.chars.forEach(c => byId[c.id] = c);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const wrColor = p => p >= 60 ? 'var(--red)' : p >= 45 ? 'var(--teal)' : 'var(--gold)';
-document.getElementById('sub').textContent = SI18N.F('{0}명의 무기, 스킬, 궁극기, 상성을 한눈에. 게임 {1} 기준이에요.', CODEX.chars.length, (m => m ? 'b' + m[1] : CODEX.build)(/(\d+)$/.exec(String(CODEX.build))));
 let kind = '전체', q = '';
 const kinds = ['전체', ...new Set(CODEX.chars.map(c => c.kind).filter(Boolean))];
 const chips = document.getElementById('chips');
