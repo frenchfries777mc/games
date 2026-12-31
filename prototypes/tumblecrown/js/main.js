@@ -14,10 +14,10 @@ trDom(document.body);
 const $ = id => document.getElementById(id);
 { const ab = $('achBtnImg'); if (ab) ab.src = 'item/ui-ach.svg?v=' + BUILD; }   // 도전과제 단추 로고도 새 빌드마다 새로 받아요
 const qs = new URLSearchParams(location.search);
-// 클라우드플레어 방 서버 (시험 중): 주소에 ?ws=1 을 붙이면 켜지고 ?ws=0 이면 꺼져요. 연결이 안 되거나 버전이 다르면 자동으로 기존 방(서버 방장·친구 방장)으로 가요
+// 클라우드플레어 방 서버 (b331부터 기본): 주소에 ?ws=0 을 붙이면 꺼지고 ?ws=1 이면 다시 켜져요. 연결이 안 되거나 버전이 다르면 자동으로 기존 방(서버 방장·친구 방장)으로 가요
 const WS_BASE = 'wss://tc-rooms.frenchfries777mc.workers.dev';
-let WSON = false, WSB = WS_BASE, pgTimer = 0;
-try { const w = qs.get('ws'); if (w === '1') localStorage.setItem('tc_ws', '1'); else if (w === '0') localStorage.removeItem('tc_ws'); WSON = localStorage.getItem('tc_ws') === '1'; const b = qs.get('wsb'); if (b && /^ws:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(b) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) WSB = b; } catch (e) { }
+let WSON = true, WSB = WS_BASE, pgTimer = 0;
+try { const w = qs.get('ws'); if (w === '1') localStorage.removeItem('tc_ws'); else if (w === '0') localStorage.setItem('tc_ws', '0'); WSON = localStorage.getItem('tc_ws') !== '0'; const b = qs.get('wsb'); if (b && /^ws:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(b) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) WSB = b; } catch (e) { }
 const DEV_CH = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && qs.has("ch");
 const PUB_CAP = 10, PICK_T = 25, PREFIX = 'ff-tumblecrown-', CODE_CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', SNAP_HZ = 20;
 const TOUCH = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
