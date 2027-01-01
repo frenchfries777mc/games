@@ -1078,7 +1078,7 @@ async function statusLine(el, sb, uid){
     if(Date.now()-t<100000){ box.innerHTML='<span style="color:#5be38a">🟢 온라인</span> · '+esc(nm(x.game)); return; }
     var a=m<60?m+'분 전':(m<1440?Math.round(m/60)+'시간 전':Math.round(m/1440)+'일 전');
     box.textContent='⚫ 오프라인 · '+nm(x.game)+' '+a; }catch(e){ box.remove(); } }
-async function open(sb, uid, o){
+async function openCardLegacy(sb, uid, o){
   var T=L[lang(o)], el=modal(T), cv=el.querySelector('canvas'), msg=el.querySelector('.m');
   el.querySelector('.s').textContent=T.save; el.querySelector('.c').textContent=T.close; var dcb=el.querySelector('.dc'); dcb.textContent=T.deco; dcb.style.display='none'; el.querySelector('.D').className='D'; el.querySelector('.D').innerHTML=''; el.querySelector('.k').textContent=T.link; el.querySelector('.k').style.display='none';
   var acb=el.querySelector('.ac'); acb.textContent=T.achBtn; acb.style.display='none'; el.scrollTop=0; el.querySelector('.hn').style.display='none'; el.querySelector('.G').innerHTML='';
@@ -1124,6 +1124,13 @@ async function open(sb, uid, o){
     var manual=function(){ var i=document.createElement('input'); i.value=u; i.readOnly=true; i.style.cssText='margin-left:8px;max-width:100%;padding:6px 8px;border-radius:8px;border:1px solid #333;background:#171717;color:#ece6d8;font:inherit'; lk.parentNode.insertBefore(i,lk.nextSibling); i.focus(); i.select(); };
     try{ navigator.clipboard.writeText(u).then(done,manual); }catch(e){ manual(); } };
 }
+/* 프로필 카드는 없애고 허브의 프로필 페이지만 써요. 어디서 불러도 그 페이지로 가요 (게임 안에서는 새 탭, 그 밖에는 같은 탭) */
+async function open(sb, uid, o){
+  var url='https://frenchfries777.com/profile/';
+  try{ var s=await sb.auth.getSession(), me=s&&s.data&&s.data.session&&s.data.session.user;
+    if(uid&&!(me&&me.id===uid)){ var r=await sb.from('profiles').select('username').eq('id',uid).limit(1), un=r&&r.data&&r.data[0]&&r.data[0].username; if(un) url+='?u='+encodeURIComponent(un); } }catch(e){}
+  if(inGame(o)||/\/(play|game)\/|\/prototypes\/[^\/]+\/(index\.html)?$|seumarena/i.test(location.pathname)){ var w=null; try{ w=window.open(url,'_blank','noopener'); }catch(e){} if(!w) location.href=url; return; }
+  location.href=url; }
 /* the account button's small round photo when no profile photo is picked: the game character, drawn like on the card */
 async function avatarDataUrl(sb, uid){ try{ var p=await sb.from('profiles').select('stats').eq('id',uid).single(), av=(p&&!p.error&&p.data&&p.data.stats&&p.data.stats.avatar)||{}, im=av.ext?await loadImg(ext(av.ext)):null, a=document.createElement('canvas'); a.width=a.height=96; drawAvatar(a, av, im); return a.toDataURL('image/png'); }catch(e){ return null; } }
 window.FFProfile={matchDone:matchDone, t2lock:t2lock, avatarDataUrl:avatarDataUrl, open:open, gameStats:function(game, fn){ if(typeof fn==='function') GS[game]=fn; }, canEdit:function(){ return editOk; }, hubUrl:HUBSITE, markPlayed:markPlayed, setAchievements:setAchievements, draw:draw, fetchData:fetchData, games:GAMES, characters:EXT_CHARS, catalog:catalog, syncHub:syncHub, deco:DECO, titles:TITLES, avatars:AVATARS, avatarUrl:avatarUrl};
